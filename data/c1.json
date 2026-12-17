@@ -6,8 +6,9 @@
    "agenda"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 91,
+  "tier": 1
  },
  {
   "id": "dv-002",
@@ -17,8 +18,9 @@
    "meeting minutes"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 92,
+  "tier": 1
  },
  {
   "id": "dv-003",
@@ -27,8 +29,9 @@
    "stakeholder"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 20,
+  "tier": 1
  },
  {
   "id": "dv-004",
@@ -47,8 +50,9 @@
    "negotiation"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 97,
+  "tier": 1
  },
  {
   "id": "dv-006",
@@ -157,8 +161,9 @@
    "subsidiary"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 2,
+  "tier": 1
  },
  {
   "id": "dv-017",
@@ -167,8 +172,9 @@
    "parent company"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 3,
+  "tier": 1
  },
  {
   "id": "dv-018",
@@ -177,8 +183,9 @@
    "headquarters"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 1,
+  "tier": 1
  },
  {
   "id": "dv-019",
@@ -188,8 +195,9 @@
    "branch office"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 4,
+  "tier": 1
  },
  {
   "id": "dv-020",
@@ -209,8 +217,9 @@
    "executive board"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 5,
+  "tier": 1
  },
  {
   "id": "dv-022",
@@ -219,8 +228,9 @@
    "supervisory board"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 6,
+  "tier": 1
  },
  {
   "id": "dv-023",
@@ -229,8 +239,9 @@
    "annual general meeting"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 100,
+  "tier": 1
  },
  {
   "id": "dv-024",
@@ -250,8 +261,9 @@
    "corporate governance"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 48,
+  "tier": 1
  },
  {
   "id": "dv-026",
@@ -280,8 +292,9 @@
    "legal department"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 28,
+  "tier": 1
  },
  {
   "id": "dv-029",
@@ -313,8 +326,9 @@
    "purchasing"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 24,
+  "tier": 1
  },
  {
   "id": "dv-032",
@@ -323,8 +337,9 @@
    "outsourcing"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 18,
+  "tier": 1
  },
  {
   "id": "dv-033",
@@ -333,8 +348,9 @@
    "restructuring"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 41,
+  "tier": 1
  },
  {
   "id": "dv-034",
@@ -343,8 +359,9 @@
    "merger"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 29,
+  "tier": 1
  },
  {
   "id": "dv-035",
@@ -354,8 +371,9 @@
    "takeover"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 30,
+  "tier": 1
  },
  {
   "id": "dv-036",
@@ -364,8 +382,9 @@
    "hostile takeover"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 31,
+  "tier": 1
  },
  {
   "id": "dv-037",
@@ -374,8 +393,9 @@
    "joint venture"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 32,
+  "tier": 1
  },
  {
   "id": "dv-038",
@@ -384,8 +404,9 @@
    "competitive advantage"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 44,
+  "tier": 1
  },
  {
   "id": "dv-039",
@@ -405,8 +426,9 @@
    "market share"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 63,
+  "tier": 1
  },
  {
   "id": "dv-041",
@@ -415,8 +437,9 @@
    "diversification"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 38,
+  "tier": 1
  },
  {
   "id": "dv-042",
@@ -437,7 +460,8 @@
   ],
   "set": 90,
   "prov": true,
-  "exam_eligible": true
+  "exam_eligible": false,
+  "tier": 3
  },
  {
   "id": "dv-044",
@@ -457,8 +481,9 @@
    "synergy"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 36,
+  "tier": 1
  },
  {
   "id": "dv-046",
@@ -487,8 +512,9 @@
    "market penetration"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 46,
+  "tier": 1
  },
  {
   "id": "dv-049",
@@ -507,8 +533,9 @@
    "due diligence"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 35,
+  "tier": 1
  },
  {
   "id": "dv-051",
@@ -537,8 +564,9 @@
    "brand loyalty"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 55,
+  "tier": 1
  },
  {
   "id": "dv-054",
@@ -558,8 +586,9 @@
    "market research"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 62,
+  "tier": 1
  },
  {
   "id": "dv-056",
@@ -611,8 +640,9 @@
    "packaging"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 69,
+  "tier": 1
  },
  {
   "id": "dv-061",
@@ -621,8 +651,9 @@
    "prototype"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 59,
+  "tier": 1
  },
  {
   "id": "dv-062",
@@ -631,8 +662,9 @@
    "market saturation"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 68,
+  "tier": 1
  },
  {
   "id": "dv-063",
@@ -641,8 +673,9 @@
    "product differentiation"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 47,
+  "tier": 1
  },
  {
   "id": "dv-064",
@@ -672,8 +705,9 @@
    "focus group"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 66,
+  "tier": 1
  },
  {
   "id": "dv-067",
@@ -682,8 +716,9 @@
    "product placement"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 70,
+  "tier": 1
  },
  {
   "id": "dv-068",
@@ -724,8 +759,9 @@
    "wholesaler"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 77,
+  "tier": 1
  },
  {
   "id": "dv-072",
@@ -734,8 +770,9 @@
    "retailer"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 78,
+  "tier": 1
  },
  {
   "id": "dv-073",
@@ -744,8 +781,9 @@
    "distributor"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 79,
+  "tier": 1
  },
  {
   "id": "dv-074",
@@ -817,8 +855,9 @@
    "supply chain"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 81,
+  "tier": 1
  },
  {
   "id": "dv-081",
@@ -837,8 +876,9 @@
    "after-sales service"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 90,
+  "tier": 1
  },
  {
   "id": "dv-083",
@@ -976,8 +1016,9 @@
    "hiring"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 26,
+  "tier": 1
  },
  {
   "id": "dv-096",
@@ -987,8 +1028,9 @@
    "induction"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 107,
+  "tier": 1
  },
  {
   "id": "dv-097",
@@ -1019,8 +1061,9 @@
    "independent contractor"
   ],
   "set": 90,
-  "prov": true,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 102,
+  "tier": 1
  },
  {
   "id": "dv-100",
@@ -1041,7 +1084,8 @@
   "set": 90,
   "prov": true,
   "exam_eligible": false,
-  "gate": "sentinel: excluded"
+  "gate": "sentinel: excluded",
+  "tier": 3
  },
  {
   "id": "dv-102",
@@ -1052,7 +1096,8 @@
   "set": 90,
   "prov": true,
   "exam_eligible": false,
-  "gate": "sentinel: excluded"
+  "gate": "sentinel: excluded",
+  "tier": 3
  },
  {
   "id": "dv-103",
@@ -1085,7 +1130,8 @@
   "set": 90,
   "prov": true,
   "exam_eligible": false,
-  "gate": "sentinel: abbreviation"
+  "gate": "sentinel: abbreviation",
+  "tier": 3
  },
  {
   "id": "dv-106",
@@ -1096,7 +1142,8 @@
   "set": 90,
   "prov": true,
   "exam_eligible": false,
-  "gate": "sentinel: abbreviation"
+  "gate": "sentinel: abbreviation",
+  "tier": 3
  },
  {
   "id": "dv-107",
@@ -1107,7 +1154,8 @@
   "set": 90,
   "prov": true,
   "exam_eligible": false,
-  "gate": "sentinel: abbreviation"
+  "gate": "sentinel: abbreviation",
+  "tier": 3
  },
  {
   "id": "dv-108",

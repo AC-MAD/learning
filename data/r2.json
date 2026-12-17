@@ -2867,7 +2867,9 @@
     "subsidiary"
    ],
    "set": 21,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 2,
+   "tier": 1
   },
   {
    "id": "mock1-v3",
@@ -2933,7 +2935,9 @@
     "freelancer"
    ],
    "set": 21,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 102,
+   "tier": 1
   },
   {
    "id": "mock1-v10",
@@ -2963,7 +2967,9 @@
     "market research"
    ],
    "set": 21,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 62,
+   "tier": 1
   },
   {
    "id": "mock1-v13",
@@ -2982,7 +2988,9 @@
     "merger"
    ],
    "set": 21,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 29,
+   "tier": 1
   },
   {
    "id": "mock1-v15",
@@ -2992,7 +3000,9 @@
     "takeover"
    ],
    "set": 21,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 30,
+   "tier": 1
   },
   {
    "id": "mock1-v16",
@@ -3002,7 +3012,9 @@
     "head office"
    ],
    "set": 21,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 1,
+   "tier": 1
   },
   {
    "id": "mock1-v17",
@@ -3012,7 +3024,9 @@
     "payslip"
    ],
    "set": 21,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 27,
+   "tier": 1
   },
   {
    "id": "mock1-v18",
@@ -3049,7 +3063,9 @@
     "retailer"
    ],
    "set": 21,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 78,
+   "tier": 1
   },
   {
    "id": "mock1-v22",
@@ -3058,7 +3074,9 @@
     "wholesaler"
    ],
    "set": 21,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 77,
+   "tier": 1
   },
   {
    "id": "mock1-v23",
@@ -3086,7 +3104,9 @@
     "agenda"
    ],
    "set": 21,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 91,
+   "tier": 1
   },
   {
    "id": "mock1-v26",
@@ -3095,7 +3115,9 @@
     "minutes"
    ],
    "set": 21,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 92,
+   "tier": 1
   },
   {
    "id": "mock1-v27",
@@ -3115,7 +3137,9 @@
     "induction"
    ],
    "set": 21,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 107,
+   "tier": 1
   },
   {
    "id": "mock2-v1",
@@ -3134,7 +3158,9 @@
     "holding company"
    ],
    "set": 22,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 3,
+   "tier": 1
   },
   {
    "id": "mock2-v3",
@@ -3143,7 +3169,9 @@
     "market share"
    ],
    "set": 22,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 63,
+   "tier": 1
   },
   {
    "id": "mock2-v4",
@@ -3172,7 +3200,9 @@
     "supply chain"
    ],
    "set": 22,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 81,
+   "tier": 1
   },
   {
    "id": "mock2-v7",
@@ -3238,7 +3268,8 @@
     "mission statement"
    ],
    "set": 22,
-   "exam_eligible": true
+   "exam_eligible": false,
+   "tier": 3
   },
   {
    "id": "mock2-v14",
@@ -3247,7 +3278,9 @@
     "restructuring"
    ],
    "set": 22,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 41,
+   "tier": 1
   },
   {
    "id": "mock2-v15",
@@ -3267,7 +3300,9 @@
     "branch office"
    ],
    "set": 22,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 4,
+   "tier": 1
   },
   {
    "id": "mock2-v17",
@@ -3315,7 +3350,9 @@
     "end consumer"
    ],
    "set": 22,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 82,
+   "tier": 1
   },
   {
    "id": "mock2-v22",
@@ -3333,7 +3370,9 @@
     "brand loyalty"
    ],
    "set": 22,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 55,
+   "tier": 1
   },
   {
    "id": "mock2-v24",
@@ -3370,7 +3409,9 @@
     "line manager"
    ],
    "set": 22,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 165,
+   "tier": 2
   },
   {
    "id": "mock2-v28",
@@ -3388,7 +3429,9 @@
     "supervisory board"
    ],
    "set": 23,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 6,
+   "tier": 1
   },
   {
    "id": "mock3-v2",
@@ -3397,7 +3440,9 @@
     "annual general meeting"
    ],
    "set": 23,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 100,
+   "tier": 1
   },
   {
    "id": "mock3-v3",
@@ -3455,7 +3500,9 @@
     "specialist"
    ],
    "set": 23,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 164,
+   "tier": 2
   },
   {
    "id": "mock3-v9",
@@ -3500,7 +3547,9 @@
     "product placement"
    ],
    "set": 23,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 70,
+   "tier": 1
   },
   {
    "id": "mock3-v14",
@@ -3509,7 +3558,9 @@
     "corporate governance"
    ],
    "set": 23,
-   "exam_eligible": true
+   "exam_eligible": true,
+   "rank": 48,
+   "tier": 1
   },
   {
    "id": "mock3-v15",

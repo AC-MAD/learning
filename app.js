@@ -66,7 +66,7 @@ const typoNote = t => t.length ? `<br><small><span class="trap">Spelling Trap</s
 
 /* ---------- data ---------- */
 let G = {}, V = [], ALLV = [];
-const rebuildV = () => { V = ALLV.filter(i => i.exam_eligible !== false && (S.prov || !i.prov)); };
+const rebuildV = () => { const seen = new Set(); V = ALLV.filter(i => i.exam_eligible !== false && (S.prov || !i.prov)).filter(i => { const k = i.en[0].toLowerCase().replace(/^to /, ''); return seen.has(k) ? false : (seen.add(k), true); }); };
 const byId = {};
 
 /* ---------- question blocks ----------

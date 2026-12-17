@@ -287,7 +287,9 @@
    "trainee"
   ],
   "set": 1,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 154,
+  "tier": 2
  },
  {
   "id": "v1_14",
@@ -403,7 +405,9 @@
    "personnel"
   ],
   "set": 1,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 106,
+  "tier": 1
  },
  {
   "id": "v1_26",
@@ -449,7 +453,9 @@
    "accountant"
   ],
   "set": 1,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 153,
+  "tier": 2
  },
  {
   "id": "v1_31",
@@ -576,7 +582,9 @@
    "onboarding"
   ],
   "set": 2,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 107,
+  "tier": 1
  },
  {
   "id": "v2_13",
@@ -694,7 +702,8 @@
    "company culture"
   ],
   "set": 3,
-  "exam_eligible": true
+  "exam_eligible": false,
+  "tier": 3
  },
  {
   "id": "v3_5",
@@ -829,7 +838,9 @@
    "trustworthy"
   ],
   "set": 3,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 209,
+  "tier": 2
  },
  {
   "id": "v3_19",
@@ -895,7 +906,9 @@
    "headhunter"
   ],
   "set": 3,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 110,
+  "tier": 1
  },
  {
   "id": "v4_0",
@@ -904,7 +917,9 @@
    "agenda"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 91,
+  "tier": 1
  },
  {
   "id": "v4_1",
@@ -913,7 +928,9 @@
    "attachment"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 94,
+  "tier": 1
  },
  {
   "id": "v4_2",
@@ -922,7 +939,9 @@
    "enclosure"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 93,
+  "tier": 1
  },
  {
   "id": "v4_3",
@@ -931,7 +950,9 @@
    "minutes"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 92,
+  "tier": 1
  },
  {
   "id": "v4_4",
@@ -940,7 +961,9 @@
    "take the minutes"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 130,
+  "tier": 2
  },
  {
   "id": "v4_5",
@@ -950,7 +973,9 @@
    "inquiry"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 95,
+  "tier": 1
  },
  {
   "id": "v4_6",
@@ -961,7 +986,8 @@
    "quote"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": false,
+  "tier": 3
  },
  {
   "id": "v4_7",
@@ -970,7 +996,9 @@
    "place an order"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 131,
+  "tier": 2
  },
  {
   "id": "v4_8",
@@ -979,7 +1007,9 @@
    "reminder"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 96,
+  "tier": 1
  },
  {
   "id": "v4_9",
@@ -988,7 +1018,9 @@
    "draft"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 113,
+  "tier": 2
  },
  {
   "id": "v4_10",
@@ -997,7 +1029,8 @@
    "subject"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": false,
+  "tier": 3
  },
  {
   "id": "v4_11",
@@ -1006,7 +1039,9 @@
    "make an appointment"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 128,
+  "tier": 2
  },
  {
   "id": "v4_12",
@@ -1015,7 +1050,9 @@
    "postpone an appointment"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 129,
+  "tier": 2
  },
  {
   "id": "v4_13",
@@ -1054,7 +1091,9 @@
    "circulate the agenda"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 125,
+  "tier": 2
  },
  {
   "id": "v4_17",
@@ -1064,7 +1103,9 @@
    "rumor"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 123,
+  "tier": 2
  },
  {
   "id": "v4_18",
@@ -1073,7 +1114,9 @@
    "negotiation"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 97,
+  "tier": 1
  },
  {
   "id": "v4_19",
@@ -1082,7 +1125,9 @@
    "debriefing"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 98,
+  "tier": 1
  },
  {
   "id": "v4_20",
@@ -1100,7 +1145,9 @@
    "dress code"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 134,
+  "tier": 2
  },
  {
   "id": "v4_22",
@@ -1128,7 +1175,9 @@
    "extension"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 137,
+  "tier": 2
  },
  {
   "id": "v4_25",
@@ -1137,7 +1186,9 @@
    "annual general meeting"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 100,
+  "tier": 1
  },
  {
   "id": "v4_26",
@@ -1147,7 +1198,9 @@
    "call back"
   ],
   "set": 4,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 139,
+  "tier": 2
  },
  {
   "id": "v4_27",
@@ -1165,7 +1218,9 @@
    "subsidiary"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 2,
+  "tier": 1
  },
  {
   "id": "v5_1",
@@ -1174,7 +1229,9 @@
    "parent company"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 3,
+  "tier": 1
  },
  {
   "id": "v5_2",
@@ -1183,7 +1240,9 @@
    "branch"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 4,
+  "tier": 1
  },
  {
   "id": "v5_3",
@@ -1192,7 +1251,9 @@
    "headquarters"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 1,
+  "tier": 1
  },
  {
   "id": "v5_4",
@@ -1201,7 +1262,9 @@
    "go public"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 151,
+  "tier": 2
  },
  {
   "id": "v5_5",
@@ -1211,7 +1274,9 @@
    "sole proprietor"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 11,
+  "tier": 1
  },
  {
   "id": "v5_6",
@@ -1221,7 +1286,9 @@
    "silent partner"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 150,
+  "tier": 2
  },
  {
   "id": "v5_7",
@@ -1230,7 +1297,9 @@
    "supplier"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 22,
+  "tier": 1
  },
  {
   "id": "v5_8",
@@ -1239,7 +1308,9 @@
    "wholesaler"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 77,
+  "tier": 1
  },
  {
   "id": "v5_9",
@@ -1248,7 +1319,9 @@
    "retailer"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 78,
+  "tier": 1
  },
  {
   "id": "v5_10",
@@ -1257,7 +1330,9 @@
    "service provider"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 147,
+  "tier": 2
  },
  {
   "id": "v5_11",
@@ -1266,7 +1341,9 @@
    "supervisory board"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 6,
+  "tier": 1
  },
  {
   "id": "v5_12",
@@ -1296,7 +1373,9 @@
    "legal department"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 28,
+  "tier": 1
  },
  {
   "id": "v5_15",
@@ -1305,7 +1384,9 @@
    "recruitment"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 26,
+  "tier": 1
  },
  {
   "id": "v5_16",
@@ -1324,7 +1405,9 @@
    "payroll"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 27,
+  "tier": 1
  },
  {
   "id": "v5_18",
@@ -1343,7 +1426,9 @@
    "quality assurance"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 25,
+  "tier": 1
  },
  {
   "id": "v5_20",
@@ -1361,7 +1446,9 @@
    "predecessor"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 103,
+  "tier": 1
  },
  {
   "id": "v5_22",
@@ -1370,7 +1457,9 @@
    "successor"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 104,
+  "tier": 1
  },
  {
   "id": "v5_23",
@@ -1379,7 +1468,9 @@
    "subordinate"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 105,
+  "tier": 1
  },
  {
   "id": "v5_24",
@@ -1389,7 +1480,9 @@
    "production line"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 166,
+  "tier": 2
  },
  {
   "id": "v5_25",
@@ -1398,7 +1491,9 @@
    "open-plan office"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 169,
+  "tier": 2
  },
  {
   "id": "v5_26",
@@ -1407,7 +1502,9 @@
    "warehouse"
   ],
   "set": 5,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 173,
+  "tier": 2
  },
  {
   "id": "v5_27",
@@ -1425,7 +1522,9 @@
    "distribution channels"
   ],
   "set": 6,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 80,
+  "tier": 1
  },
  {
   "id": "v6_1",
@@ -1435,7 +1534,9 @@
    "middleman"
   ],
   "set": 6,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 83,
+  "tier": 1
  },
  {
   "id": "v6_2",
@@ -1454,7 +1555,9 @@
    "supply chain"
   ],
   "set": 6,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 81,
+  "tier": 1
  },
  {
   "id": "v6_4",
@@ -1464,7 +1567,9 @@
    "final customer"
   ],
   "set": 6,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 82,
+  "tier": 1
  },
  {
   "id": "v6_5",
@@ -1473,7 +1578,9 @@
    "factory outlet"
   ],
   "set": 6,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 85,
+  "tier": 1
  },
  {
   "id": "v6_6",
@@ -1483,7 +1590,9 @@
    "bricks-and-mortar store"
   ],
   "set": 6,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 86,
+  "tier": 1
  },
  {
   "id": "v6_7",
@@ -1501,7 +1610,9 @@
    "commission"
   ],
   "set": 6,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 87,
+  "tier": 1
  },
  {
   "id": "v6_9",
@@ -1685,7 +1796,9 @@
    "hostile takeover"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 31,
+  "tier": 1
  },
  {
   "id": "v7_3",
@@ -1694,7 +1807,9 @@
    "merger"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 29,
+  "tier": 1
  },
  {
   "id": "v7_4",
@@ -1704,7 +1819,9 @@
    "controlling interest"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 33,
+  "tier": 1
  },
  {
   "id": "v7_5",
@@ -1733,7 +1850,9 @@
    "joint venture"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 32,
+  "tier": 1
  },
  {
   "id": "v7_8",
@@ -1760,7 +1879,9 @@
    "value chain"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 51,
+  "tier": 1
  },
  {
   "id": "v7_11",
@@ -1769,7 +1890,9 @@
    "competitive advantage"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 44,
+  "tier": 1
  },
  {
   "id": "v7_12",
@@ -1789,7 +1912,9 @@
    "reinvest profits"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 198,
+  "tier": 2
  },
  {
   "id": "v7_14",
@@ -1809,7 +1934,9 @@
    "cost-cutting"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 49,
+  "tier": 1
  },
  {
   "id": "v7_16",
@@ -1819,7 +1946,9 @@
    "job cuts"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 40,
+  "tier": 1
  },
  {
   "id": "v7_17",
@@ -1829,7 +1958,9 @@
    "layoff"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 42,
+  "tier": 1
  },
  {
   "id": "v7_18",
@@ -1838,7 +1969,9 @@
    "restructuring"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 41,
+  "tier": 1
  },
  {
   "id": "v7_19",
@@ -1847,7 +1980,9 @@
    "feasibility study"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 43,
+  "tier": 1
  },
  {
   "id": "v7_20",
@@ -1876,7 +2011,9 @@
    "risk-averse"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 200,
+  "tier": 2
  },
  {
   "id": "v7_23",
@@ -1894,7 +2031,9 @@
    "exit strategy"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 50,
+  "tier": 1
  },
  {
   "id": "v7_25",
@@ -1903,7 +2042,9 @@
    "core business"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 37,
+  "tier": 1
  },
  {
   "id": "v7_26",
@@ -1912,7 +2053,9 @@
    "industrial espionage"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 196,
+  "tier": 2
  },
  {
   "id": "v7_27",
@@ -1922,7 +2065,8 @@
   ],
   "set": 7,
   "exam_eligible": false,
-  "gate": "excluded: undercut (crossed out in syllabus)"
+  "gate": "excluded: undercut (crossed out in syllabus)",
+  "tier": 3
  },
  {
   "id": "v7_28",
@@ -1931,7 +2075,8 @@
    "bid"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": false,
+  "tier": 3
  },
  {
   "id": "v7_29",
@@ -1940,7 +2085,9 @@
    "white knight"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 191,
+  "tier": 2
  },
  {
   "id": "v7_30",
@@ -1958,7 +2105,9 @@
    "due diligence"
   ],
   "set": 7,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 35,
+  "tier": 1
  },
  {
   "id": "v8_0",
@@ -1967,7 +2116,9 @@
    "affordable"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 201,
+  "tier": 2
  },
  {
   "id": "v8_1",
@@ -1976,7 +2127,9 @@
    "brand loyalty"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 55,
+  "tier": 1
  },
  {
   "id": "v8_2",
@@ -1985,7 +2138,9 @@
    "consumer durables"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 202,
+  "tier": 2
  },
  {
   "id": "v8_3",
@@ -2003,7 +2158,9 @@
    "user-friendly"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 212,
+  "tier": 2
  },
  {
   "id": "v8_5",
@@ -2012,7 +2169,9 @@
    "state-of-the-art"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 210,
+  "tier": 2
  },
  {
   "id": "v8_6",
@@ -2022,7 +2181,9 @@
    "outdated"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 208,
+  "tier": 2
  },
  {
   "id": "v8_7",
@@ -2031,7 +2192,9 @@
    "reliable"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 209,
+  "tier": 2
  },
  {
   "id": "v8_8",
@@ -2040,7 +2203,9 @@
    "sturdy"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 211,
+  "tier": 2
  },
  {
   "id": "v8_9",
@@ -2049,7 +2214,9 @@
    "versatile"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 213,
+  "tier": 2
  },
  {
   "id": "v8_10",
@@ -2058,7 +2225,9 @@
    "product range"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 60,
+  "tier": 1
  },
  {
   "id": "v8_11",
@@ -2076,7 +2245,9 @@
    "trademark"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 58,
+  "tier": 1
  },
  {
   "id": "v8_13",
@@ -2094,7 +2265,9 @@
    "niche market"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 67,
+  "tier": 1
  },
  {
   "id": "v8_15",
@@ -2103,7 +2276,9 @@
    "market research"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 62,
+  "tier": 1
  },
  {
   "id": "v8_16",
@@ -2141,7 +2316,9 @@
    "word of mouth"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 72,
+  "tier": 1
  },
  {
   "id": "v8_20",
@@ -2179,7 +2356,9 @@
    "market share"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 63,
+  "tier": 1
  },
  {
   "id": "v8_24",
@@ -2198,7 +2377,9 @@
    "press release"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 71,
+  "tier": 1
  },
  {
   "id": "v8_26",
@@ -2218,7 +2399,9 @@
    "purchasing power"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 73,
+  "tier": 1
  },
  {
   "id": "v8_28",
@@ -2238,6 +2421,8 @@
    "cold call"
   ],
   "set": 8,
-  "exam_eligible": true
+  "exam_eligible": true,
+  "rank": 75,
+  "tier": 1
  }
 ]

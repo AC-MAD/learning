@@ -1,1 +1,1454 @@
-[]
+[
+ {
+  "id": "r7_007",
+  "de": "Vorstand",
+  "en": [
+   "executive board"
+  ],
+  "set": 95,
+  "rank": 7,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_008",
+  "de": "Holdinggesellschaft, Dachgesellschaft",
+  "en": [
+   "holding company"
+  ],
+  "set": 95,
+  "rank": 8,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_009",
+  "de": "Schwestergesellschaft",
+  "en": [
+   "affiliate"
+  ],
+  "set": 95,
+  "rank": 9,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_010",
+  "de": "Firmengruppe, Mischkonzern",
+  "en": [
+   "conglomerate"
+  ],
+  "set": 95,
+  "rank": 10,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_012",
+  "de": "Personengesellschaft",
+  "en": [
+   "partnership"
+  ],
+  "set": 95,
+  "rank": 12,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_013",
+  "de": "beschränkte Haftung",
+  "en": [
+   "limited liability"
+  ],
+  "set": 95,
+  "rank": 13,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_014",
+  "de": "Kommanditgesellschaft",
+  "en": [
+   "limited partnership"
+  ],
+  "set": 95,
+  "rank": 14,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_015",
+  "de": "Kapitalgesellschaft",
+  "en": [
+   "joint stock company"
+  ],
+  "set": 95,
+  "rank": 15,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_016",
+  "de": "britische GmbH",
+  "en": [
+   "private limited company"
+  ],
+  "set": 95,
+  "rank": 16,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_017",
+  "de": "Genossenschaft",
+  "en": [
+   "cooperative"
+  ],
+  "set": 95,
+  "rank": 17,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_019",
+  "de": "Auslagern ganzer Geschäftsprozesse ins Ausland",
+  "en": [
+   "offshoring"
+  ],
+  "set": 95,
+  "rank": 19,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_021",
+  "de": "Sub-Unternehmer",
+  "en": [
+   "subcontractor"
+  ],
+  "set": 95,
+  "rank": 21,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_023",
+  "de": "Organigramm",
+  "en": [
+   "organisation chart"
+  ],
+  "set": 95,
+  "rank": 23,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Company Organisation"
+ },
+ {
+  "id": "r7_034",
+  "de": "Mehrheitsbeteiligung",
+  "en": [
+   "controlling interest"
+  ],
+  "set": 95,
+  "rank": 34,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_039",
+  "de": "Veräußerung",
+  "en": [
+   "divestment"
+  ],
+  "set": 95,
+  "rank": 39,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_045",
+  "de": "Marktdominanz",
+  "en": [
+   "market dominance"
+  ],
+  "set": 95,
+  "rank": 45,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_052",
+  "de": "vertikale Integration",
+  "en": [
+   "vertical integration"
+  ],
+  "set": 95,
+  "rank": 52,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_053",
+  "de": "horizontaler Zusammenschluss",
+  "en": [
+   "horizontal merger"
+  ],
+  "set": 95,
+  "rank": 53,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_054",
+  "de": "Entfusionierung",
+  "en": [
+   "demerger"
+  ],
+  "set": 95,
+  "rank": 54,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_056",
+  "de": "Markenimage",
+  "en": [
+   "brand image"
+  ],
+  "set": 95,
+  "rank": 56,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Products, Brands & Marketing"
+ },
+ {
+  "id": "r7_057",
+  "de": "Markendehnung",
+  "en": [
+   "brand stretching"
+  ],
+  "set": 95,
+  "rank": 57,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Products, Brands & Marketing"
+ },
+ {
+  "id": "r7_061",
+  "de": "Produktlinie",
+  "en": [
+   "product line"
+  ],
+  "set": 95,
+  "rank": 61,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Products, Brands & Marketing"
+ },
+ {
+  "id": "r7_064",
+  "de": "Marketingkampagne",
+  "en": [
+   "marketing campaign"
+  ],
+  "set": 95,
+  "rank": 64,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Products, Brands & Marketing"
+ },
+ {
+  "id": "r7_065",
+  "de": "Zielmarkt",
+  "en": [
+   "target market"
+  ],
+  "set": 95,
+  "rank": 65,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Products, Brands & Marketing"
+ },
+ {
+  "id": "r7_074",
+  "de": "verfügbares Einkommen",
+  "en": [
+   "disposable income"
+  ],
+  "set": 95,
+  "rank": 74,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Products, Brands & Marketing"
+ },
+ {
+  "id": "r7_076",
+  "de": "Querverkauf",
+  "en": [
+   "cross-selling"
+  ],
+  "set": 95,
+  "rank": 76,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Products, Brands & Marketing"
+ },
+ {
+  "id": "r7_084",
+  "de": "Einzelhandelsverkaufsstelle",
+  "en": [
+   "retail outlet"
+  ],
+  "set": 95,
+  "rank": 84,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Sales & Distribution"
+ },
+ {
+  "id": "r7_088",
+  "de": "Vorschusshonorar",
+  "en": [
+   "retainer"
+  ],
+  "set": 95,
+  "rank": 88,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Sales & Distribution"
+ },
+ {
+  "id": "r7_089",
+  "de": "Großlieferung",
+  "en": [
+   "bulk delivery"
+  ],
+  "set": 95,
+  "rank": 89,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Sales & Distribution"
+ },
+ {
+  "id": "r7_099",
+  "de": "Verkaufsargument",
+  "en": [
+   "sales pitch"
+  ],
+  "set": 95,
+  "rank": 99,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Communication & Jobs/Work"
+ },
+ {
+  "id": "r7_101",
+  "de": "Messe, Handelsmesse",
+  "en": [
+   "trade fair"
+  ],
+  "set": 95,
+  "rank": 101,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Communication & Jobs/Work"
+ },
+ {
+  "id": "r7_108",
+  "de": "hybrides Arbeiten",
+  "en": [
+   "hybrid work"
+  ],
+  "set": 95,
+  "rank": 108,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Communication & Jobs/Work"
+ },
+ {
+  "id": "r7_109",
+  "de": "Telearbeit",
+  "en": [
+   "telecommuting"
+  ],
+  "set": 95,
+  "rank": 109,
+  "tier": 1,
+  "exam_eligible": true,
+  "topic": "Communication & Jobs/Work"
+ },
+ {
+  "id": "r7_111",
+  "de": "Broschüre",
+  "en": [
+   "brochure"
+  ],
+  "set": 95,
+  "rank": 111,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_112",
+  "de": "Katalog",
+  "en": [
+   "catalogue"
+  ],
+  "set": 95,
+  "rank": 112,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_114",
+  "de": "Reiseroute",
+  "en": [
+   "itinerary"
+  ],
+  "set": 95,
+  "rank": 114,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_115",
+  "de": "Flugblatt, Infoblatt",
+  "en": [
+   "leaflet"
+  ],
+  "set": 95,
+  "rank": 115,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_116",
+  "de": "Verwaltungsarbeit",
+  "en": [
+   "paperwork"
+  ],
+  "set": 95,
+  "rank": 116,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_117",
+  "de": "Verkaufsliteratur",
+  "en": [
+   "sales literature"
+  ],
+  "set": 95,
+  "rank": 117,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_118",
+  "de": "Absatz",
+  "en": [
+   "paragraph"
+  ],
+  "set": 95,
+  "rank": 118,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_119",
+  "de": "Ankündigung, Bekanntgabe",
+  "en": [
+   "announcement"
+  ],
+  "set": 95,
+  "rank": 119,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_120",
+  "de": "Entschuldigung",
+  "en": [
+   "apology"
+  ],
+  "set": 95,
+  "rank": 120,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_121",
+  "de": "Kontroverse",
+  "en": [
+   "controversy"
+  ],
+  "set": 95,
+  "rank": 121,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_122",
+  "de": "Streit",
+  "en": [
+   "dispute"
+  ],
+  "set": 95,
+  "rank": 122,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_124",
+  "de": "inoffizielle Nachrichtenweitergabe",
+  "en": [
+   "grapevine"
+  ],
+  "set": 95,
+  "rank": 124,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_126",
+  "de": "eine Angelegenheit klären",
+  "en": [
+   "clarify a matter"
+  ],
+  "set": 95,
+  "rank": 126,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_127",
+  "de": "eine Vereinbarung bestätigen",
+  "en": [
+   "confirm an agreement"
+  ],
+  "set": 95,
+  "rank": 127,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_132",
+  "de": "zusammenarbeiten mit Kollegen",
+  "en": [
+   "liaise with colleagues"
+  ],
+  "set": 95,
+  "rank": 132,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_133",
+  "de": "jmdn. über etwas informieren",
+  "en": [
+   "notify someone of something"
+  ],
+  "set": 95,
+  "rank": 133,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_135",
+  "de": "Verhaltensregel",
+  "en": [
+   "etiquette"
+  ],
+  "set": 95,
+  "rank": 135,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_136",
+  "de": "höflich",
+  "en": [
+   "courteous"
+  ],
+  "set": 95,
+  "rank": 136,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_138",
+  "de": "Festnetztelefon",
+  "en": [
+   "landline phone"
+  ],
+  "set": 95,
+  "rank": 138,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_140",
+  "de": "Betriebsversammlung",
+  "en": [
+   "works meeting"
+  ],
+  "set": 95,
+  "rank": 140,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Communication & Collocations"
+ },
+ {
+  "id": "r7_141",
+  "de": "Beratungsfirma",
+  "en": [
+   "consultancy"
+  ],
+  "set": 95,
+  "rank": 141,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_142",
+  "de": "Kostenstelle",
+  "en": [
+   "cost centre"
+  ],
+  "set": 95,
+  "rank": 142,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_143",
+  "de": "Franchise",
+  "en": [
+   "franchise"
+  ],
+  "set": 95,
+  "rank": 143,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_144",
+  "de": "Franchisenehmer",
+  "en": [
+   "franchisee"
+  ],
+  "set": 95,
+  "rank": 144,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_145",
+  "de": "Franchisegeber",
+  "en": [
+   "franchisor"
+  ],
+  "set": 95,
+  "rank": 145,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_146",
+  "de": "Versandhandel",
+  "en": [
+   "mail order business"
+  ],
+  "set": 95,
+  "rank": 146,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_148",
+  "de": "Aktienemission",
+  "en": [
+   "share flotation"
+  ],
+  "set": 95,
+  "rank": 148,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_149",
+  "de": "Mantelfirma",
+  "en": [
+   "shell company"
+  ],
+  "set": 95,
+  "rank": 149,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_152",
+  "de": "Aktien emittieren",
+  "en": [
+   "float shares"
+  ],
+  "set": 95,
+  "rank": 152,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_155",
+  "de": "Sachbearbeiter Rechnungswesen",
+  "en": [
+   "billing clerk"
+  ],
+  "set": 95,
+  "rank": 155,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_156",
+  "de": "Produktionsarbeiter",
+  "en": [
+   "blue-collar workers"
+  ],
+  "set": 95,
+  "rank": 156,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_157",
+  "de": "Büroangestellte",
+  "en": [
+   "white-collar staff"
+  ],
+  "set": 95,
+  "rank": 157,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_158",
+  "de": "Abteilungsleiter",
+  "en": [
+   "department head"
+  ],
+  "set": 95,
+  "rank": 158,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_159",
+  "de": "Gebäudemanager",
+  "en": [
+   "facilities manager"
+  ],
+  "set": 95,
+  "rank": 159,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_160",
+  "de": "Vorarbeiter",
+  "en": [
+   "foreman"
+  ],
+  "set": 95,
+  "rank": 160,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_161",
+  "de": "Gründer",
+  "en": [
+   "founder"
+  ],
+  "set": 95,
+  "rank": 161,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_162",
+  "de": "Arbeitsschutzbeauftragter",
+  "en": [
+   "health and safety officer"
+  ],
+  "set": 95,
+  "rank": 162,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_163",
+  "de": "Außendienstmitarbeiter",
+  "en": [
+   "sales representative"
+  ],
+  "set": 95,
+  "rank": 163,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_167",
+  "de": "Reinraum",
+  "en": [
+   "clean-room"
+  ],
+  "set": 95,
+  "rank": 167,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_168",
+  "de": "Tagungsort",
+  "en": [
+   "conference venue"
+  ],
+  "set": 95,
+  "rank": 168,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_170",
+  "de": "Firmengelände, Geschäftsräume",
+  "en": [
+   "premises"
+  ],
+  "set": 95,
+  "rank": 170,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_171",
+  "de": "Standortwechsel",
+  "en": [
+   "relocation"
+  ],
+  "set": 95,
+  "rank": 171,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_172",
+  "de": "Fertigungsbereich",
+  "en": [
+   "shop floor"
+  ],
+  "set": 95,
+  "rank": 172,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_174",
+  "de": "flexible Arbeitsplatzvergabe",
+  "en": [
+   "hot-desking"
+  ],
+  "set": 95,
+  "rank": 174,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_175",
+  "de": "gemeinsames Arbeiten im Coworking-Space",
+  "en": [
+   "coworking"
+  ],
+  "set": 95,
+  "rank": 175,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Company Organisation, Jobs & Workplaces"
+ },
+ {
+  "id": "r7_176",
+  "de": "Allianz, Bündnis",
+  "en": [
+   "alliance"
+  ],
+  "set": 95,
+  "rank": 176,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_177",
+  "de": "Kartellgesetzgebung",
+  "en": [
+   "anti-trust legislation"
+  ],
+  "set": 95,
+  "rank": 177,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_178",
+  "de": "Bieter",
+  "en": [
+   "bidder"
+  ],
+  "set": 95,
+  "rank": 178,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_179",
+  "de": "Konsortium",
+  "en": [
+   "consortium"
+  ],
+  "set": 95,
+  "rank": 179,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_180",
+  "de": "Unternehmensplünderer",
+  "en": [
+   "corporate raider"
+  ],
+  "set": 95,
+  "rank": 180,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_181",
+  "de": "interkulturelle Konflikte",
+  "en": [
+   "culture clash"
+  ],
+  "set": 95,
+  "rank": 181,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_182",
+  "de": "plötzlicher Aktienaufkauf",
+  "en": [
+   "dawn raid"
+  ],
+  "set": 95,
+  "rank": 182,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_183",
+  "de": "Goldener Fallschirm",
+  "en": [
+   "golden parachute"
+  ],
+  "set": 95,
+  "rank": 183,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_184",
+  "de": "Insiderhandel",
+  "en": [
+   "insider trading"
+  ],
+  "set": 95,
+  "rank": 184,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_185",
+  "de": "Monopol",
+  "en": [
+   "monopoly"
+  ],
+  "set": 95,
+  "rank": 185,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_186",
+  "de": "Giftpille / Abwehrmaßnahme",
+  "en": [
+   "poison pill"
+  ],
+  "set": 95,
+  "rank": 186,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_187",
+  "de": "umgekehrte Fusion",
+  "en": [
+   "reverse merger"
+  ],
+  "set": 95,
+  "rank": 187,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_188",
+  "de": "Übernahmeziel",
+  "en": [
+   "takeover target"
+  ],
+  "set": 95,
+  "rank": 188,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_189",
+  "de": "Übernahmeangebot",
+  "en": [
+   "tender offer"
+  ],
+  "set": 95,
+  "rank": 189,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_190",
+  "de": "Bewertung",
+  "en": [
+   "valuation"
+  ],
+  "set": 95,
+  "rank": 190,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_192",
+  "de": "Zerschlagung durch Teilverkauf",
+  "en": [
+   "asset-stripping"
+  ],
+  "set": 95,
+  "rank": 192,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_193",
+  "de": "Verhandlungsmacht",
+  "en": [
+   "bargaining power"
+  ],
+  "set": 95,
+  "rank": 193,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_194",
+  "de": "Umsatzprognose",
+  "en": [
+   "business forecast"
+  ],
+  "set": 95,
+  "rank": 194,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_195",
+  "de": "hohe Gewinne abwerfender Bereich",
+  "en": [
+   "cash cow"
+  ],
+  "set": 95,
+  "rank": 195,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_197",
+  "de": "Langzeitrentabilität",
+  "en": [
+   "long-term viability"
+  ],
+  "set": 95,
+  "rank": 197,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_199",
+  "de": "Gewinnmaximierung",
+  "en": [
+   "profit maximisation"
+  ],
+  "set": 95,
+  "rank": 199,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Corporate Strategy"
+ },
+ {
+  "id": "r7_203",
+  "de": "Verbrauchsgüter",
+  "en": [
+   "consumer non-durables"
+  ],
+  "set": 95,
+  "rank": 203,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_204",
+  "de": "sparsam, wirtschaftlich",
+  "en": [
+   "economical"
+  ],
+  "set": 95,
+  "rank": 204,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_205",
+  "de": "umweltfreundlich",
+  "en": [
+   "environmentally-friendly"
+  ],
+  "set": 95,
+  "rank": 205,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_206",
+  "de": "defekt, fehlerhaft",
+  "en": [
+   "faulty"
+  ],
+  "set": 95,
+  "rank": 206,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_207",
+  "de": "ohne Schnickschnack",
+  "en": [
+   "no-frills"
+  ],
+  "set": 95,
+  "rank": 207,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_214",
+  "de": "Werbetext",
+  "en": [
+   "advertising copy"
+  ],
+  "set": 95,
+  "rank": 214,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_215",
+  "de": "Werbetexter",
+  "en": [
+   "copywriter"
+  ],
+  "set": 95,
+  "rank": 215,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_216",
+  "de": "Händleraufschlag",
+  "en": [
+   "dealer mark-up"
+  ],
+  "set": 95,
+  "rank": 216,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_217",
+  "de": "Sekundärforschung",
+  "en": [
+   "desk research"
+  ],
+  "set": 95,
+  "rank": 217,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_218",
+  "de": "Feldforschung",
+  "en": [
+   "field research"
+  ],
+  "set": 95,
+  "rank": 218,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_219",
+  "de": "Prominentenwerbung",
+  "en": [
+   "endorsement"
+  ],
+  "set": 95,
+  "rank": 219,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_220",
+  "de": "Guerilla-Marketing",
+  "en": [
+   "guerrilla marketing"
+  ],
+  "set": 95,
+  "rank": 220,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_221",
+  "de": "ein Produkt auslaufen lassen",
+  "en": [
+   "phase out a product"
+  ],
+  "set": 95,
+  "rank": 221,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_222",
+  "de": "Preiskrieg",
+  "en": [
+   "price war"
+  ],
+  "set": 95,
+  "rank": 222,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_223",
+  "de": "Fragebogen",
+  "en": [
+   "questionnaire"
+  ],
+  "set": 95,
+  "rank": 223,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_224",
+  "de": "Rücklaufquote",
+  "en": [
+   "response rate"
+  ],
+  "set": 95,
+  "rank": 224,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_225",
+  "de": "Umpositionierung",
+  "en": [
+   "repositioning"
+  ],
+  "set": 95,
+  "rank": 225,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_226",
+  "de": "Segmentierung",
+  "en": [
+   "segmentation"
+  ],
+  "set": 95,
+  "rank": 226,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_227",
+  "de": "exklusiv, gehoben",
+  "en": [
+   "upmarket"
+  ],
+  "set": 95,
+  "rank": 227,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_228",
+  "de": "billig, unteres Marktsegment",
+  "en": [
+   "downmarket"
+  ],
+  "set": 95,
+  "rank": 228,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_229",
+  "de": "größere Mengen teilen und weiterverkaufen",
+  "en": [
+   "break bulk"
+  ],
+  "set": 95,
+  "rank": 229,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ },
+ {
+  "id": "r7_230",
+  "de": "Parallelimport / grauer Markt",
+  "en": [
+   "parallel import"
+  ],
+  "set": 95,
+  "rank": 230,
+  "tier": 2,
+  "exam_eligible": true,
+  "topic": "Products, Marketing, Sales & Work"
+ }
+]

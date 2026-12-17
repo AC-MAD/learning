@@ -323,7 +323,7 @@ function viewLearn() {
   const wk = Object.entries(S.stats).filter(([t, x]) => t !== 'spelling' && x.n >= 3).map(([t, x]) => [t, x.ok / x.n, x.n]).sort((a, b) => a[1] - b[1]).slice(0, 3);
   const heute = h('div', {class: 'card'}, h('h3', {}, left > 0 ? `Noch ${hrs} Std. bis zur Klausur` : 'Heute'),
     h('p', {class: 'hint'}, wk.length ? 'Schwächste Themen: ' + wk.map(([t, r, n]) => `${t} ${Math.round(r * 100)} % (${n})`).join(' · ') : 'Noch zu wenig Daten. Zwei Drills, dann zeigt sich, wo es hakt.'),
-    h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: startWeak}, `Meine Schwächen (${nMiss}${gDue ? ', ' + gDue + ' jetzt fällig' : ''})`), h('button', {class: 'btn', onclick: () => { location.hash = '#cards'; }}, `Karten fällig (${dueN})`), h('button', {class: 'btn', onclick: () => { location.hash = '#mock'; }}, 'Probeklausur')));
+    h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: startWeak}, `Meine Schwächen (${nMiss}${gDue ? ', ' + gDue + ' jetzt fällig' : ''})`), h('button', {class: 'btn', onclick: () => { location.hash = '#cards'; }}, `Karten fällig (${dueN})`), h('button', {class: 'btn', onclick: () => { location.hash = '#mock'; }}, 'Probeklausur'), h('button', {class: 'btn', onclick: () => { location.hash = '#gruener'; }}, 'Frau Grüner Klausur')));
   setPage(h('h1', {}, 'Lernen'), h('p', {class: 'lead'}, 'Eine Seite, die du am Freitagmorgen noch einmal ansehen kannst. Beginne mit dem Entscheidungsbaum.'), heute, h('div', {class: 'card'}, h('b', {}, 'Prüfungsmorgen'), h('p', {class: 'hint'}, 'Alles Wichtige auf einer Seite.'), h('button', {class: 'btn primary', onclick: () => { location.hash = '#cheat'; }}, 'Spickzettel öffnen')), box,
     h('div', {class: 'card'}, h('h3', {}, 'Die drei Zeiten'), h('div', {html: `<table><tr><th>Zeit</th><th>Bildung</th><th>Signal</th></tr>
       <tr><td><b>Past Simple</b></td><td>2. Form · did + Grundform</td><td>yesterday, last week, in 2020, ago</td></tr>
@@ -630,7 +630,99 @@ function viewWeak() {
 }
 
 /* ---------- router, theme, boot ---------- */
-const ROUTES = {learn: viewLearn, drill: viewDrill, cards: viewCards, letter: viewLetter, mock: viewMock, weak: viewWeak, cheat: viewCheat};
+/* ---------- Frau Grüner Klausur: isolated mode (own data file, own storage key gruener_memorize_v1) ---------- */
+const GK = 'gruener_memorize_v1'; let GS = {st: {}, pos: 0, filter: 'all', hide: false};
+try { Object.assign(GS, JSON.parse(localStorage.getItem(GK)) || {}); } catch (e) {}
+const gsave = () => { try { localStorage.setItem(GK, JSON.stringify(GS)); } catch (e) {} };
+let GD = null, gTab = 'memo';
+const gst = id => (GS.st[id] = GS.st[id] || {s: 0, last: -9, m: false, miss: 0, seen: 0});
+const gBadge = it => h('span', {class: 'tag ' + (it.origin === 'protocol' ? 'gp' : 'gd')}, it.origin === 'protocol' ? 'Protokoll 1:1' : 'abgeleitet');
+const GFILT = {
+  all: ['Alle', i => true], proto: ['Nur Protokoll', i => i.origin === 'protocol'], gram: ['Grammatik', i => i.sec[0] === 'G'], voc: ['Vokabeln', i => i.sec[0] === 'V'],
+  de: ['DE → EN', i => i.sec === 'T1'], open: ['Noch nicht gemeistert', i => !gst(i.id).m]
+};
+function gBars() {
+  const P = GD.items.filter(i => i.origin === 'protocol'), mp = P.filter(i => gst(i.id).m).length, ma = GD.items.filter(i => gst(i.id).m).length;
+  const bar = (l, a, b) => h('div', {class: 'gbar'}, h('span', {}, `${l}: ${a}/${b}`), h('div', {class: 'gtrack'}, h('i', {style: `width:${b ? Math.round(100 * a / b) : 0}%`})));
+  return h('div', {class: 'card'}, bar('Protokoll 1:1', mp, P.length), bar('Ganze Klausur', ma, GD.items.length));
+}
+function viewGruener() {
+  gload().then(() => gView()).catch(() => setPage(h('h1', {}, 'Frau Grüner Klausur'), h('p', {class: 'lead'}, 'Die Daten konnten nicht geladen werden. Einmal online öffnen, danach geht es offline.')));
+}
+const gload = () => GD ? Promise.resolve(GD) : fetch('data/gruener.json').then(r => r.json()).then(d => (GD = d));
+function gView() {
+  const tabs = h('div', {class: 'row noprint'}, [['memo', 'Alle Lösungen lernen'], ['drill', 'Drill bis 100 %']].map(([k, l]) => h('button', {class: 'btn' + (gTab === k ? ' primary' : ''), 'aria-pressed': String(gTab === k), onclick: () => { gTab = k; gView(); }}, l)));
+  const head = [h('h1', {}, 'Frau Grüner Klausur'), h('p', {class: 'lead'}, 'Gedächtnisprotokoll WiSe 25/26: 78 Aufgaben, 50 Punkte. 9 Aufgaben stammen 1:1 aus dem Protokoll, 69 sind abgeleitete Übung. Der Brief (15 P.) ist ein eigener Track. Dieser Modus ist von Klausur 1 bis 4 getrennt.'), tabs, gBars()];
+  if (gTab === 'memo') return setPage(...head, ...gMemo());
+  gMenu(head);
+}
+function gMemo() {
+  const out = [h('div', {class: 'row noprint'}, h('button', {class: 'btn', onclick: () => { GS.hide = !GS.hide; gsave(); gView(); }}, GS.hide ? 'Lösungen zeigen' : 'Lösungen verdecken (antippen zum Aufdecken)'))];
+  GD.sections.forEach(sec => {
+    const its = GD.items.filter(i => i.sec === sec.id);
+    out.push(h('div', {class: 'card'}, h('h3', {}, `${sec.id} · ${sec.title}`), h('p', {class: 'hint'}, `${sec.n} × ${fmt(sec.each)} P. = ${fmt(sec.pts)} Punkte`),
+      sec.bank ? h('p', {class: 'hint'}, 'Wortkasten: ' + sec.bank.join(' · ')) : null,
+      its.map(it => {
+        const sol = h('div', {class: 'gsol' + (GS.hide ? ' hid' : ''), tabindex: 0, role: 'button', onclick: e => e.currentTarget.classList.toggle('hid')}, it.sol, it.acc.length > 1 ? h('small', {}, ' · auch: ' + it.acc.slice(1).join(' / ')) : null);
+        return h('div', {class: 'q gq'}, h('p', {class: 'de'}, gBadge(it), ' ', it.prompt), it.opts ? h('p', {class: 'hint'}, it.opts.map((o, k) => 'abc'[k] + ') ' + o).join('   ')) : null, sol, h('p', {class: 'hint'}, it.rule), gst(it.id).m ? h('span', {class: 'tag'}, 'gemeistert') : null);
+      })));
+  });
+  const tot = GD.items.reduce((a, i) => a + i.pts, 0);
+  out.push(h('div', {class: 'card'}, h('b', {}, `Summe: ${GD.items.length} Aufgaben · ${fmt(tot)} Punkte · Grammatik 19,5 + Kontext-Vokabeln 16,5 + Direkte Vokabeln 14`)));
+  return out;
+}
+function gMenu(head) {
+  const pills = h('div', {class: 'row'}, Object.entries(GFILT).map(([k, [l, f]]) => h('button', {class: 'btn' + (GS.filter === k ? ' primary' : ''), 'aria-pressed': String(GS.filter === k), onclick: () => { GS.filter = k; gsave(); gView(); }}, `${l} (${GD.items.filter(f).length})`)));
+  const set = GD.items.filter(GFILT[GS.filter][1]).filter(i => !gst(i.id).m);
+  setPage(...head, h('div', {class: 'card'}, h('h3', {}, 'Was drillen?'), pills, h('p', {class: 'hint'}, `${set.length} offene Aufgaben in dieser Auswahl. Gemeistert heißt: zweimal richtig, mit mindestens 2 anderen Karten dazwischen, ohne Hinweis und ohne Rechtschreibfalle. Ein Fehler setzt zurück und bringt die Karte nach 3 Karten wieder.`),
+    h('div', {class: 'row'}, h('button', {class: 'btn primary', disabled: !set.length, onclick: () => gRun(gOrder(set, false))}, 'Der Reihe nach (Protokoll zuerst)'), h('button', {class: 'btn', disabled: !set.length, onclick: () => gRun(gOrder(set, true))}, 'Gemischt'),
+      h('button', {class: 'btn ghost', onclick: () => { if (confirm('Fortschritt in diesem Modus zurücksetzen?')) { GS.st = {}; GS.pos = 0; gsave(); gView(); } }}, 'Zurücksetzen'))));
+}
+function gOrder(set, mix) { return mix ? shuffle(set) : set.slice().sort((a, b) => (b.origin === 'protocol') - (a.origin === 'protocol')); }
+function gRun(queue) {
+  const total = queue.length, start = queue.filter(i => !gst(i.id).m).length;
+  const step = () => {
+    if (!queue.length) {
+      const bad = GD.items.filter(i => gst(i.id).miss).length;
+      return setPage(h('h1', {}, 'Geschafft'), h('div', {class: 'card'}, h('p', {}, `${total} Aufgaben gemeistert. Gesamt: ${GD.items.filter(i => gst(i.id).m).length}/${GD.items.length}.`)), gBars(), h('button', {class: 'btn primary', onclick: gView}, 'Zurück'));
+    }
+    const it = queue[0], stt = gst(it.id), typed = !it.opts;
+    let hint = false, done = false, inp = null, chosen = null;
+    const fb = fbBox(), sec = GD.sections.find(s => s.id === it.sec);
+    const finish = (clean, html) => {
+      if (done) return; done = true; queue.shift();
+      stt.seen++; GS.pos++;
+      let again = false;
+      if (!clean) { stt.s = 0; stt.miss++; stt.m = false; again = true; }
+      else if (stt.s === 0) { stt.s = 1; stt.last = GS.pos; again = true; }
+      else if (GS.pos - stt.last - 1 >= Math.min(2, queue.length)) { stt.s = 2; stt.m = true; }
+      else { stt.last = GS.pos; again = true; }
+      if (again) queue.splice(Math.min(3, queue.length), 0, it);
+      gsave();
+      showFb(fb, clean ? 'ok' : 'bad', html + `<br>Lösung: <b>${esc(it.sol)}</b>${it.acc.length > 1 ? '<small>Auch richtig: ' + esc(it.acc.slice(1).join(' / ')) + '</small>' : ''}<small>${esc(it.rule)}</small><small>${stt.m ? 'Gemeistert.' : clean ? 'Noch einmal richtig, dann ist sie gemeistert.' : 'Kommt in 3 Karten wieder.'}</small>`);
+      go.textContent = 'Weiter'; go.onclick = step; if (!clean && (it.sec === 'G3' || it.sec === 'G4')) fb.append(h('button', {class: 'btn', type: 'button', onclick: () => { stt.s = 1; stt.last = GS.pos; stt.m = false; gsave(); fb.append(h('p', {}, 'Als richtig gewertet (eigene Variante). Die Karte kommt noch einmal.')); }}, 'Meine Variante war auch richtig'));
+      show.disabled = true; if (inp) inp.disabled = true; opts && [...opts.children].forEach(b => b.disabled = true);
+    };
+    const check = () => {
+      if (done) return; const val = typed ? inp.value : chosen; if (!val || !String(val).trim()) return;
+      const ok = accepts(val, it.acc.join('|'));
+      if (ok) return finish(!hint, hint ? 'Richtig, aber mit Hinweis. Zählt nicht.' : 'Richtig.');
+      const trap = typed && (trapFix(val, it.acc.join('|')) || isNear(val, it.acc.join('|')));
+      finish(false, trap ? '<span class="trap">Spelling Trap</span> Rechtschreibung zählt, „fast richtig“ gibt keinen Punkt.' : 'Nicht ganz.');
+    };
+    const showSol = () => { if (done) return; hint = true; finish(false, 'Lösung angesehen. Das zählt als Fehler.'); };
+    const go = h('button', {class: 'btn primary', type: 'button', onclick: check}, 'Prüfen'), show = h('button', {class: 'btn ghost', type: 'button', onclick: showSol}, 'Lösung zeigen');
+    let opts = null;
+    if (typed) inp = h('input', {class: 'txt', type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: it.sec === 'T1' ? 'English …' : 'Deine Antwort …', onkeydown: e => { if (e.key === 'Enter') (done ? step : check)(); }});
+    else opts = h('div', {class: 'opts'}, it.opts.map(o => h('button', {class: 'btn', type: 'button', onclick: e => { chosen = o; [...opts.children].forEach(c => c.classList.remove('primary')); e.currentTarget.classList.add('primary'); check(); }}, o)));
+    const bank = sec.bank && (it.sec === 'V1' || it.sec === 'V5') ? h('p', {class: 'hint'}, 'Wortkasten: ' + shuffle(sec.bank).join(' · ')) : null;
+    setPage(h('h1', {}, 'Frau Grüner Klausur'), h('p', {class: 'hint'}, `${GD.items.filter(i => gst(i.id).m).length}/${GD.items.length} gemeistert · noch ${queue.length} Karten in dieser Runde`), h('div', {class: 'card'}, h('p', {class: 'hint'}, `${sec.id} · ${sec.title} `, gBadge(it)), h('p', {class: 'de'}, it.prompt), bank, inp, opts, fb, h('div', {class: 'row'}, go, show), h('div', {class: 'row noprint'}, h('button', {class: 'btn ghost', onclick: gView}, 'Beenden'))));
+    if (inp) setTimeout(() => inp.focus(), 50);
+  };
+  step();
+}
+
+const ROUTES = {gruener: viewGruener, learn: viewLearn, drill: viewDrill, cards: viewCards, letter: viewLetter, mock: viewMock, weak: viewWeak, cheat: viewCheat};
 function route() {
   app().onkeydown = null;
   const r = (location.hash || '#learn').slice(1), name = ROUTES[r] ? r : 'learn';

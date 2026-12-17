@@ -1,0 +1,1160 @@
+{
+ "schema": "1.1.1",
+ "mode": "frau_gruener_klausur",
+ "source": "R10_Frau_Gruener_Memorize_All_Solutions_Pack (Gemini)",
+ "sections": [
+  {
+   "id": "G1",
+   "title": "Grammar · Put the verb in the correct form",
+   "pts": 5.0,
+   "n": 10,
+   "each": 0.5,
+   "bank": null
+  },
+  {
+   "id": "G2",
+   "title": "Grammar · Choose the right tense",
+   "pts": 2.5,
+   "n": 5,
+   "each": 0.5,
+   "bank": null
+  },
+  {
+   "id": "G3",
+   "title": "Grammar · Translate DE → EN (PP simple / progressive / past simple)",
+   "pts": 10.0,
+   "n": 5,
+   "each": 2.0,
+   "bank": null
+  },
+  {
+   "id": "G4",
+   "title": "Grammar · Complete the second sentence (bold word unchanged)",
+   "pts": 2.0,
+   "n": 2,
+   "each": 1.0,
+   "bank": null
+  },
+  {
+   "id": "V1",
+   "title": "Vocabulary · Fill the gaps with the words",
+   "pts": 4.5,
+   "n": 9,
+   "each": 0.5,
+   "bank": [
+    "for a living",
+    "sale",
+    "employ",
+    "headquarters",
+    "subsidiary",
+    "procurement",
+    "deadline",
+    "freelancer",
+    "onboarding",
+    "turnover",
+    "wholesaler",
+    "agenda"
+   ]
+  },
+  {
+   "id": "V2",
+   "title": "Vocabulary · Three options",
+   "pts": 2.5,
+   "n": 5,
+   "each": 0.5,
+   "bank": null
+  },
+  {
+   "id": "V3",
+   "title": "Vocabulary · Two alternatives",
+   "pts": 2.0,
+   "n": 4,
+   "each": 0.5,
+   "bank": null
+  },
+  {
+   "id": "V4",
+   "title": "Vocabulary · Missing letters",
+   "pts": 2.5,
+   "n": 5,
+   "each": 0.5,
+   "bank": null
+  },
+  {
+   "id": "V5",
+   "title": "Vocabulary · Fill the gaps with the verbs",
+   "pts": 5.0,
+   "n": 5,
+   "each": 1.0,
+   "bank": [
+    "assume",
+    "apply",
+    "enter",
+    "maintain",
+    "admit"
+   ]
+  },
+  {
+   "id": "T1",
+   "title": "Direct vocabulary · DE → EN",
+   "pts": 14.0,
+   "n": 28,
+   "each": 0.5,
+   "bank": null
+  }
+ ],
+ "items": [
+  {
+   "id": "FG-G1-01",
+   "sec": "G1",
+   "origin": "protocol",
+   "rule": "Closed past period (\"Then he gave up\" ends the 15 years in the past) → Past Simple.",
+   "pts": 0.5,
+   "prompt": "Mr Clark ________ (work) in a bank for 15 years. Then he gave up.",
+   "sol": "worked",
+   "acc": [
+    "worked"
+   ]
+  },
+  {
+   "id": "FG-G1-02",
+   "sec": "G1",
+   "origin": "derived",
+   "rule": "Quantified result (by 15%) in an unfinished period → Present Perfect Simple.",
+   "pts": 0.5,
+   "prompt": "Our annual revenue ________ (rise) by 15% since January.",
+   "sol": "has risen",
+   "acc": [
+    "has risen"
+   ]
+  },
+  {
+   "id": "FG-G1-03",
+   "sec": "G1",
+   "origin": "derived",
+   "rule": "Ongoing activity (all morning) + visible physical effect (exhausted) → PP Progressive.",
+   "pts": 0.5,
+   "prompt": "The legal team ________ (negotiate) the merger terms all morning and they look exhausted.",
+   "sol": "has been negotiating",
+   "acc": [
+    "has been negotiating",
+    "have been negotiating"
+   ]
+  },
+  {
+   "id": "FG-G1-04",
+   "sec": "G1",
+   "origin": "derived",
+   "rule": "Completed count (three proposals) within an unfinished day (today) → PP Simple.",
+   "pts": 0.5,
+   "prompt": "I ________ (complete) three client proposals today.",
+   "sol": "have completed",
+   "acc": [
+    "have completed"
+   ]
+  },
+  {
+   "id": "FG-G1-05",
+   "sec": "G1",
+   "origin": "derived",
+   "rule": "So far + exact count (14) → Present Perfect Simple.",
+   "pts": 0.5,
+   "prompt": "So far this quarter, HR ________ (hire) 14 new software engineers.",
+   "sol": "has hired",
+   "acc": [
+    "has hired",
+    "have hired"
+   ]
+  },
+  {
+   "id": "FG-G1-06",
+   "sec": "G1",
+   "origin": "derived",
+   "rule": "Finished past marker (Last Friday) → Past Simple; irregular spelling is paid (never payed).",
+   "pts": 0.5,
+   "prompt": "Last Friday, the accounting department ________ (pay) all overdue supplier invoices.",
+   "sol": "paid",
+   "acc": [
+    "paid"
+   ]
+  },
+  {
+   "id": "FG-G1-07",
+   "sec": "G1",
+   "origin": "derived",
+   "rule": "Finished past event (yesterday's) → Past Simple; irregular form is brought (never brang).",
+   "pts": 0.5,
+   "prompt": "The R&D director ________ (bring) two prototypes to yesterday’s board meeting.",
+   "sol": "brought",
+   "acc": [
+    "brought"
+   ]
+  },
+  {
+   "id": "FG-G1-08",
+   "sec": "G1",
+   "origin": "derived",
+   "rule": "Stative verb (know) + unfinished duration (for over ten years) → PP Simple (never progressive).",
+   "pts": 0.5,
+   "prompt": "We ________ (know) our Swiss logistics partner for over ten years.",
+   "sol": "have known",
+   "acc": [
+    "have known"
+   ]
+  },
+  {
+   "id": "FG-G1-09",
+   "sec": "G1",
+   "origin": "derived",
+   "rule": "Closed past timeframe (during last month's outage) → Past Simple; spelling is dealt (never dealed).",
+   "pts": 0.5,
+   "prompt": "Customer support ________ (deal) with more than 200 complaints during last month's outage.",
+   "sol": "dealt",
+   "acc": [
+    "dealt"
+   ]
+  },
+  {
+   "id": "FG-G1-10",
+   "sec": "G1",
+   "origin": "derived",
+   "rule": "Finished past year (in 2023) → Past Simple; past tense of lead is led (not lead).",
+   "pts": 0.5,
+   "prompt": "Ms. Weber ________ (lead) the restructuring task force in 2023 before moving to Zurich.",
+   "sol": "led",
+   "acc": [
+    "led"
+   ]
+  },
+  {
+   "id": "FG-G2-01",
+   "sec": "G2",
+   "origin": "protocol",
+   "rule": "Physical side-effect (eyes hurt) + duration (for hours) → PP Progressive.",
+   "pts": 0.5,
+   "prompt": "Her eyes hurt because she ________ at that computer screen for hours.",
+   "opts": [
+    "has been looking",
+    "has looked",
+    "looked"
+   ],
+   "sol": "has been looking",
+   "acc": [
+    "has been looking"
+   ]
+  },
+  {
+   "id": "FG-G2-02",
+   "sec": "G2",
+   "origin": "derived",
+   "rule": "Exact numerical figure (by 4.2%) + since → Present Perfect Simple.",
+   "pts": 0.5,
+   "prompt": "Production costs ________ by 4.2% since we automated the assembly line.",
+   "opts": [
+    "have been dropping",
+    "have dropped",
+    "dropped"
+   ],
+   "sol": "have dropped",
+   "acc": [
+    "have dropped"
+   ]
+  },
+  {
+   "id": "FG-G2-03",
+   "sec": "G2",
+   "origin": "derived",
+   "rule": "Completed past sequence (two days before... kicked off) → Past Simple (paid, never payed).",
+   "pts": 0.5,
+   "prompt": "The client ________ the deposit two days before the project kicked off.",
+   "opts": [
+    "has paid",
+    "payed",
+    "paid"
+   ],
+   "sol": "paid",
+   "acc": [
+    "paid"
+   ]
+  },
+  {
+   "id": "FG-G2-04",
+   "sec": "G2",
+   "origin": "derived",
+   "rule": "So far + completed quantity (65) → Present Perfect Simple.",
+   "pts": 0.5,
+   "prompt": "So far this week, our sales representatives ________ 65 product demos.",
+   "opts": [
+    "have booked",
+    "booked",
+    "have been booking"
+   ],
+   "sol": "have booked",
+   "acc": [
+    "have booked"
+   ]
+  },
+  {
+   "id": "FG-G2-05",
+   "sec": "G2",
+   "origin": "derived",
+   "rule": "Specific past time (when she joined in 2024) → Past Simple (brought, never brang).",
+   "pts": 0.5,
+   "prompt": "The new CEO ________ fresh capital into the subsidiary when she joined in 2024.",
+   "opts": [
+    "has brought",
+    "brought",
+    "brang"
+   ],
+   "sol": "brought",
+   "acc": [
+    "brought"
+   ]
+  },
+  {
+   "id": "FG-G3-01",
+   "sec": "G3",
+   "origin": "protocol",
+   "rule": "German Präsens + seit (ongoing activity) → PP Progressive + for (never since 2 minutes).",
+   "pts": 2.0,
+   "prompt": "Dein Telefon klingelt seit 2 Minuten.",
+   "sol": "Your phone has been ringing for two minutes.",
+   "acc": [
+    "Your phone has been ringing for two minutes.",
+    "Your phone has been ringing for 2 minutes.",
+    "Your phone's been ringing for two minutes."
+   ]
+  },
+  {
+   "id": "FG-G3-02",
+   "sec": "G3",
+   "origin": "derived",
+   "rule": "German Perfekt with a finished past adverb (Gestern) → English Past Simple (signed).",
+   "pts": 2.0,
+   "prompt": "Gestern haben wir den Vertrag unterschrieben.",
+   "sol": "Yesterday we signed the contract.",
+   "acc": [
+    "Yesterday we signed the contract.",
+    "We signed the contract yesterday."
+   ]
+  },
+  {
+   "id": "FG-G3-03",
+   "sec": "G3",
+   "origin": "derived",
+   "rule": "Bisher (So far) + completed count (zwölf) → Present Perfect Simple.",
+   "pts": 2.0,
+   "prompt": "Bisher haben wir in diesem Quartal zwölf Kunden gewonnen.",
+   "sol": "So far this quarter, we have won twelve customers.",
+   "acc": [
+    "So far this quarter, we have won twelve customers.",
+    "So far this quarter we've won 12 clients."
+   ]
+  },
+  {
+   "id": "FG-G3-04",
+   "sec": "G3",
+   "origin": "derived",
+   "rule": "Unfinished day (heute) + completed quantity (vier) → Present Perfect Simple.",
+   "pts": 2.0,
+   "prompt": "Ich habe heute schon vier Berichte fertiggestellt.",
+   "sol": "I have already completed four reports today.",
+   "acc": [
+    "I have already completed four reports today.",
+    "I've already finished four reports today.",
+    "I have completed four reports already today."
+   ]
+  },
+  {
+   "id": "FG-G3-05",
+   "sec": "G3",
+   "origin": "derived",
+   "rule": "Closed past time (Letzte Woche) → Past Simple; spell paid (never payed).",
+   "pts": 2.0,
+   "prompt": "Letzte Woche bezahlte die Firma alle Rechnungen.",
+   "sol": "Last week the company paid all invoices.",
+   "acc": [
+    "Last week the company paid all invoices.",
+    "The company paid all the bills last week."
+   ]
+  },
+  {
+   "id": "FG-G4-01",
+   "sec": "G4",
+   "origin": "protocol",
+   "rule": "Keep ago 100% unchanged; retain subject Liz and John; finished past date → Past Simple (got).",
+   "pts": 1.0,
+   "bold": "ago",
+   "prompt": "Today is Liz and John’s thirtieth wedding anniversary. | [Schlüsselwort: ago] | On this ________ married.",
+   "sol": "day thirty years ago, Liz and John got",
+   "acc": [
+    "day thirty years ago, Liz and John got",
+    "day 30 years ago Liz and John got",
+    "day thirty years ago Liz and John were"
+   ]
+  },
+  {
+   "id": "FG-G4-02",
+   "sec": "G4",
+   "origin": "derived",
+   "rule": "Fixed pattern: This is the first time + PP Simple; keep time unchanged; retain distributor.",
+   "pts": 1.0,
+   "bold": "time",
+   "prompt": "We have never negotiated with a Japanese distributor before. | [Schlüsselwort: time] | This is the ________ with a Japanese distributor.",
+   "sol": "first time we have negotiated",
+   "acc": [
+    "first time we have negotiated",
+    "first time that we have negotiated",
+    "first time we've negotiated"
+   ]
+  },
+  {
+   "id": "FG-V1-01",
+   "sec": "V1",
+   "origin": "protocol",
+   "rule": "Fixed idiom from You and Your Job: What do you do for a living? (= what is your job?).",
+   "pts": 0.5,
+   "prompt": "What do you do ________ ?",
+   "sol": "for a living",
+   "acc": [
+    "for a living"
+   ]
+  },
+  {
+   "id": "FG-V1-02",
+   "sec": "V1",
+   "origin": "derived",
+   "rule": "Fixed collocation on sale (reduced price) / for sale (available to buy).",
+   "pts": 0.5,
+   "bankcue": true,
+   "prompt": "The electronics retailer put last season’s laptops on ________ to clear warehouse space.",
+   "sol": "sale",
+   "acc": [
+    "sale"
+   ]
+  },
+  {
+   "id": "FG-V1-03",
+   "sec": "V1",
+   "origin": "derived",
+   "rule": "Core verb from You and Your Job: employ + [number] + people.",
+   "pts": 0.5,
+   "bankcue": true,
+   "prompt": "We ________ over 2,000 people across twelve European branch offices.",
+   "sol": "employ",
+   "acc": [
+    "employ"
+   ]
+  },
+  {
+   "id": "FG-V1-04",
+   "sec": "V1",
+   "origin": "derived",
+   "rule": "Plural-form noun taking a plural verb (are) for the main administrative center.",
+   "pts": 0.5,
+   "prompt": "Although we operate globally, our corporate ________ are still located in Munich.",
+   "sol": "headquarters",
+   "acc": [
+    "headquarters"
+   ]
+  },
+  {
+   "id": "FG-V1-05",
+   "sec": "V1",
+   "origin": "derived",
+   "rule": "A company controlled or owned by a parent company (wholly owned subsidiary).",
+   "pts": 0.5,
+   "prompt": "To enter the Asian market, the group established a wholly owned ________ in Singapore.",
+   "sol": "subsidiary",
+   "acc": [
+    "subsidiary"
+   ]
+  },
+  {
+   "id": "FG-V1-06",
+   "sec": "V1",
+   "origin": "derived",
+   "rule": "Business function responsible for purchasing goods and sourcing suppliers.",
+   "pts": 0.5,
+   "prompt": "Our ________ department negotiates raw-material contracts with certified suppliers.",
+   "sol": "procurement",
+   "acc": [
+    "procurement"
+   ]
+  },
+  {
+   "id": "FG-V1-07",
+   "sec": "V1",
+   "origin": "derived",
+   "rule": "Fixed time limit by which a task or submission must be completed.",
+   "pts": 0.5,
+   "prompt": "All grant applications must be submitted before the strict Friday ________.",
+   "sol": "deadline",
+   "acc": [
+    "deadline"
+   ]
+  },
+  {
+   "id": "FG-V1-08",
+   "sec": "V1",
+   "origin": "derived",
+   "rule": "Independent contractor working per project rather than on permanent payroll.",
+   "pts": 0.5,
+   "prompt": "Instead of hiring a full-time graphic designer, we contracted a self-employed ________.",
+   "sol": "freelancer",
+   "acc": [
+    "freelancer"
+   ]
+  },
+  {
+   "id": "FG-V1-09",
+   "sec": "V1",
+   "origin": "derived",
+   "rule": "HR process of integrating and training newly hired employees.",
+   "pts": 0.5,
+   "prompt": "Our structured ________ program helps new hires integrate during their first 30 days.",
+   "sol": "onboarding",
+   "acc": [
+    "onboarding"
+   ]
+  },
+  {
+   "id": "FG-V2-01",
+   "sec": "V2",
+   "origin": "protocol",
+   "rule": "assessment = qualitative judgment/evaluation of a situation (estimate = rough cost/number).",
+   "pts": 0.5,
+   "prompt": "Debbie, can you give us your ________ of the situation?",
+   "opts": [
+    "assessment",
+    "estimation",
+    "estimate"
+   ],
+   "sol": "assessment",
+   "acc": [
+    "assessment"
+   ]
+  },
+  {
+   "id": "FG-V2-02",
+   "sec": "V2",
+   "origin": "derived",
+   "rule": "take over = acquire control of a company (take on = hire staff/accept work).",
+   "pts": 0.5,
+   "prompt": "The board voted to ________ a smaller competitor to expand market share.",
+   "opts": [
+    "take over",
+    "take on",
+    "take up"
+   ],
+   "sol": "take over",
+   "acc": [
+    "take over"
+   ]
+  },
+  {
+   "id": "FG-V2-03",
+   "sec": "V2",
+   "origin": "derived",
+   "rule": "lay off = dismiss workers for economic reasons (call off = cancel; put off = postpone).",
+   "pts": 0.5,
+   "prompt": "Due to falling orders, the plant had to ________ fifty temporary workers.",
+   "opts": [
+    "lay off",
+    "call off",
+    "put off"
+   ],
+   "sol": "lay off",
+   "acc": [
+    "lay off"
+   ]
+  },
+  {
+   "id": "FG-V2-04",
+   "sec": "V2",
+   "origin": "derived",
+   "rule": "agenda = list of topics BEFORE a meeting (minutes = official record AFTER a meeting).",
+   "pts": 0.5,
+   "prompt": "Please distribute the ________ at least 24 hours before Tuesday’s meeting.",
+   "opts": [
+    "agenda",
+    "minutes",
+    "receipt"
+   ],
+   "sol": "agenda",
+   "acc": [
+    "agenda"
+   ]
+  },
+  {
+   "id": "FG-V2-05",
+   "sec": "V2",
+   "origin": "derived",
+   "rule": "turnover = total sales revenue over a period (output = physical production volume).",
+   "pts": 0.5,
+   "prompt": "Annual ________ rose to €48 million after the new product launch.",
+   "opts": [
+    "turnover",
+    "output",
+    "outcome"
+   ],
+   "sol": "turnover",
+   "acc": [
+    "turnover"
+   ]
+  },
+  {
+   "id": "FG-V3-01",
+   "sec": "V3",
+   "origin": "protocol",
+   "rule": "adopt = take up or choose an attitude/policy (adapt = modify or adjust to fit).",
+   "pts": 0.5,
+   "prompt": "We’ll have to ________ a wait-and-see attitude.",
+   "opts": [
+    "adapt",
+    "adopt"
+   ],
+   "sol": "adopt",
+   "acc": [
+    "adopt"
+   ]
+  },
+  {
+   "id": "FG-V3-02",
+   "sec": "V3",
+   "origin": "derived",
+   "rule": "discreet (-eet) = tactful, keeping secrets confidential.",
+   "pts": 0.5,
+   "prompt": "Private banking advisors must be extremely ________ when handling client wealth.",
+   "opts": [
+    "discreet",
+    "discrete"
+   ],
+   "sol": "discreet",
+   "acc": [
+    "discreet"
+   ]
+  },
+  {
+   "id": "FG-V3-03",
+   "sec": "V3",
+   "origin": "derived",
+   "rule": "discrete (-ete) = separate, distinct, non-overlapping.",
+   "pts": 0.5,
+   "prompt": "The audit divided the supply chain into four ________ operational phases.",
+   "opts": [
+    "discreet",
+    "discrete"
+   ],
+   "sol": "discrete",
+   "acc": [
+    "discrete"
+   ]
+  },
+  {
+   "id": "FG-V3-04",
+   "sec": "V3",
+   "origin": "derived",
+   "rule": "economical = cost-saving, thrifty (economic = relating to the economy/trade).",
+   "pts": 0.5,
+   "prompt": "Switching to LED lighting proved to be an ________ decision that cut power bills by 30%.",
+   "opts": [
+    "economic",
+    "economical"
+   ],
+   "sol": "economical",
+   "acc": [
+    "economical"
+   ]
+  },
+  {
+   "id": "FG-V4-01",
+   "sec": "V4",
+   "origin": "protocol",
+   "rule": "Business Spotlight synonym for dedicated: c-o-m-m-i-t-t-e-d (double m, double t).",
+   "pts": 0.5,
+   "prompt": "She is a highly c _ _ _ _ _ _ _ d worker. (dedicated)",
+   "sol": "committed",
+   "acc": [
+    "committed"
+   ]
+  },
+  {
+   "id": "FG-V4-02",
+   "sec": "V4",
+   "origin": "derived",
+   "rule": "s-u-b-s-i-d-i-a-r-y — company owned by a parent firm (-iary ending).",
+   "pts": 0.5,
+   "prompt": "Our French s _ _ _ _ _ _ _ _ y handles all distribution across Southern Europe.",
+   "sol": "subsidiary",
+   "acc": [
+    "subsidiary"
+   ]
+  },
+  {
+   "id": "FG-V4-03",
+   "sec": "V4",
+   "origin": "derived",
+   "rule": "d-i-s-c-r-e-e-t — confidential/tactful (-eet = keeping secrets).",
+   "pts": 0.5,
+   "prompt": "HR conducted a d _ _ _ _ _ _ t background check before extending the executive offer.",
+   "sol": "discreet",
+   "acc": [
+    "discreet"
+   ]
+  },
+  {
+   "id": "FG-V4-04",
+   "sec": "V4",
+   "origin": "derived",
+   "rule": "d-i-s-c-r-e-t-e — separate/distinct (-ete = separate).",
+   "pts": 0.5,
+   "prompt": "Each module operates as a d _ _ _ _ _ _ e unit within the ERP software suite.",
+   "sol": "discrete",
+   "acc": [
+    "discrete"
+   ]
+  },
+  {
+   "id": "FG-V4-05",
+   "sec": "V4",
+   "origin": "derived",
+   "rule": "p-r-o-c-u-r-e-m-e-n-t — strategic purchasing and sourcing (pro-cure-ment).",
+   "pts": 0.5,
+   "prompt": "Sustainable p _ _ _ _ _ _ _ _ _ t requires auditing every Tier-1 supplier for compliance.",
+   "sol": "procurement",
+   "acc": [
+    "procurement"
+   ]
+  },
+  {
+   "id": "FG-V5-01",
+   "sec": "V5",
+   "origin": "protocol",
+   "rule": "Fixed preposition: apply for a job/position (never apply to a position).",
+   "pts": 1.0,
+   "prompt": "Are you planning to ________ for that new position?",
+   "sol": "apply",
+   "acc": [
+    "apply"
+   ]
+  },
+  {
+   "id": "FG-V5-02",
+   "sec": "V5",
+   "origin": "derived",
+   "rule": "Formal collocation: assume responsibility / control / leadership.",
+   "pts": 1.0,
+   "bankcue": true,
+   "prompt": "When the director retired, Sarah agreed to ________ responsibility for the European accounts.",
+   "sol": "assume",
+   "acc": [
+    "assume"
+   ]
+  },
+  {
+   "id": "FG-V5-03",
+   "sec": "V5",
+   "origin": "derived",
+   "rule": "Direct transitive verb: enter a market (no preposition after enter).",
+   "pts": 1.0,
+   "bankcue": true,
+   "prompt": "After two years of market research, the firm is ready to ________ the Nordic market.",
+   "sol": "enter",
+   "acc": [
+    "enter"
+   ]
+  },
+  {
+   "id": "FG-V5-04",
+   "sec": "V5",
+   "origin": "derived",
+   "rule": "Standard collocation: maintain standards / quality / market share.",
+   "pts": 1.0,
+   "bankcue": true,
+   "prompt": "Despite fierce competition, we managed to ________ high quality standards.",
+   "sol": "maintain",
+   "acc": [
+    "maintain"
+   ]
+  },
+  {
+   "id": "FG-V5-05",
+   "sec": "V5",
+   "origin": "derived",
+   "rule": "admit (that) + clause = acknowledge an error or fault.",
+   "pts": 1.0,
+   "bankcue": true,
+   "prompt": "The supplier had to ________ that a software glitch caused the delivery delay.",
+   "sol": "admit",
+   "acc": [
+    "admit"
+   ]
+  },
+  {
+   "id": "FG-T1-01",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Always ends in -s (headquarters), even for one building.",
+   "pts": 0.5,
+   "de": "Hauptsitz / Unternehmenszentrale",
+   "prompt": "Hauptsitz / Unternehmenszentrale",
+   "sol": "headquarters",
+   "acc": [
+    "headquarters"
+   ]
+  },
+  {
+   "id": "FG-T1-02",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Ends in -iary (sub-sid-i-ary).",
+   "pts": 0.5,
+   "de": "Tochtergesellschaft",
+   "prompt": "Tochtergesellschaft",
+   "sol": "subsidiary",
+   "acc": [
+    "subsidiary"
+   ]
+  },
+  {
+   "id": "FG-T1-03",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Two words (parent company, not mother company).",
+   "pts": 0.5,
+   "de": "Muttergesellschaft",
+   "prompt": "Muttergesellschaft",
+   "sol": "parent company",
+   "acc": [
+    "parent company"
+   ]
+  },
+  {
+   "id": "FG-T1-04",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Non-executive board overseeing management in two-tier systems.",
+   "pts": 0.5,
+   "de": "Aufsichtsrat",
+   "prompt": "Aufsichtsrat",
+   "sol": "supervisory board",
+   "acc": [
+    "supervisory board"
+   ]
+  },
+  {
+   "id": "FG-T1-05",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Executive governing body elected by shareholders.",
+   "pts": 0.5,
+   "de": "Vorstand / Verwaltungsrat",
+   "prompt": "Vorstand / Verwaltungsrat",
+   "sol": "board of directors",
+   "acc": [
+    "board of directors"
+   ]
+  },
+  {
+   "id": "FG-T1-06",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Strategic corporate purchasing (pro-cure-ment).",
+   "pts": 0.5,
+   "de": "Einkauf / Beschaffung",
+   "prompt": "Einkauf / Beschaffung",
+   "sol": "procurement",
+   "acc": [
+    "procurement"
+   ]
+  },
+  {
+   "id": "FG-T1-07",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Process of attracting and hiring candidates (re-cruit-ment).",
+   "pts": 0.5,
+   "de": "Personalbeschaffung",
+   "prompt": "Personalbeschaffung",
+   "sol": "recruitment",
+   "acc": [
+    "recruitment"
+   ]
+  },
+  {
+   "id": "FG-T1-08",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Systematic prevention of defects (quality assurance).",
+   "pts": 0.5,
+   "de": "Qualitätssicherung",
+   "prompt": "Qualitätssicherung",
+   "sol": "quality assurance",
+   "acc": [
+    "quality assurance"
+   ]
+  },
+  {
+   "id": "FG-T1-09",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Contracting external providers for internal functions.",
+   "pts": 0.5,
+   "de": "Auslagerung (von Aufgaben)",
+   "prompt": "Auslagerung (von Aufgaben)",
+   "sol": "outsourcing",
+   "acc": [
+    "outsourcing"
+   ]
+  },
+  {
+   "id": "FG-T1-10",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Equals combining into one entity (merger).",
+   "pts": 0.5,
+   "de": "Fusion / Unternehmenszusammenschluss",
+   "prompt": "Fusion / Unternehmenszusammenschluss",
+   "sol": "merger",
+   "acc": [
+    "merger"
+   ]
+  },
+  {
+   "id": "FG-T1-11",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Spell carefully: a-c-q-u-i-s-i-t-i-o-n (acq-).",
+   "pts": 0.5,
+   "de": "Übernahme / Zukauf",
+   "prompt": "Übernahme / Zukauf",
+   "sol": "acquisition",
+   "acc": [
+    "acquisition"
+   ]
+  },
+  {
+   "id": "FG-T1-12",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Bid made directly to shareholders against board opposition.",
+   "pts": 0.5,
+   "de": "feindliche Übernahme",
+   "prompt": "feindliche Übernahme",
+   "sol": "hostile takeover",
+   "acc": [
+    "hostile takeover"
+   ]
+  },
+  {
+   "id": "FG-T1-13",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Shared business entity created by two or more partners.",
+   "pts": 0.5,
+   "de": "Gemeinschaftsunternehmen",
+   "prompt": "Gemeinschaftsunternehmen",
+   "sol": "joint venture",
+   "acc": [
+    "joint venture"
+   ]
+  },
+  {
+   "id": "FG-T1-14",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Edge over rivals (competitive advantage).",
+   "pts": 0.5,
+   "de": "Wettbewerbsvorteil",
+   "prompt": "Wettbewerbsvorteil",
+   "sol": "competitive advantage",
+   "acc": [
+    "competitive advantage"
+   ]
+  },
+  {
+   "id": "FG-T1-15",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Expanding into new products or markets (-ification).",
+   "pts": 0.5,
+   "de": "Diversifizierung",
+   "prompt": "Diversifizierung",
+   "sol": "diversification",
+   "acc": [
+    "diversification"
+   ]
+  },
+  {
+   "id": "FG-T1-16",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Reducing workforce size to cut costs.",
+   "pts": 0.5,
+   "de": "Stellenabbau / Personalabbau",
+   "prompt": "Stellenabbau / Personalabbau",
+   "sol": "downsizing",
+   "acc": [
+    "downsizing"
+   ]
+  },
+  {
+   "id": "FG-T1-17",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Reorganizing corporate debt, operations, or structure.",
+   "pts": 0.5,
+   "de": "Restrukturierung / Umstrukturierung",
+   "prompt": "Restrukturierung / Umstrukturierung",
+   "sol": "restructuring",
+   "acc": [
+    "restructuring"
+   ]
+  },
+  {
+   "id": "FG-T1-18",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Gathering data on consumers and competitors.",
+   "pts": 0.5,
+   "de": "Marktforschung",
+   "prompt": "Marktforschung",
+   "sol": "market research",
+   "acc": [
+    "market research"
+   ]
+  },
+  {
+   "id": "FG-T1-19",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Percentage of total industry sales held by one company.",
+   "pts": 0.5,
+   "de": "Marktanteil",
+   "prompt": "Marktanteil",
+   "sol": "market share",
+   "acc": [
+    "market share"
+   ]
+  },
+  {
+   "id": "FG-T1-20",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Point where demand is fully met and growth stalls.",
+   "pts": 0.5,
+   "de": "Marktsättigung",
+   "prompt": "Marktsättigung",
+   "sol": "market saturation",
+   "acc": [
+    "market saturation"
+   ]
+  },
+  {
+   "id": "FG-T1-21",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Intermediary selling in bulk to retailers (whole-saler).",
+   "pts": 0.5,
+   "de": "Großhändler",
+   "prompt": "Großhändler",
+   "sol": "wholesaler",
+   "acc": [
+    "wholesaler"
+   ]
+  },
+  {
+   "id": "FG-T1-22",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Merchant selling directly to end consumers (re-tailer).",
+   "pts": 0.5,
+   "de": "Einzelhändler",
+   "prompt": "Einzelhändler",
+   "sol": "retailer",
+   "acc": [
+    "retailer"
+   ]
+  },
+  {
+   "id": "FG-T1-23",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "End-to-end network from raw materials to end customer.",
+   "pts": 0.5,
+   "de": "Lieferkette",
+   "prompt": "Lieferkette",
+   "sol": "supply chain",
+   "acc": [
+    "supply chain"
+   ]
+  },
+  {
+   "id": "FG-T1-24",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Scheduled list of items for a meeting.",
+   "pts": 0.5,
+   "de": "Tagesordnung",
+   "prompt": "Tagesordnung",
+   "sol": "agenda",
+   "acc": [
+    "agenda"
+   ]
+  },
+  {
+   "id": "FG-T1-25",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Always plural (minutes) when referring to meeting notes.",
+   "pts": 0.5,
+   "de": "Sitzungsprotokoll",
+   "prompt": "Sitzungsprotokoll",
+   "sol": "minutes",
+   "acc": [
+    "minutes"
+   ]
+  },
+  {
+   "id": "FG-T1-26",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Standard British (enquiry) or US (inquiry) business request.",
+   "pts": 0.5,
+   "de": "Anfrage",
+   "prompt": "Anfrage",
+   "sol": "enquiry",
+   "acc": [
+    "enquiry",
+    "inquiry"
+   ]
+  },
+  {
+   "id": "FG-T1-27",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Integrating new employees into the organization.",
+   "pts": 0.5,
+   "de": "Einarbeitung (neuer Mitarbeiter)",
+   "prompt": "Einarbeitung (neuer Mitarbeiter)",
+   "sol": "onboarding",
+   "acc": [
+    "onboarding"
+   ]
+  },
+  {
+   "id": "FG-T1-28",
+   "sec": "T1",
+   "origin": "derived",
+   "rule": "Working remotely via digital communications (tele-commuting).",
+   "pts": 0.5,
+   "de": "Telearbeit / Fernarbeit",
+   "prompt": "Telearbeit / Fernarbeit",
+   "sol": "telecommuting",
+   "acc": [
+    "telecommuting"
+   ]
+  }
+ ]
+}

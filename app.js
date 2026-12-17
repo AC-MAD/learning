@@ -100,12 +100,12 @@ function transBlock(item) {
   const w = 2, ta = h('textarea', {class: 'txt', rows: 3, placeholder: 'Deine englische Übersetzung …', autocapitalize: 'sentences', spellcheck: 'false'});
   let rating = null, shown = false, onRate = () => {};
   const fb = fbBox(), rate = h('div', {class: 'rate3'});
-  const blk = {id: item.id, tag: item.tag, kind: 'trans', w, el: h('div', {class: 'q'}, h('p', {class: 'de'}, item.de), ta, fb, rate), set onRate(f) { onRate = f; },
+  const blk = {id: item.id, tag: item.tag, kind: 'trans', w, el: h('div', {class: 'q'}, h('p', {class: 'de'}, item.de), item.hint ? h('p', {class: 'hint'}, 'Hilfe: ' + item.hint) : null, ta, fb, rate), set onRate(f) { onRate = f; },
     check(show) {
       if (show && !shown) {
         shown = true; ta.disabled = true;
         if (nz(ta.value) === nz(item.en) && rating == null) rating = 2;
-        showFb(fb, 'info', `Musterlösung: <b>${esc(item.en)}</b>`, 'Vergleiche ehrlich: Zeitform, Fachbegriffe, Wortstellung, Rechtschreibung.');
+        showFb(fb, 'info', `Musterlösung: <b>${esc(item.en)}</b>${item.alt ? '<br>Auch möglich: ' + esc(item.alt) : ''}`, 'Vergleiche ehrlich: Zeitform, Fachbegriffe, Wortstellung, Rechtschreibung.');
         [['Stimmt', 2], ['Kleiner Fehler', 1], ['Falsch', 0]].forEach(([l, v]) => {
           const b = h('button', {type: 'button', class: 'btn', 'aria-pressed': String(rating === v), onclick: () => { rating = v; [...rate.children].forEach(c => c.classList.remove('primary')); b.classList.add('primary'); onRate(); }}, l);
           if (rating === v) b.classList.add('primary'); rate.append(b);
@@ -116,17 +116,19 @@ function transBlock(item) {
   return blk;
 }
 function transformBlock(item) {
-  const w = 1, ta = h('input', {class: 'txt', type: 'text', placeholder: 'Neuer Satz mit dem Schlüsselwort …', autocapitalize: 'sentences', spellcheck: 'false'});
+  const w = 1, frame = item.fill != null;
+  const ta = h('input', {class: 'txt', type: 'text', placeholder: frame ? 'Lücke ergänzen …' : 'Neuer Satz mit dem Schlüsselwort …', autocapitalize: 'off', spellcheck: 'false'});
   let override = false, shown = false, onRate = () => {};
   const fb = fbBox(), extra = h('div', {class: 'row'});
   const kwOk = () => new RegExp('\\b' + item.kw.toLowerCase() + '\\b').test(ta.value.toLowerCase());
-  const auto = () => accepts(ta.value, item.a.join('|')) && kwOk();
+  const auto = () => accepts(ta.value, (frame ? item.fill : item.a).join('|')) && kwOk();
+  const example = () => frame ? `${item.pre} ${item.fill[0]} ${item.post}` : item.a[0];
   return {id: item.id, tag: item.tag, kind: 'transform', w, set onRate(f) { onRate = f; },
-    el: h('div', {class: 'q'}, h('p', {class: 'sent'}, item.s), h('p', {}, 'Schlüsselwort (nicht verändern): ', h('span', {class: 'kw'}, item.kw)), ta, fb, extra),
+    el: h('div', {class: 'q'}, h('p', {class: 'sent'}, item.s), h('p', {}, 'Schlüsselwort (nicht verändern): ', h('span', {class: 'kw'}, item.kw)), frame ? h('p', {class: 'hint'}, `${item.pre} … ${item.post}`) : null, ta, fb, extra),
     check(show) {
       if (show && !shown) {
         shown = true; ta.disabled = true; const a = auto(); ta.classList.add(a ? 'ok' : 'bad');
-        showFb(fb, a ? 'ok' : 'bad', a ? 'Richtig.' : `Beispiel: <b>${esc(item.a[0])}</b>${kwOk() ? '' : '<br>Das Schlüsselwort fehlt oder wurde verändert.'}`, item.why);
+        showFb(fb, a ? 'ok' : 'bad', a ? 'Richtig.' : `Beispiel: <b>${esc(example())}</b>${kwOk() ? '' : '<br>Das Schlüsselwort fehlt oder wurde verändert.'}`, item.why);
         if (!a) extra.append(h('button', {type: 'button', class: 'btn', onclick: ev => { override = true; ev.target.remove(); showFb(fb, 'ok', 'Als richtig gewertet.', item.why); onRate(); }}, 'Meine Variante ist auch richtig'));
       }
       return {got: (override || auto()) ? w : 0, max: w};
@@ -234,8 +236,9 @@ const KINDS = {
 const CORE = ['gap', 'mc', 'trans', 'transform', 'wordbank', 'opt3', 'opt2', 'missing', 'verbbank', 'vocab'];
 const EXT = ['defmatch', 'orgcloze', 'letter'];
 const ORDER = CORE.concat(['defmatch', 'orgcloze']);
-function sample(kind, n, weak) {
+function sample(kind, n, weak, exact) {
   const K = KINDS[kind]; let pool = shuffle(K.pool());
+  if (exact && (kind === 'wordbank' || kind === 'verbbank')) pool = pool.filter(x => x.items.reduce((a, i) => a + i.a.length, 0) === (kind === 'wordbank' ? 9 : 10));
   if (weak) pool.sort((a, b) => (S.miss[b.id || b.s] || 0) - (S.miss[a.id || a.s] || 0));
   return pool.slice(0, n || K.n).map(it => { const b = K.make(it); b.kindKey = kind; return b; });
 }
@@ -384,7 +387,7 @@ function runCards(queue) {
 const MOCK_MIN = 90;
 function viewMock() {
   const last = S.mocks[S.mocks.length - 1];
-  const ext = h('input', {type: 'checkbox', id: 'ext', checked: true}), nd = h('input', {type: 'checkbox', id: 'nd', checked: true});
+  const ext = h('input', {type: 'checkbox', id: 'ext'}), nd = h('input', {type: 'checkbox', id: 'nd', checked: true});
   const total = (e) => CORE.concat(e ? EXT : []).reduce((a, k) => a + KINDS[k].pts, 0);
   setPage(h('h1', {}, 'Probeklausur'), h('p', {class: 'lead'}, `${MOCK_MIN} Minuten, alle Aufgabenformate, kein Wörterbuch. Rückmeldung gibt es erst am Ende.`),
     h('div', {class: 'card'}, h('div', {html: `<table>${CORE.concat(EXT).map(k => `<tr><td>${esc(KINDS[k].sec)}</td><td>${fmt(KINDS[k].pts)} P.</td></tr>`).join('')}</table>`}),
@@ -392,11 +395,18 @@ function viewMock() {
       h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, ext, 'Erweiterte Teile (Definitionen, Cloze, Bewerbungsbrief)'),
       h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, nd, 'Ohne Wörterbuch und ohne Hilfen')),
     last ? h('p', {class: 'hint'}, `Letzter Versuch: ${fmt(last.got)} / ${fmt(last.max)} Punkte (${new Date(last.t).toLocaleDateString('de-DE')}).`) : null,
-    h('button', {class: 'btn primary', onclick: () => runMock({ext: ext.checked, nodict: nd.checked})}, 'Probeklausur starten'));
+    h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: () => runMock({ext: ext.checked, nodict: nd.checked})}, 'Zufällige Probeklausur'), (G.mocks || []).map((m, i) => h('button', {class: 'btn', onclick: () => runMock({ext: ext.checked, nodict: nd.checked, mock: i})}, 'Feste Klausur ' + (i + 1)))));
+}
+function fixedBlocks(mk, k) {
+  const pick = {gap: () => mk.gap.map(gapBlock), mc: () => mk.mc.map(i => choiceBlock(i, 0.5)), trans: () => mk.trans.map(transBlock), transform: () => mk.transform.map(transformBlock),
+    wordbank: () => [bankBlock(mk.wordbank, 'wordbank')], opt3: () => mk.opt3.map(i => choiceBlock(i, 0.5)), opt2: () => mk.opt2.map(i => choiceBlock(i, 0.5)), missing: () => mk.missing.map(missingBlock),
+    verbbank: () => [bankBlock(mk.verbbank, 'verbbank')], vocab: () => mk.vocab.map(vocabBlock)};
+  return pick[k]().map(b => { b.kindKey = k; return b; });
 }
 function runMock(o) {
   o = o || {ext: true, nodict: true}; NODICT = !!o.nodict;
-  const sections = CORE.concat(o.ext ? EXT : []).map(k => ({k, blocks: sample(k)}));
+  const fixed = o.mock != null ? G.mocks[o.mock] : null;
+  const sections = CORE.map(k => ({k, blocks: fixed ? fixedBlocks(fixed, k) : sample(k, null, false, true)})).concat(o.ext ? EXT.map(k => ({k, blocks: sample(k)})) : []);
   let left = MOCK_MIN * 60, submitted = false;
   const clock = h('b', {}, ''), summary = h('div');
   const tick = () => { clock.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); };
@@ -485,6 +495,10 @@ function applyTheme() { if (S.theme) document.documentElement.setAttribute('data
 applyTheme();
 $('#theme').addEventListener('click', () => { const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!S.theme && matchMedia('(prefers-color-scheme:dark)').matches); S.theme = dark ? 'light' : 'dark'; save(); applyTheme(); });
 window.addEventListener('hashchange', route);
-Promise.all(['grammar', 'vocab', 'extra'].map(n => fetch('data/' + n + '.json').then(r => r.json()))).then(([g, v, x]) => { G = Object.assign(g, x); V = v; route(); })
+Promise.all(['grammar', 'vocab', 'extra', 'r2'].map(n => fetch('data/' + n + '.json').then(r => r.json()))).then(([g, v, x, r]) => {
+  G = Object.assign(g, x);
+  ['gap', 'mc', 'trans', 'transform', 'wordbank', 'opt3', 'opt2', 'missing', 'verbbank'].forEach(k => { G[k] = (G[k] || []).concat(r[k] || []); });
+  G.mocks = r.mocks || []; V = v.concat(r.vocab || []); route();
+})
   .catch(() => { app().textContent = 'Inhalte konnten nicht geladen werden. Bitte einmal mit Internet öffnen.'; });
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

@@ -1,0 +1,484 @@
+'use strict';
+/* Business English Klausurtrainer – no framework, no build step. Content lives in data/*.json */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    const v = attrs[k]; if (v == null || v === false) continue;
+    if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat(9).forEach(c => { if (c == null || c === false) return; e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
+}
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = n => (Math.round(n * 100) / 100).toString().replace('.', ',');
+
+/* ---------- state (localStorage; wrapped because Safari private mode can throw) ---------- */
+const KEY = 'learning-exam-v1';
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
+S.cards = S.cards || {}; S.stats = S.stats || {}; S.miss = S.miss || {}; S.mocks = S.mocks || []; S.newDay = S.newDay || {d: 0, n: 0};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const today = () => Math.floor(Date.now() / 864e5);
+
+const TAGS = {
+  pp_prog: 'Present Perfect: Simple vs. Progressive', pp_simple: 'Past Simple vs. Present Perfect', so_far: 'so far + Anzahl',
+  tenses: 'Zeitformen gemischt', transform: 'Transformation (Schlüsselwort)', spelling: 'Irregular spelling',
+  discreet: 'discreet / discrete', vocab: 'Vokabeln im Kontext', direct: 'Direkte Vokabeln', defs: 'Definitionen zuordnen', letter: 'Bewerbungsbrief'
+};
+
+/* ---------- answer comparison ---------- */
+function nz(s) {
+  s = String(s || '').toLowerCase().replace(/[’‘`´]/g, "'");
+  s = s.replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b/g, 'cannot').replace(/n't\b/g, ' not')
+    .replace(/'ve\b/g, ' have').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am').replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would');
+  s = s.replace(/\b(sb|sth)\b\.?/g, ' ').replace(/\b(somebody|something|someone)\b/g, ' ');
+  s = s.replace(/[-–—_\/]/g, ' ').replace(/[.,!?;:()"“”„]/g, ' ').replace(/\s+/g, ' ').trim();
+  return s;
+}
+const strip = s => nz(s).replace(/^(to|a|an|the) /, '');
+function accepts(input, ans) {
+  const v = strip(input); if (!v) return false;
+  return String(ans).split('|').some(a => strip(a) === v || strip(String(a).replace(/\([^)]*\)/g, ' ')) === v);
+}
+const firstAns = a => String(a).split('|')[0];
+
+/* ---------- data ---------- */
+let G = {}, V = [];
+const byId = {};
+
+/* ---------- question blocks ----------
+   Every block: {id, tag, w (points per gap/unit), el, check(show) -> {got,max}} ; check(false) is side-effect free */
+let lastFocus = null, NODICT = false;
+function gapInput(ans) {
+  const inp = h('input', {class: 'gin', type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', size: Math.max(6, firstAns(ans || '').length + 2)});
+  inp.addEventListener('focus', () => lastFocus = inp); return inp;
+}
+function fbBox() { return h('div', {class: 'fb', role: 'status', 'aria-live': 'polite'}); }
+function showFb(box, ok, html, why) {
+  box.className = 'fb show ' + ok; box.innerHTML = html + (why ? `<small>${esc(why)}</small>` : '');
+}
+function markInputs(list, show) {
+  let ok = 0; const wrong = [];
+  list.forEach(({inp, a}) => {
+    const r = accepts(inp.value, a); if (r) ok++; else wrong.push(firstAns(a));
+    if (show) { inp.classList.toggle('ok', r); inp.classList.toggle('bad', !r); inp.disabled = true; }
+  });
+  return {ok, wrong};
+}
+function gapBlock(item) {
+  const ins = [], p = h('p', {class: 'sent'}), parts = item.s.split('___');
+  parts.forEach((t, i) => { p.append(t); if (i < parts.length - 1) { const inp = gapInput(item.a[i]); ins.push({inp, a: item.a[i] || ''}); p.append(inp); } });
+  const fb = fbBox(), w = 0.5;
+  return {id: item.id, tag: item.tag, kind: 'gap', w: w * 1, el: h('div', {class: 'q'}, p, fb),
+    check(show) {
+      const {ok, wrong} = markInputs(ins, show), all = ok === ins.length;
+      if (show) showFb(fb, all ? 'ok' : 'bad', all ? 'Richtig.' : `Noch nicht ganz. Richtig: <b>${esc(wrong.join(' · '))}</b>`, item.why);
+      return {got: w * ok / ins.length, max: w};
+    }};
+}
+function choiceBlock(item, w) {
+  let sel = null; const fb = fbBox(), btns = [];
+  const box = h('div', {class: 'opts', role: 'group'});
+  shuffle(item.o).forEach(o => {
+    const b = h('button', {type: 'button', class: 'opt', 'aria-pressed': 'false', onclick: () => { if (b.disabled) return; sel = o; btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); }}, o);
+    btns.push(b); box.append(b);
+  });
+  return {id: item.id || item.s, tag: item.tag, kind: 'choice', w, el: h('div', {class: 'q'}, h('p', {class: 'sent'}, item.s.replace('___', '_____')), box, fb),
+    check(show) {
+      const r = sel === item.a;
+      if (show) {
+        btns.forEach(b => { b.disabled = true; if (b.textContent === item.a) b.classList.add('right'); else if (b.getAttribute('aria-pressed') === 'true') b.classList.add('bad'); });
+        showFb(fb, r ? 'ok' : 'bad', r ? 'Richtig.' : `Richtig: <b>${esc(item.a)}</b>`, item.why);
+      }
+      return {got: r ? w : 0, max: w};
+    }};
+}
+function transBlock(item) {
+  const w = 2, ta = h('textarea', {class: 'txt', rows: 3, placeholder: 'Deine englische Übersetzung …', autocapitalize: 'sentences', spellcheck: 'false'});
+  let rating = null, shown = false, onRate = () => {};
+  const fb = fbBox(), rate = h('div', {class: 'rate3'});
+  const blk = {id: item.id, tag: item.tag, kind: 'trans', w, el: h('div', {class: 'q'}, h('p', {class: 'de'}, item.de), ta, fb, rate), set onRate(f) { onRate = f; },
+    check(show) {
+      if (show && !shown) {
+        shown = true; ta.disabled = true;
+        if (nz(ta.value) === nz(item.en) && rating == null) rating = 2;
+        showFb(fb, 'info', `Musterlösung: <b>${esc(item.en)}</b>`, 'Vergleiche ehrlich: Zeitform, Fachbegriffe, Wortstellung, Rechtschreibung.');
+        [['Stimmt', 2], ['Kleiner Fehler', 1], ['Falsch', 0]].forEach(([l, v]) => {
+          const b = h('button', {type: 'button', class: 'btn', 'aria-pressed': String(rating === v), onclick: () => { rating = v; [...rate.children].forEach(c => c.classList.remove('primary')); b.classList.add('primary'); onRate(); }}, l);
+          if (rating === v) b.classList.add('primary'); rate.append(b);
+        });
+      }
+      return {got: rating == null ? 0 : w * rating / 2, max: w};
+    }};
+  return blk;
+}
+function transformBlock(item) {
+  const w = 1, ta = h('input', {class: 'txt', type: 'text', placeholder: 'Neuer Satz mit dem Schlüsselwort …', autocapitalize: 'sentences', spellcheck: 'false'});
+  let override = false, shown = false, onRate = () => {};
+  const fb = fbBox(), extra = h('div', {class: 'row'});
+  const kwOk = () => new RegExp('\\b' + item.kw.toLowerCase() + '\\b').test(ta.value.toLowerCase());
+  const auto = () => accepts(ta.value, item.a.join('|')) && kwOk();
+  return {id: item.id, tag: item.tag, kind: 'transform', w, set onRate(f) { onRate = f; },
+    el: h('div', {class: 'q'}, h('p', {class: 'sent'}, item.s), h('p', {}, 'Schlüsselwort (nicht verändern): ', h('span', {class: 'kw'}, item.kw)), ta, fb, extra),
+    check(show) {
+      if (show && !shown) {
+        shown = true; ta.disabled = true; const a = auto(); ta.classList.add(a ? 'ok' : 'bad');
+        showFb(fb, a ? 'ok' : 'bad', a ? 'Richtig.' : `Beispiel: <b>${esc(item.a[0])}</b>${kwOk() ? '' : '<br>Das Schlüsselwort fehlt oder wurde verändert.'}`, item.why);
+        if (!a) extra.append(h('button', {type: 'button', class: 'btn', onclick: ev => { override = true; ev.target.remove(); showFb(fb, 'ok', 'Als richtig gewertet.', item.why); onRate(); }}, 'Meine Variante ist auch richtig'));
+      }
+      return {got: (override || auto()) ? w : 0, max: w};
+    }};
+}
+function bankBlock(set, kind) {
+  const ins = [], rows = [], fb = fbBox(), w = 0.5;
+  set.items.forEach(it => {
+    const parts = it.s.split('___'), p = h('p', {class: 'sent'});
+    parts.forEach((t, i) => { p.append(t); if (i < parts.length - 1) { const inp = gapInput(it.a[i]); ins.push({inp, a: it.a[i] || ''}); p.append(inp); } });
+    rows.push(p);
+  });
+  const bank = h('div', {class: 'bank', 'aria-label': kind === 'verbbank' ? 'Verben (richtige Form einsetzen)' : 'Wörter'}, shuffle(set.bank).map(wd => h('button', {type: 'button', class: 'chip', onclick: () => {
+    const t = ins.find(x => x.inp === lastFocus && !x.inp.disabled) || ins.find(x => !x.inp.value && !x.inp.disabled); if (t) { t.inp.value = wd; t.inp.focus(); }
+  }}, wd)));
+  const hint = kind === 'verbbank' ? h('p', {class: 'hint'}, 'Setze das passende Verb in der richtigen Zeitform ein (jedes Verb nur einmal).') : h('p', {class: 'hint'}, 'Tippe auf ein Wort, um es in die markierte Lücke zu setzen, oder schreibe es selbst.');
+  return {id: set.id, tag: 'vocab', kind, w, el: h('div', {class: 'q'}, hint, bank, rows, fb),
+    check(show) {
+      const {ok, wrong} = markInputs(ins, show);
+      if (show) showFb(fb, ok === ins.length ? 'ok' : 'bad', ok === ins.length ? 'Alles richtig.' : `${ok} von ${ins.length} richtig. Fehlend/falsch – richtig wäre: <b>${esc(wrong.join(' · '))}</b>`);
+      return {got: w * ok, max: w * ins.length};
+    }};
+}
+function missingBlock(item) {
+  const inp = gapInput(item.w), fb = fbBox(), w = 0.5;
+  inp.size = Math.max(10, item.w.length + 2);
+  return {id: item.s, tag: 'spelling', kind: 'missing', w, el: h('div', {class: 'q'}, h('p', {class: 'sent'}, item.s), h('p', {}, 'Ganzes Wort: ', inp, NODICT ? null : h('span', {class: 'hint'}, ' (' + item.h + ')')), fb),
+    check(show) {
+      const r = accepts(inp.value, item.w);
+      if (show) { inp.classList.toggle('ok', r); inp.classList.toggle('bad', !r); inp.disabled = true; showFb(fb, r ? 'ok' : 'bad', r ? 'Richtig.' : `Richtig: <b>${esc(item.w)}</b>`); }
+      return {got: r ? w : 0, max: w};
+    }};
+}
+function vocabBlock(v) {
+  const inp = h('input', {class: 'txt', type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: 'English …'}), fb = fbBox(), w = 0.5;
+  return {id: v.id, tag: 'direct', kind: 'vocab', w, el: h('div', {class: 'q'}, h('p', {class: 'de'}, v.de), inp, fb),
+    check(show) {
+      const r = accepts(inp.value, v.en.join('|'));
+      if (show) { inp.classList.toggle('ok', r); inp.classList.toggle('bad', !r); inp.disabled = true; showFb(fb, r ? 'ok' : 'bad', r ? 'Richtig.' : `Richtig: <b>${esc(v.en.join(' / '))}</b>`); }
+      return {got: r ? w : 0, max: w};
+    }};
+}
+
+
+function defBlock(set) {
+  const defs = shuffle(set.items.map(i => i.d)), L = 'ABCDEFGHIJKL', sels = [], fb = fbBox(), w = 0.5;
+  const list = h('ol', {type: 'A', class: 'defs'}, defs.map(d => h('li', {}, d)));
+  const rows = set.items.map(it => {
+    const sel = h('select', {class: 'txt', 'aria-label': it.t}, h('option', {value: ''}, '–'), defs.map((d, i) => h('option', {value: d}, L[i])));
+    sels.push({sel, it}); return h('div', {class: 'row'}, h('b', {style: 'flex:1 1 200px'}, it.t), h('span', {style: 'width:90px'}, sel));
+  });
+  return {id: set.id, tag: 'defs', kind: 'defmatch', w, el: h('div', {class: 'q'}, h('p', {class: 'hint'}, 'Ordne jedem Begriff die passende Definition zu.'), list, rows, fb),
+    check(show) {
+      let ok = 0; const wrong = [];
+      sels.forEach(({sel, it}) => { const r = sel.value === it.d; if (r) ok++; else wrong.push(`${it.t} = ${L[defs.indexOf(it.d)]}`); if (show) { sel.classList.toggle('ok', r); sel.classList.toggle('bad', !r); sel.disabled = true; } });
+      if (show) showFb(fb, ok === sels.length ? 'ok' : 'bad', ok === sels.length ? 'Alles richtig zugeordnet.' : `${ok} von ${sels.length} richtig. Richtig wäre: <b>${esc(wrong.join(' · '))}</b>`);
+      return {got: w * ok, max: w * sels.length};
+    }};
+}
+function letterChecks(t, task) {
+  const wc = (t.trim().match(/\S+/g) || []).length;
+  return [
+    ['Anrede „Dear …“', /^\s*dear\s/im.test(t)],
+    ['Position genannt', new RegExp(task.pos, 'i').test(t)],
+    ['Present Perfect benutzt (have/has + 3. Form / been)', /\b(have|has|'ve)\s+(been|\w+ed|gained|done|had|made|taken|written|led|run|worked|studied|completed)\b/i.test(t)],
+    ['Past Simple mit Zeitangabe (last …, ago, in 20xx)', /\b(last\s+\w+|\w+\s+ago|in\s+20\d\d|during)\b/i.test(t)],
+    ['Förmlicher Ton: keine Kurzformen (I’m, don’t …)', !/\b\w+n['’]t\b|\bI['’](m|ve|d|ll)\b/i.test(t)],
+    ['Bezug zu zwei Anforderungen der Anzeige', (t.match(/\b(team|english|social media|communication|reliab\w+|business|sales)\b/gi) || []).length >= 2],
+    ['Schluss: Interview / „hear from you“', /interview|hear from you|hearing from you/i.test(t)],
+    ['Grußformel „Yours faithfully/sincerely“', /yours\s+(faithfully|sincerely)/i.test(t)],
+    [`Länge ${task.min}–${task.max} Wörter (jetzt ${wc})`, wc >= task.min && wc <= task.max]
+  ].map(([l, ok]) => ({l, ok}));
+}
+function letterBlock(task) {
+  const ta = h('textarea', {class: 'txt', rows: 14, placeholder: 'Dear Sir or Madam, …', spellcheck: 'false', autocapitalize: 'sentences'}), cnt = h('div', {class: 'hint'}, '0 Wörter'), fb = fbBox(), w = 10;
+  ta.addEventListener('input', () => { cnt.textContent = (ta.value.trim().match(/\S+/g) || []).length + ' Wörter (Ziel ' + task.min + '–' + task.max + ')'; });
+  const sc = () => { const c = letterChecks(ta.value, task); return w * c.filter(x => x.ok).length / c.length; };
+  return {id: task.id, tag: 'letter', kind: 'letter', w, el: h('div', {class: 'q'}, h('p', {class: 'hint'}, 'Schreibe eine Bewerbung auf diese Anzeige:'), h('div', {class: 'card'}, task.ad), ta, cnt, fb),
+    check(show) {
+      if (show) { ta.disabled = true; const c = letterChecks(ta.value, task); showFb(fb, 'info', '<b>Checkliste (automatische Schätzung)</b><ul>' + c.map(x => `<li>${x.ok ? '✓' : '✗'} ${esc(x.l)}</li>`).join('') + '</ul>', 'Grammatik und Stil bewertest du zusätzlich selbst.'); }
+      return {got: sc(), max: w};
+    }};
+}
+
+/* ---------- formats ---------- */
+const KINDS = {
+  gap:       {label: 'Verben einsetzen', sub: 'Lückentext · 5 P.', pool: () => G.gap, make: i => gapBlock(i), n: 10, sec: 'Grammar · Verbs in the correct tense', pts: 5},
+  mc:        {label: 'Zeitform wählen', sub: 'Multiple Choice · 2,5 P.', pool: () => G.mc, make: i => choiceBlock(i, 0.5), n: 5, sec: 'Grammar · Multiple choice', pts: 2.5},
+  trans:     {label: 'Übersetzung DE → EN', sub: 'Sätze · 10 P.', pool: () => G.trans, make: i => transBlock(i), n: 5, sec: 'Grammar · Translation DE → EN', pts: 10},
+  transform: {label: 'Umformung', sub: 'Schlüsselwort · 2 P.', pool: () => G.transform, make: i => transformBlock(i), n: 2, sec: 'Grammar · Transformation', pts: 2},
+  wordbank:  {label: 'Wortkasten', sub: 'Kontext · 4,5 P.', pool: () => G.wordbank, make: i => bankBlock(i, 'wordbank'), n: 1, sec: 'Vocabulary in context · Word bank', pts: 4.5},
+  opt3:      {label: 'Drei Möglichkeiten', sub: 'Kontext · 2,5 P.', pool: () => G.opt3, make: i => choiceBlock(i, 0.5), n: 5, sec: 'Vocabulary in context · Three options', pts: 2.5},
+  opt2:      {label: 'Zwei Möglichkeiten', sub: 'Kontext · 2 P.', pool: () => G.opt2, make: i => choiceBlock(i, 0.5), n: 4, sec: 'Vocabulary in context · Two options', pts: 2},
+  missing:   {label: 'Fehlende Buchstaben', sub: 'Kontext · 2,5 P.', pool: () => G.missing, make: i => missingBlock(i), n: 5, sec: 'Vocabulary in context · Missing letters', pts: 2.5},
+  verbbank:  {label: 'Verbkasten', sub: 'Kontext · 5 P.', pool: () => G.verbbank, make: i => bankBlock(i, 'verbbank'), n: 1, sec: 'Vocabulary in context · Verb bank', pts: 5},
+  defmatch:  {label: 'Definitionen zuordnen', sub: 'Begriff → Definition · 4 P.', pool: () => G.defmatch, make: i => defBlock(i), n: 1, sec: 'Vocabulary · Definition matching', pts: 4},
+  orgcloze:  {label: 'Cloze: Unternehmen', sub: 'Organisation & Strategie · 5 P.', pool: () => G.orgcloze, make: i => bankBlock(i, 'orgcloze'), n: 1, sec: 'Cloze · Company organisation', pts: 5},
+  letter:    {label: 'Bewerbungsbrief', sub: 'Schreiben · 10 P.', pool: () => G.letters, make: i => letterBlock(i), n: 1, sec: 'Writing · Cover letter', pts: 10},
+  vocab:     {label: 'Direkte Vokabeln', sub: '28 Wörter DE → EN · 14 P.', pool: () => V, make: v => vocabBlock(v), n: 28, sec: 'Direct vocabulary · DE → EN', pts: 14}
+};
+const CORE = ['gap', 'mc', 'trans', 'transform', 'wordbank', 'opt3', 'opt2', 'missing', 'verbbank', 'vocab'];
+const EXT = ['defmatch', 'orgcloze', 'letter'];
+const ORDER = CORE.concat(['defmatch', 'orgcloze']);
+function sample(kind, n, weak) {
+  const K = KINDS[kind]; let pool = shuffle(K.pool());
+  if (weak) pool.sort((a, b) => (S.miss[b.id || b.s] || 0) - (S.miss[a.id || a.s] || 0));
+  return pool.slice(0, n || K.n).map(it => { const b = K.make(it); b.kindKey = kind; return b; });
+}
+function record(b, r) {
+  const f = r.max ? r.got / r.max : 0, st = S.stats[b.tag] = S.stats[b.tag] || {ok: 0, n: 0};
+  st.ok += f; st.n += 1;
+  if (f < 1) S.miss[b.id] = Math.min(9, (S.miss[b.id] || 0) + 1); else if (S.miss[b.id]) { S.miss[b.id]--; if (!S.miss[b.id]) delete S.miss[b.id]; }
+}
+
+/* ---------- views ---------- */
+const app = () => $('#app');
+let timerId = null;
+function setPage(...kids) { clearInterval(timerId); const m = app(); m.replaceChildren(h('div', {class: 'page'}, ...kids)); window.scrollTo(0, 0); }
+
+function viewLearn() {
+  const steps = {
+    q1: {q: 'Steht ein abgeschlossener Zeitpunkt im Satz?', hint: 'yesterday, last week, in 2020, two years ago, when …?', yes: 'ps', no: 'q2'},
+    q2: {q: 'Geht es darum, wie lange etwas schon dauert?', hint: 'seit / for / since / how long / all morning', yes: 'q3', no: 'q4'},
+    q3: {q: 'Ist das Verb ein Zustandsverb?', hint: 'be, know, have (besitzen), want, need, own, belong, like, understand, seem …', yes: 'pps', no: 'ppp'},
+    q4: {q: 'Geht es um Ergebnis, Anzahl oder Erfahrung bis jetzt?', hint: 'so far, already, yet, ever, never, just, how many, this year', yes: 'pps', no: 'ps2'}
+  };
+  const res = {
+    ps: ['Past Simple', 'Ort/Zeit abgeschlossen: <i>I sent the invoice yesterday.</i> Frage/Verneinung mit did + Grundform: <i>Did you send it?</i>'],
+    ps2: ['Past Simple (oder Present Perfect, wenn es jetzt relevant ist)', 'Reine Erzählung der Vergangenheit → Past Simple. Folge für heute → Present Perfect.'],
+    pps: ['Present Perfect Simple', '<i>have/has + 3. Form</i>: <i>Sales have risen by 8 % so far. I have known her for years.</i>'],
+    ppp: ['Present Perfect Progressive', '<i>have/has been + -ing</i>: <i>I have been working here since 2021. How long have you been waiting?</i>']
+  };
+  const box = h('div', {class: 'card tree'});
+  const show = k => {
+    box.replaceChildren();
+    if (res[k]) {
+      box.append(h('p', {class: 'hint'}, 'Ergebnis'), h('div', {class: 'res'}, res[k][0]), h('p', {html: res[k][1]}), h('button', {class: 'btn', onclick: () => show('q1')}, 'Nochmal von vorn'));
+    } else {
+      const s = steps[k];
+      box.append(h('p', {class: 'hint'}, 'Entscheidungsbaum'), h('h3', {}, s.q), h('p', {class: 'hint'}, s.hint),
+        h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: () => show(s.yes)}, 'Ja'), h('button', {class: 'btn', onclick: () => show(s.no)}, 'Nein')));
+    }
+  };
+  show('q1');
+  const trap = (t, body) => h('details', {}, h('summary', {}, t), h('div', {html: body}));
+  setPage(h('h1', {}, 'Lernen'), h('p', {class: 'lead'}, 'Eine Seite, die du am Freitagmorgen noch einmal ansehen kannst. Beginne mit dem Entscheidungsbaum.'), box,
+    h('div', {class: 'card'}, h('h3', {}, 'Die drei Zeiten'), h('div', {html: `<table><tr><th>Zeit</th><th>Bildung</th><th>Signal</th></tr>
+      <tr><td><b>Past Simple</b></td><td>2. Form · did + Grundform</td><td>yesterday, last week, in 2020, ago</td></tr>
+      <tr><td><b>Present Perfect Simple</b></td><td>have/has + 3. Form</td><td>so far, already, yet, ever, never, how many</td></tr>
+      <tr><td><b>Present Perfect Progressive</b></td><td>have/has been + -ing</td><td>for, since, how long, all morning</td></tr></table>`})),
+    h('div', {class: 'card'}, h('h3', {}, 'Deine Stolperstellen'),
+      trap('Simple oder Progressive?', '<p>Dauer/Tätigkeit bis jetzt → <b>Progressive</b> (<i>I have been working here since 2021</i>). Zahl, Ergebnis, Zustand → <b>Simple</b> (<i>I have written three reports. I have known him for years.</i>).</p><p>Zustandsverben (know, be, have = besitzen, want, need, own, belong) haben <b>kein -ing</b>.</p>'),
+      trap('so far + Anzahl', '<p><b>so far</b> und eine Anzahl → Present Perfect Simple: <i>We have sold 50 units so far.</i> Nicht: ~~We sold 50 units so far~~, nicht: ~~have been selling 50~~.</p>'),
+      trap('Umformung mit Schlüsselwort', '<ol><li>Das Schlüsselwort <b>nie verändern</b> und im Satz benutzen.</li><li>Bedeutung gleich lassen, Satzanfang beachten.</li><li>Typische Muster: <i>started … in 2021 → have been working … since 2021</i> · <i>last time … → have not … since</i> · <i>first time → This is the first time I have …</i> · <i>… ago → for</i>.</li><li>Zeitform zuerst bestimmen, dann for/since.</li></ol>'),
+      trap('since oder for?', '<p><b>since</b> + Zeitpunkt (since 2019, since Monday, since I joined). <b>for</b> + Zeitraum (for two hours, for years).</p><p><b>Falle:</b> „Ich arbeite seit drei Jahren hier“ = <i>I have been working here for three years</i>, nicht <i>I work</i>.</p>'),
+      trap('discreet / discrete', '<p><b>discreet</b> = diskret, verschwiegen (<i>Please be discreet about the salaries.</i>)<br><b>discrete</b> = einzeln, getrennt (<i>five discrete categories</i>). Merke: <i>discreet</i> hat die zwei <b>ee</b> – die beiden e sind „verschwiegen“ zusammen.</p>'),
+      trap('Irregular spelling', '<p>received · necessary · separate · responsible · experience · occurred · committed · cancelled (UK) · definitely · colleague · career · environment · independent · accommodation · recommend.</p><p>Unregelmäßige Verben: be-was-been · begin-began-begun · buy-bought · choose-chose-chosen · do-did-done · get-got-got · give-gave-given · go-went-gone · have-had-had · hold-held · lead-led · leave-left · lose-lost · meet-met · pay-paid · rise-rose-risen · run-ran-run · sell-sold · send-sent · speak-spoke-spoken · take-took-taken · write-wrote-written.</p>')),
+    h('div', {class: 'card'}, h('h3', {}, 'So ist die Klausur aufgebaut (50 P.)'), h('div', {html: `<table><tr><th>Teil</th><th>Punkte</th></tr>${CORE.map(k => `<tr><td>${esc(KINDS[k].sec)}</td><td>${fmt(KINDS[k].pts)}</td></tr>`).join('')}</table>`}),
+      h('p', {class: 'hint'}, 'Grammar 19,5 · Vocabulary in context 16,5 · Direct vocabulary 14. Dazu im Trainer: Definitionen, Cloze zur Unternehmensorganisation und Bewerbungsbrief (ohne Wörterbuch).')),
+    h('p', {class: 'hint'}, 'Auf dem iPad: Teilen-Symbol → „Zum Home-Bildschirm“. Danach läuft alles auch ohne Internet.'));
+}
+
+function viewDrill() {
+  const weak = Object.keys(S.miss).length;
+  setPage(h('h1', {}, 'Üben'), h('p', {class: 'lead'}, 'Kurze Runden, sofort freundliche Rückmeldung mit Erklärung. Wähle ein Aufgabenformat der Klausur.'),
+    weak ? h('div', {class: 'card'}, h('b', {}, `${weak} Aufgaben noch nicht sicher`), h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: () => startWeak()}, 'Meine Schwächen üben'))) : null,
+    h('div', {class: 'grid'}, ORDER.map(k => h('button', {class: 'tile', onclick: () => startDrill(k)}, h('b', {}, KINDS[k].label), h('span', {}, KINDS[k].sub))), h('button', {class: 'tile', onclick: () => { location.hash = '#letter'; }}, h('b', {}, 'Bewerbungsbrief'), h('span', {}, 'Schreibstudio · Rubrik · Entwurf'))));
+}
+function startDrill(kind) { const n = kind === 'vocab' ? 10 : kind === 'gap' ? 8 : kind === 'trans' ? 4 : null; runDrill(KINDS[kind].label, sample(kind, n), () => startDrill(kind)); }
+function startWeak() {
+  const blocks = [];
+  ORDER.forEach(k => { KINDS[k].pool().filter(it => S.miss[it.id || it.s]).forEach(it => { const b = KINDS[k].make(it); blocks.push(b); }); });
+  runDrill('Meine Schwächen', shuffle(blocks).slice(0, 12), startWeak);
+}
+function runDrill(title, blocks, again) {
+  if (!blocks.length) { setPage(h('h1', {}, title), h('p', {class: 'lead'}, 'Hier ist noch nichts offen. Gut so.'), h('button', {class: 'btn', onclick: viewDrill}, 'Zurück')); return; }
+  let i = 0, got = 0, max = 0;
+  const step = () => {
+    if (i >= blocks.length) return done();
+    const b = blocks[i]; let checked = false;
+    const bar = h('i'); bar.style.width = (i / blocks.length * 100) + '%';
+    const btn = h('button', {class: 'btn primary', type: 'button'}, 'Prüfen');
+    btn.onclick = () => {
+      if (!checked) { b.check(true); checked = true; btn.textContent = i + 1 < blocks.length ? 'Weiter' : 'Fertig'; }
+      else { const r = b.check(false); record(b, r); got += r.got; max += r.max; save(); i++; step(); }
+    };
+    setPage(h('div', {class: 'meta'}, h('span', {}, title), h('span', {}, `${i + 1} / ${blocks.length}`)), h('div', {class: 'prog'}, bar), b.el, h('div', {class: 'row end'}, h('button', {class: 'btn ghost', onclick: viewDrill}, 'Beenden'), btn));
+    const f = b.el.querySelector('input,textarea'); if (f) f.focus({preventScroll: true});
+    app().onkeydown = e => {
+      if (e.key !== 'Enter' || e.target.tagName === 'TEXTAREA') return;
+      if (e.target.tagName === 'INPUT') { const all = [...b.el.querySelectorAll('input:not(:disabled)')], k = all.indexOf(e.target); if (!checked && k >= 0 && k < all.length - 1) { all[k + 1].focus(); e.preventDefault(); return; } }
+      if (e.target.tagName !== 'BUTTON') { e.preventDefault(); btn.click(); }
+    };
+  };
+  const done = () => {
+    app().onkeydown = null;
+    const pct = max ? Math.round(got / max * 100) : 0;
+    setPage(h('h1', {}, 'Geschafft'), h('div', {class: 'card'}, h('div', {class: 'big'}, pct + ' %'), h('p', {class: 'lead'}, `${fmt(got)} von ${fmt(max)} Punkten. ${pct >= 80 ? 'Das sitzt schon gut.' : pct >= 50 ? 'Solide Basis, die Fehler landen in deinen Schwächen.' : 'Kein Problem: Genau dafür übst du. Nochmal, ruhig und Schritt für Schritt.'}`)),
+      h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: again}, 'Noch eine Runde'), h('button', {class: 'btn', onclick: viewDrill}, 'Anderes Format'), h('button', {class: 'btn ghost', onclick: viewWeak}, 'Schwächen ansehen')));
+  };
+  step();
+}
+
+/* ---------- flashcards (SM-2 light) ---------- */
+function rateCard(id, q) { // q: 0 again, 1 hard, 2 good, 3 easy
+  const c = S.cards[id] = S.cards[id] || {ef: 2.5, iv: 0, n: 0, due: 0, lapses: 0};
+  if (q === 0) { c.n = 0; c.iv = 0; c.lapses++; c.ef = Math.max(1.3, c.ef - 0.2); c.due = today(); }
+  else {
+    c.ef = Math.max(1.3, c.ef + (q === 1 ? -0.15 : q === 3 ? 0.1 : 0));
+    c.iv = c.n === 0 ? (q === 3 ? 3 : 1) : c.n === 1 ? (q === 3 ? 6 : 3) : Math.round(c.iv * c.ef * (q === 1 ? 0.8 : q === 3 ? 1.3 : 1));
+    c.n++; c.due = today() + Math.max(1, c.iv);
+  }
+  save();
+}
+function viewCards() {
+  const t = today(), left = Math.max(0, 20 - (S.newDay.d === t ? S.newDay.n : 0));
+  const due = V.filter(v => S.cards[v.id] && S.cards[v.id].due <= t).sort((a, b) => S.cards[a.id].due - S.cards[b.id].due);
+  const fresh = V.filter(v => !S.cards[v.id]).slice(0, left);
+  const known = Object.keys(S.cards).length;
+  setPage(h('h1', {}, 'Karteikarten'), h('p', {class: 'lead'}, 'Deutsch → Englisch. Die Abstände wachsen, sobald du eine Karte sicher kannst.'),
+    h('div', {class: 'grid'}, [['Fällig', due.length], ['Neu heute', fresh.length], ['Schon gelernt', known]].map(([l, n]) => h('div', {class: 'card'}, h('div', {class: 'big'}, n), h('span', {class: 'hint'}, l)))),
+    (due.length + fresh.length) ? h('button', {class: 'btn primary', onclick: () => runCards(due.concat(fresh))}, 'Starten') : h('p', {class: 'lead'}, 'Für heute ist alles erledigt. Morgen warten neue Karten.'));
+}
+function runCards(queue) {
+  queue = queue.slice(); const total = queue.length; let doneN = 0;
+  const step = () => {
+    if (!queue.length) { app().onkeydown = null; setPage(h('h1', {}, 'Fertig für jetzt'), h('p', {class: 'lead'}, 'Ruhig und sauber gearbeitet.'), h('button', {class: 'btn primary', onclick: viewCards}, 'Zurück')); return; }
+    const v = queue[0], inp = h('input', {class: 'txt', type: 'text', placeholder: 'English …', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false'});
+    const fb = fbBox(), rate = h('div', {class: 'rate', hidden: true}), bar = h('i'); bar.style.width = (doneN / total * 100) + '%';
+    let shown = false;
+    const reveal = () => {
+      if (shown) return; shown = true; inp.disabled = true; const r = accepts(inp.value, v.en.join('|')); if (inp.value) inp.classList.add(r ? 'ok' : 'bad');
+      showFb(fb, r ? 'ok' : 'info', `<b>${esc(v.en.join(' / '))}</b>`); rate.hidden = false; check.hidden = true;
+      if (r) { /* suggest */ rate.children[2].classList.add('primary'); }
+    };
+    const check = h('button', {class: 'btn primary', type: 'button', onclick: reveal}, 'Prüfen');
+    ['Nochmal', 'Schwer', 'Gut', 'Leicht'].forEach((l, q) => rate.append(h('button', {class: 'btn', type: 'button', onclick: () => {
+      const isNew = !S.cards[v.id]; rateCard(v.id, q);
+      if (isNew) { if (S.newDay.d !== today()) S.newDay = {d: today(), n: 0}; S.newDay.n++; save(); }
+      queue.shift(); if (q === 0) queue.splice(Math.min(3, queue.length), 0, v); else doneN++; step();
+    }}, `${l}`)));
+    setPage(h('div', {class: 'meta'}, h('span', {}, 'Karten'), h('span', {}, `${doneN} / ${total}`)), h('div', {class: 'prog'}, bar), h('div', {class: 'card'}, h('p', {class: 'de'}, v.de), inp, fb), h('div', {class: 'row end'}, check), rate);
+    inp.focus({preventScroll: true});
+    app().onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (!shown) reveal(); else rate.children[2].click(); } else if (shown && '1234'.includes(e.key)) rate.children[+e.key - 1].click(); };
+  };
+  step();
+}
+
+/* ---------- mock exam ---------- */
+const MOCK_MIN = 90;
+function viewMock() {
+  const last = S.mocks[S.mocks.length - 1];
+  const ext = h('input', {type: 'checkbox', id: 'ext', checked: true}), nd = h('input', {type: 'checkbox', id: 'nd', checked: true});
+  const total = (e) => CORE.concat(e ? EXT : []).reduce((a, k) => a + KINDS[k].pts, 0);
+  setPage(h('h1', {}, 'Probeklausur'), h('p', {class: 'lead'}, `${MOCK_MIN} Minuten, alle Aufgabenformate, kein Wörterbuch. Rückmeldung gibt es erst am Ende.`),
+    h('div', {class: 'card'}, h('div', {html: `<table>${CORE.concat(EXT).map(k => `<tr><td>${esc(KINDS[k].sec)}</td><td>${fmt(KINDS[k].pts)} P.</td></tr>`).join('')}</table>`}),
+      h('p', {class: 'hint'}, `Standard-Klausur: ${fmt(total(false))} P. Mit Definitionen, Cloze und Brief: ${fmt(total(true))} P.`),
+      h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, ext, 'Erweiterte Teile (Definitionen, Cloze, Bewerbungsbrief)'),
+      h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, nd, 'Ohne Wörterbuch und ohne Hilfen')),
+    last ? h('p', {class: 'hint'}, `Letzter Versuch: ${fmt(last.got)} / ${fmt(last.max)} Punkte (${new Date(last.t).toLocaleDateString('de-DE')}).`) : null,
+    h('button', {class: 'btn primary', onclick: () => runMock({ext: ext.checked, nodict: nd.checked})}, 'Probeklausur starten'));
+}
+function runMock(o) {
+  o = o || {ext: true, nodict: true}; NODICT = !!o.nodict;
+  const sections = CORE.concat(o.ext ? EXT : []).map(k => ({k, blocks: sample(k)}));
+  let left = MOCK_MIN * 60, submitted = false;
+  const clock = h('b', {}, ''), summary = h('div');
+  const tick = () => { clock.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); };
+  const parts = [];
+  sections.forEach(s => {
+    const max = s.blocks.reduce((a, b) => a + b.check(false).max, 0);
+    parts.push(h('div', {class: 'sec'}, h('h3', {}, KINDS[s.k].sec), h('span', {}, fmt(max) + ' P.')));
+    s.blocks.forEach(b => parts.push(h('div', {class: 'mockq'}, b.el)));
+  });
+  const compute = () => {
+    let got = 0, max = 0; const rows = sections.map(s => { const r = s.blocks.reduce((a, b) => { const c = b.check(false); return {got: a.got + c.got, max: a.max + c.max}; }, {got: 0, max: 0}); got += r.got; max += r.max; return [KINDS[s.k].sec, r]; });
+    return {got, max, rows};
+  };
+  const showSummary = () => {
+    const c = compute(), pct = Math.round(c.got / c.max * 100);
+    S.mocks[S.mocks.length - 1] = {t: Date.now(), got: c.got, max: c.max}; save();
+    summary.replaceChildren(h('div', {class: 'card'}, h('div', {class: 'big'}, `${fmt(c.got)} / ${fmt(c.max)}`), h('p', {class: 'lead'}, `${pct} %. ${pct >= 50 ? 'Bestanden-Bereich. Schau dir unten jede Korrektur in Ruhe an.' : 'Noch nicht ganz. Die Korrekturen unten zeigen dir genau, wo die Punkte liegen.'} Übersetzungen, Umformungen und der Brief (Schätzung) sind teils Selbstbewertung.`),
+      h('div', {html: `<table>${c.rows.map(([n, r]) => `<tr><td>${esc(n)}</td><td>${fmt(r.got)} / ${fmt(r.max)}</td></tr>`).join('')}</table>`}),
+      h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: startWeak}, 'Fehler üben'), h('button', {class: 'btn', onclick: viewMock}, 'Fertig'))));
+  };
+  const submit = () => {
+    if (submitted) return; submitted = true; clearInterval(timerId);
+    sections.forEach(s => s.blocks.forEach(b => { b.onRate = showSummary; const r = b.check(true); record(b, r); }));
+    S.mocks.push({t: Date.now(), got: 0, max: 50}); NODICT = false; showSummary(); save(); submitBtn.remove(); clockRow.remove();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+  const submitBtn = h('button', {class: 'btn primary', onclick: submit}, 'Abgeben und auswerten');
+  const clockRow = h('div', {class: 'timer'}, h('span', {}, 'Verbleibende Zeit'), clock);
+  setPage(h('h1', {}, 'Probeklausur'), clockRow, summary, parts, h('div', {class: 'row end'}, submitBtn));
+  tick(); timerId = setInterval(() => { left--; tick(); if (left <= 0) submit(); }, 1000);
+}
+
+/* ---------- cover-letter studio ---------- */
+function viewLetter() {
+  S.letters = S.letters || {};
+  let task = G.letters[0];
+  const wrap = h('div');
+  const draw = () => {
+    const ta = h('textarea', {class: 'txt', rows: 16, spellcheck: 'false', autocapitalize: 'sentences', placeholder: 'Dear Sir or Madam, …'});
+    ta.value = S.letters[task.id] || '';
+    const cnt = h('div', {class: 'hint'}), saved = h('span', {class: 'hint'}, ''), list = h('div', {class: 'card'});
+    let t;
+    const upd = () => {
+      const c = letterChecks(ta.value, task), wc = (ta.value.trim().match(/\S+/g) || []).length;
+      cnt.textContent = `${wc} Wörter · Ziel ${task.min}–${task.max}`;
+      list.replaceChildren(h('b', {}, 'Rubrik (automatisch)'), h('ul', {style: 'list-style:none;padding:0;margin:8px 0 0'}, c.map(x => h('li', {}, (x.ok ? '✓ ' : '○ ') + x.l))), h('p', {class: 'hint'}, 'Prüfe zusätzlich selbst: since/for, Rechtschreibung, False Friends, Absätze.'));
+    };
+    ta.addEventListener('input', () => { upd(); clearTimeout(t); t = setTimeout(() => { S.letters[task.id] = ta.value; save(); saved.textContent = 'Entwurf gespeichert'; }, 500); });
+    const ins = ph => { const a = ta.selectionStart || ta.value.length; ta.value = ta.value.slice(0, a) + ph.replace(/ …$/, ' ') + ta.value.slice(a); ta.focus(); ta.dispatchEvent(new Event('input')); };
+    const bank = h('div', {}, Object.keys(G.phrases).map(k => h('details', {}, h('summary', {}, k), h('div', {class: 'bank'}, G.phrases[k].map(ph => h('button', {type: 'button', class: 'chip', onclick: () => ins(ph)}, ph))))));
+    wrap.replaceChildren(h('div', {class: 'row'}, G.letters.map(l => h('button', {class: 'btn' + (l === task ? ' primary' : ''), onclick: () => { task = l; draw(); }}, l.title))),
+      h('div', {class: 'card'}, h('p', {class: 'hint'}, 'Anzeige'), h('p', {}, task.ad), h('p', {class: 'hint'}, 'Aufbau'), h('ol', {}, task.scaffold.map(x => h('li', {}, x)))),
+      ta, h('div', {class: 'row between'}, cnt, saved), list, h('h3', {}, 'Formulierungen'), bank,
+      h('div', {class: 'row'}, h('button', {class: 'btn ghost', onclick: () => { if (confirm('Entwurf löschen?')) { delete S.letters[task.id]; save(); draw(); } }}, 'Entwurf löschen')));
+    upd();
+  };
+  draw();
+  setPage(h('h1', {}, 'Bewerbungsbrief'), h('p', {class: 'lead'}, 'Eine Bewerbung in Ruhe aufbauen. Dein Entwurf wird automatisch auf diesem Gerät gespeichert.'), wrap);
+}
+
+/* ---------- weakness tracker ---------- */
+function viewWeak() {
+  const tags = Object.keys(S.stats).map(t => [t, S.stats[t].ok / S.stats[t].n, S.stats[t].n]).sort((a, b) => a[1] - b[1]);
+  const items = [];
+  ORDER.forEach(k => KINDS[k].pool().forEach(it => { const m = S.miss[it.id || it.s]; if (m) items.push({m, k, it}); }));
+  items.sort((a, b) => b.m - a.m);
+  const label = x => x.it.s || x.it.de || x.it.title || '';
+  const hist = S.mocks.filter(m => m.got).slice(-5);
+  setPage(h('h1', {}, 'Schwächen'), h('p', {class: 'lead'}, tags.length ? 'Hier siehst du, wo Punkte liegen. Oben steht, was als Nächstes dran ist.' : 'Sobald du ein paar Aufgaben gemacht hast, erscheint hier dein Profil.'),
+    tags.length ? h('div', {class: 'card'}, h('h3', {}, 'Nach Thema'), tags.map(([t, p, n]) => h('div', {style: 'margin:10px 0'}, h('div', {class: 'meta'}, h('span', {}, TAGS[t] || t), h('span', {}, `${Math.round(p * 100)} % · ${n}`)), h('div', {class: 'bar'}, h('i', {class: p < .5 ? 'low' : p < .8 ? 'mid' : '', style: `width:${Math.round(p * 100)}%`}))))) : null,
+    items.length ? h('div', {class: 'card'}, h('h3', {}, 'Noch nicht sicher'), h('ul', {}, items.slice(0, 12).map(x => h('li', {}, label(x).replace('___', '___').slice(0, 110), h('span', {class: 'tag'}, ' ' + x.m + '×')))), h('button', {class: 'btn primary', onclick: startWeak}, 'Diese Aufgaben üben')) : null,
+    hist.length ? h('div', {class: 'card'}, h('h3', {}, 'Probeklausuren'), h('div', {html: `<table>${hist.map(m => `<tr><td>${new Date(m.t).toLocaleDateString('de-DE')}</td><td>${fmt(m.got)} / ${fmt(m.max)}</td></tr>`).join('')}</table>`})) : null,
+    h('div', {class: 'card'}, h('p', {class: 'hint'}, 'Dein Fortschritt liegt nur auf diesem Gerät.'), h('button', {class: 'btn ghost', onclick: () => { if (confirm('Fortschritt wirklich zurücksetzen?')) { S = {cards: {}, stats: {}, miss: {}, mocks: [], newDay: {d: 0, n: 0}, theme: S.theme}; save(); viewWeak(); } }}, 'Fortschritt zurücksetzen')));
+}
+
+/* ---------- router, theme, boot ---------- */
+const ROUTES = {learn: viewLearn, drill: viewDrill, cards: viewCards, letter: viewLetter, mock: viewMock, weak: viewWeak};
+function route() {
+  app().onkeydown = null;
+  const r = (location.hash || '#learn').slice(1), name = ROUTES[r] ? r : 'learn';
+  document.querySelectorAll('#nav a').forEach(a => a.getAttribute('data-r') === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  ROUTES[name]();
+}
+function applyTheme() { if (S.theme) document.documentElement.setAttribute('data-theme', S.theme); else document.documentElement.removeAttribute('data-theme'); }
+applyTheme();
+$('#theme').addEventListener('click', () => { const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!S.theme && matchMedia('(prefers-color-scheme:dark)').matches); S.theme = dark ? 'light' : 'dark'; save(); applyTheme(); });
+window.addEventListener('hashchange', route);
+Promise.all(['grammar', 'vocab', 'extra'].map(n => fetch('data/' + n + '.json').then(r => r.json()))).then(([g, v, x]) => { G = Object.assign(g, x); V = v; route(); })
+  .catch(() => { app().textContent = 'Inhalte konnten nicht geladen werden. Bitte einmal mit Internet öffnen.'; });
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

@@ -1,0 +1,602 @@
+{
+ "transform": [
+  {
+   "id": "t1",
+   "s": "I started working here in 2021.",
+   "kw": "BEEN",
+   "a": [
+    "I have been working here since 2021"
+   ],
+   "why": "Beginn in der Vergangenheit, Tätigkeit läuft noch → Present Perfect Progressive + since.",
+   "tag": "pp_prog"
+  },
+  {
+   "id": "t2",
+   "s": "She began writing the report two hours ago.",
+   "kw": "FOR",
+   "a": [
+    "She has been writing the report for two hours"
+   ],
+   "why": "Dauer bis jetzt → has been writing + for + Zeitraum.",
+   "tag": "pp_prog"
+  },
+  {
+   "id": "t3",
+   "s": "The last time I took a holiday was in July.",
+   "kw": "NOT",
+   "a": [
+    "I have not taken a holiday since July",
+    "I haven't taken a holiday since July"
+   ],
+   "why": "„Das letzte Mal … war“ → have not + 3. Form + since.",
+   "tag": "transform"
+  },
+  {
+   "id": "t4",
+   "s": "He joined the firm in 2019 and he still works there.",
+   "kw": "SINCE",
+   "a": [
+    "He has worked for the firm since 2019",
+    "He has been working for the firm since 2019",
+    "He has been with the firm since 2019",
+    "He has worked at the firm since 2019"
+   ],
+   "why": "Zeitpunkt in der Vergangenheit + gilt noch → Present Perfect + since.",
+   "tag": "transform"
+  },
+  {
+   "id": "t5",
+   "s": "The delivery has not arrived. We are still waiting.",
+   "kw": "YET",
+   "a": [
+    "The delivery has not arrived yet",
+    "The delivery hasn't arrived yet"
+   ],
+   "why": "yet steht am Satzende und verlangt Present Perfect.",
+   "tag": "transform"
+  },
+  {
+   "id": "t6",
+   "s": "We last spoke to the client in May.",
+   "kw": "SINCE",
+   "a": [
+    "We have not spoken to the client since May",
+    "We haven't spoken to the client since May"
+   ],
+   "why": "Past Simple mit last → have not + 3. Form + since.",
+   "tag": "transform"
+  },
+  {
+   "id": "t7",
+   "s": "They began negotiating three weeks ago and they are still talking.",
+   "kw": "BEEN",
+   "a": [
+    "They have been negotiating for three weeks"
+   ],
+   "why": "Dauer bis jetzt → have been negotiating + for.",
+   "tag": "pp_prog"
+  },
+  {
+   "id": "t8",
+   "s": "I have never worked for such a demanding boss before.",
+   "kw": "FIRST",
+   "a": [
+    "This is the first time I have worked for such a demanding boss",
+    "It is the first time I have worked for such a demanding boss",
+    "This is the first time I've worked for such a demanding boss"
+   ],
+   "why": "This is the first time + Present Perfect.",
+   "tag": "transform"
+  }
+ ],
+ "wordbank": [
+  {
+   "id": "wb1",
+   "title": "Job profile",
+   "bank": [
+    "rewarding",
+    "permanent",
+    "freelance",
+    "accountable",
+    "overtime",
+    "colleagues",
+    "promotion",
+    "deadline",
+    "demanding",
+    "salary",
+    "apply"
+   ],
+   "items": [
+    {
+     "s": "After two years as a ___ designer she finally accepted a ___ job at a bank.",
+     "a": [
+      "freelance",
+      "permanent"
+     ]
+    },
+    {
+     "s": "Her work is tough but ___: she really enjoys helping clients.",
+     "a": [
+      "rewarding"
+     ]
+    },
+    {
+     "s": "The manager is ___ to the board for the results.",
+     "a": [
+      "accountable"
+     ]
+    },
+    {
+     "s": "We often work ___ when a ___ is close.",
+     "a": [
+      "overtime",
+      "deadline"
+     ]
+    },
+    {
+     "s": "He hopes to get a ___ and a higher ___ next year.",
+     "a": [
+      "promotion",
+      "salary"
+     ]
+    },
+    {
+     "s": "All ___ are invited to the team meeting.",
+     "a": [
+      "colleagues"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wb2",
+   "title": "Company life",
+   "bank": [
+    "subsidiary",
+    "headquarters",
+    "turnover",
+    "workforce",
+    "merger",
+    "recruit",
+    "outsource",
+    "branch",
+    "competitors",
+    "launch",
+    "shareholders"
+   ],
+   "items": [
+    {
+     "s": "The company's ___ are in Frankfurt, and it has a ___ in Spain.",
+     "a": [
+      "headquarters",
+      "subsidiary"
+     ]
+    },
+    {
+     "s": "Annual ___ rose to 40 million euros.",
+     "a": [
+      "turnover"
+     ]
+    },
+    {
+     "s": "To save costs, they decided to ___ their IT department.",
+     "a": [
+      "outsource"
+     ]
+    },
+    {
+     "s": "After the ___ the combined ___ grew to 5,000 employees.",
+     "a": [
+      "merger",
+      "workforce"
+     ]
+    },
+    {
+     "s": "We plan to ___ a new product and to ___ ten more staff.",
+     "a": [
+      "launch",
+      "recruit"
+     ]
+    },
+    {
+     "s": "The ___ received a higher dividend this year.",
+     "a": [
+      "shareholders"
+     ]
+    }
+   ]
+  }
+ ],
+ "verbbank": [
+  {
+   "id": "vb1",
+   "title": "Work report",
+   "bank": [
+    "be",
+    "work",
+    "finish",
+    "hire",
+    "increase",
+    "meet",
+    "write",
+    "not receive",
+    "take",
+    "launch",
+    "lead",
+    "leave"
+   ],
+   "items": [
+    {
+     "s": "I ___ for this company since 2022.",
+     "a": [
+      "have worked|have been working"
+     ]
+    },
+    {
+     "s": "Last week the manager ___ three new employees.",
+     "a": [
+      "hired"
+     ]
+    },
+    {
+     "s": "Sales ___ by 8 % so far this year.",
+     "a": [
+      "have increased|have gone up"
+     ]
+    },
+    {
+     "s": "We ___ the new app in March.",
+     "a": [
+      "launched"
+     ]
+    },
+    {
+     "s": "She ___ the report all morning, but she ___ it yet.",
+     "a": [
+      "has been writing|has written",
+      "has not finished|hasn't finished"
+     ]
+    },
+    {
+     "s": "He ___ the team for five years now.",
+     "a": [
+      "has led|has been leading"
+     ]
+    },
+    {
+     "s": "They ___ the client yesterday.",
+     "a": [
+      "met"
+     ]
+    },
+    {
+     "s": "I ___ the invoice yet.",
+     "a": [
+      "have not received|haven't received"
+     ]
+    },
+    {
+     "s": "The CEO ___ the company two weeks ago.",
+     "a": [
+      "left"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vb2",
+   "title": "Contracts and projects",
+   "bank": [
+    "sign",
+    "develop",
+    "grow",
+    "work",
+    "complete",
+    "send",
+    "not hear",
+    "earn",
+    "write",
+    "wait",
+    "take"
+   ],
+   "items": [
+    {
+     "s": "The two companies ___ a contract last Friday.",
+     "a": [
+      "signed"
+     ]
+    },
+    {
+     "s": "We ___ this product since 2020.",
+     "a": [
+      "have developed|have been developing"
+     ]
+    },
+    {
+     "s": "Our market share ___ by 3 % so far this year.",
+     "a": [
+      "has grown"
+     ]
+    },
+    {
+     "s": "She ___ in this team since January and ___ three projects so far.",
+     "a": [
+      "has worked|has been working",
+      "has completed"
+     ]
+    },
+    {
+     "s": "They ___ us the price list yesterday.",
+     "a": [
+      "sent"
+     ]
+    },
+    {
+     "s": "I ___ from the supplier yet.",
+     "a": [
+      "have not heard|haven't heard"
+     ]
+    },
+    {
+     "s": "He ___ a lot of money last year.",
+     "a": [
+      "earned"
+     ]
+    },
+    {
+     "s": "How many emails ___ you ___ today?",
+     "a": [
+      "have",
+      "written"
+     ]
+    }
+   ]
+  }
+ ],
+ "opt3": [
+  {
+   "s": "The information is confidential, so please be ___ about it.",
+   "o": [
+    "discreet",
+    "discrete",
+    "discreete"
+   ],
+   "a": "discreet",
+   "why": "discreet = diskret/verschwiegen; discrete = einzeln, getrennt.",
+   "tag": "discreet"
+  },
+  {
+   "s": "The report lists five ___ categories.",
+   "o": [
+    "discreet",
+    "discrete",
+    "distinct"
+   ],
+   "a": "discrete",
+   "why": "discrete = voneinander getrennt.",
+   "tag": "discreet"
+  },
+  {
+   "s": "She was given a ___ for outstanding performance.",
+   "o": [
+    "bonus",
+    "bonuss",
+    "bonous"
+   ],
+   "a": "bonus",
+   "why": "Schreibweise: bonus.",
+   "tag": "spelling"
+  },
+  {
+   "s": "Our company ___ 500 people in Germany.",
+   "o": [
+    "employs",
+    "occupies",
+    "hires out"
+   ],
+   "a": "employs",
+   "why": "employ = beschäftigen.",
+   "tag": "vocab"
+  },
+  {
+   "s": "The meeting was ___ because of illness.",
+   "o": [
+    "cancelled",
+    "canceld",
+    "cancelld"
+   ],
+   "a": "cancelled",
+   "why": "Britisch: cancelled (zwei l).",
+   "tag": "spelling"
+  },
+  {
+   "s": "He sent his ___ together with a cover letter.",
+   "o": [
+    "CV",
+    "curriculum",
+    "carrier"
+   ],
+   "a": "CV",
+   "why": "CV = Lebenslauf; carrier ≠ career.",
+   "tag": "vocab"
+  },
+  {
+   "s": "I have to ___ the invoice before Friday.",
+   "o": [
+    "pay",
+    "payd",
+    "paid"
+   ],
+   "a": "pay",
+   "why": "have to + Grundform.",
+   "tag": "vocab"
+  },
+  {
+   "s": "The manager is responsible ___ the budget.",
+   "o": [
+    "for",
+    "of",
+    "to"
+   ],
+   "a": "for",
+   "why": "responsible for.",
+   "tag": "vocab"
+  },
+  {
+   "s": "The firm's ___ is very high: it earns more than ever.",
+   "o": [
+    "profit",
+    "benefit",
+    "gain-out"
+   ],
+   "a": "profit",
+   "why": "profit = Gewinn.",
+   "tag": "vocab"
+  },
+  {
+   "s": "The job was ___ and the staff were tired.",
+   "o": [
+    "tiring",
+    "tired",
+    "tireing"
+   ],
+   "a": "tiring",
+   "why": "tiring = ermüdend; tired = müde.",
+   "tag": "vocab"
+  }
+ ],
+ "opt2": [
+  {
+   "s": "We have been waiting ___ two hours.",
+   "o": [
+    "for",
+    "since"
+   ],
+   "a": "for",
+   "why": "two hours = Zeitraum → for.",
+   "tag": "pp_prog"
+  },
+  {
+   "s": "She has worked here ___ 2019.",
+   "o": [
+    "for",
+    "since"
+   ],
+   "a": "since",
+   "why": "2019 = Zeitpunkt → since.",
+   "tag": "pp_prog"
+  },
+  {
+   "s": "I met her ___ week.",
+   "o": [
+    "last",
+    "the last"
+   ],
+   "a": "last",
+   "why": "last week ohne Artikel.",
+   "tag": "vocab"
+  },
+  {
+   "s": "The firm is ___ for the delay.",
+   "o": [
+    "responsible",
+    "responsable"
+   ],
+   "a": "responsible",
+   "why": "Schreibweise: -ible.",
+   "tag": "spelling"
+  },
+  {
+   "s": "Sales ___ so far this year: two orders.",
+   "o": [
+    "have been",
+    "are"
+   ],
+   "a": "have been",
+   "why": "so far → Present Perfect.",
+   "tag": "so_far"
+  },
+  {
+   "s": "He gave me some ___ about the job.",
+   "o": [
+    "advice",
+    "advices"
+   ],
+   "a": "advice",
+   "why": "advice ist unzählbar.",
+   "tag": "vocab"
+  },
+  {
+   "s": "Our new office is very ___ to the station.",
+   "o": [
+    "close",
+    "closed"
+   ],
+   "a": "close",
+   "why": "close = nah; closed = geschlossen.",
+   "tag": "vocab"
+  },
+  {
+   "s": "The meeting ___ at 9 a.m. tomorrow.",
+   "o": [
+    "starts",
+    "will started"
+   ],
+   "a": "starts",
+   "why": "Fahrplan-Zukunft: Present Simple.",
+   "tag": "vocab"
+  }
+ ],
+ "missing": [
+  {
+   "s": "I am looking for a new ch_ll_nge in my career.",
+   "w": "challenge",
+   "h": "Herausforderung"
+  },
+  {
+   "s": "The company r_c_ived 200 applications.",
+   "w": "received",
+   "h": "erhalten (i before e after c)"
+  },
+  {
+   "s": "This is a nec_ss_ry step.",
+   "w": "necessary",
+   "h": "notwendig (1 c, 2 s)"
+  },
+  {
+   "s": "They have o_c_rred twice this year.",
+   "w": "occurred",
+   "h": "vorkommen (2 c, 2 r)"
+  },
+  {
+   "s": "The manager is very dis_r_et about salaries.",
+   "w": "discreet",
+   "h": "diskret"
+  },
+  {
+   "s": "She is a very ex_er_enced colleague.",
+   "w": "experienced",
+   "h": "erfahren"
+  },
+  {
+   "s": "We have a s_p_r_te department for exports.",
+   "w": "separate",
+   "h": "getrennt (a-r-a)"
+  },
+  {
+   "s": "He is respons_ble for the whole project.",
+   "w": "responsible",
+   "h": "verantwortlich"
+  },
+  {
+   "s": "The em_loy_r offers flexible hours.",
+   "w": "employer",
+   "h": "Arbeitgeber"
+  },
+  {
+   "s": "The manager is rea_ly pleased with the results.",
+   "w": "really",
+   "h": "wirklich (2 l)"
+  }
+ ]
+}

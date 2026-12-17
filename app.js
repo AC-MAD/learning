@@ -116,6 +116,15 @@ function choiceBlock(item, w) {
       return {got: r ? w : 0, max: w};
     }};
 }
+const STOP = new Set('the a an of to in on at for and or is are was were be been that this it as by with from our we i you he she they its their his her my your will would can could do does did has have had not'.split(' '));
+function autoCheck(user, item) { /* hint only: content-word coverage + tense signal against the best model variant; never sets the score */
+  const toks = s => nz(s).replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+  const vars = [item.en].concat(String(item.alt || '').split(/\s*[|;]\s*/).filter(x => x.length > 8)), u = new Set(toks(user)); let best = null;
+  vars.forEach(v => { const kw = [...new Set(toks(v).filter(t => t.length > 3 && !STOP.has(t)))], miss = kw.filter(t => !u.has(t) && !u.has(t.replace(/s$|ed$|ing$/, ''))); const c = kw.length ? 1 - miss.length / kw.length : 1; if (!best || c > best.c) best = {c, miss, v}; });
+  const aux = /\b(has|have) been\b/.test(best.v) ? 'Progressive' : /\b(has|have|had)\b/.test(best.v) ? 'Perfect' : 'Simple/Past';
+  const uAux = /\b(has|have) been\b/i.test(user) ? 'Progressive' : /\b(has|have|had)\b/i.test(user) ? 'Perfect' : 'Simple/Past';
+  return `Auto-Hilfe: ${Math.round(best.c * 100)} % der Kernwörter${best.miss.length ? ' · fehlt: ' + best.miss.slice(0, 6).join(', ') : ''} · Zeitform Muster: ${aux}, deine: ${uAux}${aux === uAux ? '' : ' (prüfen!)'}`;
+}
 function transBlock(item) {
   const w = 2, ta = h('textarea', {class: 'txt', rows: 3, placeholder: 'Deine englische Übersetzung …', autocapitalize: 'sentences', spellcheck: 'false'});
   let rating = null, shown = false, onRate = () => {};
@@ -125,7 +134,7 @@ function transBlock(item) {
       if (show && !shown) {
         shown = true; ta.disabled = true;
         if (nz(ta.value) === nz(item.en) && rating == null) rating = 2;
-        showFb(fb, 'info', `Musterlösung: <b>${esc(item.en)}</b>${item.alt ? '<br>Auch möglich: ' + esc(item.alt) : ''}`, 'Vergleiche ehrlich: Zeitform, Fachbegriffe, Wortstellung, Rechtschreibung.');
+        showFb(fb, 'info', `Musterlösung: <b>${esc(item.en)}</b>${item.alt ? '<br>Auch möglich: ' + esc(item.alt) : ''}${ta.value.trim() ? '<br><small>' + esc(autoCheck(ta.value, item)) + '</small>' : ''}`, 'Vergleiche ehrlich: Zeitform, Fachbegriffe, Wortstellung, Rechtschreibung.');
         [['Stimmt', 2], ['Kleiner Fehler', 1], ['Falsch', 0]].forEach(([l, v]) => {
           const b = h('button', {type: 'button', class: 'btn', 'aria-pressed': String(rating === v), onclick: () => { rating = v; [...rate.children].forEach(c => c.classList.remove('primary')); b.classList.add('primary'); onRate(); }}, l);
           if (rating === v) b.classList.add('primary'); rate.append(b);

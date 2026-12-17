@@ -1,4 +1,4 @@
-const V='lx-v10';
+const V='lx-v11';
 const ASSETS=['./','index.html','style.css','app.js','manifest.webmanifest','data/grammar.json','data/vocab.json','data/extra.json','data/r2.json','data/r4.json','data/c1.json','data/r5.json','data/inbox.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

@@ -257,9 +257,9 @@ const KINDS = {
   opt2:      {label: 'Zwei Möglichkeiten', sub: 'Kontext · 2 P.', pool: () => G.opt2, make: i => choiceBlock(i, 0.5), n: 4, sec: 'Vocabulary in context · Two options', pts: 2},
   missing:   {label: 'Fehlende Buchstaben', sub: 'Kontext · 2,5 P.', pool: () => G.missing, make: i => missingBlock(i), n: 5, sec: 'Vocabulary in context · Missing letters', pts: 2.5},
   verbbank:  {label: 'Verbkasten', sub: 'Kontext · 5 P.', pool: () => G.verbbank, make: i => bankBlock(i, 'verbbank'), n: 1, sec: 'Vocabulary in context · Verb bank', pts: 5},
-  defmatch:  {label: 'Definitionen zuordnen', sub: 'Definition → Begriff · 5 P.', pool: () => G.defmatch, make: i => defBlock(i), n: 1, sec: 'Vocabulary · Definition matching', pts: 5},
-  orgcloze:  {label: 'Cloze: Unternehmen', sub: 'Organisation & Strategie · 5 P.', pool: () => G.orgcloze, make: i => bankBlock(i, 'orgcloze'), n: 1, sec: 'Cloze · Company organisation', pts: 5},
-  letter:    {label: 'Bewerbungsbrief', sub: 'Schreiben · 15 P. (eigener Track)', pool: () => G.letters, make: i => letterBlock(i), n: 1, sec: 'Writing · Cover letter (separater 15-P.-Track)', pts: 15},
+  defmatch:  {label: 'Definitionen zuordnen (Zusatz)', sub: 'Nicht Teil der Klausur', pool: () => G.defmatch, make: i => defBlock(i), n: 1, sec: 'Zusatz · Definition matching (nicht Teil der Klausur)', pts: 5},
+  orgcloze:  {label: 'Cloze: Unternehmen (Zusatz)', sub: 'Nicht Teil der Klausur', pool: () => G.orgcloze, make: i => bankBlock(i, 'orgcloze'), n: 1, sec: 'Zusatz · Cloze Company organisation (nicht Teil der Klausur)', pts: 5},
+  letter:    {label: 'Bewerbungsbrief (Zusatz)', sub: 'Nicht Teil der Klausur · keine Prüfungspunkte', pool: () => G.letters, make: i => letterBlock(i), n: 1, sec: 'Zusatz · Cover letter (nicht Teil der Klausur)', pts: 15},
   vocab:     {label: 'Direkte Vokabeln', sub: '28 Wörter DE → EN · 14 P.', pool: () => V, make: v => vocabBlock(v), n: 28, sec: 'Direct vocabulary · DE → EN', pts: 14}
 };
 const CORE = ['gap', 'mc', 'trans', 'transform', 'wordbank', 'opt3', 'opt2', 'missing', 'verbbank', 'vocab'];
@@ -334,11 +334,10 @@ function viewLearn() {
       trap('so far + Anzahl', '<p><b>so far</b> und eine Anzahl → Present Perfect Simple: <i>We have sold 50 units so far.</i> Nicht: ~~We sold 50 units so far~~, nicht: ~~have been selling 50~~.</p>'),
       trap('Umformung mit Schlüsselwort', '<ol><li>Das Schlüsselwort <b>nie verändern</b> und im Satz benutzen.</li><li>Bedeutung gleich lassen, Satzanfang beachten.</li><li>Typische Muster: <i>started … in 2021 → have been working … since 2021</i> · <i>last time … → have not … since</i> · <i>first time → This is the first time I have …</i> · <i>… ago → for</i>.</li><li>Zeitform zuerst bestimmen, dann for/since.</li></ol>'),
       trap('since oder for?', '<p><b>since</b> + Zeitpunkt (since 2019, since Monday, since I joined). <b>for</b> + Zeitraum (for two hours, for years).</p><p><b>Falle:</b> „Ich arbeite seit drei Jahren hier“ = <i>I have been working here for three years</i>, nicht <i>I work</i>.</p>'),
-      trap('Brief: Anrede und Schluss', '<p><b>Dear Ms. Weber</b> → <b>Yours sincerely</b>. <b>Dear Sir or Madam</b> → <b>Yours faithfully</b>. Datum: <i>18 December 2026</i>. Keine Kurzformen. <i>I look forward to <b>hearing</b> from you</i> (to = Präposition). <i>apply <b>for</b> a position</i>.</p>'),
       trap('discreet / discrete', '<p><b>discreet</b> = diskret, verschwiegen (<i>Please be discreet about the salaries.</i>)<br><b>discrete</b> = einzeln, getrennt (<i>five discrete categories</i>). Merke: <i>discreet</i> hat die zwei <b>ee</b> – die beiden e sind „verschwiegen“ zusammen.</p>'),
       trap('Irregular spelling', '<p>received · necessary · separate · responsible · experience · occurred · committed · cancelled (UK) · definitely · colleague · career · environment · independent · accommodation · recommend.</p><p>Unregelmäßige Verben: be-was-been · begin-began-begun · buy-bought · choose-chose-chosen · do-did-done · get-got-got · give-gave-given · go-went-gone · have-had-had · hold-held · lead-led · leave-left · lose-lost · meet-met · pay-paid · rise-rose-risen · run-ran-run · sell-sold · send-sent · speak-spoke-spoken · take-took-taken · write-wrote-written.</p>')),
     h('div', {class: 'card'}, h('h3', {}, 'So ist die Klausur aufgebaut (50 P.)'), h('div', {html: `<table><tr><th>Teil</th><th>Punkte</th></tr>${CORE.map(k => `<tr><td>${esc(KINDS[k].sec)}</td><td>${fmt(KINDS[k].pts)}</td></tr>`).join('')}</table>`}),
-      h('p', {class: 'hint'}, 'Grammar 19,5 · Vocabulary in context 16,5 · Direct vocabulary 14. Dazu im Trainer: Definitionen, Cloze zur Unternehmensorganisation und Bewerbungsbrief (ohne Wörterbuch).')),
+      h('p', {class: 'hint'}, 'Grammar 19,5 · Vocabulary in context 16,5 · Direct vocabulary 14. 60 Minuten, ohne Wörterbuch, kein Bewerbungsbrief. Definitionen und Cloze im Trainer sind Zusatzübungen und nicht Teil der Klausur.')),
     h('p', {class: 'hint'}, 'Auf dem iPad: Teilen-Symbol → „Zum Home-Bildschirm“. Danach läuft alles auch ohne Internet.'));
 }
 
@@ -346,7 +345,7 @@ function viewDrill() {
   const weak = Object.keys(S.miss).length;
   setPage(h('h1', {}, 'Üben'), h('p', {class: 'lead'}, 'Kurze Runden, sofort freundliche Rückmeldung mit Erklärung. Wähle ein Aufgabenformat der Klausur.'),
     weak ? h('div', {class: 'card'}, h('b', {}, `${weak} Aufgaben noch nicht sicher`), h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: () => startWeak()}, 'Meine Schwächen üben'))) : null,
-    h('div', {class: 'grid'}, ORDER.map(k => h('button', {class: 'tile', onclick: () => startDrill(k)}, h('b', {}, KINDS[k].label), h('span', {}, KINDS[k].sub))), h('button', {class: 'tile', onclick: () => { location.hash = '#letter'; }}, h('b', {}, 'Bewerbungsbrief'), h('span', {}, 'Schreibstudio · Rubrik · Entwurf')), h('button', {class: 'tile', onclick: startLetterDrills}, h('b', {}, 'Brief-Drills'), h('span', {}, `${(G.letterDrills || []).length} kurze Übungen · Anrede, Zeiten, Register`))));
+    h('div', {class: 'grid'}, ORDER.map(k => h('button', {class: 'tile', onclick: () => startDrill(k)}, h('b', {}, KINDS[k].label), h('span', {}, KINDS[k].sub))), h('button', {class: 'tile', onclick: () => { location.hash = '#letter'; }}, h('b', {}, 'Bewerbungsbrief (Zusatz)'), h('span', {}, 'Nicht Teil der Klausur')), h('button', {class: 'tile', onclick: startLetterDrills}, h('b', {}, 'Brief-Drills (Zusatz)'), h('span', {}, `${(G.letterDrills || []).length} Übungen · nicht Teil der Klausur`))));
 }
 const TENSE_TAGS = ['pp_prog', 'pp_simple', 'so_far', 'tenses'];
 function startDrill(kind) { const n = kind === 'vocab' ? 10 : kind === 'gap' ? 8 : kind === 'trans' ? 4 : null; runDrill(KINDS[kind].label, sample(kind, n), () => startDrill(kind)); }
@@ -456,22 +455,21 @@ function runCards(queue) {
 }
 
 /* ---------- mock exam ---------- */
-const MOCK_MIN = 90;
+const MOCK_MIN = 60;
 function viewMock() {
   const last = S.mocks[S.mocks.length - 1];
-  const ext = h('input', {type: 'checkbox', id: 'ext'}), nd = h('input', {type: 'checkbox', id: 'nd', checked: true}), lt = h('input', {type: 'checkbox', id: 'lt'});
+  const ext = h('input', {type: 'checkbox', id: 'ext'}), nd = h('input', {type: 'checkbox', id: 'nd', checked: true});
   const total = e => CORE.concat(e ? EXT : []).reduce((a, k) => a + KINDS[k].pts, 0);
-  const opts = () => ({ext: ext.checked, nodict: nd.checked, letter: lt.checked});
-  setPage(h('h1', {}, 'Probeklausur'), h('p', {class: 'lead'}, `${MOCK_MIN} Minuten, alle Aufgabenformate, kein Wörterbuch. Rückmeldung gibt es erst am Ende.`),
-    h('div', {class: 'card'}, h('div', {html: `<table>${CORE.concat(EXT).map(k => `<tr><td>${esc(KINDS[k].sec)}</td><td>${fmt(KINDS[k].pts)} P.</td></tr>`).join('')}<tr><td>${esc(KINDS.letter.sec)}</td><td>${fmt(LETTER_PTS)} P.</td></tr></table>`}),
-      h('p', {class: 'hint'}, `Kern-Klausur: ${fmt(total(false))} P. Mit Definitionen und Cloze: ${fmt(total(true))} P. Der Bewerbungsbrief ist ein eigener Track (${LETTER_PTS} P.) und wird getrennt ausgewiesen.`),
-      h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, ext, 'Erweiterte Teile (Definitionen, Cloze) bei zufälliger Klausur und Klausur 1–3'),
-      h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, lt, `Bewerbungsbrief-Track dazu (separat, ${LETTER_PTS} P.)`),
-      h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, nd, 'Ohne Wörterbuch und ohne Hilfen')),
-    last ? h('p', {class: 'hint'}, `Letzter Versuch: ${fmt(last.got)} / ${fmt(last.max)} Punkte${last.letter != null ? ' · Brief ' + fmt(last.letter) + ' / ' + LETTER_PTS : ''} (${new Date(last.t).toLocaleDateString('de-DE')}).`) : null,
-    h('p', {class: 'hint'}, 'Geprüfte, festgepinnte Klausuren:'), h('div', {class: 'row'}, [3, 0, 1, 2].filter(i => G.mocks && G.mocks[i]).map((i, k) => h('button', {class: 'btn' + (k === 0 ? ' primary' : ''), onclick: () => runMock(Object.assign(opts(), {mock: i}))}, G.mocks[i].btn || 'Feste Klausur ' + (i + 1)))),
-    h('details', {}, h('summary', {}, 'Zufällige Übungsklausur (nicht fest geprüft)'), h('div', {class: 'row'}, h('button', {class: 'btn', onclick: () => runMock(opts())}, 'Zufällige Probeklausur'))),
-    h('p', {class: 'hint'}, 'Klausur 4 hat 65 Kern-Punkte (90 Minuten, Brief separat 15 P.). Klausuren 1 bis 3 haben 50 Kern-Punkte.'));
+  const opts = () => ({ext: ext.checked, nodict: nd.checked});
+  setPage(h('h1', {}, 'Probeklausur'), h('p', {class: 'lead'}, `Frau Grüner Klausur: ${MOCK_MIN} Minuten, genau 50 Punkte, kein Wörterbuch, kein Brief. Rückmeldung gibt es erst am Ende.`),
+    h('div', {class: 'card'}, h('div', {html: `<table>${CORE.map(k => `<tr><td>${esc(KINDS[k].sec)}</td><td>${fmt(KINDS[k].pts)} P.</td></tr>`).join('')}<tr><td><b>Summe</b></td><td><b>${fmt(total(false))} P.</b></td></tr></table>`}),
+      h('p', {class: 'hint'}, `Klausur: ${fmt(total(false))} P. in ${MOCK_MIN} Minuten. Grammatik 19,5 + Kontext-Vokabeln 16,5 + Direkte Vokabeln 14.`),
+            h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, nd, 'Ohne Wörterbuch und ohne Hilfen')),
+    last ? h('p', {class: 'hint'}, `Letzter Versuch: ${fmt(last.got)} / ${fmt(last.max)} Punkte (${new Date(last.t).toLocaleDateString('de-DE')}).`) : null,
+    h('p', {class: 'hint'}, 'Geprüfte, festgepinnte Klausuren (je 50 P., 60 Min.):'), h('div', {class: 'row'}, [0, 1, 2].filter(i => G.mocks && G.mocks[i]).map((i, k) => h('button', {class: 'btn' + (k === 0 ? ' primary' : ''), onclick: () => runMock(Object.assign(opts(), {mock: i}))}, G.mocks[i].btn || 'Feste Klausur ' + (i + 1)))),
+    h('details', {}, h('summary', {}, 'Zufällige Übungsklausur (50 P., 60 Min.)'), h('div', {class: 'row'}, h('button', {class: 'btn', onclick: () => runMock(opts())}, 'Zufällige Probeklausur'))),
+    h('details', {}, h('summary', {}, 'Zusatzübungen (nicht Teil der Frau Grüner Klausur)'), h('p', {class: 'hint'}, 'Definitionen, Cloze und erweiterte Teile stehen nicht im Protokoll. Sie bringen keine Klausurpunkte.'), h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, ext, 'Zufällige Klausur mit Zusatzteilen (Definitionen, Cloze)'), h('div', {class: 'row'}, h('button', {class: 'btn', onclick: () => runMock(Object.assign(opts(), {mock: 3}))}, G.mocks && G.mocks[3] ? G.mocks[3].btn : 'Klausur 4'))),
+    h('p', {class: 'hint'}, 'Klausuren 1 bis 3 haben genau 50 Punkte, so wie die Frau Grüner Klausur.'));
 }
 function sectionBlocks(sp) {
   const ch = i => choiceBlock(i, 0.5);
@@ -489,11 +487,9 @@ function runMock(o) {
   let sections;
   if (fixed && fixed.sections) {
     sections = fixed.sections.map(s => ({k: s.k, title: s.title || KINDS[s.k].sec, blocks: sectionBlocks(s)}));
-    if (o.letter) sections.push({k: 'letter', title: KINDS.letter.sec, track: 'letter', blocks: [letterBlock(fixed.letter)]});
   } else {
     sections = CORE.map(k => ({k, title: KINDS[k].sec, blocks: fixed ? fixedBlocks(fixed, k) : sample(k, null, false, true)}));
     if (o.ext) EXT.forEach(k => sections.push({k, title: KINDS[k].sec, blocks: sample(k)}));
-    if (o.letter) sections.push({k: 'letter', title: KINDS.letter.sec, track: 'letter', blocks: sample('letter')});
   }
   let left = MIN * 60, submitted = false;
   const clock = h('b', {}, ''), summary = h('div');
@@ -514,9 +510,8 @@ function runMock(o) {
   };
   const showSummary = () => {
     const c = compute(), pct = Math.round(c.got / c.max * 100);
-    S.mocks[S.mocks.length - 1] = {t: Date.now(), got: c.got, max: c.max, letter: c.letter ? c.letter.got : null}; save();
+    S.mocks[S.mocks.length - 1] = {t: Date.now(), got: c.got, max: c.max}; save();
     summary.replaceChildren(h('div', {class: 'card'}, h('div', {class: 'big'}, `${fmt(c.got)} / ${fmt(c.max)}`), h('p', {class: 'lead'}, `${pct} %. ${pct >= 50 ? 'Bestanden-Bereich. Schau dir unten jede Korrektur in Ruhe an.' : 'Noch nicht ganz. Die Korrekturen unten zeigen dir genau, wo die Punkte liegen.'} Übersetzungen und Umformungen sind teils Selbstbewertung.`),
-      c.letter ? h('p', {class: 'lead'}, `Bewerbungsbrief-Track (separat): ${fmt(c.letter.got)} / ${fmt(c.letter.max)} P. (automatische Schätzung nach Rubrik)`) : null,
       h('div', {html: `<table>${c.rows.map(([n, r]) => `<tr><td>${esc(n)}</td><td>${fmt(r.got)} / ${fmt(r.max)}</td></tr>`).join('')}</table>`}),
       h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: startWeak}, 'Fehler üben'), h('button', {class: 'btn', onclick: viewMock}, 'Fertig'))));
   };
@@ -558,7 +553,7 @@ function viewLetter() {
     upd();
   };
   draw();
-  setPage(h('h1', {}, 'Bewerbungsbrief'), h('p', {class: 'lead'}, 'Eine Bewerbung in Ruhe aufbauen. Dein Entwurf wird automatisch auf diesem Gerät gespeichert.'), wrap);
+  setPage(h('h1', {}, 'Bewerbungsbrief (Zusatz)'), h('p', {class: 'lead'}, 'Zusatzübung: Der Bewerbungsbrief ist nicht Teil der Frau Grüner Klausur und bringt keine Prüfungspunkte. Dein Entwurf wird automatisch auf diesem Gerät gespeichert.'), wrap);
 }
 
 /* ---------- exam-morning cheat sheet (own R3 sheet + Gemini R5 15-minute sheet, merged) ---------- */
@@ -566,7 +561,7 @@ function viewCheat() {
   const T = (head, rows) => h('div', {html: `<table><tr>${head.map(x => `<th>${x}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`});
   const card = (title, ...kids) => h('div', {class: 'card'}, h('h3', {}, title), ...kids);
   const list = items => h('ul', {html: items.map(i => `<li>${i}</li>`).join('')});
-  setPage(h('h1', {}, 'Spickzettel für Freitag'), h('p', {class: 'lead'}, '15 Minuten vor der Klausur lesen, nicht mehr lernen. Funktioniert offline. Drucken oder als PDF sichern über das Teilen-Menü.'),
+  setPage(h('h1', {}, 'Spickzettel für Freitag'), h('p', {class: 'lead'}, '10 Minuten vor der Klausur lesen, nicht mehr lernen. Funktioniert offline. Drucken oder als PDF sichern über das Teilen-Menü.'),
     h('div', {class: 'row noprint'}, h('button', {class: 'btn', onclick: () => window.print()}, 'Drucken')),
     card('1 · Der Entscheidungsbaum (2 Min.)', list([
       '<b>Schritt 1: Abgeschlossene Zeit?</b> (yesterday, last week/quarter, in 2023, two days ago, when I joined) → <b>Past Simple</b> (worked, rose, paid, brought, led, dealt, laid, cost). Deutsches Perfekt + abgeschlossene Zeit wird im Englischen Past Simple.',
@@ -591,26 +586,17 @@ function viewCheat() {
       ['<b>headquarters</b> (immer mit -s; keine Abkürzung)', '<s>headquarter, HQ</s>'], ['<b>subsidiary</b> · parent company', '<s>subsidary, mother company</s>'],
       ['<b>personnel</b> = Personal · personal = persönlich', '<s>personal files (HR)</s>'], ['<b>stakeholder</b> = Interessenträger · shareholder = Aktionär', 'nicht vertauschen']]),
       h('p', {class: 'hint'}, 'Weitere Wörter mit Falle: consensus · bottleneck · outsource · accommodation · necessary · separate · received · definitely · colleague · environment · independent · recommend · responsible · occurred · committed. Keine Abkürzungen: chief executive officer, annual general meeting, unique selling proposition, curriculum vitae.')),
-    card('4 · Cloze Unternehmensorganisation: feste Verbindungen', list([
+    card('4 · Zusatz: Unternehmensorganisation, feste Verbindungen (nicht im Protokoll)', list([
       'headquartered <b>in</b> · based <b>in</b> · reports <b>to</b> · accountable <b>to</b> … <b>for</b> · in <b>charge</b> of · responsible <b>for</b> · owned <b>by</b> · outsource … <b>to</b> · delegate … <b>to</b>',
       'flat <b>hierarchy</b> · matrix structure · lines of <b>accountability</b> / authority / command · reporting lines',
       'board of directors (Vorstand) · supervisory board (Aufsichtsrat) · annual general meeting · parent company · subsidiary · branch · spin off · head up · preside over'])),
     card('5 · Wichtige Vokabelpaare', T(['Deutsch', 'English'], [['Jahresabschluss', 'annual financial statements'], ['Gemeinkosten', 'overhead'], ['Verbindlichkeit (Bilanz)', 'liability'], ['Umsatz', 'revenue / turnover'], ['Gewinnschwelle', 'break-even point'], ['Probezeit', 'probationary period'], ['Kündigungsfrist', 'notice period'], ['Abfindung', 'severance pay'], ['Vorstandsvorsitzender', 'chief executive officer'], ['Beschaffung / Einkauf', 'procurement / purchasing'], ['Übernahme / Fusion', 'acquisition / merger'], ['Zielgruppe', 'target audience']])),
-    card('6 · Bewerbungsbrief (eigener 15-Punkte-Teil)', list([
-      '<b>Dear Ms. Richter</b> / Dear Mr. Schmidt → <b>Yours sincerely</b> · <b>Dear Sir or Madam</b> → <b>Yours faithfully</b> (falsches Paar: −1 P.). Merkhilfe: Sir passt nie zu sincerely.',
-      'Datum: <b>18 December 2026</b> (ohne th, ohne Komma).',
-      '<b>Absatz 1</b> (2 Sätze): I am writing to apply for the position of … as advertised on … on … · Studium und Semester.',
-      '<b>Absatz 2</b> (Past Simple): Last summer, I completed an internship at …, where I conducted … led … brought …',
-      '<b>Absatz 3</b> (Present Perfect): So far in my studies, I have completed … and have developed … · warum diese Firma.',
-      '<b>Absatz 4</b>: Please find my curriculum vitae enclosed. I would welcome the opportunity to discuss my application in an interview and look forward to <b>hearing</b> from you.',
-      '<b>Schlusskontrolle:</b> 1 keine Kurzformen (I am, nicht I\'m, −0,5 je) · 2 look forward to <b>hearing</b> · 3 apply <b>for</b> a position · 4 sincerely (mit e) / faithfully (ll) · 5 180–240 Wörter.'])),
-    card('7 · Zeitplan: 90 Minuten, kein Wörterbuch', list([
-      '<b>0–20 Min. Grammatik:</b> Baum mechanisch anwenden, paid / brought / led prüfen, Schlüsselwort unverändert.',
-      '<b>20–42 Min. Cloze und Definitionen:</b> Sichere Paare zuerst, benutzte Wörter im Kasten sofort durchstreichen.',
-      '<b>42–65 Min. Vokabeln im Kontext und direkte Vokabeln:</b> keine Abkürzungen, Rechtschreibung genau.',
-      '<b>65–87 Min. Brief:</b> 3 Min. Gliederung, 17 Min. schreiben, 2 Min. Schlusskontrolle.',
-      '<b>87–90 Min. Fallen-Check:</b> brang/payed, discreet/discrete, veränderte Schlüsselwörter, Anrede und Schluss passend.',
-      'Sicher gehen zuerst: Lückentexte und Vokabeln. Übersetzungen und Brief nicht bis zum Schluss aufschieben.'])),
+    card('6 · Zeitplan: 60 Minuten, kein Wörterbuch', list([
+      '<b>0–18 Min. Grammatik (19,5 P.):</b> Entscheidungsbaum mechanisch anwenden, paid / brought / led prüfen, Schlüsselwort unverändert, Übersetzungen (10 P.) nicht auslassen.',
+      '<b>18–38 Min. Vokabeln im Kontext (16,5 P.):</b> Wortkasten, drei Möglichkeiten, zwei Möglichkeiten, fehlende Buchstaben, Verbkasten. Benutzte Wörter im Kasten durchstreichen.',
+      '<b>38–54 Min. Direkte Vokabeln (14 P.):</b> 28 Wörter DE → EN, genau schreiben, keine Abkürzungen.',
+      '<b>54–60 Min. Fallen-Check:</b> brang/payed, discreet/discrete, veränderte Schlüsselwörter, Pflicht-Nomen im Umformungssatz.',
+      'Sichere Punkte zuerst: Lückentexte und Vokabeln. Nichts leer lassen.'])),
     h('p', {class: 'hint'}, 'Du hast das geübt. Ruhig atmen, Satz für Satz.'));
 }
 
@@ -652,7 +638,7 @@ function viewGruener() {
 const gload = () => GD ? Promise.resolve(GD) : fetch('data/gruener.json').then(r => r.json()).then(d => (GD = d));
 function gView() {
   const tabs = h('div', {class: 'row noprint'}, [['memo', 'Alle Lösungen lernen'], ['drill', 'Drill bis 100 %']].map(([k, l]) => h('button', {class: 'btn' + (gTab === k ? ' primary' : ''), 'aria-pressed': String(gTab === k), onclick: () => { gTab = k; gView(); }}, l)));
-  const head = [h('h1', {}, 'Frau Grüner Klausur'), h('p', {class: 'lead'}, 'Gedächtnisprotokoll WiSe 25/26: 78 Aufgaben, 50 Punkte. 9 Aufgaben stammen 1:1 aus dem Protokoll, 69 sind abgeleitete Übung. Der Brief (15 P.) ist ein eigener Track. Dieser Modus ist von Klausur 1 bis 4 getrennt.'), tabs, gBars()];
+  const head = [h('h1', {}, 'Frau Grüner Klausur'), h('p', {class: 'lead'}, 'Gedächtnisprotokoll WiSe 25/26: 78 Aufgaben, 50 Punkte. 9 Aufgaben stammen 1:1 aus dem Protokoll, 69 sind abgeleitete Übung. Die Klausur hat genau 50 Punkte, dauert 60 Minuten und hat keinen Brief. Dieser Modus ist von den Probeklausuren getrennt.'), tabs, gBars()];
   if (gTab === 'memo') return setPage(...head, ...gMemo());
   gMenu(head);
 }
@@ -737,7 +723,7 @@ Promise.all(['grammar', 'vocab', 'extra', 'r2', 'r4', 'c1', 'r5', 'inbox'].map(n
   G = Object.assign(g, x);
   ['gap', 'mc', 'trans', 'transform', 'wordbank', 'opt3', 'opt2', 'missing', 'verbbank'].forEach(k => { G[k] = (G[k] || []).concat(r[k] || [], r5[k] || []); });
   G.letterDrills = r5.letterDrills || [];
-  G.mocks = (r.mocks || []).concat([Object.assign(r4.mock, {btn: 'Klausur 4 (R4, 90 Min.)'})]);
+  G.mocks = (r.mocks || []).concat([Object.assign(r4.mock, {btn: 'Zusatz: Klausur 4 (erweitert, 65 P.)'})]);
   /* exam_eligible gate: excluded topics, abbreviations and multi-translation prompts never reach cards, drills or mocks */
   G.letters = (G.letters || []).concat([r4.mock.letter]); G.models = (G.models || []).concat([r4.mock.letter_model]);
   ALLV = v.concat(r.vocab || [], c1, inbox || []); ALLV.sort((a, b) => (a.rank || 9999) - (b.rank || 9999)); rebuildV(); route();

@@ -1,8 +1,8 @@
 {
  "mock": {
   "id": "mock4",
-  "title": "Klausur 4 (Gemini R4, 90 Min.)",
-  "min": 90,
+  "title": "Zusatz: Klausur 4 (erweitert, nicht Teil der Frau Grüner Klausur)",
+  "min": 60,
   "sections": [
    {
     "k": "gap",

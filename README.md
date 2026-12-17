@@ -1,6 +1,6 @@
 # learning.chouifi.com – Business English Klausurtrainer
 
-Installable PWA (no build step). Modes: Lernen, Üben (12 formats), Karten (SM-2), Brief (cover-letter studio), Probeklausur (90 min, 50 P. core + 19 P. extended), Schwächen.
+Installable PWA (no build step). Modes: Lernen, Üben (12 formats), Karten (SM-2), Brief (extra, not part of the exam), Probeklausur (60 min, 50 P.; definitions/cloze/letter are extras outside the exam), Frau Grüner Klausur (78 items, 50 P.), Schwächen.
 
 ## Deploy (GitHub Pages)
 1. Create a repo, e.g. `AC-MAD/learning` (public). Do NOT use `klausurdrill` (different live product).

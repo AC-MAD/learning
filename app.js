@@ -139,10 +139,10 @@ function bankBlock(set, kind) {
     parts.forEach((t, i) => { p.append(t); if (i < parts.length - 1) { const inp = gapInput(it.a[i]); ins.push({inp, a: it.a[i] || ''}); p.append(inp); } });
     rows.push(p);
   });
-  const bank = h('div', {class: 'bank', 'aria-label': kind === 'verbbank' ? 'Verben (richtige Form einsetzen)' : 'Wörter'}, shuffle(set.bank).map(wd => h('button', {type: 'button', class: 'chip', onclick: () => {
+  const bank = set.open ? null : h('div', {class: 'bank', 'aria-label': kind === 'verbbank' ? 'Verben (richtige Form einsetzen)' : 'Wörter'}, shuffle(set.bank).map(wd => h('button', {type: 'button', class: 'chip', onclick: () => {
     const t = ins.find(x => x.inp === lastFocus && !x.inp.disabled) || ins.find(x => !x.inp.value && !x.inp.disabled); if (t) { t.inp.value = wd; t.inp.focus(); }
   }}, wd)));
-  const hint = kind === 'verbbank' ? h('p', {class: 'hint'}, 'Setze das passende Verb in der richtigen Zeitform ein (jedes Verb nur einmal).') : h('p', {class: 'hint'}, 'Tippe auf ein Wort, um es in die markierte Lücke zu setzen, oder schreibe es selbst.');
+  const hint = set.open ? h('p', {class: 'hint'}, 'Open cloze: ein Wort pro Lücke (oft eine Präposition oder ein Fachbegriff). Kein Wortkasten.') : kind === 'verbbank' ? h('p', {class: 'hint'}, 'Setze das passende Verb in der richtigen Zeitform ein (jedes Verb nur einmal).') : h('p', {class: 'hint'}, 'Tippe auf ein Wort, um es in die markierte Lücke zu setzen, oder schreibe es selbst.');
   return {id: set.id, tag: 'vocab', kind, w, el: h('div', {class: 'q'}, hint, bank, rows, fb),
     check(show) {
       const {ok, wrong} = markInputs(ins, show);
@@ -172,31 +172,35 @@ function vocabBlock(v) {
 
 
 function defBlock(set) {
-  const defs = shuffle(set.items.map(i => i.d)), L = 'ABCDEFGHIJKL', sels = [], fb = fbBox(), w = 0.5;
-  const list = h('ol', {type: 'A', class: 'defs'}, defs.map(d => h('li', {}, d)));
-  const rows = set.items.map(it => {
-    const sel = h('select', {class: 'txt', 'aria-label': it.t}, h('option', {value: ''}, '–'), defs.map((d, i) => h('option', {value: d}, L[i])));
-    sels.push({sel, it}); return h('div', {class: 'row'}, h('b', {style: 'flex:1 1 200px'}, it.t), h('span', {style: 'width:90px'}, sel));
+  const sels = [], fb = fbBox(), w = 0.5, terms = set.terms || set.items.map(i => i.t).sort();
+  const bank = h('div', {class: 'bank', 'aria-label': 'Begriffe'}, terms.map(t => h('span', {class: 'chip'}, t)));
+  const rows = set.items.map((it, n) => {
+    const sel = h('select', {class: 'txt', 'aria-label': 'Begriff für Definition ' + (n + 1)}, h('option', {value: ''}, '– Begriff wählen –'), terms.map(t => h('option', {value: t}, t)));
+    sels.push({sel, it}); return h('div', {class: 'mockq'}, h('p', {style: 'margin:0 0 6px'}, `${n + 1}. ${it.d}`), sel);
   });
-  return {id: set.id, tag: 'defs', kind: 'defmatch', w, el: h('div', {class: 'q'}, h('p', {class: 'hint'}, 'Ordne jedem Begriff die passende Definition zu.'), list, rows, fb),
+  return {id: set.id, tag: 'defs', kind: 'defmatch', w, el: h('div', {class: 'q'}, h('p', {class: 'hint'}, 'Ordne jeder Definition den passenden Begriff zu. Zwei Begriffe bleiben übrig.'), bank, rows, fb),
     check(show) {
       let ok = 0; const wrong = [];
-      sels.forEach(({sel, it}) => { const r = sel.value === it.d; if (r) ok++; else wrong.push(`${it.t} = ${L[defs.indexOf(it.d)]}`); if (show) { sel.classList.toggle('ok', r); sel.classList.toggle('bad', !r); sel.disabled = true; } });
+      sels.forEach(({sel, it}, n) => { const r = sel.value === it.t; if (r) ok++; else wrong.push(`${n + 1} = ${it.t}`); if (show) { sel.classList.toggle('ok', r); sel.classList.toggle('bad', !r); sel.disabled = true; } });
       if (show) showFb(fb, ok === sels.length ? 'ok' : 'bad', ok === sels.length ? 'Alles richtig zugeordnet.' : `${ok} von ${sels.length} richtig. Richtig wäre: <b>${esc(wrong.join(' · '))}</b>`);
       return {got: w * ok, max: w * sels.length};
     }};
 }
+const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
 function letterChecks(t, task) {
-  const wc = (t.trim().match(/\S+/g) || []).length;
+  const wc = (t.trim().match(/\S+/g) || []).length, low = t.toLowerCase();
+  const unknown = /dear\s+(sir|madam|hiring)/i.test(t), named = /dear\s+(ms|mr|dr|prof)/i.test(t);
+  const pair = (unknown && /yours faithfully/i.test(t) && !/yours sincerely/i.test(t)) || (named && /yours sincerely/i.test(t) && !/yours faithfully/i.test(t));
+  const terms = task.terms || ['team', 'english', 'communication', 'reliab', 'business', 'sales', 'social media'], need = task.terms ? 3 : 2;
   return [
-    ['Anrede „Dear …“', /^\s*dear\s/im.test(t)],
+    ['Anrede „Dear …“ (named: Ms./Mr. · unbekannt: Sir or Madam)', unknown || named],
+    ['Anrede und Schlussformel passen: Ms./Mr. → Yours sincerely · Sir or Madam → Yours faithfully (−1 P.)', pair],
+    ['Datum im Format 18 December 2026', new RegExp('\\b\\d{1,2}\\s+(' + MONTHS + ')\\s+20\\d\\d\\b', 'i').test(t)],
     ['Position genannt', new RegExp(task.pos, 'i').test(t)],
-    ['Present Perfect benutzt (have/has + 3. Form / been)', /\b(have|has|'ve)\s+(been|\w+ed|gained|done|had|made|taken|written|led|run|worked|studied|completed)\b/i.test(t)],
-    ['Past Simple mit Zeitangabe (last …, ago, in 20xx)', /\b(last\s+\w+|\w+\s+ago|in\s+20\d\d|during)\b/i.test(t)],
-    ['Förmlicher Ton: keine Kurzformen (I’m, don’t …)', !/\b\w+n['’]t\b|\bI['’](m|ve|d|ll)\b/i.test(t)],
-    ['Bezug zu zwei Anforderungen der Anzeige', (t.match(/\b(team|english|social media|communication|reliab\w+|business|sales)\b/gi) || []).length >= 2],
-    ['Schluss: Interview / „hear from you“', /interview|hear from you|hearing from you/i.test(t)],
-    ['Grußformel „Yours faithfully/sincerely“', /yours\s+(faithfully|sincerely)/i.test(t)],
+    ['Present Perfect (ongoing) und Past Simple mit Zeitangabe (last …, ago, in 20xx)', /\b(have|has)\s+(been|\w+ed|gained|done|had|made|taken|written|led|run|worked|studied|completed|developed)\b/i.test(t) && /\b(last\s+\w+|\w+\s+ago|in\s+20\d\d|during)\b/i.test(t)],
+    ['Förmlich: keine Kurzformen wie I’m, I’ve, don’t (−0,5 P.)', !/\b\w+n['’]t\b|\bI['’](m|ve|d|ll)\b|\bit['’]s\b/i.test(t)],
+    [`Fachbegriffe aus der Aufgabe (mind. ${need})`, terms.filter(w => low.includes(w)).length >= need],
+    ['Schluss: „I look forward to hearing from you“ (nicht: to hear)', /look forward to hearing/i.test(t) && !/look forward to hear\b/i.test(t)],
     [`Länge ${task.min}–${task.max} Wörter (jetzt ${wc})`, wc >= task.min && wc <= task.max]
   ].map(([l, ok]) => ({l, ok}));
 }
@@ -222,7 +226,7 @@ const KINDS = {
   opt2:      {label: 'Zwei Möglichkeiten', sub: 'Kontext · 2 P.', pool: () => G.opt2, make: i => choiceBlock(i, 0.5), n: 4, sec: 'Vocabulary in context · Two options', pts: 2},
   missing:   {label: 'Fehlende Buchstaben', sub: 'Kontext · 2,5 P.', pool: () => G.missing, make: i => missingBlock(i), n: 5, sec: 'Vocabulary in context · Missing letters', pts: 2.5},
   verbbank:  {label: 'Verbkasten', sub: 'Kontext · 5 P.', pool: () => G.verbbank, make: i => bankBlock(i, 'verbbank'), n: 1, sec: 'Vocabulary in context · Verb bank', pts: 5},
-  defmatch:  {label: 'Definitionen zuordnen', sub: 'Begriff → Definition · 4 P.', pool: () => G.defmatch, make: i => defBlock(i), n: 1, sec: 'Vocabulary · Definition matching', pts: 4},
+  defmatch:  {label: 'Definitionen zuordnen', sub: 'Definition → Begriff · 5 P.', pool: () => G.defmatch, make: i => defBlock(i), n: 1, sec: 'Vocabulary · Definition matching', pts: 5},
   orgcloze:  {label: 'Cloze: Unternehmen', sub: 'Organisation & Strategie · 5 P.', pool: () => G.orgcloze, make: i => bankBlock(i, 'orgcloze'), n: 1, sec: 'Cloze · Company organisation', pts: 5},
   letter:    {label: 'Bewerbungsbrief', sub: 'Schreiben · 10 P.', pool: () => G.letters, make: i => letterBlock(i), n: 1, sec: 'Writing · Cover letter', pts: 10},
   vocab:     {label: 'Direkte Vokabeln', sub: '28 Wörter DE → EN · 14 P.', pool: () => V, make: v => vocabBlock(v), n: 28, sec: 'Direct vocabulary · DE → EN', pts: 14}
@@ -282,6 +286,7 @@ function viewLearn() {
       trap('so far + Anzahl', '<p><b>so far</b> und eine Anzahl → Present Perfect Simple: <i>We have sold 50 units so far.</i> Nicht: ~~We sold 50 units so far~~, nicht: ~~have been selling 50~~.</p>'),
       trap('Umformung mit Schlüsselwort', '<ol><li>Das Schlüsselwort <b>nie verändern</b> und im Satz benutzen.</li><li>Bedeutung gleich lassen, Satzanfang beachten.</li><li>Typische Muster: <i>started … in 2021 → have been working … since 2021</i> · <i>last time … → have not … since</i> · <i>first time → This is the first time I have …</i> · <i>… ago → for</i>.</li><li>Zeitform zuerst bestimmen, dann for/since.</li></ol>'),
       trap('since oder for?', '<p><b>since</b> + Zeitpunkt (since 2019, since Monday, since I joined). <b>for</b> + Zeitraum (for two hours, for years).</p><p><b>Falle:</b> „Ich arbeite seit drei Jahren hier“ = <i>I have been working here for three years</i>, nicht <i>I work</i>.</p>'),
+      trap('Brief: Anrede und Schluss', '<p><b>Dear Ms. Weber</b> → <b>Yours sincerely</b>. <b>Dear Sir or Madam</b> → <b>Yours faithfully</b>. Datum: <i>18 December 2026</i>. Keine Kurzformen. <i>I look forward to <b>hearing</b> from you</i> (to = Präposition). <i>apply <b>for</b> a position</i>.</p>'),
       trap('discreet / discrete', '<p><b>discreet</b> = diskret, verschwiegen (<i>Please be discreet about the salaries.</i>)<br><b>discrete</b> = einzeln, getrennt (<i>five discrete categories</i>). Merke: <i>discreet</i> hat die zwei <b>ee</b> – die beiden e sind „verschwiegen“ zusammen.</p>'),
       trap('Irregular spelling', '<p>received · necessary · separate · responsible · experience · occurred · committed · cancelled (UK) · definitely · colleague · career · environment · independent · accommodation · recommend.</p><p>Unregelmäßige Verben: be-was-been · begin-began-begun · buy-bought · choose-chose-chosen · do-did-done · get-got-got · give-gave-given · go-went-gone · have-had-had · hold-held · lead-led · leave-left · lose-lost · meet-met · pay-paid · rise-rose-risen · run-ran-run · sell-sold · send-sent · speak-spoke-spoken · take-took-taken · write-wrote-written.</p>')),
     h('div', {class: 'card'}, h('h3', {}, 'So ist die Klausur aufgebaut (50 P.)'), h('div', {html: `<table><tr><th>Teil</th><th>Punkte</th></tr>${CORE.map(k => `<tr><td>${esc(KINDS[k].sec)}</td><td>${fmt(KINDS[k].pts)}</td></tr>`).join('')}</table>`}),
@@ -445,6 +450,7 @@ function viewLetter() {
     wrap.replaceChildren(h('div', {class: 'row'}, G.letters.map(l => h('button', {class: 'btn' + (l === task ? ' primary' : ''), onclick: () => { task = l; draw(); }}, l.title))),
       h('div', {class: 'card'}, h('p', {class: 'hint'}, 'Anzeige'), h('p', {}, task.ad), h('p', {class: 'hint'}, 'Aufbau'), h('ol', {}, task.scaffold.map(x => h('li', {}, x)))),
       ta, h('div', {class: 'row between'}, cnt, saved), list, h('h3', {}, 'Formulierungen'), bank,
+      h('h3', {}, 'Musterbriefe'), (G.models || []).map(m => h('details', {}, h('summary', {}, m.title), m.paras.map(p => h('p', {}, p)), m.notes.length ? h('p', {class: 'hint'}, m.notes.join(' · ')) : null)),
       h('div', {class: 'row'}, h('button', {class: 'btn ghost', onclick: () => { if (confirm('Entwurf löschen?')) { delete S.letters[task.id]; save(); draw(); } }}, 'Entwurf löschen')));
     upd();
   };

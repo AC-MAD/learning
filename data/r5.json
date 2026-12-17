@@ -1,0 +1,2189 @@
+{
+ "gap": [
+  {
+   "id": "G-GAP-001",
+   "s": "Online revenue ___ (rise) by 15% since the Q1 product relaunch.",
+   "a": [
+    "has risen"
+   ],
+   "tag": "tenses",
+   "why": "Specific percentage (by 15%) requires Present Perfect Simple, not Progressive."
+  },
+  {
+   "id": "G-GAP-002",
+   "s": "Our procurement lead ___ (negotiate) with the logistics vendor all morning and looks exhausted.",
+   "a": [
+    "has been negotiating"
+   ],
+   "tag": "tenses",
+   "why": "Ongoing duration (all morning) plus visible side-effect (exhausted) triggers PP Progressive."
+  },
+  {
+   "id": "G-GAP-003",
+   "s": "I ___ (complete) three client proposals today, so I can log off early.",
+   "a": [
+    "have completed"
+   ],
+   "tag": "tenses",
+   "why": "Open time period (today) combined with a completed count requires PP Simple."
+  },
+  {
+   "id": "G-GAP-004",
+   "s": "So far this fiscal year, the HR department ___ (hire) 14 remote developers.",
+   "a": [
+    "has hired"
+   ],
+   "tag": "tenses",
+   "why": "So far links the action to the present; never use Past Simple."
+  },
+  {
+   "id": "G-GAP-005",
+   "s": "Last Friday, the CFO ___ (pay) all outstanding freelance invoices before the audit.",
+   "a": [
+    "paid"
+   ],
+   "tag": "spelling",
+   "why": "Last Friday is a closed past time; irregular past of pay is paid (never payed)."
+  },
+  {
+   "id": "G-GAP-006",
+   "s": "The new regional director ___ (bring) two major retail accounts to the firm when she joined in 2023.",
+   "a": [
+    "brought"
+   ],
+   "tag": "spelling",
+   "why": "Closed past clause (in 2023) requires Past Simple; irregular past of bring is brought (never brang)."
+  },
+  {
+   "id": "G-GAP-007",
+   "s": "Why is the conference room whiteboard completely full? — Because the strategy team ___ (brainstorm) since 8:30 a.m.",
+   "a": [
+    "has been brainstorming|have been brainstorming"
+   ],
+   "tag": "tenses",
+   "why": "Present physical evidence (full whiteboard) of an ongoing activity requires PP Progressive."
+  },
+  {
+   "id": "G-GAP-008",
+   "s": "Up to now, our B2B sales reps ___ (sign) 28 annual subscription contracts this quarter.",
+   "a": [
+    "have signed"
+   ],
+   "tag": "tenses",
+   "why": "Up to now + specific count (28) forces PP Simple."
+  },
+  {
+   "id": "G-GAP-009",
+   "s": "We ___ (know) our primary component supplier in Munich for over a decade.",
+   "a": [
+    "have known"
+   ],
+   "tag": "pp_prog",
+   "why": "Know is a stative verb; use PP Simple instead of Progressive even with for."
+  },
+  {
+   "id": "G-GAP-010",
+   "s": "During yesterday's board meeting, the legal counsel ___ (deal) with the compliance dispute swiftly.",
+   "a": [
+    "dealt"
+   ],
+   "tag": "spelling",
+   "why": "Finished past event (yesterday's) takes Past Simple; irregular past of deal is dealt."
+  },
+  {
+   "id": "G-GAP-011",
+   "s": "The compliance officer ___ (audit) expense claims for four straight hours and still has two folders left.",
+   "a": [
+    "has been auditing"
+   ],
+   "tag": "tenses",
+   "why": "Unfinished duration (for four straight hours) emphasizes ongoing activity -> PP Progressive."
+  },
+  {
+   "id": "G-GAP-012",
+   "s": "She ___ (already / send) the revised pitch deck to the venture capital partners today.",
+   "a": [
+    "has already sent"
+   ],
+   "tag": "tenses",
+   "why": "Completed action within an open day (today) + already -> PP Simple."
+  },
+  {
+   "id": "G-GAP-013",
+   "s": "Over the past six months, the marketing team ___ (run) five discrete A/B campaigns across Europe.",
+   "a": [
+    "has run|have run"
+   ],
+   "tag": "tenses",
+   "why": "Quantified result (five discrete A/B campaigns) overrides duration and requires PP Simple."
+  },
+  {
+   "id": "G-GAP-014",
+   "s": "For the last three weeks, I ___ (work) remotely from Lisbon while our headquarters undergoes renovation.",
+   "a": [
+    "have been working"
+   ],
+   "tag": "tenses",
+   "why": "Temporary, ongoing duration continuing into the present takes PP Progressive."
+  },
+  {
+   "id": "G-GAP-015",
+   "s": "Prior to the merger in 2021, Elena ___ (lead) the Scandinavian enterprise sales division.",
+   "a": [
+    "led"
+   ],
+   "tag": "spelling",
+   "why": "Finished past period (in 2021) requires Past Simple; irregular past of lead is led (never lead)."
+  },
+  {
+   "id": "G-GAP-016",
+   "s": "How many technical interviews ___ you ___ (conduct) so far this week?",
+   "a": [
+    "have",
+    "conducted"
+   ],
+   "tag": "tenses",
+   "why": "How many asks for a count within so far this week -> PP Simple."
+  },
+  {
+   "id": "G-GAP-017",
+   "s": "My eyes are sore because I ___ (review) quarterly spreadsheets on two monitors since noon.",
+   "a": [
+    "have been reviewing"
+   ],
+   "tag": "tenses",
+   "why": "Physical side-effect (eyes are sore) + since noon requires PP Progressive."
+  },
+  {
+   "id": "G-GAP-018",
+   "s": "The freelance UX designer ___ (just / submit) the final wireframes ahead of today's 5 p.m. deadline.",
+   "a": [
+    "has just submitted"
+   ],
+   "tag": "tenses",
+   "why": "Just + completed deliverable inside an open day (today's) -> PP Simple."
+  },
+  {
+   "id": "G-GAP-019",
+   "s": "Until now, the startup ___ (raise) €2.4 million in seed funding from angel investors.",
+   "a": [
+    "has raised"
+   ],
+   "tag": "tenses",
+   "why": "Until now + exact monetary amount (€2.4 million) requires PP Simple."
+  },
+  {
+   "id": "G-GAP-020",
+   "s": "When the server crashed at 10:15 a.m. yesterday, the IT team ___ (lay) backup fiber cables in the basement.",
+   "a": [
+    "laid"
+   ],
+   "tag": "spelling",
+   "why": "Specific closed past timestamp; irregular past of lay is laid (never layed)."
+  },
+  {
+   "id": "G-GAP-021",
+   "s": "Our distribution partner ___ (ship) 4,200 units to regional hubs since Monday.",
+   "a": [
+    "has shipped"
+   ],
+   "tag": "tenses",
+   "why": "Quantified results (4,200 units) require Present Perfect Simple rather than Progressive."
+  },
+  {
+   "id": "G-GAP-022",
+   "s": "The product team ___ (test) the new checkout flow all morning, and the staging server is still overloaded.",
+   "a": [
+    "has been testing"
+   ],
+   "tag": "tenses",
+   "why": "Ongoing activity over a duration with a visible present side effect uses Present Perfect Progressive."
+  },
+  {
+   "id": "G-GAP-023",
+   "s": "I ___ (already / send) the revised wholesale price list to all key accounts today.",
+   "a": [
+    "have already sent"
+   ],
+   "tag": "tenses",
+   "why": "A completed deliverable within an unfinished time period (today) takes Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-024",
+   "s": "Up to now, the freelance consultant ___ (deliver) six market-entry briefs on schedule.",
+   "a": [
+    "has delivered"
+   ],
+   "tag": "tenses",
+   "why": "Up to now links past events to the present; combined with a count, use Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-025",
+   "s": "Last quarter, our flagship software ___ (generate) €1.4 million in recurring revenue.",
+   "a": [
+    "generated"
+   ],
+   "tag": "tenses",
+   "why": "Last quarter is a closed past time period requiring Past Simple."
+  },
+  {
+   "id": "G-GAP-026",
+   "s": "The new head of logistics ___ (bring) significant warehouse automation experience when she joined in 2023.",
+   "a": [
+    "brought"
+   ],
+   "tag": "spelling",
+   "why": "Closed past time requires Past Simple; the irregular past form of bring is brought."
+  },
+  {
+   "id": "G-GAP-027",
+   "s": "Customer acquisition costs ___ (rise) by 18% over the past two quarters.",
+   "a": [
+    "have risen"
+   ],
+   "tag": "tenses",
+   "why": "Specific percentage changes (by 18%) denote completed increments and take Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-028",
+   "s": "Why is the marketing director's voice so hoarse? She ___ (pitch) our rebranding concept to investors since 9 a.m.",
+   "a": [
+    "has been pitching"
+   ],
+   "tag": "tenses",
+   "why": "Duration (since 9 a.m.) explaining a current physical side effect requires Present Perfect Progressive."
+  },
+  {
+   "id": "G-GAP-029",
+   "s": "Our accounting department ___ (pay) all overdue supplier invoices this morning.",
+   "a": [
+    "has paid|paid"
+   ],
+   "tag": "spelling",
+   "why": "Completed action within an ongoing morning uses Present Perfect Simple; irregular participle is paid."
+  },
+  {
+   "id": "G-GAP-030",
+   "s": "So far this year, we ___ (onboard) fourteen remote engineers across four European time zones.",
+   "a": [
+    "have onboarded"
+   ],
+   "tag": "tenses",
+   "why": "So far + specific headcount requires Present Perfect Simple, not Past Simple."
+  },
+  {
+   "id": "G-GAP-031",
+   "s": "Three days ago, the procurement lead ___ (sign) a two-year exclusivity agreement with our main vendor.",
+   "a": [
+    "signed"
+   ],
+   "tag": "tenses",
+   "why": "Ago marks a finished point in the past, requiring Past Simple."
+  },
+  {
+   "id": "G-GAP-032",
+   "s": "The board ___ (lay) the groundwork for the spin-off during last month's strategy retreat.",
+   "a": [
+    "laid"
+   ],
+   "tag": "spelling",
+   "why": "Finished past event takes Past Simple; the irregular past of lay (put down/establish) is laid."
+  },
+  {
+   "id": "G-GAP-033",
+   "s": "Our B2B sales reps ___ (close) 27 enterprise contracts this quarter.",
+   "a": [
+    "have closed"
+   ],
+   "tag": "tenses",
+   "why": "Completed count (27 contracts) in an unfinished quarter takes Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-034",
+   "s": "The IT support desk ___ (deal) with server migration tickets all week, so response times are slower than usual.",
+   "a": [
+    "has been dealing"
+   ],
+   "tag": "tenses",
+   "why": "Continuous effort over all week causing a current slowdown takes Present Perfect Progressive."
+  },
+  {
+   "id": "G-GAP-035",
+   "s": "I ___ (just / finish) proofreading the press release for tomorrow's product launch.",
+   "a": [
+    "have just finished"
+   ],
+   "tag": "tenses",
+   "why": "Recently completed action with immediate present relevance uses Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-036",
+   "s": "Until now, the startup ___ (raise) €3.5 million in seed funding without giving up board control.",
+   "a": [
+    "has raised"
+   ],
+   "tag": "tenses",
+   "why": "Until now + monetary total requires Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-037",
+   "s": "When I left the agency in 2021, I ___ (lead) a cross-functional team of twelve designers.",
+   "a": [
+    "led"
+   ],
+   "tag": "spelling",
+   "why": "Finished past employment requires Past Simple; irregular past of lead is led."
+  },
+  {
+   "id": "G-GAP-038",
+   "s": "Unexpected customs delays ___ (cost) our export division €45,000 in penalty fees last month.",
+   "a": [
+    "cost"
+   ],
+   "tag": "spelling",
+   "why": "Invariable irregular verb cost (not costed) in Past Simple for a finished time period."
+  },
+  {
+   "id": "G-GAP-039",
+   "s": "Brand awareness in the DACH region ___ (grow) by 22% since the autumn campaign began.",
+   "a": [
+    "has grown"
+   ],
+   "tag": "tenses",
+   "why": "Specific percentage growth up to now requires Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-040",
+   "s": "You look exhausted! ___ (you / negotiate) the licensing terms with the distributor all afternoon?",
+   "a": [
+    "Have you been negotiating"
+   ],
+   "tag": "tenses",
+   "why": "Visible fatigue resulting from an extended afternoon activity calls for Present Perfect Progressive."
+  },
+  {
+   "id": "G-GAP-041",
+   "s": "The HR manager ___ (already / schedule) three panel interviews for the senior analyst role today.",
+   "a": [
+    "has already scheduled"
+   ],
+   "tag": "tenses",
+   "why": "Completed tasks + count within today require Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-042",
+   "s": "To date, our compliance team ___ (audit) 85% of our third-party logistics providers.",
+   "a": [
+    "has audited"
+   ],
+   "tag": "tenses",
+   "why": "To date + quantified progress requires Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-043",
+   "s": "Before switching to freelancing, Clara ___ (teach) corporate communication workshops for eight years.",
+   "a": [
+    "taught"
+   ],
+   "tag": "spelling",
+   "why": "Completed career phase prior to a past change uses Past Simple; irregular past of teach is taught."
+  },
+  {
+   "id": "G-GAP-044",
+   "s": "Earlier this year, the executive committee ___ (seek) external legal counsel regarding the merger.",
+   "a": [
+    "sought"
+   ],
+   "tag": "spelling",
+   "why": "Finished past action requires Past Simple; irregular past of seek is sought."
+  },
+  {
+   "id": "G-GAP-045",
+   "s": "We ___ (cut) packaging waste by 30% since introducing biodegradable mailers.",
+   "a": [
+    "have cut"
+   ],
+   "tag": "tenses",
+   "why": "Quantified reduction (by 30%) up to the present uses Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-046",
+   "s": "The finance interns ___ (reconcile) expense receipts since 8:30 a.m., and their desks are covered in spreadsheets.",
+   "a": [
+    "have been reconciling"
+   ],
+   "tag": "tenses",
+   "why": "Duration since a morning start point with visible desk clutter uses Present Perfect Progressive."
+  },
+  {
+   "id": "G-GAP-047",
+   "s": "Our regional sales director ___ (not / reply) to my urgent pricing query yet today.",
+   "a": [
+    "has not replied|hasn't replied"
+   ],
+   "tag": "tenses",
+   "why": "Uncompleted expected action within today uses negative Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-048",
+   "s": "So far, the new affiliate program ___ (attract) over 1,200 independent content creators.",
+   "a": [
+    "has attracted"
+   ],
+   "tag": "tenses",
+   "why": "So far + number of sign-ups requires Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-049",
+   "s": "Over the last five years, the founder ___ (build) a remote-first consultancy with 60 staff members.",
+   "a": [
+    "has built"
+   ],
+   "tag": "spelling",
+   "why": "Accomplishment over a period reaching the present uses Present Perfect Simple; irregular participle is built."
+  },
+  {
+   "id": "G-GAP-050",
+   "s": "Quality assurance ___ (catch) a critical firmware bug right before the product shipped yesterday.",
+   "a": [
+    "caught"
+   ],
+   "tag": "spelling",
+   "why": "Yesterday requires Past Simple; the irregular past of catch is caught."
+  },
+  {
+   "id": "G-GAP-051",
+   "s": "Our key account manager ___ (hold) three constructive renewal calls with the client this week.",
+   "a": [
+    "has held"
+   ],
+   "tag": "spelling",
+   "why": "Completed count within an unfinished week takes Present Perfect Simple; irregular participle is held."
+  },
+  {
+   "id": "G-GAP-052",
+   "s": "Two major institutional investors ___ (withdraw) their backing after the profit warning in November.",
+   "a": [
+    "withdrew"
+   ],
+   "tag": "spelling",
+   "why": "Finished past month requires Past Simple; irregular past of withdraw is withdrew."
+  },
+  {
+   "id": "G-GAP-053",
+   "s": "Online conversion rates ___ (increase) by 4.5 percentage points since the checkout redesign.",
+   "a": [
+    "have increased"
+   ],
+   "tag": "tenses",
+   "why": "Exact numerical change up to now requires Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-054",
+   "s": "The R&D engineers ___ (troubleshoot) the battery overheating issue for six hours straight, and they still need a break.",
+   "a": [
+    "have been troubleshooting"
+   ],
+   "tag": "tenses",
+   "why": "Continuous technical work over a long duration with ongoing fatigue uses Present Perfect Progressive."
+  },
+  {
+   "id": "G-GAP-055",
+   "s": "I ___ (already / upload) the signed NDA and project scope to the shared client folder this morning.",
+   "a": [
+    "have already uploaded"
+   ],
+   "tag": "tenses",
+   "why": "Completed upload within an unfinished morning uses Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-056",
+   "s": "Up to now, neither party ___ (propose) a compromise on the intellectual property clause.",
+   "a": [
+    "has proposed"
+   ],
+   "tag": "tenses",
+   "why": "Up to now links the negotiation timeline to the present, requiring Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-057",
+   "s": "Our legal team ___ (deal) with similar cross-border tax disputes many times in the past.",
+   "a": [
+    "has dealt"
+   ],
+   "tag": "spelling",
+   "why": "Repeated experience up to the present uses Present Perfect Simple; irregular participle is dealt."
+  },
+  {
+   "id": "G-GAP-058",
+   "s": "When the CEO ___ (announce) the restructuring plan last Friday, several senior managers resigned.",
+   "a": [
+    "announced"
+   ],
+   "tag": "tenses",
+   "why": "Last Friday fixes the action in a finished past time, requiring Past Simple."
+  },
+  {
+   "id": "G-GAP-059",
+   "s": "The enterprise sales team ___ (exceed) its quarterly quota by €250,000.",
+   "a": [
+    "has exceeded|exceeded"
+   ],
+   "tag": "tenses",
+   "why": "Completed financial result quantified by an exact euro figure requires Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-060",
+   "s": "Sorry for the messy whiteboard—we ___ (map) out the Q4 go-to-market strategy since lunch.",
+   "a": [
+    "have been mapping"
+   ],
+   "tag": "tenses",
+   "why": "Duration since lunch with visible evidence (messy whiteboard) requires Present Perfect Progressive."
+  },
+  {
+   "id": "G-GAP-061",
+   "s": "Our freelance copywriter ___ (submit) four polished landing-page drafts today.",
+   "a": [
+    "has submitted"
+   ],
+   "tag": "tenses",
+   "why": "Completed deliverables + count within today require Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-062",
+   "s": "So far, the restructuring ___ (save) the company roughly €600,000 in redundant software licenses.",
+   "a": [
+    "has saved"
+   ],
+   "tag": "tenses",
+   "why": "So far + euro savings requires Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-063",
+   "s": "The new CRM rollout ___ (bring) immediate visibility into our European sales pipeline.",
+   "a": [
+    "has brought|brought"
+   ],
+   "tag": "spelling",
+   "why": "Present result of a recent change uses Present Perfect Simple; irregular participle of bring is brought."
+  },
+  {
+   "id": "G-GAP-064",
+   "s": "We ___ (launch) our subscription tier in Frankfurt eighteen months ago.",
+   "a": [
+    "launched"
+   ],
+   "tag": "tenses",
+   "why": "Eighteen months ago is a closed past time marker requiring Past Simple."
+  },
+  {
+   "id": "G-GAP-065",
+   "s": "Return rates on our flagship smart-home device ___ (drop) from 7% to 2.1% this year.",
+   "a": [
+    "have dropped"
+   ],
+   "tag": "tenses",
+   "why": "Specific numerical change within an unfinished year requires Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-066",
+   "s": "I ___ (review) applicant portfolios for the UX lead role all day, and my eyes are completely strained.",
+   "a": [
+    "have been reviewing"
+   ],
+   "tag": "tenses",
+   "why": "Extended duration (all day) causing physical eye strain takes Present Perfect Progressive."
+  },
+  {
+   "id": "G-GAP-067",
+   "s": "The logistics coordinator ___ (already / confirm) customs clearance for both containers today.",
+   "a": [
+    "has already confirmed"
+   ],
+   "tag": "tenses",
+   "why": "Completed confirmation within today uses Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-068",
+   "s": "Until now, our distribution network ___ (rely) heavily on third-party freight forwarders.",
+   "a": [
+    "has relied"
+   ],
+   "tag": "tenses",
+   "why": "Until now describes a state continuing up to the present moment, requiring Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-069",
+   "s": "The contractor ___ (lay) over 500 meters of fiber-optic cable in our new logistics center this week.",
+   "a": [
+    "has laid"
+   ],
+   "tag": "spelling",
+   "why": "Quantified work completed this week takes Present Perfect Simple; irregular participle of lay is laid."
+  },
+  {
+   "id": "G-GAP-070",
+   "s": "During yesterday's town hall, the CFO ___ (explain) why we froze non-essential hiring.",
+   "a": [
+    "explained"
+   ],
+   "tag": "tenses",
+   "why": "Yesterday specifies a completed past event, requiring Past Simple."
+  },
+  {
+   "id": "G-GAP-071",
+   "s": "Our B2B newsletter ___ (gain) 9,500 verified subscribers since January.",
+   "a": [
+    "has gained"
+   ],
+   "tag": "tenses",
+   "why": "Exact subscriber count gained since a past point requires Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-072",
+   "s": "The external auditors ___ (examine) our subsidiary's tax filings since Tuesday morning.",
+   "a": [
+    "have been examining"
+   ],
+   "tag": "tenses",
+   "why": "Ongoing inspection starting in the past and continuing now takes Present Perfect Progressive."
+  },
+  {
+   "id": "G-GAP-073",
+   "s": "Have you heard? Finance ___ (already / pay) out the Q2 performance bonuses this morning.",
+   "a": [
+    "has already paid"
+   ],
+   "tag": "spelling",
+   "why": "Completed payment within an ongoing morning uses Present Perfect Simple; irregular participle is paid."
+  },
+  {
+   "id": "G-GAP-074",
+   "s": "To date, the task force ___ (identify) twelve critical bottlenecks in the supply chain.",
+   "a": [
+    "has identified"
+   ],
+   "tag": "tenses",
+   "why": "To date + exact count requires Present Perfect Simple."
+  },
+  {
+   "id": "G-GAP-075",
+   "s": "Over the past decade, Elena ___ (lead) three successful international market expansions.",
+   "a": [
+    "has led"
+   ],
+   "tag": "spelling",
+   "why": "Completed achievements up to now take Present Perfect Simple; irregular participle of lead is led."
+  }
+ ],
+ "mc": [
+  {
+   "id": "G-MC-001",
+   "s": "Customer churn ___ by 4.2% since we introduced the dedicated onboarding manager.",
+   "o": [
+    "has been dropping",
+    "has dropped",
+    "dropped",
+    "drops"
+   ],
+   "a": "has dropped",
+   "tag": "tenses",
+   "why": "Specific percentage (by 4.2%) + since requires PP Simple (has dropped)."
+  },
+  {
+   "id": "G-MC-002",
+   "s": "We ___ the supplier's invoice two days ago via international wire transfer.",
+   "o": [
+    "have paid",
+    "payed",
+    "paid",
+    "have been paying"
+   ],
+   "a": "paid",
+   "tag": "spelling",
+   "why": "Two days ago forces Past Simple; irregular spelling is paid (not payed)."
+  },
+  {
+   "id": "G-MC-003",
+   "s": "Why does Marcus look so stressed? — He ___ on the investor pitch deck since 7 a.m.",
+   "o": [
+    "has worked",
+    "worked",
+    "has been working",
+    "works"
+   ],
+   "a": "has been working",
+   "tag": "tenses",
+   "why": "Visible stress + ongoing duration (since 7 a.m.) takes PP Progressive."
+  },
+  {
+   "id": "G-MC-004",
+   "s": "So far this month, our outbound SDRs ___ 65 qualified demo calls.",
+   "o": [
+    "booked",
+    "have booked",
+    "have been booking",
+    "book"
+   ],
+   "a": "have booked",
+   "tag": "tenses",
+   "why": "So far + numerical count (65) requires PP Simple, never Past Simple."
+  },
+  {
+   "id": "G-MC-005",
+   "s": "I ___ four urgent compliance emails today, and it is only 11:30 a.m.",
+   "o": [
+    "answered",
+    "have been answering",
+    "have answered",
+    "answer"
+   ],
+   "a": "have answered",
+   "tag": "tenses",
+   "why": "Open workday (only 11:30 a.m.) + completed count (four) requires PP Simple."
+  },
+  {
+   "id": "G-MC-006",
+   "s": "The external consultants ___ fresh market insights when they presented at the summit last week.",
+   "o": [
+    "brang",
+    "have brought",
+    "brought",
+    "have been bringing"
+   ],
+   "a": "brought",
+   "tag": "spelling",
+   "why": "Last week requires Past Simple; irregular past of bring is brought (brang is non-standard/incorrect)."
+  },
+  {
+   "id": "G-MC-007",
+   "s": "How long ___ your agency ___ for a new Head of Product?",
+   "o": [
+    "has / looked",
+    "did / look",
+    "has / been looking",
+    "is / looking"
+   ],
+   "a": "has / been looking",
+   "tag": "tenses",
+   "why": "How long with an ongoing action verb (look for) favors PP Progressive."
+  },
+  {
+   "id": "G-MC-008",
+   "s": "This enterprise software ___ to our parent holding company since 2019.",
+   "o": [
+    "has been belonging",
+    "belongs",
+    "belonged",
+    "has belonged"
+   ],
+   "a": "has belonged",
+   "tag": "pp_prog",
+   "why": "Belong is a stative verb and cannot take -ing forms; use PP Simple."
+  },
+  {
+   "id": "G-MC-009",
+   "s": "Up to now, neither party ___ the non-disclosure agreement.",
+   "o": [
+    "signed",
+    "has signed",
+    "has been signing",
+    "signs"
+   ],
+   "a": "has signed",
+   "tag": "tenses",
+   "why": "Up to now connects to the present and requires PP Simple."
+  },
+  {
+   "id": "G-MC-010",
+   "s": "Our Munich branch ___ 18% of total group revenue in Q4 of last year.",
+   "o": [
+    "has generated",
+    "generated",
+    "has been generating",
+    "generates"
+   ],
+   "a": "generated",
+   "tag": "tenses",
+   "why": "Even with a percentage, a finished past period (Q4 of last year) forces Past Simple."
+  },
+  {
+   "id": "G-MC-011",
+   "s": "Sorry for the clutter on my desk—I ___ annual performance reviews all afternoon.",
+   "o": [
+    "have written",
+    "wrote",
+    "have been writing",
+    "write"
+   ],
+   "a": "have been writing",
+   "tag": "tenses",
+   "why": "Visible side-effect (clutter on my desk) + all afternoon requires PP Progressive."
+  },
+  {
+   "id": "G-MC-013",
+   "s": "Between 2018 and 2022, she ___ as a freelance financial controller in Zurich.",
+   "o": [
+    "has worked",
+    "has been working",
+    "worked",
+    "works"
+   ],
+   "a": "worked",
+   "tag": "tenses",
+   "why": "Both endpoints are in the past (2018 and 2022), so the period is closed -> Past Simple."
+  },
+  {
+   "id": "G-MC-014",
+   "s": "We ___ three separate logistics providers this quarter, and only one met our SLA.",
+   "o": [
+    "tested",
+    "have been testing",
+    "have tested",
+    "test"
+   ],
+   "a": "have tested",
+   "tag": "tenses",
+   "why": "Completed count (three separate) within an open quarter (this quarter) requires PP Simple."
+  },
+  {
+   "id": "G-MC-015",
+   "s": "Who ___ the restructuring negotiations during last autumn's insolvency proceedings?",
+   "o": [
+    "has led",
+    "lead",
+    "led",
+    "has been leading"
+   ],
+   "a": "led",
+   "tag": "spelling",
+   "why": "Finished past event (last autumn's) requires Past Simple; spelled led (not lead)."
+  },
+  {
+   "id": "G-MC-016",
+   "s": "Our wholesale revenue ___ by 20% since we restructured our distributor tiers.",
+   "o": [
+    "has been rising",
+    "has risen",
+    "rose",
+    "was rising"
+   ],
+   "a": "has risen",
+   "tag": "tenses",
+   "why": "Specific percentage gains (by 20%) denote completed results and require Present Perfect Simple, not Progressive."
+  },
+  {
+   "id": "G-MC-017",
+   "s": "So far this quarter, our talent acquisition team ___ nine senior product managers.",
+   "o": [
+    "hired",
+    "was hiring",
+    "has hired",
+    "has been hiring"
+   ],
+   "a": "has hired",
+   "tag": "tenses",
+   "why": "So far + headcount requires Present Perfect Simple rather than Past Simple (hired)."
+  },
+  {
+   "id": "G-MC-018",
+   "s": "The new supply-chain VP ___ fresh vendor relationships with her when she joined in March.",
+   "o": [
+    "brang",
+    "brought",
+    "has brought",
+    "was bringing"
+   ],
+   "a": "brought",
+   "tag": "spelling",
+   "why": "Finished past time (in March) requires Past Simple; brought is the sole standard form (brang is non-standard)."
+  },
+  {
+   "id": "G-MC-019",
+   "s": "Accounting ___ the freelance invoice via wire transfer earlier this morning, so check your account.",
+   "o": [
+    "has payed",
+    "payed",
+    "has paid",
+    "was paying"
+   ],
+   "a": "has paid",
+   "tag": "spelling",
+   "why": "Completed action within an unfinished morning uses Present Perfect Simple; standard spelling is paid (not payed)."
+  },
+  {
+   "id": "G-MC-020",
+   "s": "When negotiating sensitive executive severance packages, HR must remain strictly ___.",
+   "o": [
+    "discrete",
+    "discreet",
+    "discreetly",
+    "discreted"
+   ],
+   "a": "discreet",
+   "tag": "discreet",
+   "why": "Discreet means tactful and confidential; discrete means separate or distinct."
+  },
+  {
+   "id": "G-MC-021",
+   "s": "The R&D team ___ the new analytics dashboard all week, which is why they look completely drained.",
+   "o": [
+    "debugged",
+    "has debugged",
+    "has been debugging",
+    "had debugged"
+   ],
+   "a": "has been debugging",
+   "tag": "tenses",
+   "why": "Duration (all week) explaining visible fatigue requires Present Perfect Progressive."
+  },
+  {
+   "id": "G-MC-022",
+   "s": "Last year's sudden warehouse relocation ___ the business over €120,000 in unbudgeted fees.",
+   "o": [
+    "costed",
+    "has cost",
+    "cost",
+    "has costed"
+   ],
+   "a": "cost",
+   "tag": "spelling",
+   "why": "Last year requires Past Simple; cost has identical base, past, and participle forms (costed refers to estimating prices)."
+  },
+  {
+   "id": "G-MC-023",
+   "s": "The operations director ___ out a clear three-phase roadmap during yesterday's board meeting.",
+   "o": [
+    "layed",
+    "laid",
+    "has laid",
+    "lain"
+   ],
+   "a": "laid",
+   "tag": "spelling",
+   "why": "Finished past event takes Past Simple; the past form of lay (present/establish) is laid (not layed)."
+  },
+  {
+   "id": "G-MC-024",
+   "s": "Our compliance officer ___ with data-privacy audits across twelve EU subsidiaries to date.",
+   "o": [
+    "dealed",
+    "dealt",
+    "has dealed",
+    "has dealt"
+   ],
+   "a": "has dealt",
+   "tag": "spelling",
+   "why": "To date requires Present Perfect Simple; the irregular past participle of deal is dealt (not dealed)."
+  },
+  {
+   "id": "G-MC-025",
+   "s": "We divided the global product launch into four ___ regional phases to manage logistics smoothly.",
+   "o": [
+    "discreet",
+    "discrete",
+    "discreetly",
+    "discretely"
+   ],
+   "a": "discrete",
+   "tag": "discreet",
+   "why": "Discrete means separate, distinct, and non-overlapping; discreet means tactful/confidential."
+  },
+  {
+   "id": "G-MC-026",
+   "s": "I ___ three client proposals today, so I am finally logging off for the evening.",
+   "o": [
+    "finalized",
+    "have finalized",
+    "have been finalizing",
+    "was finalizing"
+   ],
+   "a": "have finalized",
+   "tag": "tenses",
+   "why": "Completed deliverables + count within today require Present Perfect Simple."
+  },
+  {
+   "id": "G-MC-027",
+   "s": "Why are there coffee cups everywhere in the boardroom? Management ___ the merger terms since 7 a.m.",
+   "o": [
+    "has debated",
+    "debated",
+    "has been debating",
+    "had been debating"
+   ],
+   "a": "has been debating",
+   "tag": "tenses",
+   "why": "Ongoing activity since a morning start time with visible environmental evidence takes Present Perfect Progressive."
+  },
+  {
+   "id": "G-MC-028",
+   "s": "Customer churn ___ by 3.2% since we introduced dedicated onboarding specialists.",
+   "o": [
+    "has been falling",
+    "fell",
+    "has fallen",
+    "was falling"
+   ],
+   "a": "has fallen",
+   "tag": "tenses",
+   "why": "Specific percentage drop (by 3.2%) up to the present takes Present Perfect Simple."
+  },
+  {
+   "id": "G-MC-029",
+   "s": "Three weeks ago, our head of sales ___ a keynote speech at the Munich SaaS Summit.",
+   "o": [
+    "has given",
+    "gave",
+    "has been giving",
+    "was giving"
+   ],
+   "a": "gave",
+   "tag": "tenses",
+   "why": "Three weeks ago places the event squarely in a finished past time, requiring Past Simple."
+  },
+  {
+   "id": "G-MC-030",
+   "s": "Up to now, the startup ___ zero external debt while scaling to 45 employees.",
+   "o": [
+    "took on",
+    "has taken on",
+    "has been taking on",
+    "was taking on"
+   ],
+   "a": "has taken on",
+   "tag": "tenses",
+   "why": "Up to now + quantified result (zero external debt) requires Present Perfect Simple."
+  },
+  {
+   "id": "G-MC-031",
+   "s": "Please make a ___ inquiry with your former colleague about whether their agency is looking for freelancers.",
+   "o": [
+    "discrete",
+    "discreet",
+    "discretely",
+    "discreteness"
+   ],
+   "a": "discreet",
+   "tag": "discreet",
+   "why": "Discreet means tactful and avoiding unwanted attention; discrete means separate/distinct."
+  },
+  {
+   "id": "G-MC-032",
+   "s": "Since taking over as CEO in 2022, Marcus ___ the company through two major market downturns.",
+   "o": [
+    "lead",
+    "led",
+    "has led",
+    "has lead"
+   ],
+   "a": "has led",
+   "tag": "spelling",
+   "why": "Since + count requires Present Perfect Simple; the irregular past participle of lead is led (not lead)."
+  },
+  {
+   "id": "G-MC-033",
+   "s": "Our remote support team ___ over 180 customer tickets since 8 o'clock this morning.",
+   "o": [
+    "resolved",
+    "has resolved",
+    "has been resolving",
+    "was resolving"
+   ],
+   "a": "has resolved",
+   "tag": "tenses",
+   "why": "Quantified completed actions (over 180 tickets) today require Present Perfect Simple."
+  },
+  {
+   "id": "G-MC-034",
+   "s": "I ___ cold calls to prospective B2B distributors all afternoon, and my throat is completely dry.",
+   "o": [
+    "made",
+    "have made",
+    "have been making",
+    "had made"
+   ],
+   "a": "have been making",
+   "tag": "tenses",
+   "why": "Extended duration (all afternoon) explaining a current physical symptom takes Present Perfect Progressive."
+  },
+  {
+   "id": "G-MC-035",
+   "s": "When I ___ my notice at the consulting firm last month, my manager offered me a counter-offer.",
+   "o": [
+    "have handed in",
+    "handed in",
+    "have been handing in",
+    "had handed in"
+   ],
+   "a": "handed in",
+   "tag": "tenses",
+   "why": "Last month is a closed past time expression requiring Past Simple."
+  },
+  {
+   "id": "G-MC-036",
+   "s": "So far, our direct-to-consumer channel ___ 40% of total Q3 unit volume.",
+   "o": [
+    "accounted for",
+    "has accounted for",
+    "has been accounting for",
+    "was accounting for"
+   ],
+   "a": "has accounted for",
+   "tag": "tenses",
+   "why": "So far + specific percentage share requires Present Perfect Simple."
+  },
+  {
+   "id": "G-MC-037",
+   "s": "The new brand guidelines ___ clear visual rules across all fifteen regional websites.",
+   "o": [
+    "have laid",
+    "have layed",
+    "laid",
+    "lain"
+   ],
+   "a": "have laid",
+   "tag": "spelling",
+   "why": "Current state resulting from a recent rollout uses Present Perfect Simple; irregular participle of lay is laid."
+  },
+  {
+   "id": "G-MC-038",
+   "s": "Each subsidiary operates as a ___ legal entity with its own local tax registration.",
+   "o": [
+    "discreet",
+    "discrete",
+    "discreetly",
+    "discreted"
+   ],
+   "a": "discrete",
+   "tag": "discreet",
+   "why": "Discrete means separate and distinct; discreet means tactful and confidential."
+  },
+  {
+   "id": "G-MC-039",
+   "s": "We ___ the signed vendor contract to the procurement portal ten minutes ago.",
+   "o": [
+    "have uploaded",
+    "uploaded",
+    "have been uploading",
+    "had uploaded"
+   ],
+   "a": "uploaded",
+   "tag": "tenses",
+   "why": "Any expression with ago specifies a finished past moment and requires Past Simple."
+  },
+  {
+   "id": "G-MC-040",
+   "s": "The finance team ___ the quarterly audit files since Monday, and the conference room is stacked with binders.",
+   "o": [
+    "compiled",
+    "has compiled",
+    "has been compiling",
+    "had compiled"
+   ],
+   "a": "has been compiling",
+   "tag": "tenses",
+   "why": "Continuous work since Monday with visible room clutter takes Present Perfect Progressive."
+  },
+  {
+   "id": "G-MC-041",
+   "s": "Until now, our freelance designers ___ on an hourly retainer rather than fixed project fees.",
+   "o": [
+    "worked",
+    "have worked",
+    "were working",
+    "had worked"
+   ],
+   "a": "have worked",
+   "tag": "tenses",
+   "why": "Until now links an ongoing arrangement directly to the present, requiring Present Perfect Simple."
+  },
+  {
+   "id": "G-MC-042",
+   "s": "Last week's supply-chain summit ___ together over 300 logistics executives in Hamburg.",
+   "o": [
+    "brang",
+    "brought",
+    "has brought",
+    "bringed"
+   ],
+   "a": "brought",
+   "tag": "spelling",
+   "why": "Last week requires Past Simple; brought is the standard past form of bring."
+  },
+  {
+   "id": "G-MC-043",
+   "s": "Our email open rate ___ by 6.8% since we started personalizing subject lines.",
+   "o": [
+    "has been jumping",
+    "jumped",
+    "has jumped",
+    "was jumping"
+   ],
+   "a": "has jumped",
+   "tag": "tenses",
+   "why": "Specific percentage jump (by 6.8%) up to now requires Present Perfect Simple."
+  },
+  {
+   "id": "G-MC-044",
+   "s": "Has the client ___ the initial 50% deposit for the branding workshop yet?",
+   "o": [
+    "payed",
+    "paid",
+    "pay",
+    "paying"
+   ],
+   "a": "paid",
+   "tag": "spelling",
+   "why": "Question with yet uses Present Perfect Simple; irregular past participle of pay is paid."
+  },
+  {
+   "id": "G-MC-045",
+   "s": "Before launching her own agency in 2023, Nadia ___ global brand partnerships for a Fortune 500 firm.",
+   "o": [
+    "has led",
+    "lead",
+    "led",
+    "has lead"
+   ],
+   "a": "led",
+   "tag": "spelling",
+   "why": "Finished past career role takes Past Simple; the irregular past of lead is led."
+  }
+ ],
+ "trans": [
+  {
+   "id": "G-TR-001",
+   "de": "Gestern haben wir den Liefervertrag mit dem neuen Partner unterschrieben.",
+   "en": "Yesterday we signed the supply contract with the new partner.",
+   "alt": "We signed the supply contract with the new partner yesterday.",
+   "hint": "Liefervertrag = supply contract",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-002",
+   "de": "Sie arbeitet seit drei Jahren erfolgreich im Homeoffice.",
+   "en": "She has been working remotely successfully for three years.",
+   "alt": "She has worked remotely successfully for three years.",
+   "hint": "im Homeoffice arbeiten = work remotely / work from home",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-003",
+   "de": "Bisher haben wir in diesem Quartal zwölf neue Unternehmenskunden gewonnen.",
+   "en": "So far this quarter, we have won twelve new corporate clients.",
+   "alt": "Up to now this quarter, we have gained twelve new corporate clients.",
+   "hint": "Unternehmenskunden = corporate clients / enterprise customers",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-004",
+   "de": "Der Umsatz ist im letzten Jahr um 15 Prozent gestiegen.",
+   "en": "Revenue rose by 15 percent last year.",
+   "alt": "Turnover increased by 15% last year.",
+   "hint": "Umsatz = revenue / turnover",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-005",
+   "de": "Der Umsatz ist seit Januar um 15 Prozent gestiegen.",
+   "en": "Revenue has risen by 15 percent since January.",
+   "alt": "Turnover has increased by 15% since January.",
+   "hint": "Umsatz = revenue / turnover",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-006",
+   "de": "Ich habe heute schon vier Angebotspräsentationen fertiggestellt.",
+   "en": "I have already finished four pitch decks today.",
+   "alt": "I have already completed four proposal presentations today.",
+   "hint": "Angebotspräsentation = pitch deck / proposal presentation",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-007",
+   "de": "Die Buchhaltung prüft seit heute Morgen Rechnungen und ist völlig erschöpft.",
+   "en": "The accounting department has been checking invoices since this morning and is completely exhausted.",
+   "alt": "Accounting has been auditing invoices since this morning and is completely exhausted.",
+   "hint": "Buchhaltung = accounting department · Rechnungen prüfen = audit/check invoices",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-008",
+   "de": "Letzte Woche hat die Projektleiterin alle offenen Rechnungen pünktlich bezahlt.",
+   "en": "Last week, the project manager paid all outstanding invoices on time.",
+   "alt": "The project lead paid all open invoices on time last week.",
+   "hint": "offene Rechnungen = outstanding invoices",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-009",
+   "de": "Der neue Vertriebsleiter hat wertvolle Branchenkontakte ins Unternehmen eingebracht.",
+   "en": "The new sales director brought valuable industry contacts into the company.",
+   "alt": "The new head of sales has brought valuable industry contacts to the company.",
+   "hint": "Branchenkontakte = industry contacts",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-010",
+   "de": "Wie lange verhandelt euer Team schon über die Übernahmebedingungen?",
+   "en": "How long has your team been negotiating the acquisition terms?",
+   "alt": "How long has your team been negotiating over the takeover conditions?",
+   "hint": "Übernahmebedingungen = acquisition terms / takeover conditions",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-011",
+   "de": "Wir kennen diesen Logistikdienstleister schon seit über acht Jahren.",
+   "en": "We have known this logistics provider for over eight years.",
+   "alt": "We've known this logistics service provider for more than eight years.",
+   "hint": "Logistikdienstleister = logistics provider",
+   "tag": "pp_prog"
+  },
+  {
+   "id": "G-TR-012",
+   "de": "Bislang hat das Startup drei separate Finanzierungsrunden abgeschlossen.",
+   "en": "So far, the startup has closed three discrete funding rounds.",
+   "alt": "Up to now, the startup has completed three separate funding rounds.",
+   "hint": "Finanzierungsrunde = funding round",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-013",
+   "de": "Als ich 2021 in die Marketingabteilung eintrat, leitete Sarah das gesamte Kampagnenteam.",
+   "en": "When I joined the marketing department in 2021, Sarah led the entire campaign team.",
+   "alt": "When I joined the marketing department in 2021, Sarah was leading the entire campaign team.",
+   "hint": "eintreten = join",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-014",
+   "de": "Ich habe heute drei Bewerbungsgespräche geführt und muss noch zwei Berichte schreiben.",
+   "en": "I have conducted three job interviews today and still have to write two reports.",
+   "alt": "I've held three job interviews today and still need to write two reports.",
+   "hint": "Bewerbungsgespräch führen = conduct a job interview",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-015",
+   "de": "Seit Montag analysiert die Unternehmensberatung unsere Lieferkettenkosten.",
+   "en": "Since Monday, the management consultancy has been analyzing our supply chain costs.",
+   "alt": "The management consultancy has been analysing our supply chain costs since Monday.",
+   "hint": "Unternehmensberatung = management consultancy · Lieferkettenkosten = supply chain costs",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-016",
+   "de": "Letztes Quartal ist unser Umsatz im Online-Vertrieb um 14 Prozent gestiegen.",
+   "en": "Last quarter, our online sales revenue rose by 14%.",
+   "alt": "Our online sales revenue increased by 14% last quarter.",
+   "hint": "online sales / distribution, revenue, by 14%",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-017",
+   "de": "Wir verhandeln schon seit vier Stunden über die Lieferbedingungen, und alle sind erschöpft.",
+   "en": "We have been negotiating the delivery terms for four hours, and everyone is exhausted.",
+   "alt": "We've been negotiating the delivery terms for four hours, and everyone is exhausted.",
+   "hint": "negotiate, delivery terms, exhausted",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-018",
+   "de": "Bisher hat unser Vertriebsteam in diesem Monat 32 neue Unternehmenskunden gewonnen.",
+   "en": "So far this month, our sales team has won 32 new enterprise clients.",
+   "alt": "Our sales team has acquired 32 new enterprise clients so far this month.",
+   "hint": "so far, sales team, enterprise clients",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-019",
+   "de": "Ich habe die aktualisierte Präsentation heute Morgen schon an den Vorstand geschickt.",
+   "en": "I have already sent the updated presentation to the board this morning.",
+   "alt": "I've already sent the updated presentation to the board of directors this morning.",
+   "hint": "updated presentation, board of directors",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-020",
+   "de": "Der neue Marketingleiter hat wertvolle Branchenkontakte mitgebracht, als er im Januar anfing.",
+   "en": "The new head of marketing brought valuable industry contacts when he started in January.",
+   "alt": "The new marketing director brought valuable industry contacts when he joined in January.",
+   "hint": "head of marketing, industry contacts",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-021",
+   "de": "Unsere Buchhaltung hat die Rechnung des Freiberuflers bereits gestern bezahlt.",
+   "en": "Our accounting department already paid the freelancer's invoice yesterday.",
+   "alt": "Accounting paid the freelancer's invoice yesterday.",
+   "hint": "accounting department, freelancer's invoice",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-022",
+   "de": "Bitte behandeln Sie diese Umstrukturierungspläne äußerst diskret, bis wir die Belegschaft informieren.",
+   "en": "Please handle these restructuring plans extremely discreetly until we inform the staff.",
+   "alt": "Please treat these restructuring plans very discreetly until we inform the workforce.",
+   "hint": "restructuring plans, staff / workforce",
+   "tag": "discreet"
+  },
+  {
+   "id": "G-TR-023",
+   "de": "Die Kundenakquisekosten sind seit Einführung der neuen Markenstrategie um 15 Prozent gesunken.",
+   "en": "Customer acquisition costs have fallen by 15% since the introduction of the new brand strategy.",
+   "alt": "Customer acquisition costs have dropped by 15% since we introduced the new brand strategy.",
+   "hint": "customer acquisition costs, brand strategy",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-024",
+   "de": "Warum ist dein Schreibtisch voller Unterlagen? – Ich prüfe seit 8 Uhr morgens die Lieferantenverträge.",
+   "en": "Why is your desk covered in documents? – I have been reviewing the supplier contracts since 8 a.m.",
+   "alt": "Why is your desk full of documents? – I've been checking the supplier contracts since 8 o'clock this morning.",
+   "hint": "desk, documents, review, supplier contracts",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-025",
+   "de": "Bislang haben wir über 50.000 Euro in die Entwicklung unseres Remote-Work-Tools investiert.",
+   "en": "Up to now, we have invested over €50,000 in developing our remote-work tool.",
+   "alt": "To date, we've invested more than €50,000 in the development of our remote-work tool.",
+   "hint": "to date / up to now, invest",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-026",
+   "de": "Unsere Rechtsabteilung hat solche internationalen Lizenzfragen in der Vergangenheit oft bearbeitet.",
+   "en": "Our legal department has often dealt with such international licensing issues in the past.",
+   "alt": "Our legal team has dealt with similar international licensing issues many times in the past.",
+   "hint": "legal department, licensing issues, deal with",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-027",
+   "de": "Als sie das Unternehmen 2022 verließ, leitete sie eine Abteilung mit vierzig Mitarbeitern.",
+   "en": "When she left the company in 2022, she led a department of forty employees.",
+   "alt": "When she left the company in 2022, she managed a department of 40 staff.",
+   "hint": "leave, lead, department, employees",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-028",
+   "de": "Der Vorstand hat auf der Strategietagung letzte Woche den Grundstein für die Expansion gelegt.",
+   "en": "The board laid the groundwork for the expansion at last week's strategy retreat.",
+   "alt": "The board laid the foundation for the expansion during last week's strategy meeting.",
+   "hint": "board, strategy retreat, lay the groundwork",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-029",
+   "de": "Wir haben das Projekt in drei klar voneinander getrennte Phasen unterteilt.",
+   "en": "We have divided the project into three clearly discrete phases.",
+   "alt": "We divided the project into three distinct, discrete phases.",
+   "hint": "divide, clearly separated phases",
+   "tag": "discreet"
+  },
+  {
+   "id": "G-TR-030",
+   "de": "Ich habe heute schon drei Vorstellungsgespräche für die Stelle im Produktmarketing geführt.",
+   "en": "I have already conducted three job interviews for the product marketing role today.",
+   "alt": "I've already held three interviews for the product marketing position today.",
+   "hint": "conduct interviews, product marketing role",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-031",
+   "de": "Unser Logistikpartner arbeitet seit Montag rund um die Uhr daran, den Lieferrückstand abzubauen.",
+   "en": "Our logistics partner has been working around the clock since Monday to clear the delivery backlog.",
+   "alt": "Our logistics partner has been working 24/7 since Monday to reduce the backlog.",
+   "hint": "logistics partner, around the clock, clear the backlog",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-032",
+   "de": "Vor zwei Wochen habe ich meinen Job gekündigt, um als freiberuflicher Berater zu arbeiten.",
+   "en": "Two weeks ago, I quit my job to work as a freelance consultant.",
+   "alt": "I resigned from my job two weeks ago to work as a freelance consultant.",
+   "hint": "resign / quit my job, freelance consultant",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-033",
+   "de": "Bis jetzt hat unsere neue Kampagne über 8.000 qualifizierte Leads generiert.",
+   "en": "So far, our new campaign has generated over 8,000 qualified leads.",
+   "alt": "Until now, our new campaign has generated more than 8,000 qualified leads.",
+   "hint": "so far / until now, qualified leads",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-034",
+   "de": "Die Verzögerungen bei der Zollabfertigung haben uns im letzten Monat 30.000 Euro gekostet.",
+   "en": "The customs clearance delays cost us €30,000 last month.",
+   "alt": "Delays in customs clearance cost us €30,000 last month.",
+   "hint": "customs clearance delays, cost",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-035",
+   "de": "Mein Kollege hat heute Morgen bereits alle offenen Reisekostenabrechnungen bezahlt.",
+   "en": "My colleague has already paid all open expense reports this morning.",
+   "alt": "My colleague has already reimbursed all pending expense claims this morning.",
+   "hint": "colleague, expense reports",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-036",
+   "de": "Seit der Einführung des Hybridmodells ist die Mitarbeiterfluktuation um 25 Prozent zurückgegangen.",
+   "en": "Employee turnover has dropped by 25% since the introduction of the hybrid model.",
+   "alt": "Staff turnover has fallen by 25% since we introduced the hybrid model.",
+   "hint": "hybrid model, employee turnover",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-037",
+   "de": "Die Entwickler testen die Zahlungsschnittstelle schon den ganzen Nachmittag, aber es gibt noch Fehler.",
+   "en": "The developers have been testing the payment interface all afternoon, but there are still bugs.",
+   "alt": "The developers have been testing the payment gateway all afternoon, yet errors remain.",
+   "hint": "developers, payment interface, bugs",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-038",
+   "de": "Wir haben gestern einen neuen Vertriebsvertrag mit einem skandinavischen Großhändler unterschrieben.",
+   "en": "Yesterday, we signed a new distribution agreement with a Scandinavian wholesaler.",
+   "alt": "We signed a new distribution contract with a Scandinavian wholesaler yesterday.",
+   "hint": "distribution agreement, Scandinavian wholesaler",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-039",
+   "de": "Bisher hat noch kein Bewerber alle technischen Anforderungen für die Stelle erfüllt.",
+   "en": "So far, no applicant has met all the technical requirements for the role.",
+   "alt": "Up to now, not a single candidate has fulfilled all the technical requirements for the position.",
+   "hint": "so far, applicant, technical requirements",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-040",
+   "de": "Der externe Berater hat frische Ideen in unsere Markenpositionierung eingebracht.",
+   "en": "The external consultant has brought fresh ideas into our brand positioning.",
+   "alt": "The external consultant brought fresh ideas to our brand positioning.",
+   "hint": "external consultant, brand positioning",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-041",
+   "de": "Ein diskreter Headhunter hat mich wegen einer Führungsposition in Zürich kontaktiert.",
+   "en": "A discreet headhunter contacted me about a leadership role in Zurich.",
+   "alt": "A discreet executive recruiter reached out to me regarding a management position in Zurich.",
+   "hint": "executive recruiter / headhunter, leadership role",
+   "tag": "discreet"
+  },
+  {
+   "id": "G-TR-042",
+   "de": "In den letzten drei Jahren hat unsere Gründerin ein internationales Team von 70 Leuten aufgebaut.",
+   "en": "Over the past three years, our founder has built an international team of 70 people.",
+   "alt": "In the last three years, our founder has built an international team of 70 staff.",
+   "hint": "founder, build, international team",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-043",
+   "de": "Ich habe den Vertrag heute noch nicht unterschrieben, weil ich noch auf die Freigabe warte.",
+   "en": "I have not signed the contract yet today because I am still waiting for approval.",
+   "alt": "I haven't signed the contract yet today as I'm still awaiting approval.",
+   "hint": "sign, approval",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-044",
+   "de": "Die Projektleiterin führt seit 9 Uhr ununterbrochen Kundengespräche und hat kaum noch eine Stimme.",
+   "en": "The project lead has been holding client calls continuously since 9 a.m. and barely has a voice left.",
+   "alt": "The project manager has been conducting client calls non-stop since 9 o'clock and has almost lost her voice.",
+   "hint": "project lead, client calls, voice",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-045",
+   "de": "Als ich 2020 bei der Agentur anfing, arbeiteten alle noch vollständig im Büro.",
+   "en": "When I joined the agency in 2020, everyone still worked completely in the office.",
+   "alt": "When I started at the agency in 2020, everybody was still working fully in the office.",
+   "hint": "join the agency, completely in the office",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-046",
+   "de": "Bis heute hat unser B2B-Shop Bestellungen aus 28 verschiedenen Ländern abgewickelt.",
+   "en": "To date, our B2B store has processed orders from 28 different countries.",
+   "alt": "Up to now, our B2B shop has handled orders from 28 countries.",
+   "hint": "to date, process orders",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-047",
+   "de": "Die Qualitätskontrolle hat den Produktionsfehler rechtzeitig vor der Auslieferung entdeckt.",
+   "en": "Quality assurance caught the manufacturing defect in time before shipment.",
+   "alt": "Quality control has caught the production defect in time before delivery.",
+   "hint": "quality assurance, catch, manufacturing defect",
+   "tag": "spelling"
+  },
+  {
+   "id": "G-TR-048",
+   "de": "Unsere Exportabteilung hat in diesem Quartal bereits Waren im Wert von 900.000 Euro verschickt.",
+   "en": "Our export division has already shipped goods worth €900,000 this quarter.",
+   "alt": "This quarter, our export department has already shipped €900,000 worth of goods.",
+   "hint": "export division, ship goods worth",
+   "tag": "tenses"
+  },
+  {
+   "id": "G-TR-049",
+   "de": "Die beiden Geschäftsbereiche agieren als eigenständige, voneinander getrennte Einheiten.",
+   "en": "The two business divisions operate as independent, discrete units.",
+   "alt": "Both business units act as separate, discrete entities.",
+   "hint": "business divisions, separate units",
+   "tag": "discreet"
+  },
+  {
+   "id": "G-TR-050",
+   "de": "Wir haben dem Lieferanten letzte Woche schriftlich mitgeteilt, dass wir den Vertrag nicht verlängern.",
+   "en": "Last week, we informed the supplier in writing that we would not renew the contract.",
+   "alt": "We notified the vendor in writing last week that we are not renewing the contract.",
+   "hint": "inform in writing, renew the contract",
+   "tag": "tenses"
+  }
+ ],
+ "transform": [
+  {
+   "id": "G-TF-001",
+   "s": "We have never negotiated with a Japanese distributor before.",
+   "kw": "TIME",
+   "tag": "transform",
+   "why": "It's/This is the first time + PP Simple; TIME remains singular and unchanged.",
+   "pre": "This is the",
+   "post": "with a Japanese distributor.",
+   "fill": [
+    "first time we have negotiated"
+   ]
+  },
+  {
+   "id": "G-TF-002",
+   "s": "Our CEO is pitching to institutional investors again after doing it once in 2023.",
+   "kw": "SECOND",
+   "tag": "transform",
+   "why": "This is the second time + PP Simple; keep SECOND unchanged and retain our CEO and investors.",
+   "pre": "This is the",
+   "post": "to institutional investors.",
+   "fill": [
+    "second time our CEO has pitched"
+   ]
+  },
+  {
+   "id": "G-TF-003",
+   "s": "The board has not audited the subsidiary's accounts for a very long time.",
+   "kw": "AGES",
+   "tag": "transform",
+   "why": "It's ages since + Past Simple (audited); never use a negative verb after since here.",
+   "pre": "It",
+   "post": "the subsidiary's accounts.",
+   "fill": [
+    "is ages since the board last audited"
+   ]
+  },
+  {
+   "id": "G-TF-004",
+   "s": "We last updated our corporate compliance policy two years ago.",
+   "kw": "SINCE",
+   "tag": "transform",
+   "why": "It's + time period + since + Past Simple (updated); SINCE stays unchanged.",
+   "pre": "It",
+   "post": "our corporate compliance policy.",
+   "fill": [
+    "is two years since we last updated",
+    "has been two years since we last updated"
+   ]
+  },
+  {
+   "id": "G-TF-005",
+   "s": "The freelance developer started building our payment gateway at 9 a.m. and is still working on it.",
+   "kw": "BEEN",
+   "tag": "transform",
+   "why": "Ongoing action from 9 a.m. to now requires PP Progressive using BEEN.",
+   "pre": "The freelance developer",
+   "post": "our payment gateway since 9 a.m.",
+   "fill": [
+    "has been building"
+   ]
+  },
+  {
+   "id": "G-TF-006",
+   "s": "Our Munich office began using the new ERP platform six months ago.",
+   "kw": "FOR",
+   "tag": "transform",
+   "why": "Converts ago + Past Simple into PP Progressive/Simple + FOR + duration.",
+   "a": [
+    "Our Munich office has been using the new ERP platform for six months.",
+    "Our Munich office has used the new ERP platform for six months."
+   ]
+  },
+  {
+   "id": "G-TF-007",
+   "s": "This will be the first quarterly review that the new CFO chairs.",
+   "kw": "NEVER",
+   "tag": "transform",
+   "why": "Converts first time into NEVER + PP Simple; retains CFO and quarterly review.",
+   "pre": "The new CFO",
+   "post": "a quarterly review before.",
+   "fill": [
+    "has never chaired"
+   ]
+  },
+  {
+   "id": "G-TF-009",
+   "s": "Our procurement director hasn't spoken to the Frankfurt vendor since November.",
+   "kw": "LAST",
+   "tag": "transform",
+   "why": "Converts hasn't + since into LAST + Past Simple (last spoke to) with finished time (in November).",
+   "pre": "Our procurement director",
+   "post": "the Frankfurt vendor in November.",
+   "fill": [
+    "last spoke to",
+    "last spoke with"
+   ]
+  },
+  {
+   "id": "G-TF-011",
+   "s": "Clara has never pitched a product roadmap to the executive board before.",
+   "kw": "FIRST",
+   "tag": "transform",
+   "why": "The structure This is the first time + Present Perfect replaces never... before; FIRST and both nouns stay intact.",
+   "pre": "This is the",
+   "post": "a product roadmap to the executive board.",
+   "fill": [
+    "first time Clara has pitched",
+    "first time that Clara has pitched"
+   ]
+  },
+  {
+   "id": "G-TF-012",
+   "s": "Our logistics team has only missed a quarterly delivery target once before.",
+   "kw": "SECOND",
+   "tag": "transform",
+   "why": "One prior occurrence means the current one is the second time + Present Perfect.",
+   "pre": "This is the",
+   "post": "a quarterly delivery target.",
+   "fill": [
+    "second time our logistics team has missed",
+    "second time that our logistics team has missed"
+   ]
+  },
+  {
+   "id": "G-TF-013",
+   "s": "We have already renegotiated this supplier contract twice this year.",
+   "kw": "THIRD",
+   "tag": "transform",
+   "why": "Twice before + current action = third time + Present Perfect.",
+   "pre": "This is the",
+   "post": "this supplier contract this year.",
+   "fill": [
+    "third time we have renegotiated",
+    "third time that we have renegotiated"
+   ]
+  },
+  {
+   "id": "G-TF-014",
+   "s": "I have never worked as a freelance UX consultant before.",
+   "kw": "TIME",
+   "tag": "transform",
+   "why": "Never... before transforms into It is the first time + Present Perfect, keeping TIME unchanged.",
+   "pre": "It is the",
+   "post": "as a freelance UX consultant.",
+   "fill": [
+    "first time I have worked",
+    "first time that I have worked"
+   ]
+  },
+  {
+   "id": "G-TF-015",
+   "s": "The compliance officer has never audited this regional distributor before.",
+   "kw": "FIRST",
+   "tag": "transform",
+   "why": "Never... before converts to This is the first time + Present Perfect while retaining both noun phrases.",
+   "pre": "This is the",
+   "post": "this regional distributor.",
+   "fill": [
+    "first time the compliance officer has audited",
+    "first time that the compliance officer has audited"
+   ]
+  },
+  {
+   "id": "G-TF-016",
+   "s": "Our B2B sales lead has only lost one enterprise tender in her career prior to today.",
+   "kw": "SECOND",
+   "tag": "transform",
+   "why": "One previous loss + today's loss requires second time + Present Perfect.",
+   "pre": "Today marks the",
+   "post": "an enterprise tender in her career.",
+   "fill": [
+    "second time our B2B sales lead has lost",
+    "second time that our B2B sales lead has lost"
+   ]
+  },
+  {
+   "id": "G-TF-017",
+   "s": "Finance has never rejected a departmental travel budget before.",
+   "kw": "TIME",
+   "tag": "transform",
+   "why": "It's the first time + Present Perfect expresses a first-ever business event.",
+   "pre": "It's the",
+   "post": "a departmental travel budget.",
+   "fill": [
+    "first time Finance has rejected"
+   ]
+  },
+  {
+   "id": "G-TF-018",
+   "s": "We have raised our wholesale subscription fees twice since 2021, and we are doing it again today.",
+   "kw": "THIRD",
+   "tag": "transform",
+   "why": "Two prior increases plus today's increase equals the third time + Present Perfect.",
+   "pre": "This is the",
+   "post": "our wholesale subscription fees since 2021.",
+   "fill": [
+    "third time we have raised",
+    "third time that we have raised"
+   ]
+  },
+  {
+   "id": "G-TF-019",
+   "s": "We last held an in-person strategy workshop in Berlin three years ago.",
+   "kw": "AGES",
+   "tag": "transform",
+   "why": "It has been / It's ages since + Past Simple replaces last + time ago.",
+   "pre": "It",
+   "post": "an in-person strategy workshop in Berlin.",
+   "fill": [
+    "has been ages since we held"
+   ]
+  },
+  {
+   "id": "G-TF-021",
+   "s": "David hasn't updated his freelance portfolio since he landed his anchor client.",
+   "kw": "LAST",
+   "tag": "transform",
+   "why": "Hasn't + participle since transforms into last + Past Simple.",
+   "pre": "David",
+   "post": "he landed his anchor client.",
+   "fill": [
+    "last updated his freelance portfolio when"
+   ]
+  },
+  {
+   "id": "G-TF-022",
+   "s": "Our branding agency last redesigned the corporate logo six years ago.",
+   "kw": "SINCE",
+   "tag": "transform",
+   "why": "It has been / It's + duration + since + Past Simple preserves the exact six-year gap.",
+   "pre": "It",
+   "post": "our branding agency redesigned the corporate logo.",
+   "fill": [
+    "has been six years since"
+   ]
+  },
+  {
+   "id": "G-TF-023",
+   "s": "When did you last negotiate a volume discount with this distributor?",
+   "kw": "AGO",
+   "tag": "transform",
+   "why": "When did you last...? converts directly into How long ago did you...? with Past Simple.",
+   "pre": "How",
+   "post": "a volume discount with this distributor?",
+   "fill": [
+    "long ago did you negotiate",
+    "long ago did you last negotiate"
+   ]
+  },
+  {
+   "id": "G-TF-024",
+   "s": "It's ages since our executive team conducted a full competitor pricing audit.",
+   "kw": "FOR",
+   "tag": "transform",
+   "why": "Reversing It's ages since + Past Simple produces negative Present Perfect Simple + for ages.",
+   "pre": "Our executive team",
+   "post": "ages.",
+   "fill": [
+    "has not conducted a full competitor pricing audit for"
+   ]
+  },
+  {
+   "id": "G-TF-025",
+   "s": "The founders last revised the remote-work stipend policy over two years ago.",
+   "kw": "SINCE",
+   "tag": "transform",
+   "why": "It has been / It's + time period + since + Past Simple maintains the exact meaning and bold word.",
+   "pre": "It",
+   "post": "the founders revised the remote-work stipend policy.",
+   "fill": [
+    "has been over two years since"
+   ]
+  },
+  {
+   "id": "G-TF-026",
+   "s": "We haven't had a quarterly town-hall meeting in Munich for a very long time.",
+   "kw": "AGES",
+   "tag": "transform",
+   "why": "Haven't + participle for a very long time transforms into It has been / It's ages since + Past Simple.",
+   "pre": "It",
+   "post": "a quarterly town-hall meeting in Munich.",
+   "fill": [
+    "has been ages since we had"
+   ]
+  },
+  {
+   "id": "G-TF-027",
+   "s": "Hannah started leading the enterprise customer-success team in September.",
+   "kw": "BEEN",
+   "tag": "transform",
+   "why": "Started + -ing in [point in time] transforms into Present Perfect Progressive (has been leading) + since.",
+   "pre": "Hannah",
+   "post": "September.",
+   "fill": [
+    "has been leading the enterprise customer-success team since"
+   ]
+  },
+  {
+   "id": "G-TF-028",
+   "s": "Our R&D division began developing the automated billing module eight months ago.",
+   "kw": "FOR",
+   "tag": "transform",
+   "why": "Began + -ing + duration + ago becomes Present Perfect Progressive + for.",
+   "pre": "Our R&D division",
+   "post": "eight months.",
+   "fill": [
+    "has been developing the automated billing module for",
+    "has developed the automated billing module for"
+   ]
+  },
+  {
+   "id": "G-TF-029",
+   "s": "Lukas became a freelance supply-chain advisor five years ago.",
+   "kw": "BEEN",
+   "tag": "transform",
+   "why": "Stative role (became + noun) over a duration takes Present Perfect Simple (has been) + for.",
+   "pre": "Lukas",
+   "post": "five years.",
+   "fill": [
+    "has been a freelance supply-chain advisor for"
+   ]
+  },
+  {
+   "id": "G-TF-030",
+   "s": "The marketing agency took over our paid-search campaigns when we launched the new brand.",
+   "kw": "SINCE",
+   "tag": "transform",
+   "why": "When + Past Simple converts into a since + Past Simple time clause paired with Present Perfect.",
+   "pre": "The marketing agency",
+   "post": "we launched the new brand.",
+   "fill": [
+    "has been managing our paid-search campaigns since",
+    "has run our paid-search campaigns since"
+   ]
+  },
+  {
+   "id": "G-TF-031",
+   "s": "We moved our European distribution hub to Rotterdam two years ago, and we still operate from there.",
+   "kw": "WORKING",
+   "tag": "transform",
+   "why": "Ongoing operation from a location over a period uses Present Perfect Progressive with WORKING unchanged.",
+   "pre": "We",
+   "post": "Rotterdam for two years.",
+   "fill": [
+    "have been working out of our European distribution hub in"
+   ]
+  },
+  {
+   "id": "G-TF-032",
+   "s": "Elena joined the corporate strategy board in 2021 and is still a member.",
+   "kw": "SINCE",
+   "tag": "transform",
+   "why": "Membership starting in a specific year and continuing now takes Present Perfect Simple + since.",
+   "pre": "Elena",
+   "post": "2021.",
+   "fill": [
+    "has been on the corporate strategy board since",
+    "has been a member of the corporate strategy board since"
+   ]
+  },
+  {
+   "id": "G-TF-033",
+   "s": "Our remote engineering team started using the new deployment pipeline three weeks ago.",
+   "kw": "FOR",
+   "tag": "transform",
+   "why": "Started + -ing + three weeks ago transforms into Present Perfect Progressive + for three weeks.",
+   "pre": "Our remote engineering team",
+   "post": "three weeks.",
+   "fill": [
+    "has been using the new deployment pipeline for",
+    "has used the new deployment pipeline for"
+   ]
+  },
+  {
+   "id": "G-TF-034",
+   "s": "Our startup hasn't missed a single payroll deadline since its founding.",
+   "kw": "NEVER",
+   "tag": "transform",
+   "why": "Negative hasn't + participle converts to affirmative has never + participle while retaining payroll deadline.",
+   "pre": "Our startup",
+   "post": "since its founding.",
+   "fill": [
+    "has never missed a single payroll deadline"
+   ]
+  },
+  {
+   "id": "G-TF-035",
+   "s": "Up to now, the new affiliate program has generated €42,000 in net sales.",
+   "kw": "SO",
+   "tag": "transform",
+   "why": "Up to now is replaced by so far with Present Perfect Simple and exact noun retention.",
+   "a": [
+    "The new affiliate program has generated €42,000 so far in net sales.",
+    "So far, the new affiliate program has generated €42,000 in net sales."
+   ]
+  },
+  {
+   "id": "G-TF-036",
+   "s": "The external auditors are still reviewing our Q3 expense statements.",
+   "kw": "YET",
+   "tag": "transform",
+   "why": "Ongoing action (are still reviewing) transforms into negative Present Perfect + yet.",
+   "a": [
+    "The external auditors have not finished reviewing our Q3 expense statements yet."
+   ]
+  },
+  {
+   "id": "G-TF-037",
+   "s": "Legal hasn't approved the revised distributor exclusivity clause.",
+   "kw": "STILL",
+   "tag": "transform",
+   "why": "Hasn't + participle converts to still hasn't + participle with STILL placed before the auxiliary.",
+   "pre": "Legal",
+   "post": "the revised distributor exclusivity clause.",
+   "fill": [
+    "still has not approved"
+   ]
+  },
+  {
+   "id": "G-TF-039",
+   "s": "Nobody on the product team has ever questioned the user-research methodology.",
+   "kw": "NEVER",
+   "tag": "transform",
+   "why": "Active Nobody has ever questioned shifts to passive Present Perfect has never been questioned.",
+   "pre": "The user-research methodology",
+   "post": "by anyone on the product team.",
+   "fill": [
+    "has never been questioned"
+   ]
+  },
+  {
+   "id": "G-TF-040",
+   "s": "To date, our recruitment agency has placed fifteen senior executives in DACH firms.",
+   "kw": "SO",
+   "tag": "transform",
+   "why": "To date transforms into so far with Present Perfect Simple and full retention of all required nouns.",
+   "a": [
+    "Our recruitment agency has placed fifteen senior executives in DACH firms so far.",
+    "So far, our recruitment agency has placed fifteen senior executives in DACH firms."
+   ]
+  }
+ ],
+ "letterDrills": [
+  {
+   "id": "CLD-001",
+   "type": "text",
+   "p": "You are writing to Dr. Markus Vogel, Director of Procurement. Write the exact salutation line and the exact complimentary close line.",
+   "a": "Dear Dr. Vogel, … Yours sincerely, (named recipient → sincerely)"
+  },
+  {
+   "id": "CLD-002",
+   "type": "text",
+   "p": "The job advertisement states only: \"Send your application to HR Recruiting Team, NovaTech GmbH.\" Write the exact salutation line and the exact complimentary close line.",
+   "a": "Dear Sir or Madam, … Yours faithfully, (unknown recipient → faithfully)"
+  },
+  {
+   "id": "CLD-003",
+   "type": "text",
+   "p": "Rewrite as a formal 2-sentence opening: \"Hi, I saw your ad for a Finance Intern on LinkedIn yesterday and I'm really interested because I study business.\"",
+   "a": "I am writing to apply for the position of Finance Intern, as advertised on LinkedIn yesterday. As a Business Administration student, I am eager to contribute strong analytical skills to your finance team."
+  },
+  {
+   "id": "CLD-004",
+   "type": "text",
+   "p": "Correct the two errors: \"Dear Mrs. Elena Fischer, I am writing to apply to the Supply Chain Assistant job which I found on your website.\" (marital status unknown)",
+   "a": "Mrs. → Ms. · apply to the … job → apply for the position of Supply Chain Assistant"
+  },
+  {
+   "id": "CLD-005",
+   "type": "gap",
+   "p": "So far in my Master's programme, I ___ (complete) four seminars in international taxation.",
+   "a": [
+    "have completed"
+   ],
+   "why": "So far + Anzahl → Present Perfect Simple.",
+   "tag": "pp_simple"
+  },
+  {
+   "id": "CLD-006",
+   "type": "gap",
+   "p": "During my internship in 2025, I ___ (lead) a client survey, ___ (bring) new software tools into the workflow, and ___ (pay) close attention to data accuracy.",
+   "a": [
+    "led",
+    "brought",
+    "paid"
+   ],
+   "why": "Abgeschlossenes Praktikum 2025 → Past Simple: led, brought, paid.",
+   "tag": "spelling"
+  },
+  {
+   "id": "CLD-007",
+   "type": "text",
+   "p": "Fix the tense error: \"Last summer, I have worked for three months in the sales department of Siemens AG.\"",
+   "a": "I worked … (Last summer = abgeschlossener Zeitpunkt → Past Simple)"
+  },
+  {
+   "id": "CLD-008",
+   "type": "choice",
+   "p": "Over the past eighteen months, I ___ as a working student in controlling, where I currently manage monthly variance reports.",
+   "o": [
+    "worked",
+    "have worked"
+   ],
+   "a": "have worked",
+   "why": "Begann vor 18 Monaten und dauert an (currently) → Present Perfect.",
+   "tag": "pp_prog"
+  },
+  {
+   "id": "CLD-009",
+   "type": "text",
+   "p": "Remove contractions and upgrade the register: \"I'm a fast learner and I've got great team skills, so I won't let your team down.\"",
+   "a": "I am a fast learner with strong interpersonal skills, and I am confident that I will be a reliable addition to your team."
+  },
+  {
+   "id": "CLD-010",
+   "type": "text",
+   "p": "Fix the two false friends: \"In my actual position, I manage key accounts, and I could eventually relocate to your London subsidiary next year.\"",
+   "a": "actual → current · eventually → possibly / potentially"
+  },
+  {
+   "id": "CLD-011",
+   "type": "text",
+   "p": "Fix spelling and homophone errors: \"As an assistant to the board, I always handled confidential contracts in a discrete way. Yours sincerly, Anna Beck.\"",
+   "a": "discrete → discreet · sincerly → sincerely"
+  },
+  {
+   "id": "CLD-012",
+   "type": "text",
+   "p": "Fix the closing formula and attachment vocabulary: \"Please see my CV in the appendix. I look forward to hear from you soon.\"",
+   "a": "in the appendix → attached / enclosed · to hear → to hearing"
+  }
+ ]
+}

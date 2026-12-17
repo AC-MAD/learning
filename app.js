@@ -315,9 +315,17 @@ function viewDrill() {
   const weak = Object.keys(S.miss).length;
   setPage(h('h1', {}, 'Üben'), h('p', {class: 'lead'}, 'Kurze Runden, sofort freundliche Rückmeldung mit Erklärung. Wähle ein Aufgabenformat der Klausur.'),
     weak ? h('div', {class: 'card'}, h('b', {}, `${weak} Aufgaben noch nicht sicher`), h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: () => startWeak()}, 'Meine Schwächen üben'))) : null,
-    h('div', {class: 'grid'}, ORDER.map(k => h('button', {class: 'tile', onclick: () => startDrill(k)}, h('b', {}, KINDS[k].label), h('span', {}, KINDS[k].sub))), h('button', {class: 'tile', onclick: () => { location.hash = '#letter'; }}, h('b', {}, 'Bewerbungsbrief'), h('span', {}, 'Schreibstudio · Rubrik · Entwurf'))));
+    h('div', {class: 'grid'}, ORDER.map(k => h('button', {class: 'tile', onclick: () => startDrill(k)}, h('b', {}, KINDS[k].label), h('span', {}, KINDS[k].sub))), h('button', {class: 'tile', onclick: () => { location.hash = '#letter'; }}, h('b', {}, 'Bewerbungsbrief'), h('span', {}, 'Schreibstudio · Rubrik · Entwurf')), h('button', {class: 'tile', onclick: startLetterDrills}, h('b', {}, 'Brief-Drills'), h('span', {}, `${(G.letterDrills || []).length} kurze Übungen · Anrede, Zeiten, Register`))));
 }
 function startDrill(kind) { const n = kind === 'vocab' ? 10 : kind === 'gap' ? 8 : kind === 'trans' ? 4 : null; runDrill(KINDS[kind].label, sample(kind, n), () => startDrill(kind)); }
+function letterDrillBlock(d) {
+  let b;
+  if (d.type === 'gap') b = gapBlock({id: d.id, s: d.p, a: d.a, tag: d.tag, why: d.why});
+  else if (d.type === 'choice') b = choiceBlock({id: d.id, s: d.p, o: d.o, a: d.a, tag: d.tag, why: d.why}, 1);
+  else b = transBlock({id: d.id, de: d.p, en: d.a, alt: '', hint: '', tag: 'letter'});
+  return b;
+}
+function startLetterDrills() { runDrill('Brief-Drills', shuffle(G.letterDrills || []).map(letterDrillBlock), startLetterDrills); }
 function startWeak() {
   const blocks = [];
   ORDER.forEach(k => { KINDS[k].pool().filter(it => S.miss[it.id || it.s]).forEach(it => { const b = KINDS[k].make(it); blocks.push(b); }); });
@@ -548,9 +556,10 @@ function applyTheme() { if (S.theme) document.documentElement.setAttribute('data
 applyTheme();
 $('#theme').addEventListener('click', () => { const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!S.theme && matchMedia('(prefers-color-scheme:dark)').matches); S.theme = dark ? 'light' : 'dark'; save(); applyTheme(); });
 window.addEventListener('hashchange', route);
-Promise.all(['grammar', 'vocab', 'extra', 'r2', 'r4', 'c1'].map(n => fetch('data/' + n + '.json').then(r => r.json()))).then(([g, v, x, r, r4, c1]) => {
+Promise.all(['grammar', 'vocab', 'extra', 'r2', 'r4', 'c1', 'r5'].map(n => fetch('data/' + n + '.json').then(r => r.json()))).then(([g, v, x, r, r4, c1, r5]) => {
   G = Object.assign(g, x);
-  ['gap', 'mc', 'trans', 'transform', 'wordbank', 'opt3', 'opt2', 'missing', 'verbbank'].forEach(k => { G[k] = (G[k] || []).concat(r[k] || []); });
+  ['gap', 'mc', 'trans', 'transform', 'wordbank', 'opt3', 'opt2', 'missing', 'verbbank'].forEach(k => { G[k] = (G[k] || []).concat(r[k] || [], r5[k] || []); });
+  G.letterDrills = r5.letterDrills || [];
   G.mocks = (r.mocks || []).concat([Object.assign(r4.mock, {btn: 'Klausur 4 (R4, 90 Min.)'})]);
   /* exam_eligible gate: excluded topics, abbreviations and multi-translation prompts never reach cards, drills or mocks */
   G.letters = (G.letters || []).concat([r4.mock.letter]); G.models = (G.models || []).concat([r4.mock.letter_model]);

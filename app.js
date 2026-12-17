@@ -273,6 +273,8 @@ function record(b, r) {
   const f = r.max ? r.got / r.max : 0, st = S.stats[b.tag] = S.stats[b.tag] || {ok: 0, n: 0};
   st.ok += f; st.n += 1;
   if (r.near) { const sp = S.stats.spelling = S.stats.spelling || {ok: 0, n: 0}; sp.n += r.near; }
+  S.gq = S.gq || {};
+  if (f < 1) { const q = S.gq[b.id] || {st: -1}; q.st = Math.min(q.st + 1, 2); q.at = Date.now() + [10 * 6e4, 36e5, 3 * 36e5][q.st]; S.gq[b.id] = q; } else if (S.gq[b.id]) delete S.gq[b.id];
   if (f < 1) S.miss[b.id] = Math.min(9, (S.miss[b.id] || 0) + 1); else if (S.miss[b.id]) { S.miss[b.id]--; if (!S.miss[b.id]) delete S.miss[b.id]; }
 }
 
@@ -307,11 +309,12 @@ function viewLearn() {
   };
   show('q1');
   const trap = (t, body) => h('details', {}, h('summary', {}, t), h('div', {html: body}));
+  const gDue = Object.values(S.gq || {}).filter(q => q.at <= Date.now()).length;
   const left = examMs() - Date.now(), hrs = Math.floor(left / 36e5), nMiss = Object.keys(S.miss).length, dueN = V.filter(v => S.cards[v.id] && cardDue(S.cards[v.id], today())).length;
   const wk = Object.entries(S.stats).filter(([t, x]) => t !== 'spelling' && x.n >= 3).map(([t, x]) => [t, x.ok / x.n, x.n]).sort((a, b) => a[1] - b[1]).slice(0, 3);
   const heute = h('div', {class: 'card'}, h('h3', {}, left > 0 ? `Noch ${hrs} Std. bis zur Klausur` : 'Heute'),
     h('p', {class: 'hint'}, wk.length ? 'Schwächste Themen: ' + wk.map(([t, r, n]) => `${t} ${Math.round(r * 100)} % (${n})`).join(' · ') : 'Noch zu wenig Daten. Zwei Drills, dann zeigt sich, wo es hakt.'),
-    h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: startWeak}, `Meine Schwächen (${nMiss})`), h('button', {class: 'btn', onclick: () => { location.hash = '#cards'; }}, `Karten fällig (${dueN})`), h('button', {class: 'btn', onclick: () => { location.hash = '#mock'; }}, 'Probeklausur')));
+    h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: startWeak}, `Meine Schwächen (${nMiss}${gDue ? ', ' + gDue + ' jetzt fällig' : ''})`), h('button', {class: 'btn', onclick: () => { location.hash = '#cards'; }}, `Karten fällig (${dueN})`), h('button', {class: 'btn', onclick: () => { location.hash = '#mock'; }}, 'Probeklausur')));
   setPage(h('h1', {}, 'Lernen'), h('p', {class: 'lead'}, 'Eine Seite, die du am Freitagmorgen noch einmal ansehen kannst. Beginne mit dem Entscheidungsbaum.'), heute, h('div', {class: 'card'}, h('b', {}, 'Prüfungsmorgen'), h('p', {class: 'hint'}, 'Alles Wichtige auf einer Seite.'), h('button', {class: 'btn primary', onclick: () => { location.hash = '#cheat'; }}, 'Spickzettel öffnen')), box,
     h('div', {class: 'card'}, h('h3', {}, 'Die drei Zeiten'), h('div', {html: `<table><tr><th>Zeit</th><th>Bildung</th><th>Signal</th></tr>
       <tr><td><b>Past Simple</b></td><td>2. Form · did + Grundform</td><td>yesterday, last week, in 2020, ago</td></tr>
@@ -349,7 +352,9 @@ function startLetterDrills() { runDrill('Brief-Drills', shuffle(G.letterDrills |
 function startWeak() {
   const blocks = [];
   ORDER.forEach(k => { KINDS[k].pool().filter(it => S.miss[it.id || it.s]).forEach(it => { const b = KINDS[k].make(it); blocks.push(b); }); });
-  runDrill('Meine Schwächen', shuffle(blocks).slice(0, 12), startWeak);
+  const gd = it => { const q = (S.gq || {})[it]; return q && q.at <= Date.now() ? 0 : 1; };
+  blocks.sort((a, b) => gd(a.id) - gd(b.id) || Math.random() - .5);
+  runDrill('Meine Schwächen', blocks.slice(0, 12), startWeak);
 }
 function runDrill(title, blocks, again) {
   if (!blocks.length) { setPage(h('h1', {}, title), h('p', {class: 'lead'}, 'Hier ist noch nichts offen. Gut so.'), h('button', {class: 'btn', onclick: viewDrill}, 'Zurück')); return; }
@@ -639,4 +644,12 @@ Promise.all(['grammar', 'vocab', 'extra', 'r2', 'r4', 'c1', 'r5', 'inbox'].map(n
   .catch(() => { app().textContent = 'Inhalte konnten nicht geladen werden. Bitte einmal mit Internet öffnen.'; });
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 document.addEventListener('focusin', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) setTimeout(() => { try { e.target.scrollIntoView({block: 'center', behavior: 'smooth'}); } catch (x) {} }, 300); });
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if ('serviceWorker' in navigator) {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had || document.getElementById('upd')) return;
+    const b = h('button', {id: 'upd', class: 'btn primary noprint', style: 'position:fixed;left:12px;right:12px;bottom:76px;z-index:50;min-height:48px', onclick: () => location.reload()}, 'Neue Version, tippen zum Neuladen');
+    document.body.append(b);
+  });
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {}));
+}

@@ -258,7 +258,13 @@ const EXT = ['defmatch', 'orgcloze'], LETTER_PTS = 15;
 const ORDER = CORE.concat(['defmatch', 'orgcloze']);
 function sample(kind, n, weak, exact) {
   const K = KINDS[kind]; let pool = shuffle(K.pool());
-  if (exact && kind === 'vocab') pool = pool.filter(x => !x.prov);
+  if (exact && kind === 'vocab') {
+    pool = pool.filter(x => !x.prov);
+    const t1 = pool.filter(x => x.tier === 1), t2 = pool.filter(x => x.tier === 2), rest = pool.filter(x => x.tier !== 1 && x.tier !== 2);
+    const want = n || K.n, k1 = Math.min(t1.length, Math.round(want * 0.7)), k2 = Math.min(t2.length, want - k1);   /* R7: 20 x Tier 1 + 8 x Tier 2 of 28 */
+    pool = t1.slice(0, k1).concat(t2.slice(0, k2), shuffle(t1.slice(k1).concat(t2.slice(k2), rest)));
+    return pool.slice(0, want).map(it => { const b = K.make(it); b.kindKey = kind; return b; });
+  }
   if (exact && (kind === 'wordbank' || kind === 'verbbank')) pool = pool.filter(x => x.items.reduce((a, i) => a + i.a.length, 0) === (kind === 'wordbank' ? 9 : 10));
   if (weak) pool.sort((a, b) => (S.miss[b.id || b.s] || 0) - (S.miss[a.id || a.s] || 0));
   return pool.slice(0, n || K.n).map(it => { const b = K.make(it); b.kindKey = kind; return b; });
@@ -301,7 +307,12 @@ function viewLearn() {
   };
   show('q1');
   const trap = (t, body) => h('details', {}, h('summary', {}, t), h('div', {html: body}));
-  setPage(h('h1', {}, 'Lernen'), h('p', {class: 'lead'}, 'Eine Seite, die du am Freitagmorgen noch einmal ansehen kannst. Beginne mit dem Entscheidungsbaum.'), h('div', {class: 'card'}, h('b', {}, 'Prüfungsmorgen'), h('p', {class: 'hint'}, 'Alles Wichtige auf einer Seite.'), h('button', {class: 'btn primary', onclick: () => { location.hash = '#cheat'; }}, 'Spickzettel öffnen')), box,
+  const left = examMs() - Date.now(), hrs = Math.floor(left / 36e5), nMiss = Object.keys(S.miss).length, dueN = V.filter(v => S.cards[v.id] && cardDue(S.cards[v.id], today())).length;
+  const wk = Object.entries(S.stats).filter(([t, x]) => t !== 'spelling' && x.n >= 3).map(([t, x]) => [t, x.ok / x.n, x.n]).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  const heute = h('div', {class: 'card'}, h('h3', {}, left > 0 ? `Noch ${hrs} Std. bis zur Klausur` : 'Heute'),
+    h('p', {class: 'hint'}, wk.length ? 'Schwächste Themen: ' + wk.map(([t, r, n]) => `${t} ${Math.round(r * 100)} % (${n})`).join(' · ') : 'Noch zu wenig Daten. Zwei Drills, dann zeigt sich, wo es hakt.'),
+    h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: startWeak}, `Meine Schwächen (${nMiss})`), h('button', {class: 'btn', onclick: () => { location.hash = '#cards'; }}, `Karten fällig (${dueN})`), h('button', {class: 'btn', onclick: () => { location.hash = '#mock'; }}, 'Probeklausur')));
+  setPage(h('h1', {}, 'Lernen'), h('p', {class: 'lead'}, 'Eine Seite, die du am Freitagmorgen noch einmal ansehen kannst. Beginne mit dem Entscheidungsbaum.'), heute, h('div', {class: 'card'}, h('b', {}, 'Prüfungsmorgen'), h('p', {class: 'hint'}, 'Alles Wichtige auf einer Seite.'), h('button', {class: 'btn primary', onclick: () => { location.hash = '#cheat'; }}, 'Spickzettel öffnen')), box,
     h('div', {class: 'card'}, h('h3', {}, 'Die drei Zeiten'), h('div', {html: `<table><tr><th>Zeit</th><th>Bildung</th><th>Signal</th></tr>
       <tr><td><b>Past Simple</b></td><td>2. Form · did + Grundform</td><td>yesterday, last week, in 2020, ago</td></tr>
       <tr><td><b>Present Perfect Simple</b></td><td>have/has + 3. Form</td><td>so far, already, yet, ever, never, how many</td></tr>
@@ -601,7 +612,7 @@ function viewWeak() {
     tags.length ? h('div', {class: 'card'}, h('h3', {}, 'Nach Thema'), tags.map(([t, p, n]) => h('div', {style: 'margin:10px 0'}, h('div', {class: 'meta'}, h('span', {}, TAGS[t] || t), h('span', {}, `${Math.round(p * 100)} % · ${n}`)), h('div', {class: 'bar'}, h('i', {class: p < .5 ? 'low' : p < .8 ? 'mid' : '', style: `width:${Math.round(p * 100)}%`}))))) : null,
     items.length ? h('div', {class: 'card'}, h('h3', {}, 'Noch nicht sicher'), h('ul', {}, items.slice(0, 12).map(x => h('li', {}, label(x).replace('___', '___').slice(0, 110), h('span', {class: 'tag'}, ' ' + x.m + '×')))), h('button', {class: 'btn primary', onclick: startWeak}, 'Diese Aufgaben üben')) : null,
     hist.length ? h('div', {class: 'card'}, h('h3', {}, 'Probeklausuren'), h('div', {html: `<table>${hist.map(m => `<tr><td>${new Date(m.t).toLocaleDateString('de-DE')}</td><td>${fmt(m.got)} / ${fmt(m.max)}</td></tr>`).join('')}</table>`})) : null,
-    h('div', {class: 'card'}, h('p', {class: 'hint'}, 'Dein Fortschritt liegt nur auf diesem Gerät.'), h('button', {class: 'btn ghost', onclick: () => { if (confirm('Fortschritt wirklich zurücksetzen?')) { S = {cards: {}, stats: {}, miss: {}, mocks: [], newDay: {d: 0, n: 0}, theme: S.theme}; save(); viewWeak(); } }}, 'Fortschritt zurücksetzen')));
+    h('div', {class: 'card'}, h('p', {class: 'hint'}, 'Dein Fortschritt liegt nur auf diesem Gerät.'), h('button', {class: 'btn ghost', onclick: () => { if (confirm('Fortschritt wirklich zurücksetzen?')) { S = {cards: {}, stats: {}, miss: {}, mocks: [], newDay: {d: 0, n: 0}, theme: S.theme, exam: S.exam, prov: S.prov}; save(); viewWeak(); } }}, 'Fortschritt zurücksetzen')));
 }
 
 /* ---------- router, theme, boot ---------- */

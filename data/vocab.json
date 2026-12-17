@@ -1,1 +1,2243 @@
-[{"id":"v0_0","de":"eine freiberufliche Tätigkeit","en":["a freelance job"],"set":0},{"id":"v0_1","de":"eine Ganztagsstelle","en":["a full-time job"],"set":0},{"id":"v0_2","de":"eine Teilzeitstelle","en":["a part-time job"],"set":0},{"id":"v0_3","de":"ein fester (unbefristeter) Arbeitsplatz","en":["a permanent job"],"set":0},{"id":"v0_4","de":"ein Niedriglohnjob","en":["a low-wage job"],"set":0},{"id":"v0_5","de":"ein Spitzenjob","en":["a top job"],"set":0},{"id":"v0_6","de":"anspruchsvoll, herausfordernd","en":["challenging","demanding"],"set":0},{"id":"v0_7","de":"stumpfsinnig","en":["dull"],"set":0},{"id":"v0_8","de":"hektisch","en":["fast-paced","hectic"],"set":0},{"id":"v0_9","de":"gefährlich","en":["hazardous","dangerous"],"set":0},{"id":"v0_10","de":"monoton, sich wiederholend","en":["repetitive","monotonous"],"set":0},{"id":"v0_11","de":"lohnend","en":["rewarding"],"set":0},{"id":"v0_12","de":"befriedigend","en":["satisfying"],"set":0},{"id":"v0_13","de":"ermüdend","en":["tiring"],"set":0},{"id":"v0_14","de":"gut bezahlt","en":["well-paid"],"set":0},{"id":"v0_15","de":"Was machen Sie beruflich?","en":["What do you do?","What do you do for a living?","What line of work are you in?"],"set":0},{"id":"v0_16","de":"in der Automobilindustrie arbeiten","en":["work in the automotive industry"],"set":0},{"id":"v1_0","de":"jmdm. gegenüber rechenschaftspflichtig sein","en":["be accountable to sb."],"set":1},{"id":"v1_1","de":"die Gesamtverantwortung für etw. tragen","en":["have overall responsibility for sth."],"set":1},{"id":"v1_2","de":"die alleinige Verantwortung für etw. tragen","en":["have sole responsibility for sth."],"set":1},{"id":"v1_3","de":"gemeinsam die Verantwortung für etw. tragen","en":["have joint responsibility for sth."],"set":1},{"id":"v1_4","de":"für etw. zuständig sein, die Leitung haben","en":["be in charge of sth."],"set":1},{"id":"v1_5","de":"etw. leiten","en":["head up sth.","head sth.","head sth. up"],"set":1},{"id":"v1_6","de":"jmdm. eine Aufgabe übertragen","en":["delegate a task to sb."],"set":1},{"id":"v1_7","de":"jmdm. (direkt) unterstellt sein","en":["report (directly) to sb."],"set":1},{"id":"v1_8","de":"jmdn. beaufsichtigen","en":["supervise sb.","oversee sb."],"set":1},{"id":"v1_9","de":"sich um etw. kümmern","en":["take care of sth.","deal with sth."],"set":1},{"id":"v1_10","de":"etw. handhaben, bearbeiten","en":["handle sth."],"set":1},{"id":"v1_11","de":"mit jmdm. zusammenarbeiten","en":["collaborate with sb."],"set":1},{"id":"v1_12","de":"(mehr) Verantwortung übernehmen","en":["take on (more) responsibility"],"set":1},{"id":"v1_13","de":"Auszubildende(r), Lehrling","en":["apprentice","trainee"],"set":1},{"id":"v1_14","de":"Praktikant(in)","en":["intern","trainee"],"set":1},{"id":"v1_15","de":"Abteilungsleiter(in)","en":["head of department","department head"],"set":1},{"id":"v1_16","de":"direkte(r) Vorgesetzte(r) (UK)","en":["line manager","supervisor"],"set":1},{"id":"v1_17","de":"selbstständig","en":["self-employed"],"set":1},{"id":"v1_18","de":"Arbeitsbelastung, Pensum","en":["workload"],"set":1},{"id":"v1_19","de":"mit engem Zeitplan arbeiten","en":["work to a tight deadline"],"set":1},{"id":"v1_20","de":"sich in einer Firma hocharbeiten","en":["work one's way up a company","work one's way up"],"set":1},{"id":"v1_21","de":"Knochenarbeit leisten","en":["work one's fingers to the bone"],"set":1},{"id":"v1_22","de":"alle Hände voll zu tun haben","en":["have one's work cut out (for one)"],"set":1},{"id":"v1_23","de":"Arbeitsplatz (Schreibtisch mit Computer)","en":["workstation"],"set":1},{"id":"v1_24","de":"Personalabteilung","en":["human resources","HR","personnel department","HR department"],"set":1},{"id":"v1_25","de":"Belegschaft","en":["workforce","staff","personnel"],"set":1},{"id":"v1_26","de":"Chirurg(in)","en":["surgeon"],"set":1},{"id":"v1_27","de":"Installateur(in), Klempner(in)","en":["plumber"],"set":1},{"id":"v1_28","de":"Bauingenieur(in)","en":["civil engineer"],"set":1},{"id":"v1_29","de":"Müllwerker(in)","en":["refuse collector","garbage collector"],"set":1},{"id":"v1_30","de":"Buchhalter(in), Rechnungsprüfer(in)","en":["accountant"],"set":1},{"id":"v1_31","de":"Rechtsanwalt/-anwältin","en":["lawyer"],"set":1},{"id":"v2_0","de":"bis spät in die Nacht arbeiten","en":["burn the midnight oil"],"set":2},{"id":"v2_1","de":"jmdm. etw. zur Prüfung vorlegen","en":["run sth. by sb."],"set":2},{"id":"v2_2","de":"das Handtuch werfen, aufgeben","en":["throw in the towel"],"set":2},{"id":"v2_3","de":"nicht im Büro, abwesend","en":["out of office","out of the office"],"set":2},{"id":"v2_4","de":"auf dem Laufenden (sein/halten)","en":["in the loop"],"set":2},{"id":"v2_5","de":"digitaler Nomade","en":["digital nomad"],"set":2},{"id":"v2_6","de":"Null-Stunden-Vertrag (Arbeit auf Abruf)","en":["zero-hours contract"],"set":2},{"id":"v2_7","de":"gefragt, begehrt","en":["in demand"],"set":2},{"id":"v2_8","de":"(einen Vertrag) aufsetzen","en":["draw up (a contract)"],"set":2},{"id":"v2_9","de":"wird gerade geprüft","en":["under consideration"],"set":2},{"id":"v2_10","de":"als Antwort auf, bezugnehmend auf","en":["in response to"],"set":2},{"id":"v2_11","de":"viele Rollen gleichzeitig ausfüllen","en":["wear many hats"],"set":2},{"id":"v2_12","de":"Einarbeitung neuer Mitarbeiter","en":["onboarding"],"set":2},{"id":"v2_13","de":"Abfindung","en":["severance pay","severance","redundancy payment"],"set":2},{"id":"v2_14","de":"kündigen (als Arbeitnehmer)","en":["hand in one's notice","resign","quit"],"set":2},{"id":"v2_15","de":"von zu Hause aus arbeiten","en":["work from home","work remotely"],"set":2},{"id":"v2_16","de":"Fernzugriff","en":["remote access"],"set":2},{"id":"v2_17","de":"sich in eine Telefonkonferenz einwählen","en":["dial into a conference call","join a conference call"],"set":2},{"id":"v2_18","de":"Desksharing (keine festen Plätze)","en":["desk sharing","hot-desking"],"set":2},{"id":"v2_19","de":"entlassen werden (ugs.)","en":["be given the sack","get the sack","be fired"],"set":2},{"id":"v3_0","de":"nachweisliche Erfolgsbilanz","en":["(proven) track record"],"set":3},{"id":"v3_1","de":"sofort voll durchstarten","en":["hit the ground running"],"set":3},{"id":"v3_2","de":"übertragbare Fähigkeiten","en":["transferable skills"],"set":3},{"id":"v3_3","de":"starke Konkurrenz","en":["stiff competition"],"set":3},{"id":"v3_4","de":"Unternehmenskultur","en":["corporate culture","company culture"],"set":3},{"id":"v3_5","de":"Aufstiegs- und Entwicklungsmöglichkeiten","en":["room for growth","promotion prospects","career prospects"],"set":3},{"id":"v3_6","de":"etw. anführen, federführend leiten","en":["spearhead sth."],"set":3},{"id":"v3_7","de":"soziale Kompetenzen","en":["soft skills"],"set":3},{"id":"v3_8","de":"(die Bewerbung) zuschneiden auf","en":["tailor (the application) to"],"set":3},{"id":"v3_9","de":"herausstechen","en":["stand out"],"set":3},{"id":"v3_10","de":"schnelllebiges Umfeld","en":["fast-paced environment"],"set":3},{"id":"v3_11","de":"Referenz, Empfehlungsschreiben","en":["reference"],"set":3},{"id":"v3_12","de":"übertraf (Ziele)","en":["exceeded","surpassed"],"set":3},{"id":"v3_13","de":"koordinierte","en":["coordinated"],"set":3},{"id":"v3_14","de":"erkannte (eine Marktlücke)","en":["identified","spotted"],"set":3},{"id":"v3_15","de":"verdoppelte (den Umsatz)","en":["doubled"],"set":3},{"id":"v3_16","de":"bearbeitete (Kundenanfragen)","en":["handled","processed","dealt with"],"set":3},{"id":"v3_17","de":"es gelang mir, … zu tun","en":["I succeeded in doing","succeeded in"],"set":3},{"id":"v3_18","de":"zuverlässig, vertrauenswürdig","en":["reliable","dependable","trustworthy"],"set":3},{"id":"v3_19","de":"kundenorientiert","en":["customer-oriented","customer-focused"],"set":3},{"id":"v3_20","de":"entscheidungsfreudig","en":["decisive"],"set":3},{"id":"v3_21","de":"gewissenhaft","en":["conscientious"],"set":3},{"id":"v3_22","de":"ehrgeizig","en":["ambitious"],"set":3},{"id":"v3_23","de":"Stellenbeschreibung","en":["job description"],"set":3},{"id":"v3_24","de":"Lebenslauf","en":["CV","curriculum vitae","résumé","resume"],"set":3},{"id":"v3_25","de":"Personalberater, Kopfjäger","en":["headhunter"],"set":3},{"id":"v4_0","de":"Tagesordnung","en":["agenda"],"set":4},{"id":"v4_1","de":"Anhang (E-Mail)","en":["attachment"],"set":4},{"id":"v4_2","de":"Anlage (Brief)","en":["enclosure"],"set":4},{"id":"v4_3","de":"Protokoll (einer Sitzung)","en":["minutes"],"set":4},{"id":"v4_4","de":"das Protokoll führen","en":["take the minutes"],"set":4},{"id":"v4_5","de":"Anfrage","en":["enquiry","inquiry"],"set":4},{"id":"v4_6","de":"Angebot","en":["offer","quotation","quote"],"set":4},{"id":"v4_7","de":"einen Auftrag erteilen","en":["place an order"],"set":4},{"id":"v4_8","de":"Mahnung, Zahlungserinnerung","en":["reminder"],"set":4},{"id":"v4_9","de":"Entwurf","en":["draft"],"set":4},{"id":"v4_10","de":"Betreff","en":["subject"],"set":4},{"id":"v4_11","de":"einen Termin vereinbaren","en":["make an appointment"],"set":4},{"id":"v4_12","de":"einen Termin verschieben","en":["postpone an appointment"],"set":4},{"id":"v4_13","de":"sich über etw. beschweren","en":["complain about sth.","make a complaint about sth."],"set":4},{"id":"v4_14","de":"jmdn. über etw. informieren","en":["notify sb. of sth.","inform sb. about sth.","inform sb. of sth."],"set":4},{"id":"v4_15","de":"Vorkehrungen treffen","en":["make arrangements"],"set":4},{"id":"v4_16","de":"die Tagesordnung verteilen","en":["circulate the agenda"],"set":4},{"id":"v4_17","de":"Gerücht","en":["rumour","rumor"],"set":4},{"id":"v4_18","de":"Verhandlung","en":["negotiation"],"set":4},{"id":"v4_19","de":"Nachbesprechung","en":["debriefing"],"set":4},{"id":"v4_20","de":"ins Fettnäpfchen treten","en":["put one's foot in it"],"set":4},{"id":"v4_21","de":"Kleiderordnung","en":["dress code"],"set":4},{"id":"v4_22","de":"Ich stelle Sie durch.","en":["I'll put you through."],"set":4},{"id":"v4_23","de":"Die Leitung ist besetzt.","en":["The line is busy.","The line is engaged."],"set":4},{"id":"v4_24","de":"Durchwahl","en":["extension"],"set":4},{"id":"v4_25","de":"Jahreshauptversammlung","en":["annual general meeting","AGM"],"set":4},{"id":"v4_26","de":"zurückrufen","en":["return a call","call back"],"set":4},{"id":"v4_27","de":"eine Nachricht hinterlassen","en":["leave a message"],"set":4},{"id":"v5_0","de":"Tochtergesellschaft","en":["subsidiary"],"set":5},{"id":"v5_1","de":"Muttergesellschaft","en":["parent company"],"set":5},{"id":"v5_2","de":"Filiale, Niederlassung","en":["branch"],"set":5},{"id":"v5_3","de":"Hauptsitz","en":["headquarters","HQ"],"set":5},{"id":"v5_4","de":"an die Börse gehen","en":["go public"],"set":5},{"id":"v5_5","de":"Einzelunternehmer","en":["sole trader","sole proprietor"],"set":5},{"id":"v5_6","de":"stiller Teilhaber","en":["sleeping partner","silent partner"],"set":5},{"id":"v5_7","de":"Zulieferer","en":["supplier"],"set":5},{"id":"v5_8","de":"Großhändler","en":["wholesaler"],"set":5},{"id":"v5_9","de":"Einzelhändler","en":["retailer"],"set":5},{"id":"v5_10","de":"Dienstleister","en":["service provider"],"set":5},{"id":"v5_11","de":"Aufsichtsrat","en":["supervisory board"],"set":5},{"id":"v5_12","de":"Buchhaltung","en":["accounts","accounting","accountancy"],"set":5},{"id":"v5_13","de":"Kundendienst","en":["customer service","after-sales service"],"set":5},{"id":"v5_14","de":"Rechtsabteilung","en":["legal department"],"set":5},{"id":"v5_15","de":"Personalbeschaffung","en":["recruitment"],"set":5},{"id":"v5_16","de":"Einkauf, Beschaffung","en":["purchasing","procurement"],"set":5},{"id":"v5_17","de":"Lohn- und Gehaltsabrechnung","en":["payroll"],"set":5},{"id":"v5_18","de":"Forschung und Entwicklung","en":["research and development","R&D"],"set":5},{"id":"v5_19","de":"Qualitätssicherung","en":["quality assurance"],"set":5},{"id":"v5_20","de":"Öffentlichkeitsarbeit","en":["public relations","PR"],"set":5},{"id":"v5_21","de":"Vorgänger(in)","en":["predecessor"],"set":5},{"id":"v5_22","de":"Nachfolger(in)","en":["successor"],"set":5},{"id":"v5_23","de":"Untergebene(r)","en":["subordinate"],"set":5},{"id":"v5_24","de":"Fließband","en":["assembly line","production line"],"set":5},{"id":"v5_25","de":"Großraumbüro","en":["open-plan office"],"set":5},{"id":"v5_26","de":"Lager, Lagerhalle","en":["warehouse"],"set":5},{"id":"v5_27","de":"Geschäftsführer(in)","en":["managing director","MD"],"set":5},{"id":"v6_0","de":"Vertriebswege","en":["distribution channels"],"set":6},{"id":"v6_1","de":"Zwischenhändler","en":["intermediary","middleman"],"set":6},{"id":"v6_2","de":"Einzelhandel","en":["retail","retailing"],"set":6},{"id":"v6_3","de":"Lieferkette","en":["supply chain"],"set":6},{"id":"v6_4","de":"Endverbraucher","en":["end user","final customer"],"set":6},{"id":"v6_5","de":"Fabrikverkauf","en":["factory outlet"],"set":6},{"id":"v6_6","de":"Ladengeschäft (nicht online)","en":["brick and mortar store","bricks-and-mortar store"],"set":6},{"id":"v6_7","de":"Versandhandel","en":["mail order"],"set":6},{"id":"v6_8","de":"Provision","en":["commission"],"set":6},{"id":"v6_9","de":"Handelsvertreter(in)","en":["agent","sales representative","sales rep"],"set":6},{"id":"v6_10","de":"Warenautomat","en":["vending machine"],"set":6},{"id":"v6_11","de":"Kaufhaus","en":["department store"],"set":6},{"id":"v6_12","de":"Tante-Emma-Laden","en":["corner shop"],"set":6},{"id":"v6_13","de":"in großen Mengen einkaufen","en":["buy in bulk"],"set":6},{"id":"v6_14","de":"Telefonmarketing","en":["telemarketing","telesales"],"set":6},{"id":"v6_15","de":"Alleinvertrieb","en":["sole distributor"],"set":6},{"id":"v6_16","de":"bekommen (False Friend!)","en":["get","receive"],"set":6},{"id":"v6_17","de":"aktuell, derzeit","en":["current","currently"],"set":6},{"id":"v6_18","de":"eventuell, möglicherweise","en":["possibly","might","may","perhaps"],"set":6},{"id":"v6_19","de":"genial","en":["brilliant"],"set":6},{"id":"v6_20","de":"sympathisch","en":["nice","likeable","pleasant"],"set":6},{"id":"v6_21","de":"rentabel","en":["profitable"],"set":6},{"id":"v6_22","de":"rationell, effizient","en":["efficient"],"set":6},{"id":"v6_23","de":"Chef(in)","en":["boss","manager"],"set":6},{"id":"v6_24","de":"vernünftig","en":["sensible"],"set":6},{"id":"v7_0","de":"übernehmen (Firma)","en":["take over","acquire"],"set":7},{"id":"v7_1","de":"Übernahme","en":["takeover","acquisition"],"set":7},{"id":"v7_2","de":"feindliche Übernahme","en":["hostile takeover"],"set":7},{"id":"v7_3","de":"Fusion","en":["merger"],"set":7},{"id":"v7_4","de":"Mehrheitsbeteiligung","en":["majority stake","controlling interest"],"set":7},{"id":"v7_5","de":"Beteiligung, Anteil","en":["stake"],"set":7},{"id":"v7_6","de":"Kartellrecht","en":["anti-trust law","monopolies law","competition law"],"set":7},{"id":"v7_7","de":"Gemeinschaftsunternehmen","en":["joint venture"],"set":7},{"id":"v7_8","de":"Ressourcen zusammenlegen","en":["pool resources"],"set":7},{"id":"v7_9","de":"Aktionäre","en":["shareholders"],"set":7},{"id":"v7_10","de":"Wertschöpfungskette","en":["value chain"],"set":7},{"id":"v7_11","de":"Wettbewerbsvorteil","en":["competitive advantage"],"set":7},{"id":"v7_12","de":"Jahresbericht","en":["annual report"],"set":7},{"id":"v7_13","de":"Gewinne reinvestieren","en":["plough back profits","plow back profits","reinvest profits"],"set":7},{"id":"v7_14","de":"eine Firma auflösen","en":["wind up a company","break up a corporation"],"set":7},{"id":"v7_15","de":"Kostensenkung","en":["cost-cutting"],"set":7},{"id":"v7_16","de":"Stellenabbau","en":["downsizing","job cuts"],"set":7},{"id":"v7_17","de":"Entlassung (betriebsbedingt)","en":["redundancy","layoff"],"set":7},{"id":"v7_18","de":"Umstrukturierung","en":["restructuring"],"set":7},{"id":"v7_19","de":"Machbarkeitsstudie","en":["feasibility study"],"set":7},{"id":"v7_20","de":"umsetzen","en":["implement"],"set":7},{"id":"v7_21","de":"Rentabilität (ROI)","en":["return on investment","ROI"],"set":7},{"id":"v7_22","de":"risikoscheu","en":["risk averse","risk-averse"],"set":7},{"id":"v7_23","de":"Größenvorteile","en":["economies of scale"],"set":7},{"id":"v7_24","de":"Ausstiegsstrategie","en":["exit strategy"],"set":7},{"id":"v7_25","de":"Kerngeschäft","en":["core business"],"set":7},{"id":"v7_26","de":"Firmenspionage","en":["industrial espionage"],"set":7},{"id":"v7_27","de":"unterbieten","en":["undercut"],"set":7},{"id":"v7_28","de":"Angebot (bei einer Übernahme)","en":["bid"],"set":7},{"id":"v7_29","de":"Retter vor einer feindlichen Übernahme","en":["white knight"],"set":7},{"id":"v7_30","de":"Aufsichtsbehörde","en":["regulator"],"set":7},{"id":"v7_31","de":"sorgfältige Prüfung vor einem Kauf","en":["due diligence"],"set":7},{"id":"v8_0","de":"erschwinglich","en":["affordable"],"set":8},{"id":"v8_1","de":"Markentreue","en":["brand loyalty"],"set":8},{"id":"v8_2","de":"langlebige Konsumgüter","en":["consumer durables"],"set":8},{"id":"v8_3","de":"Alleinstellungsmerkmal","en":["USP","unique selling proposition"],"set":8},{"id":"v8_4","de":"benutzerfreundlich","en":["user-friendly"],"set":8},{"id":"v8_5","de":"auf dem neuesten Stand der Technik","en":["state-of-the-art"],"set":8},{"id":"v8_6","de":"veraltet","en":["obsolete","outdated"],"set":8},{"id":"v8_7","de":"zuverlässig (Produkt)","en":["reliable"],"set":8},{"id":"v8_8","de":"robust","en":["sturdy"],"set":8},{"id":"v8_9","de":"vielseitig","en":["versatile"],"set":8},{"id":"v8_10","de":"Produktpalette","en":["product range"],"set":8},{"id":"v8_11","de":"Eigenmarke","en":["own brand"],"set":8},{"id":"v8_12","de":"Warenzeichen","en":["trademark"],"set":8},{"id":"v8_13","de":"Marktlücke","en":["gap in the market"],"set":8},{"id":"v8_14","de":"Nischenmarkt","en":["niche market"],"set":8},{"id":"v8_15","de":"Marktforschung","en":["market research"],"set":8},{"id":"v8_16","de":"Umfrage","en":["survey"],"set":8},{"id":"v8_17","de":"Zielgruppe","en":["target group","target market"],"set":8},{"id":"v8_18","de":"Werbespot","en":["commercial"],"set":8},{"id":"v8_19","de":"Mundpropaganda","en":["word-of-mouth advertising","word of mouth"],"set":8},{"id":"v8_20","de":"Misserfolg, Flop","en":["flop","failure"],"set":8},{"id":"v8_21","de":"ein Produkt einführen","en":["launch a product"],"set":8},{"id":"v8_22","de":"ein Produkt vom Markt nehmen","en":["withdraw a product from the market","phase out a product"],"set":8},{"id":"v8_23","de":"Marktanteil","en":["market share"],"set":8},{"id":"v8_24","de":"Gewinnspanne","en":["margin","profit margin"],"set":8},{"id":"v8_25","de":"Pressemitteilung","en":["press release"],"set":8},{"id":"v8_26","de":"Werbegeschenk","en":["giveaway","freebie","promotional item"],"set":8},{"id":"v8_27","de":"Kaufkraft","en":["purchasing power"],"set":8},{"id":"v8_28","de":"solange der Vorrat reicht","en":["while stocks last","subject to availability"],"set":8},{"id":"v8_29","de":"Kaltakquise","en":["cold calling","cold call"],"set":8}]
+[
+ {
+  "id": "v0_0",
+  "de": "eine freiberufliche Tätigkeit",
+  "en": [
+   "a freelance job"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_1",
+  "de": "eine Ganztagsstelle",
+  "en": [
+   "a full-time job"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_2",
+  "de": "eine Teilzeitstelle",
+  "en": [
+   "a part-time job"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_3",
+  "de": "ein fester (unbefristeter) Arbeitsplatz",
+  "en": [
+   "a permanent job"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_4",
+  "de": "ein Niedriglohnjob",
+  "en": [
+   "a low-wage job"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_5",
+  "de": "ein Spitzenjob",
+  "en": [
+   "a top job"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_6",
+  "de": "anspruchsvoll, herausfordernd",
+  "en": [
+   "challenging",
+   "demanding"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_7",
+  "de": "stumpfsinnig",
+  "en": [
+   "dull"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_8",
+  "de": "hektisch",
+  "en": [
+   "fast-paced",
+   "hectic"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_9",
+  "de": "gefährlich",
+  "en": [
+   "hazardous",
+   "dangerous"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_10",
+  "de": "monoton, sich wiederholend",
+  "en": [
+   "repetitive",
+   "monotonous"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_11",
+  "de": "lohnend",
+  "en": [
+   "rewarding"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_12",
+  "de": "befriedigend",
+  "en": [
+   "satisfying"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_13",
+  "de": "ermüdend",
+  "en": [
+   "tiring"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_14",
+  "de": "gut bezahlt",
+  "en": [
+   "well-paid"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_15",
+  "de": "Was machen Sie beruflich?",
+  "en": [
+   "What do you do?",
+   "What do you do for a living?",
+   "What line of work are you in?"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v0_16",
+  "de": "in der Automobilindustrie arbeiten",
+  "en": [
+   "work in the automotive industry"
+  ],
+  "set": 0,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_0",
+  "de": "jmdm. gegenüber rechenschaftspflichtig sein",
+  "en": [
+   "be accountable to sb."
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_1",
+  "de": "die Gesamtverantwortung für etw. tragen",
+  "en": [
+   "have overall responsibility for sth."
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_2",
+  "de": "die alleinige Verantwortung für etw. tragen",
+  "en": [
+   "have sole responsibility for sth."
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_3",
+  "de": "gemeinsam die Verantwortung für etw. tragen",
+  "en": [
+   "have joint responsibility for sth."
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_4",
+  "de": "für etw. zuständig sein, die Leitung haben",
+  "en": [
+   "be in charge of sth."
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_5",
+  "de": "etw. leiten",
+  "en": [
+   "head up sth.",
+   "head sth.",
+   "head sth. up"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_6",
+  "de": "jmdm. eine Aufgabe übertragen",
+  "en": [
+   "delegate a task to sb."
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_7",
+  "de": "jmdm. (direkt) unterstellt sein",
+  "en": [
+   "report (directly) to sb."
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_8",
+  "de": "jmdn. beaufsichtigen",
+  "en": [
+   "supervise sb.",
+   "oversee sb."
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_9",
+  "de": "sich um etw. kümmern",
+  "en": [
+   "take care of sth.",
+   "deal with sth."
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_10",
+  "de": "etw. handhaben, bearbeiten",
+  "en": [
+   "handle sth."
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_11",
+  "de": "mit jmdm. zusammenarbeiten",
+  "en": [
+   "collaborate with sb."
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_12",
+  "de": "(mehr) Verantwortung übernehmen",
+  "en": [
+   "take on (more) responsibility"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_13",
+  "de": "Auszubildende(r), Lehrling",
+  "en": [
+   "apprentice",
+   "trainee"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_14",
+  "de": "Praktikant(in)",
+  "en": [
+   "intern",
+   "trainee"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_15",
+  "de": "Abteilungsleiter(in)",
+  "en": [
+   "head of department",
+   "department head"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_16",
+  "de": "direkte(r) Vorgesetzte(r) (UK)",
+  "en": [
+   "line manager",
+   "supervisor"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_17",
+  "de": "selbstständig",
+  "en": [
+   "self-employed"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_18",
+  "de": "Arbeitsbelastung, Pensum",
+  "en": [
+   "workload"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_19",
+  "de": "mit engem Zeitplan arbeiten",
+  "en": [
+   "work to a tight deadline"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_20",
+  "de": "sich in einer Firma hocharbeiten",
+  "en": [
+   "work one's way up a company",
+   "work one's way up"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_21",
+  "de": "Knochenarbeit leisten",
+  "en": [
+   "work one's fingers to the bone"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_22",
+  "de": "alle Hände voll zu tun haben",
+  "en": [
+   "have one's work cut out (for one)"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_23",
+  "de": "Arbeitsplatz (Schreibtisch mit Computer)",
+  "en": [
+   "workstation"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_24",
+  "de": "Personalabteilung",
+  "en": [
+   "human resources",
+   "personnel department",
+   "HR department"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_25",
+  "de": "Belegschaft",
+  "en": [
+   "workforce",
+   "staff",
+   "personnel"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_26",
+  "de": "Chirurg(in)",
+  "en": [
+   "surgeon"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_27",
+  "de": "Installateur(in), Klempner(in)",
+  "en": [
+   "plumber"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_28",
+  "de": "Bauingenieur(in)",
+  "en": [
+   "civil engineer"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_29",
+  "de": "Müllwerker(in)",
+  "en": [
+   "refuse collector",
+   "garbage collector"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_30",
+  "de": "Buchhalter(in), Rechnungsprüfer(in)",
+  "en": [
+   "accountant"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v1_31",
+  "de": "Rechtsanwalt/-anwältin",
+  "en": [
+   "lawyer"
+  ],
+  "set": 1,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_0",
+  "de": "bis spät in die Nacht arbeiten",
+  "en": [
+   "burn the midnight oil"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_1",
+  "de": "jmdm. etw. zur Prüfung vorlegen",
+  "en": [
+   "run sth. by sb."
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_2",
+  "de": "das Handtuch werfen, aufgeben",
+  "en": [
+   "throw in the towel"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_3",
+  "de": "nicht im Büro, abwesend",
+  "en": [
+   "out of office",
+   "out of the office"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_4",
+  "de": "auf dem Laufenden (sein/halten)",
+  "en": [
+   "in the loop"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_5",
+  "de": "digitaler Nomade",
+  "en": [
+   "digital nomad"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_6",
+  "de": "Null-Stunden-Vertrag (Arbeit auf Abruf)",
+  "en": [
+   "zero-hours contract"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_7",
+  "de": "gefragt, begehrt",
+  "en": [
+   "in demand"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_8",
+  "de": "(einen Vertrag) aufsetzen",
+  "en": [
+   "draw up (a contract)"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_9",
+  "de": "wird gerade geprüft",
+  "en": [
+   "under consideration"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_10",
+  "de": "als Antwort auf, bezugnehmend auf",
+  "en": [
+   "in response to"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_11",
+  "de": "viele Rollen gleichzeitig ausfüllen",
+  "en": [
+   "wear many hats"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_12",
+  "de": "Einarbeitung neuer Mitarbeiter",
+  "en": [
+   "onboarding"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_13",
+  "de": "Abfindung",
+  "en": [
+   "severance pay",
+   "severance",
+   "redundancy payment"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_14",
+  "de": "kündigen (als Arbeitnehmer)",
+  "en": [
+   "hand in one's notice",
+   "resign",
+   "quit"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_15",
+  "de": "von zu Hause aus arbeiten",
+  "en": [
+   "work from home",
+   "work remotely"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_16",
+  "de": "Fernzugriff",
+  "en": [
+   "remote access"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_17",
+  "de": "sich in eine Telefonkonferenz einwählen",
+  "en": [
+   "dial into a conference call",
+   "join a conference call"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_18",
+  "de": "Desksharing (keine festen Plätze)",
+  "en": [
+   "desk sharing",
+   "hot-desking"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v2_19",
+  "de": "entlassen werden (ugs.)",
+  "en": [
+   "be given the sack",
+   "get the sack",
+   "be fired"
+  ],
+  "set": 2,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_0",
+  "de": "nachweisliche Erfolgsbilanz",
+  "en": [
+   "(proven) track record"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_1",
+  "de": "sofort voll durchstarten",
+  "en": [
+   "hit the ground running"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_2",
+  "de": "übertragbare Fähigkeiten",
+  "en": [
+   "transferable skills"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_3",
+  "de": "starke Konkurrenz",
+  "en": [
+   "stiff competition"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_4",
+  "de": "Unternehmenskultur",
+  "en": [
+   "corporate culture",
+   "company culture"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_5",
+  "de": "Aufstiegs- und Entwicklungsmöglichkeiten",
+  "en": [
+   "room for growth",
+   "promotion prospects",
+   "career prospects"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_6",
+  "de": "etw. anführen, federführend leiten",
+  "en": [
+   "spearhead sth."
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_7",
+  "de": "soziale Kompetenzen",
+  "en": [
+   "soft skills"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_8",
+  "de": "(die Bewerbung) zuschneiden auf",
+  "en": [
+   "tailor (the application) to"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_9",
+  "de": "herausstechen",
+  "en": [
+   "stand out"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_10",
+  "de": "schnelllebiges Umfeld",
+  "en": [
+   "fast-paced environment"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_11",
+  "de": "Referenz, Empfehlungsschreiben",
+  "en": [
+   "reference"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_12",
+  "de": "übertraf (Ziele)",
+  "en": [
+   "exceeded",
+   "surpassed"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_13",
+  "de": "koordinierte",
+  "en": [
+   "coordinated"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_14",
+  "de": "erkannte (eine Marktlücke)",
+  "en": [
+   "identified",
+   "spotted"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_15",
+  "de": "verdoppelte (den Umsatz)",
+  "en": [
+   "doubled"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_16",
+  "de": "bearbeitete (Kundenanfragen)",
+  "en": [
+   "handled",
+   "processed",
+   "dealt with"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_17",
+  "de": "es gelang mir, … zu tun",
+  "en": [
+   "I succeeded in doing",
+   "succeeded in"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_18",
+  "de": "zuverlässig, vertrauenswürdig",
+  "en": [
+   "reliable",
+   "dependable",
+   "trustworthy"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_19",
+  "de": "kundenorientiert",
+  "en": [
+   "customer-oriented",
+   "customer-focused"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_20",
+  "de": "entscheidungsfreudig",
+  "en": [
+   "decisive"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_21",
+  "de": "gewissenhaft",
+  "en": [
+   "conscientious"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_22",
+  "de": "ehrgeizig",
+  "en": [
+   "ambitious"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_23",
+  "de": "Stellenbeschreibung",
+  "en": [
+   "job description"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_24",
+  "de": "Lebenslauf",
+  "en": [
+   "curriculum vitae",
+   "résumé",
+   "resume"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v3_25",
+  "de": "Personalberater, Kopfjäger",
+  "en": [
+   "headhunter"
+  ],
+  "set": 3,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_0",
+  "de": "Tagesordnung",
+  "en": [
+   "agenda"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_1",
+  "de": "Anhang (E-Mail)",
+  "en": [
+   "attachment"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_2",
+  "de": "Anlage (Brief)",
+  "en": [
+   "enclosure"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_3",
+  "de": "Protokoll (einer Sitzung)",
+  "en": [
+   "minutes"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_4",
+  "de": "das Protokoll führen",
+  "en": [
+   "take the minutes"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_5",
+  "de": "Anfrage",
+  "en": [
+   "enquiry",
+   "inquiry"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_6",
+  "de": "Angebot",
+  "en": [
+   "offer",
+   "quotation",
+   "quote"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_7",
+  "de": "einen Auftrag erteilen",
+  "en": [
+   "place an order"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_8",
+  "de": "Mahnung, Zahlungserinnerung",
+  "en": [
+   "reminder"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_9",
+  "de": "Entwurf",
+  "en": [
+   "draft"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_10",
+  "de": "Betreff",
+  "en": [
+   "subject"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_11",
+  "de": "einen Termin vereinbaren",
+  "en": [
+   "make an appointment"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_12",
+  "de": "einen Termin verschieben",
+  "en": [
+   "postpone an appointment"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_13",
+  "de": "sich über etw. beschweren",
+  "en": [
+   "complain about sth.",
+   "make a complaint about sth."
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_14",
+  "de": "jmdn. über etw. informieren",
+  "en": [
+   "notify sb. of sth.",
+   "inform sb. about sth.",
+   "inform sb. of sth."
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_15",
+  "de": "Vorkehrungen treffen",
+  "en": [
+   "make arrangements"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_16",
+  "de": "die Tagesordnung verteilen",
+  "en": [
+   "circulate the agenda"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_17",
+  "de": "Gerücht",
+  "en": [
+   "rumour",
+   "rumor"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_18",
+  "de": "Verhandlung",
+  "en": [
+   "negotiation"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_19",
+  "de": "Nachbesprechung",
+  "en": [
+   "debriefing"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_20",
+  "de": "ins Fettnäpfchen treten",
+  "en": [
+   "put one's foot in it"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_21",
+  "de": "Kleiderordnung",
+  "en": [
+   "dress code"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_22",
+  "de": "Ich stelle Sie durch.",
+  "en": [
+   "I'll put you through."
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_23",
+  "de": "Die Leitung ist besetzt.",
+  "en": [
+   "The line is busy.",
+   "The line is engaged."
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_24",
+  "de": "Durchwahl",
+  "en": [
+   "extension"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_25",
+  "de": "Jahreshauptversammlung",
+  "en": [
+   "annual general meeting"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_26",
+  "de": "zurückrufen",
+  "en": [
+   "return a call",
+   "call back"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v4_27",
+  "de": "eine Nachricht hinterlassen",
+  "en": [
+   "leave a message"
+  ],
+  "set": 4,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_0",
+  "de": "Tochtergesellschaft",
+  "en": [
+   "subsidiary"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_1",
+  "de": "Muttergesellschaft",
+  "en": [
+   "parent company"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_2",
+  "de": "Filiale, Niederlassung",
+  "en": [
+   "branch"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_3",
+  "de": "Hauptsitz",
+  "en": [
+   "headquarters"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_4",
+  "de": "an die Börse gehen",
+  "en": [
+   "go public"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_5",
+  "de": "Einzelunternehmer",
+  "en": [
+   "sole trader",
+   "sole proprietor"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_6",
+  "de": "stiller Teilhaber",
+  "en": [
+   "sleeping partner",
+   "silent partner"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_7",
+  "de": "Zulieferer",
+  "en": [
+   "supplier"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_8",
+  "de": "Großhändler",
+  "en": [
+   "wholesaler"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_9",
+  "de": "Einzelhändler",
+  "en": [
+   "retailer"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_10",
+  "de": "Dienstleister",
+  "en": [
+   "service provider"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_11",
+  "de": "Aufsichtsrat",
+  "en": [
+   "supervisory board"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_12",
+  "de": "Buchhaltung",
+  "en": [
+   "accounts",
+   "accounting",
+   "accountancy"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_13",
+  "de": "Kundendienst",
+  "en": [
+   "customer service",
+   "after-sales service"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_14",
+  "de": "Rechtsabteilung",
+  "en": [
+   "legal department"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_15",
+  "de": "Personalbeschaffung",
+  "en": [
+   "recruitment"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_16",
+  "de": "Einkauf, Beschaffung",
+  "en": [
+   "purchasing",
+   "procurement"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_17",
+  "de": "Lohn- und Gehaltsabrechnung",
+  "en": [
+   "payroll"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_18",
+  "de": "Forschung und Entwicklung",
+  "en": [
+   "research and development",
+   "R&D"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_19",
+  "de": "Qualitätssicherung",
+  "en": [
+   "quality assurance"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_20",
+  "de": "Öffentlichkeitsarbeit",
+  "en": [
+   "public relations"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_21",
+  "de": "Vorgänger(in)",
+  "en": [
+   "predecessor"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_22",
+  "de": "Nachfolger(in)",
+  "en": [
+   "successor"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_23",
+  "de": "Untergebene(r)",
+  "en": [
+   "subordinate"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_24",
+  "de": "Fließband",
+  "en": [
+   "assembly line",
+   "production line"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_25",
+  "de": "Großraumbüro",
+  "en": [
+   "open-plan office"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_26",
+  "de": "Lager, Lagerhalle",
+  "en": [
+   "warehouse"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v5_27",
+  "de": "Geschäftsführer(in)",
+  "en": [
+   "managing director"
+  ],
+  "set": 5,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_0",
+  "de": "Vertriebswege",
+  "en": [
+   "distribution channels"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_1",
+  "de": "Zwischenhändler",
+  "en": [
+   "intermediary",
+   "middleman"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_2",
+  "de": "Einzelhandel",
+  "en": [
+   "retail",
+   "retailing"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_3",
+  "de": "Lieferkette",
+  "en": [
+   "supply chain"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_4",
+  "de": "Endverbraucher",
+  "en": [
+   "end user",
+   "final customer"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_5",
+  "de": "Fabrikverkauf",
+  "en": [
+   "factory outlet"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_6",
+  "de": "Ladengeschäft (nicht online)",
+  "en": [
+   "brick and mortar store",
+   "bricks-and-mortar store"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_7",
+  "de": "Versandhandel",
+  "en": [
+   "mail order"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_8",
+  "de": "Provision",
+  "en": [
+   "commission"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_9",
+  "de": "Handelsvertreter(in)",
+  "en": [
+   "agent",
+   "sales representative",
+   "sales rep"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_10",
+  "de": "Warenautomat",
+  "en": [
+   "vending machine"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_11",
+  "de": "Kaufhaus",
+  "en": [
+   "department store"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_12",
+  "de": "Tante-Emma-Laden",
+  "en": [
+   "corner shop"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_13",
+  "de": "in großen Mengen einkaufen",
+  "en": [
+   "buy in bulk"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_14",
+  "de": "Telefonmarketing",
+  "en": [
+   "telemarketing",
+   "telesales"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_15",
+  "de": "Alleinvertrieb",
+  "en": [
+   "sole distributor"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_16",
+  "de": "bekommen (False Friend!)",
+  "en": [
+   "get",
+   "receive"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_17",
+  "de": "aktuell, derzeit",
+  "en": [
+   "current",
+   "currently"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_18",
+  "de": "eventuell, möglicherweise",
+  "en": [
+   "possibly",
+   "might",
+   "may",
+   "perhaps"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_19",
+  "de": "genial",
+  "en": [
+   "brilliant"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_20",
+  "de": "sympathisch",
+  "en": [
+   "nice",
+   "likeable",
+   "pleasant"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_21",
+  "de": "rentabel",
+  "en": [
+   "profitable"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_22",
+  "de": "rationell, effizient",
+  "en": [
+   "efficient"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_23",
+  "de": "Chef(in)",
+  "en": [
+   "boss",
+   "manager"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v6_24",
+  "de": "vernünftig",
+  "en": [
+   "sensible"
+  ],
+  "set": 6,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_0",
+  "de": "übernehmen (Firma)",
+  "en": [
+   "take over",
+   "acquire"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_1",
+  "de": "Übernahme",
+  "en": [
+   "takeover",
+   "acquisition"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_2",
+  "de": "feindliche Übernahme",
+  "en": [
+   "hostile takeover"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_3",
+  "de": "Fusion",
+  "en": [
+   "merger"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_4",
+  "de": "Mehrheitsbeteiligung",
+  "en": [
+   "majority stake",
+   "controlling interest"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_5",
+  "de": "Beteiligung, Anteil",
+  "en": [
+   "stake"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_6",
+  "de": "Kartellrecht",
+  "en": [
+   "anti-trust law",
+   "monopolies law",
+   "competition law"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_7",
+  "de": "Gemeinschaftsunternehmen",
+  "en": [
+   "joint venture"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_8",
+  "de": "Ressourcen zusammenlegen",
+  "en": [
+   "pool resources"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_9",
+  "de": "Aktionäre",
+  "en": [
+   "shareholders"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_10",
+  "de": "Wertschöpfungskette",
+  "en": [
+   "value chain"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_11",
+  "de": "Wettbewerbsvorteil",
+  "en": [
+   "competitive advantage"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_12",
+  "de": "Jahresbericht",
+  "en": [
+   "annual report"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_13",
+  "de": "Gewinne reinvestieren",
+  "en": [
+   "plough back profits",
+   "plow back profits",
+   "reinvest profits"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_14",
+  "de": "eine Firma auflösen",
+  "en": [
+   "wind up a company",
+   "break up a corporation"
+  ],
+  "set": 7,
+  "exam_eligible": false,
+  "gate": "excluded: wind up (crossed out in syllabus)"
+ },
+ {
+  "id": "v7_15",
+  "de": "Kostensenkung",
+  "en": [
+   "cost-cutting"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_16",
+  "de": "Stellenabbau",
+  "en": [
+   "downsizing",
+   "job cuts"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_17",
+  "de": "Entlassung (betriebsbedingt)",
+  "en": [
+   "redundancy",
+   "layoff"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_18",
+  "de": "Umstrukturierung",
+  "en": [
+   "restructuring"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_19",
+  "de": "Machbarkeitsstudie",
+  "en": [
+   "feasibility study"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_20",
+  "de": "umsetzen",
+  "en": [
+   "implement"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_21",
+  "de": "Rentabilität (ROI)",
+  "en": [
+   "return on investment"
+  ],
+  "set": 7,
+  "exam_eligible": false,
+  "gate": "abbreviation in the German prompt (ROI)"
+ },
+ {
+  "id": "v7_22",
+  "de": "risikoscheu",
+  "en": [
+   "risk averse",
+   "risk-averse"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_23",
+  "de": "Größenvorteile",
+  "en": [
+   "economies of scale"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_24",
+  "de": "Ausstiegsstrategie",
+  "en": [
+   "exit strategy"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_25",
+  "de": "Kerngeschäft",
+  "en": [
+   "core business"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_26",
+  "de": "Firmenspionage",
+  "en": [
+   "industrial espionage"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_27",
+  "de": "unterbieten",
+  "en": [
+   "undercut"
+  ],
+  "set": 7,
+  "exam_eligible": false,
+  "gate": "excluded: undercut (crossed out in syllabus)"
+ },
+ {
+  "id": "v7_28",
+  "de": "Angebot (bei einer Übernahme)",
+  "en": [
+   "bid"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_29",
+  "de": "Retter vor einer feindlichen Übernahme",
+  "en": [
+   "white knight"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_30",
+  "de": "Aufsichtsbehörde",
+  "en": [
+   "regulator"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v7_31",
+  "de": "sorgfältige Prüfung vor einem Kauf",
+  "en": [
+   "due diligence"
+  ],
+  "set": 7,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_0",
+  "de": "erschwinglich",
+  "en": [
+   "affordable"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_1",
+  "de": "Markentreue",
+  "en": [
+   "brand loyalty"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_2",
+  "de": "langlebige Konsumgüter",
+  "en": [
+   "consumer durables"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_3",
+  "de": "Alleinstellungsmerkmal",
+  "en": [
+   "unique selling proposition"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_4",
+  "de": "benutzerfreundlich",
+  "en": [
+   "user-friendly"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_5",
+  "de": "auf dem neuesten Stand der Technik",
+  "en": [
+   "state-of-the-art"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_6",
+  "de": "veraltet",
+  "en": [
+   "obsolete",
+   "outdated"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_7",
+  "de": "zuverlässig (Produkt)",
+  "en": [
+   "reliable"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_8",
+  "de": "robust",
+  "en": [
+   "sturdy"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_9",
+  "de": "vielseitig",
+  "en": [
+   "versatile"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_10",
+  "de": "Produktpalette",
+  "en": [
+   "product range"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_11",
+  "de": "Eigenmarke",
+  "en": [
+   "own brand"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_12",
+  "de": "Warenzeichen",
+  "en": [
+   "trademark"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_13",
+  "de": "Marktlücke",
+  "en": [
+   "gap in the market"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_14",
+  "de": "Nischenmarkt",
+  "en": [
+   "niche market"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_15",
+  "de": "Marktforschung",
+  "en": [
+   "market research"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_16",
+  "de": "Umfrage",
+  "en": [
+   "survey"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_17",
+  "de": "Zielgruppe",
+  "en": [
+   "target group",
+   "target market"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_18",
+  "de": "Werbespot",
+  "en": [
+   "commercial"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_19",
+  "de": "Mundpropaganda",
+  "en": [
+   "word-of-mouth advertising",
+   "word of mouth"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_20",
+  "de": "Misserfolg, Flop",
+  "en": [
+   "flop",
+   "failure"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_21",
+  "de": "ein Produkt einführen",
+  "en": [
+   "launch a product"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_22",
+  "de": "ein Produkt vom Markt nehmen",
+  "en": [
+   "withdraw a product from the market",
+   "phase out a product"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_23",
+  "de": "Marktanteil",
+  "en": [
+   "market share"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_24",
+  "de": "Gewinnspanne",
+  "en": [
+   "margin",
+   "profit margin"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_25",
+  "de": "Pressemitteilung",
+  "en": [
+   "press release"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_26",
+  "de": "Werbegeschenk",
+  "en": [
+   "giveaway",
+   "freebie",
+   "promotional item"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_27",
+  "de": "Kaufkraft",
+  "en": [
+   "purchasing power"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_28",
+  "de": "solange der Vorrat reicht",
+  "en": [
+   "while stocks last",
+   "subject to availability"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ },
+ {
+  "id": "v8_29",
+  "de": "Kaltakquise",
+  "en": [
+   "cold calling",
+   "cold call"
+  ],
+  "set": 8,
+  "exam_eligible": true
+ }
+]

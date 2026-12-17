@@ -1,0 +1,1147 @@
+[
+ {
+  "id": "dv-001",
+  "de": "die Tagesordnung",
+  "en": [
+   "agenda"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-002",
+  "de": "das Sitzungsprotokoll",
+  "en": [
+   "minutes",
+   "meeting minutes"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-003",
+  "de": "der Interessenträger",
+  "en": [
+   "stakeholder"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-004",
+  "de": "die Frist",
+  "en": [
+   "deadline"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-005",
+  "de": "die Verhandlung",
+  "en": [
+   "negotiation"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-006",
+  "de": "die Einigung / der Konsens",
+  "en": [
+   "consensus"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-007",
+  "de": "der Engpass",
+  "en": [
+   "bottleneck"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-008",
+  "de": "die Rückmeldung",
+  "en": [
+   "feedback"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-009",
+  "de": "die Präsentation",
+  "en": [
+   "presentation"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-010",
+  "de": "die Zusammenarbeit",
+  "en": [
+   "collaboration"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-011",
+  "de": "die Tagesordnungspunkte",
+  "en": [
+   "agenda items"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-012",
+  "de": "die Beschlussfähigkeit",
+  "en": [
+   "quorum"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-013",
+  "de": "die Verschwiegenheit / Vertraulichkeit",
+  "en": [
+   "confidentiality"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-014",
+  "de": "der Empfänger",
+  "en": [
+   "recipient"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-015",
+  "de": "die Rücksprache / Abstimmung",
+  "en": [
+   "consultation"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-016",
+  "de": "die Tochtergesellschaft",
+  "en": [
+   "subsidiary"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-017",
+  "de": "die Muttergesellschaft",
+  "en": [
+   "parent company"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-018",
+  "de": "der Hauptsitz",
+  "en": [
+   "headquarters"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-019",
+  "de": "die Zweigstelle / Filiale",
+  "en": [
+   "branch",
+   "branch office"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-020",
+  "de": "die Abteilung",
+  "en": [
+   "department"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-021",
+  "de": "der Vorstand",
+  "en": [
+   "board of directors",
+   "executive board"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-022",
+  "de": "der Aufsichtsrat",
+  "en": [
+   "supervisory board"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-023",
+  "de": "die Hauptversammlung",
+  "en": [
+   "annual general meeting"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-024",
+  "de": "der Aktionär",
+  "en": [
+   "shareholder",
+   "stockholder"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-025",
+  "de": "die Unternehmensführung",
+  "en": [
+   "corporate governance"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-026",
+  "de": "die Hierarchie",
+  "en": [
+   "hierarchy"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-027",
+  "de": "die flache Hierarchie",
+  "en": [
+   "flat hierarchy"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-028",
+  "de": "die Rechtsabteilung",
+  "en": [
+   "legal department"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-029",
+  "de": "die Buchhaltung",
+  "en": [
+   "accounting department",
+   "accounting"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-030",
+  "de": "die Personalabteilung",
+  "en": [
+   "human resources department",
+   "human resources"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-031",
+  "de": "die Beschaffung / der Einkauf",
+  "en": [
+   "procurement",
+   "purchasing"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-032",
+  "de": "die Auslagerung",
+  "en": [
+   "outsourcing"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-033",
+  "de": "die Umstrukturierung",
+  "en": [
+   "restructuring"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-034",
+  "de": "die Unternehmensfusion",
+  "en": [
+   "merger"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-035",
+  "de": "die Übernahme",
+  "en": [
+   "acquisition",
+   "takeover"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-036",
+  "de": "die feindliche Übernahme",
+  "en": [
+   "hostile takeover"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-037",
+  "de": "das Gemeinschaftsunternehmen",
+  "en": [
+   "joint venture"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-038",
+  "de": "der Wettbewerbsvorteil",
+  "en": [
+   "competitive advantage"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-039",
+  "de": "der Mitbewerber",
+  "en": [
+   "competitor",
+   "rival"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-040",
+  "de": "der Marktanteil",
+  "en": [
+   "market share"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-041",
+  "de": "die Diversifizierung",
+  "en": [
+   "diversification"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-042",
+  "de": "die Kernkompetenz",
+  "en": [
+   "core competency",
+   "core competence"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-043",
+  "de": "das Leitbild",
+  "en": [
+   "mission statement"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-044",
+  "de": "die Ausgliederung",
+  "en": [
+   "spin-off",
+   "spinoff"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-045",
+  "de": "die Synergie",
+  "en": [
+   "synergy"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-046",
+  "de": "der Maßstab / Vergleichswert",
+  "en": [
+   "benchmark"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-047",
+  "de": "die Wettbewerbsfähigkeit",
+  "en": [
+   "competitiveness"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-048",
+  "de": "die Marktdurchdringung",
+  "en": [
+   "market penetration"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-049",
+  "de": "die Skalierbarkeit",
+  "en": [
+   "scalability"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-050",
+  "de": "die Sorgfaltsprüfung",
+  "en": [
+   "due diligence"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-051",
+  "de": "die Markenbekanntheit",
+  "en": [
+   "brand awareness"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-052",
+  "de": "die Markenidentität",
+  "en": [
+   "brand identity"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-053",
+  "de": "die Markenloyalität",
+  "en": [
+   "brand loyalty"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-054",
+  "de": "die Zielgruppe",
+  "en": [
+   "target audience",
+   "target group"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-055",
+  "de": "die Marktforschung",
+  "en": [
+   "market research"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-056",
+  "de": "die Markteinführung",
+  "en": [
+   "product launch",
+   "market launch"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-057",
+  "de": "der Produktlebenszyklus",
+  "en": [
+   "product lifecycle",
+   "product life cycle"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-058",
+  "de": "die Marktpositionierung",
+  "en": [
+   "market positioning"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-059",
+  "de": "die Werbekampagne",
+  "en": [
+   "advertising campaign",
+   "ad campaign"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-060",
+  "de": "die Verpackung",
+  "en": [
+   "packaging"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-061",
+  "de": "der Prototyp",
+  "en": [
+   "prototype"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-062",
+  "de": "die Marktsättigung",
+  "en": [
+   "market saturation"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-063",
+  "de": "die Produktdifferenzierung",
+  "en": [
+   "product differentiation"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-064",
+  "de": "die Verkaufsförderung",
+  "en": [
+   "sales promotion"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-065",
+  "de": "die Marktnische",
+  "en": [
+   "market niche",
+   "niche market"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-066",
+  "de": "die Kundenbefragung / Fokusgruppe",
+  "en": [
+   "focus group"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-067",
+  "de": "die Produktplatzierung",
+  "en": [
+   "product placement"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-068",
+  "de": "der Umsatz",
+  "en": [
+   "revenue",
+   "turnover"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-069",
+  "de": "die Gewinnspanne",
+  "en": [
+   "profit margin"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-070",
+  "de": "die Gewinnschwelle",
+  "en": [
+   "break-even point",
+   "breakeven point"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-071",
+  "de": "der Großhändler",
+  "en": [
+   "wholesaler"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-072",
+  "de": "der Einzelhändler",
+  "en": [
+   "retailer"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-073",
+  "de": "der Vertriebshändler",
+  "en": [
+   "distributor"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-074",
+  "de": "der Vertriebskanal",
+  "en": [
+   "distribution channel",
+   "sales channel"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-075",
+  "de": "der Direktvertrieb",
+  "en": [
+   "direct sales"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-076",
+  "de": "der Endverbraucher",
+  "en": [
+   "end consumer",
+   "end user"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-077",
+  "de": "die Kundenbindung",
+  "en": [
+   "customer retention"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-078",
+  "de": "die Kundenakquise",
+  "en": [
+   "customer acquisition"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-079",
+  "de": "der Stammkunde",
+  "en": [
+   "regular customer",
+   "repeat customer"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-080",
+  "de": "die Lieferkette",
+  "en": [
+   "supply chain"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-081",
+  "de": "die Verkaufsprovision",
+  "en": [
+   "sales commission"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-082",
+  "de": "der Kundendienst nach dem Kauf",
+  "en": [
+   "after-sales service"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-083",
+  "de": "das Vorstellungsgespräch",
+  "en": [
+   "job interview",
+   "interview"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-084",
+  "de": "das Anschreiben",
+  "en": [
+   "cover letter",
+   "covering letter"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-085",
+  "de": "die Stellenausschreibung",
+  "en": [
+   "job posting",
+   "job advertisement"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-086",
+  "de": "die Stellenbeschreibung",
+  "en": [
+   "job description"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-087",
+  "de": "der Bewerber",
+  "en": [
+   "applicant",
+   "candidate"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-088",
+  "de": "die Probezeit",
+  "en": [
+   "probationary period",
+   "probation period"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-089",
+  "de": "die Kündigungsfrist",
+  "en": [
+   "notice period"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-090",
+  "de": "die Kündigung (durch Arbeitnehmer)",
+  "en": [
+   "resignation"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-091",
+  "de": "die Entlassung / Kündigung (durch Arbeitgeber)",
+  "en": [
+   "dismissal",
+   "termination"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-092",
+  "de": "die Abfindung",
+  "en": [
+   "severance pay",
+   "severance package"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-093",
+  "de": "die Beförderung",
+  "en": [
+   "promotion"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-094",
+  "de": "die Leistungsbeurteilung",
+  "en": [
+   "performance appraisal",
+   "performance review"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-095",
+  "de": "die Personalbeschaffung",
+  "en": [
+   "recruitment",
+   "hiring"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-096",
+  "de": "die Einarbeitung",
+  "en": [
+   "onboarding",
+   "induction"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-097",
+  "de": "die Telearbeit / das Homeoffice",
+  "en": [
+   "remote work",
+   "teleworking"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-098",
+  "de": "der Arbeitsweg / das Pendeln",
+  "en": [
+   "commute"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-099",
+  "de": "der Freiberufler",
+  "en": [
+   "freelancer",
+   "independent contractor"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-100",
+  "de": "die Arbeitsbelastung",
+  "en": [
+   "workload"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": true
+ },
+ {
+  "id": "dv-101",
+  "de": "unterbieten",
+  "en": [
+   "undercut"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": false,
+  "gate": "sentinel: excluded"
+ },
+ {
+  "id": "dv-102",
+  "de": "abwickeln / auflösen",
+  "en": [
+   "wind up"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": false,
+  "gate": "sentinel: excluded"
+ },
+ {
+  "id": "dv-103",
+  "de": "die Unternehmenswerte",
+  "en": [
+   "corporate values"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": false,
+  "gate": "sentinel: excluded"
+ },
+ {
+  "id": "dv-104",
+  "de": "die Zahlungsbedingungen",
+  "en": [
+   "terms of payment"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": false,
+  "gate": "sentinel: excluded"
+ },
+ {
+  "id": "dv-105",
+  "de": "der Geschäftsführer [Abk.]",
+  "en": [
+   "CEO"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": false,
+  "gate": "sentinel: abbreviation"
+ },
+ {
+  "id": "dv-106",
+  "de": "das Alleinstellungsmerkmal [Abk.]",
+  "en": [
+   "USP"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": false,
+  "gate": "sentinel: abbreviation"
+ },
+ {
+  "id": "dv-107",
+  "de": "der Lebenslauf [Abk.]",
+  "en": [
+   "CV"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": false,
+  "gate": "sentinel: abbreviation"
+ },
+ {
+  "id": "dv-108",
+  "de": "der Betrieb",
+  "en": [
+   "plant / enterprise / operation"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": false,
+  "gate": "sentinel: multi-translation"
+ },
+ {
+  "id": "dv-109",
+  "de": "die Frachtkosten [disputed Transport placeholder]",
+  "en": [
+   "freight charges",
+   "freight costs"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": false,
+  "gate": "sentinel: disputed transport"
+ },
+ {
+  "id": "dv-110",
+  "de": "der Spediteur [disputed Transport placeholder]",
+  "en": [
+   "freight forwarder",
+   "forwarding agent"
+  ],
+  "set": 90,
+  "prov": true,
+  "exam_eligible": false,
+  "gate": "sentinel: disputed transport"
+ }
+]

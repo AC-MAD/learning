@@ -1,0 +1,889 @@
+{
+ "mock": {
+  "id": "mock4",
+  "title": "Klausur 4 (Gemini R4, 90 Min.)",
+  "min": 90,
+  "sections": [
+   {
+    "k": "gap",
+    "title": "Section 1A · Verb forms",
+    "items": [
+     {
+      "id": "m4-g1",
+      "s": "Since the beginning of the fiscal year, our unit production cost ___ (fall) by 12% due to automated assembly.",
+      "a": [
+       "has fallen"
+      ],
+      "tag": "pp_simple",
+      "why": "Zahl/Betrag (12 %) + since → Present Perfect Simple."
+     },
+     {
+      "id": "m4-g2",
+      "s": "The external auditor ___ (audit) our quarterly VAT invoices since 8:00 a.m. and looks visibly exhausted.",
+      "a": [
+       "has been auditing"
+      ],
+      "tag": "pp_prog",
+      "why": "Tätigkeit seit 8 Uhr, Folge sichtbar → Progressive."
+     },
+     {
+      "id": "m4-g3",
+      "s": "Our regional account managers ___ (already / submit) three revised pricing proposals today.",
+      "a": [
+       "have already submitted|have submitted already"
+      ],
+      "tag": "pp_simple",
+      "why": "Anzahl + heute (noch nicht vorbei) → Present Perfect Simple."
+     },
+     {
+      "id": "m4-g4",
+      "s": "So far this quarter, the enterprise sales team ___ (close) 19 multi-year software contracts.",
+      "a": [
+       "has closed"
+      ],
+      "tag": "so_far",
+      "why": "so far + Anzahl → Present Perfect Simple."
+     },
+     {
+      "id": "m4-g5",
+      "s": "Last Friday, the Chief Financial Officer ___ (pay) all outstanding supplier invoices ahead of the deadline.",
+      "a": [
+       "paid"
+      ],
+      "tag": "spelling",
+      "why": "last Friday → Past Simple. paid, nie payed."
+     },
+     {
+      "id": "m4-g6",
+      "s": "We ___ (know) our primary logistics partner in Rotterdam for over ten years.",
+      "a": [
+       "have known"
+      ],
+      "tag": "pp_prog",
+      "why": "know = Zustandsverb, kein -ing."
+     },
+     {
+      "id": "m4-g7",
+      "s": "During yesterday's board briefing, the head of research ___ (bring) three working prototypes into the conference room.",
+      "a": [
+       "brought"
+      ],
+      "tag": "spelling",
+      "why": "yesterday → Past Simple. brought, nie brang."
+     },
+     {
+      "id": "m4-g8",
+      "s": "Our software engineers ___ (test) the new payment gateway all afternoon, which is why the staging server is running slowly.",
+      "a": [
+       "have been testing"
+      ],
+      "tag": "pp_prog",
+      "why": "all afternoon + Auswirkung jetzt → Progressive."
+     },
+     {
+      "id": "m4-g9",
+      "s": "Between 2021 and 2024, Ms. Lindqvist ___ (lead) the Nordic restructuring task force before transferring to Zurich.",
+      "a": [
+       "led"
+      ],
+      "tag": "spelling",
+      "why": "abgeschlossener Zeitraum → Past Simple. led, nie lead."
+     },
+     {
+      "id": "m4-g10",
+      "s": "In the previous financial year, our customer service division ___ (deal) with more than 4,500 warranty claims.",
+      "a": [
+       "dealt"
+      ],
+      "tag": "spelling",
+      "why": "previous financial year → Past Simple. dealt, nie dealed."
+     }
+    ]
+   },
+   {
+    "k": "mc",
+    "title": "Section 1B · Multiple choice",
+    "items": [
+     {
+      "id": "m4-mc1",
+      "s": "Over the past six months, subscription revenue in the DACH region ___ by 18%.",
+      "o": [
+       "has been rising",
+       "has risen",
+       "rose",
+       "was rising"
+      ],
+      "a": "has risen",
+      "tag": "pp_simple",
+      "why": "Betrag (18 %) → Simple."
+     },
+     {
+      "id": "m4-mc2",
+      "s": "Three days ago, our accounting department ___ the final instalment to the component vendor in Stuttgart.",
+      "o": [
+       "has paid",
+       "payed",
+       "paid",
+       "has been paying"
+      ],
+      "a": "paid",
+      "tag": "spelling",
+      "why": "three days ago → Past Simple; payed gibt es nicht."
+     },
+     {
+      "id": "m4-mc3",
+      "s": "So far this month, the human resources department ___ only two candidates for the senior controller role.",
+      "o": [
+       "interviewed",
+       "has interviewed",
+       "has been interviewing",
+       "had interviewed"
+      ],
+      "a": "has interviewed",
+      "tag": "so_far",
+      "why": "so far + Anzahl → Present Perfect Simple."
+     },
+     {
+      "id": "m4-mc4",
+      "s": "At last Tuesday's press conference, the Managing Director ___ the entire executive board onto the stage.",
+      "o": [
+       "brang",
+       "has brought",
+       "brought",
+       "bringed"
+      ],
+      "a": "brought",
+      "tag": "spelling",
+      "why": "last Tuesday → Past Simple; brang/bringed gibt es nicht."
+     },
+     {
+      "id": "m4-mc5",
+      "s": "Our analysts ___ competitor pricing across twelve European markets since Monday morning, and they still have four countries left.",
+      "o": [
+       "have been tracking",
+       "tracked",
+       "have tracked",
+       "track"
+      ],
+      "a": "have been tracking",
+      "tag": "pp_prog",
+      "why": "since Monday, noch nicht fertig → Progressive."
+     },
+     {
+      "id": "m4-mc6",
+      "s": "How long ___ the exclusive distribution rights for Northern Europe?",
+      "o": [
+       "have your subsidiary held",
+       "did your subsidiary held",
+       "has your subsidiary held",
+       "does your subsidiary hold"
+      ],
+      "a": "has your subsidiary held",
+      "tag": "pp_prog",
+      "why": "How long + Zustand/Besitz → Present Perfect Simple."
+     }
+    ]
+   },
+   {
+    "k": "trans",
+    "title": "Section 1C · Translation DE → EN",
+    "items": [
+     {
+      "id": "m4-tr1",
+      "de": "Unser Einkaufsleiter hat die offenen Rechnungen gestern Nachmittag vollständig bezahlt.",
+      "en": "Our head of purchasing paid the outstanding invoices in full yesterday afternoon.",
+      "alt": "",
+      "hint": "purchasing manager · open invoices",
+      "tag": "pp_simple"
+     },
+     {
+      "id": "m4-tr2",
+      "de": "Die Wirtschaftsprüfer prüfen unsere Jahresabschlüsse schon seit heute Morgen um sieben Uhr.",
+      "en": "The auditors have been examining our annual financial statements since seven o'clock this morning.",
+      "alt": "",
+      "hint": "auditors · annual financial statements",
+      "tag": "pp_prog"
+     },
+     {
+      "id": "m4-tr3",
+      "de": "Bisher hat unsere Vertriebsabteilung in diesem Quartal vierzehn neue Großkunden gewonnen.",
+      "en": "So far this quarter, our sales department has won fourteen new major clients.",
+      "alt": "",
+      "hint": "major clients / key accounts",
+      "tag": "so_far"
+     },
+     {
+      "id": "m4-tr4",
+      "de": "Die neue Projektleiterin hat heute schon zwei ausführliche Statusberichte an den Vorstand geschickt.",
+      "en": "The new project manager has already sent two detailed status reports to the board of directors today.",
+      "alt": "",
+      "hint": "status report · board of directors",
+      "tag": "pp_simple"
+     },
+     {
+      "id": "m4-tr5",
+      "de": "Letzte Woche brachte der Außendienstmitarbeiter wichtige Kundenrückmeldungen von der Fachmesse mit.",
+      "en": "Last week, the field sales representative brought important customer feedback from the trade fair.",
+      "alt": "",
+      "hint": "field sales representative · trade fair",
+      "tag": "spelling"
+     }
+    ]
+   },
+   {
+    "k": "transform",
+    "title": "Section 1D · Transformation",
+    "items": [
+     {
+      "id": "m4-tf1",
+      "s": "Our legal counsel has reviewed this licensing agreement once before today.",
+      "kw": "SECOND",
+      "pre": "This is",
+      "post": "our legal counsel has reviewed this licensing agreement.",
+      "fill": [
+       "the second time",
+       "the second time that"
+      ],
+      "tag": "transform",
+      "why": "first/second time: This is the second time (that) + Present Perfect. Nomen time behalten."
+     },
+     {
+      "id": "m4-tf2",
+      "s": "The board of directors last approved a major capital expenditure two years ago.",
+      "kw": "SINCE",
+      "pre": "It has",
+      "post": "approved a major capital expenditure.",
+      "fill": [
+       "been two years since the board"
+      ],
+      "tag": "transform",
+      "why": "ago → It has been … since + Past Simple. years und board behalten."
+     }
+    ]
+   },
+   {
+    "k": "orgcloze",
+    "title": "Section 2A · Company organisation (word bank)",
+    "set": {
+     "id": "mock4-org2a",
+     "title": "org2a",
+     "bank": [
+      "branch",
+      "board of directors",
+      "dividend",
+      "headquarters",
+      "human resources",
+      "procurement",
+      "reporting lines",
+      "subsidiary",
+      "supervisory board",
+      "tariff",
+      "wholesaler"
+     ],
+     "items": [
+      {
+       "s": "When VeloGrid Technologies was founded in Munich in 2018, all twenty employees worked in a single open-plan office with informal communication and no rigid hierarchy. Following rapid international expansion, however, the company established its global ___ in a modern business park in Munich while opening a regional sales ___ in Lyon to serve French industrial clients directly. To comply with local corporate law in North America, VeloGrid also incorporated a wholly owned ___ in Delaware that operates as a separate legal entity.",
+       "a": [
+        "headquarters",
+        "branch",
+        "subsidiary"
+       ]
+      },
+      {
+       "s": "As headcount surpassed 600 staff members, executive leadership restructured internal ___ so that regional team leads knew exactly which senior manager held decision-making authority. At the top of the governance structure, the ___ sets long-term corporate strategy, while under German two-tier governance, an independent ___ oversees executive management and approves major investments. Meanwhile, functional departments were formalized: the ___ department now negotiates bulk hardware contracts with component suppliers, whereas ___ manages recruitment, onboarding, and employee retention programs across all European sites.",
+       "a": [
+        "reporting lines",
+        "board of directors",
+        "supervisory board",
+        "procurement",
+        "human resources"
+       ]
+      }
+     ],
+     "open": false,
+     "w": 0.5
+    }
+   },
+   {
+    "k": "orgcloze",
+    "title": "Section 2B · Open cloze (no word bank)",
+    "set": {
+     "id": "mock4-org2b",
+     "title": "org2b",
+     "bank": null,
+     "items": [
+      {
+       "s": "NordicWave Logistics is headquartered ___ Hamburg, but its operational teams span nine European ports. Rather than maintaining a tall, bureaucratic pyramid, the company operates with a relatively flat ___ that accelerates operational decision-making during supply chain disruptions. Within this matrix structure, every regional operations specialist reports ___ both a country manager and a functional director in Germany.",
+       "a": [
+        "in",
+        "hierarchy|structure|organisation|organization",
+        "to"
+       ]
+      },
+      {
+       "s": "For example, Elena Rostova is currently in ___ of maritime freight scheduling for the Baltic region, while her colleague Jonas Lindholm is directly responsible ___ customs compliance and carrier audits. Although the parent group is publicly listed, 60% of its voting shares are still owned ___ the founding family trust. To keep fixed overhead costs low during seasonal demand fluctuations, management decided last year to outsource routine IT maintenance ___ an external service provider in Tallinn. Nevertheless, strict internal lines of ___ ensure that every external vendor remains fully answerable to NordicWave's Chief Information Officer.",
+       "a": [
+        "charge",
+        "for",
+        "by",
+        "to",
+        "accountability|authority|command|responsibility"
+       ]
+      }
+     ],
+     "open": true,
+     "w": 1.0
+    }
+   },
+   {
+    "k": "defmatch",
+    "title": "Section 3A · Definitions (Strategy, Products, Marketing)",
+    "set": {
+     "id": "m4-def-a",
+     "title": "Set A",
+     "terms": [
+      "acquisition",
+      "brand awareness",
+      "brand identity",
+      "diversification",
+      "joint venture",
+      "market penetration",
+      "market saturation",
+      "merger",
+      "niche market",
+      "prototype",
+      "synergy",
+      "target audience"
+     ],
+     "items": [
+      {
+       "d": "A corporate growth strategy in which a company enters new industries or launches new product lines outside its existing core business to spread risk.",
+       "t": "diversification"
+      },
+      {
+       "d": "The degree to which consumers recognize and recall a specific product name or logo when prompted or unprompted in the marketplace.",
+       "t": "brand awareness"
+      },
+      {
+       "d": "A formal agreement in which two or more independent companies pool resources to execute a specific commercial project while remaining separate entities.",
+       "t": "joint venture"
+      },
+      {
+       "d": "A market condition in which demand for a product has reached its maximum level because virtually all potential customers already own it.",
+       "t": "market saturation"
+      },
+      {
+       "d": "An early, functional sample or preliminary model built to test a product concept before committing to mass production.",
+       "t": "prototype"
+      },
+      {
+       "d": "The purchase of a controlling stake in another company, which subsequently becomes part of the buyer's corporate portfolio.",
+       "t": "acquisition"
+      },
+      {
+       "d": "The combined effect produced when two merged companies achieve greater operational efficiency or revenue together than they could separately.",
+       "t": "synergy"
+      },
+      {
+       "d": "A voluntary combination of two companies of roughly equal size into a single, newly formed corporate entity.",
+       "t": "merger"
+      },
+      {
+       "d": "The specific demographic, behavioral, and socioeconomic group of consumers to whom a marketing campaign is directed.",
+       "t": "target audience"
+      },
+      {
+       "d": "The visible elements of a brand—such as color palette, typography, logo, and tone—that distinguish it in consumers' minds.",
+       "t": "brand identity"
+      }
+     ]
+    }
+   },
+   {
+    "k": "defmatch",
+    "title": "Section 3B · Definitions (Sales, Jobs, Confusables)",
+    "set": {
+     "id": "m4-def-b",
+     "title": "Set B",
+     "terms": [
+      "break-even point",
+      "commission",
+      "discreet",
+      "discrete",
+      "distributor",
+      "notice period",
+      "overhead",
+      "probationary period",
+      "profit margin",
+      "retailer",
+      "severance pay",
+      "wholesaler"
+     ],
+     "items": [
+      {
+       "d": "The advance timeframe that either an employer or an employee must give before terminating an employment contract.",
+       "t": "notice period"
+      },
+      {
+       "d": "An intermediary business that buys goods in large bulk quantities from manufacturers and resells them in smaller lots to shops.",
+       "t": "wholesaler"
+      },
+      {
+       "d": "Careful and prudent in speech or action, especially in order to keep sensitive corporate information confidential.",
+       "t": "discreet"
+      },
+      {
+       "d": "The exact sales volume at which total revenues equal total fixed and variable costs, resulting in neither profit nor loss.",
+       "t": "break-even point"
+      },
+      {
+       "d": "Financial compensation paid by an employer to an employee whose position is terminated due to redundancy or restructuring.",
+       "t": "severance pay"
+      },
+      {
+       "d": "Individually separate, distinct, and unconnected—for example, distinct phases of a software rollout.",
+       "t": "discrete"
+      },
+      {
+       "d": "An initial trial phase at the start of a new job during which both employer and employee evaluate suitability before permanent confirmation.",
+       "t": "probationary period"
+      },
+      {
+       "d": "A business or merchant that sells goods directly to individual end-consumers for personal use rather than for resale.",
+       "t": "retailer"
+      },
+      {
+       "d": "The percentage difference between the selling price of a product and its cost of production, expressing profitability.",
+       "t": "profit margin"
+      },
+      {
+       "d": "An independent agent or firm authorized to market, stock, and supply a manufacturer's products within a designated territory.",
+       "t": "distributor"
+      }
+     ]
+    }
+   },
+   {
+    "k": "wordbank",
+    "title": "Section 4A · Remote work (word bank)",
+    "set": {
+     "id": "mock4-wb4a",
+     "title": "wb4a",
+     "bank": [
+      "absenteeism",
+      "appraisal",
+      "attrition",
+      "autonomy",
+      "burnout",
+      "commute",
+      "incentive",
+      "invoice",
+      "onboarding",
+      "productivity",
+      "remuneration"
+     ],
+     "items": [
+      {
+       "s": "Over the past three years, European financial institutions have redesigned their hybrid work policies to curb voluntary employee ___ and retain specialized risk analysts. Internal surveys revealed that eliminating a ninety-minute daily ___ significantly improved work-life balance without reducing measurable ___ across analytical teams. Moreover, granting senior specialists greater ___ over when they schedule deep-focus tasks led to higher engagement scores during the annual performance ___.",
+       "a": [
+        "attrition",
+        "commute",
+        "productivity",
+        "autonomy",
+        "appraisal"
+       ]
+      },
+      {
+       "s": "To ensure that newly hired graduates integrate smoothly despite remote schedules, human resources introduced a structured twelve-week ___ program pairing every newcomer with a dedicated mentor. At the same time, management warned team leaders to monitor workload distribution carefully so that always-on digital communication does not trigger chronic ___. Finally, to reward sustained excellence, the bank introduced an annual performance-linked ___ alongside competitive base salaries.",
+       "a": [
+        "onboarding",
+        "burnout|absenteeism",
+        "incentive"
+       ]
+      }
+     ],
+     "open": false,
+     "w": 0.5
+    }
+   },
+   {
+    "k": "opt2",
+    "title": "Section 4B · Confusables",
+    "items": [
+     {
+      "id": "m4-o2-1",
+      "s": "Because merger negotiations are strictly confidential, all external advisors must remain completely ___ when traveling to client offices.",
+      "o": [
+       "discreet",
+       "discrete"
+      ],
+      "a": "discreet",
+      "tag": "discreet"
+     },
+     {
+      "id": "m4-o2-2",
+      "s": "Our software rollout is divided into four ___ phases, each with its own independent budget and milestone review.",
+      "o": [
+       "discreet",
+       "discrete"
+      ],
+      "a": "discrete",
+      "tag": "discreet"
+     },
+     {
+      "id": "m4-o2-3",
+      "s": "Switching the entire delivery fleet to electric vans proved highly ___, cutting fuel expenditure by 34% in the first year.",
+      "o": [
+       "economic",
+       "economical"
+      ],
+      "a": "economical",
+      "tag": "vocab"
+     },
+     {
+      "id": "m4-o2-4",
+      "s": "Rising energy prices and tighter monetary policy will inevitably ___ consumer spending in the fourth quarter.",
+      "o": [
+       "affect",
+       "effect"
+      ],
+      "a": "affect",
+      "tag": "vocab"
+     },
+     {
+      "id": "m4-o2-5",
+      "s": "Although the project timeline looked ambitious on paper, the ___ implementation took six weeks longer than scheduled.",
+      "o": [
+       "actual",
+       "current"
+      ],
+      "a": "actual",
+      "tag": "vocab"
+     },
+     {
+      "id": "m4-o2-6",
+      "s": "After twelve months of rigorous compliance audits, the fintech startup ___ received its full European banking license last week.",
+      "o": [
+       "eventually",
+       "possibly"
+      ],
+      "a": "eventually",
+      "tag": "vocab"
+     }
+    ]
+   },
+   {
+    "k": "verbbank",
+    "title": "Section 4C · Verb bank",
+    "set": {
+     "id": "m4-vb",
+     "title": "verb bank",
+     "bank": [
+      "admit",
+      "allocate",
+      "apply",
+      "assume",
+      "comply",
+      "conduct",
+      "enter",
+      "expire",
+      "maintain",
+      "postpone",
+      "withdraw"
+     ],
+     "items": [
+      {
+       "s": "Following the retirement of the Chief Operating Officer, Ms. Vance ___ full operational responsibility for all European plants last month.",
+       "a": [
+        "assumed"
+       ]
+      },
+      {
+       "s": "Before ___ a new regional market, firms must evaluate regulatory barriers and local competitor pricing.",
+       "a": [
+        "entering"
+       ]
+      },
+      {
+       "s": "Despite supply chain volatility, our manufacturing division has ___ strict quality standards across every production batch.",
+       "a": [
+        "maintained"
+       ]
+      },
+      {
+       "s": "During the press briefing, the spokesperson ___ that minor software glitches had delayed customer onboarding.",
+       "a": [
+        "admitted"
+       ]
+      },
+      {
+       "s": "All publicly traded companies must ___ with international financial reporting standards when publishing annual accounts.",
+       "a": [
+        "comply"
+       ]
+      },
+      {
+       "s": "The supervisory board agreed to ___ an additional €2.5 million to cybersecurity infrastructure for the upcoming fiscal year.",
+       "a": [
+        "allocate"
+       ]
+      },
+      {
+       "s": "Because our current office lease ___ at the end of November, the facilities team is evaluating three new downtown locations.",
+       "a": [
+        "expires"
+       ]
+      },
+      {
+       "s": "Candidates wishing to ___ for the graduate trainee scheme must submit their transcripts before 31 January.",
+       "a": [
+        "apply"
+       ]
+      }
+     ],
+     "w": 0.5
+    }
+   },
+   {
+    "k": "missing",
+    "title": "Section 4D · Missing letters",
+    "items": [
+     {
+      "s": "After six hours of negotiation, the union representatives and management finally reached a c _ n _ e _ s _ s on the new shift allowance.",
+      "w": "consensus",
+      "h": ""
+     },
+     {
+      "s": "A shortage of specialized microchips created a severe b _ t _ l _ n _ c k on the final assembly line in Stuttgart.",
+      "w": "bottleneck",
+      "h": ""
+     },
+     {
+      "s": "Transparent quarterly reporting builds trust with every key s _ a _ e _ o _ d _ r, including employees, customers, and institutional investors.",
+      "w": "stakeholder",
+      "h": ""
+     },
+     {
+      "s": "Many mid-sized manufacturers o _ t _ o _ r _ e routine payroll administration to specialized accounting firms to save internal capacity.",
+      "w": "outsource",
+      "h": ""
+     }
+    ]
+   },
+   {
+    "k": "vocab",
+    "title": "Section 5 · Direct vocabulary DE → EN",
+    "items": [
+     {
+      "id": "m4-v1",
+      "de": "der Jahresabschluss",
+      "en": [
+       "annual financial statements",
+       "annual accounts"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v2",
+      "de": "die Verbindlichkeit (Bilanz)",
+      "en": [
+       "liability"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v3",
+      "de": "der Umsatz",
+      "en": [
+       "revenue",
+       "turnover"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v4",
+      "de": "die Gemeinkosten",
+      "en": [
+       "overhead",
+       "overheads"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v5",
+      "de": "der Vorstandsvorsitzende",
+      "en": [
+       "chief executive officer"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v6",
+      "de": "die Tochtergesellschaft",
+      "en": [
+       "subsidiary"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v7",
+      "de": "der Aufsichtsrat",
+      "en": [
+       "supervisory board"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v8",
+      "de": "die Beschaffung / der Einkauf",
+      "en": [
+       "procurement",
+       "purchasing"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v9",
+      "de": "die Übernahme (Unternehmen)",
+      "en": [
+       "acquisition",
+       "takeover"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v10",
+      "de": "die Fusion",
+      "en": [
+       "merger"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v11",
+      "de": "die Marktforschung",
+      "en": [
+       "market research"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v12",
+      "de": "der Wettbewerbsvorteil",
+      "en": [
+       "competitive advantage"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v13",
+      "de": "die Markenbekanntheit",
+      "en": [
+       "brand awareness"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v14",
+      "de": "die Zielgruppe",
+      "en": [
+       "target audience",
+       "target group"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v15",
+      "de": "der Großhändler",
+      "en": [
+       "wholesaler"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v16",
+      "de": "der Einzelhändler",
+      "en": [
+       "retailer"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v17",
+      "de": "die Gewinnschwelle",
+      "en": [
+       "break-even point",
+       "breakeven point"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v18",
+      "de": "die Probezeit",
+      "en": [
+       "probationary period",
+       "probation period"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v19",
+      "de": "die Kündigungsfrist",
+      "en": [
+       "notice period"
+      ],
+      "exam_eligible": true
+     },
+     {
+      "id": "m4-v20",
+      "de": "die Abfindung",
+      "en": [
+       "severance pay",
+       "severance package"
+      ],
+      "exam_eligible": true
+     }
+    ]
+   }
+  ],
+  "letter": {
+   "id": "m4-letter",
+   "title": "Working Student, Corporate Strategy (Ms. Richter)",
+   "pos": "working student",
+   "min": 180,
+   "max": 240,
+   "named": true,
+   "close": "sincerely",
+   "terms": [
+    "corporate strategy",
+    "market analysis",
+    "competitive",
+    "cross-functional",
+    "enclosed",
+    "analytical"
+   ],
+   "ad": "On 14 December 2026 you saw an advertisement on LinkedIn for a part-time position (20 hours/week) as a Working Student in Corporate Strategy & Market Analysis at AlpenTech Mobility AG in Munich. Write a formal application letter to Ms. Hannah Richter, Head of Talent Acquisition, AlpenTech Mobility AG, Arnulfstraße 52, 80335 München. Four paragraphs: (1) position, where and when you saw the ad, your studies; (2) academic fit in Past Simple; (3) ongoing experience in Present Perfect and why AlpenTech appeals; (4) enclosed CV, interview, formal close. 180–240 words, no contractions. Use at least 3 of: corporate strategy, market analysis, competitive, cross-functional, enclosed, analytical.",
+   "scaffold": [
+    "Opening: position, LinkedIn, 14 December 2026, your studies",
+    "Academic fit (Past Simple: completed, conducted, presented)",
+    "Ongoing experience (Present Perfect: have worked … since …) and motivation",
+    "Closing: enclosed CV, interview, I look forward to hearing from you, Yours sincerely"
+   ]
+  },
+  "letter_model": {
+   "title": "R4 Musterbrief: Working Student, Corporate Strategy (Ms. Richter)",
+   "paras": [
+    "Dear Ms. Richter,",
+    "I am writing to apply for the position of Working Student in Corporate Strategy and Market Analysis at AlpenTech Mobility AG in Munich, as advertised on LinkedIn on 14 December 2026. I am currently a fifth-semester Bachelor's student in International Business Administration at Ludwig-Maximilians-Universität München and am available to work twenty hours per week immediately.",
+    "During my previous semesters, I completed specialized modules in corporate finance, competitive strategy, and quantitative market research. Last summer, I conducted a comprehensive competitor benchmarking study for a university consulting project, where I analyzed European electric mobility trends and presented strategic recommendations to an executive panel. This experience strengthened my financial modeling skills and taught me how to translate complex market data into actionable insights.",
+    "Furthermore, I have worked as a student research assistant at our Chair of Strategic Management since October 2025, where I have evaluated numerous market entry cases across the DACH region. AlpenTech Mobility AG's recent expansion into connected fleet solutions strongly aligns with my academic focus, and I am eager to support your strategy team with rigorous competitor intelligence and structured reporting.",
+    "Please find my curriculum vitae and academic transcripts enclosed. I would welcome the opportunity to discuss my application in an interview and look forward to hearing from you.",
+    "Yours sincerely,"
+   ],
+   "notes": [
+    "Past Simple für abgeschlossene Meilensteine, Present Perfect für laufende Erfahrung",
+    "Keine Kurzformen, hearing (nicht hear)"
+   ]
+  }
+ }
+}

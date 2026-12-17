@@ -44,9 +44,21 @@ function accepts(input, ans) {
   return String(ans).split('|').some(a => strip(a) === v || strip(String(a).replace(/\([^)]*\)/g, ' ')) === v);
 }
 const firstAns = a => String(a).split('|')[0];
+/* Strict spelling: a near-miss (payed/paid, discrete/discreet, recieve/receive) is never accepted; it is flagged as a spelling error instead. */
+function lev(a, b) {
+  const d = Array.from({length: a.length + 1}, (_, i) => [i].concat(Array(b.length).fill(0)));
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function isNear(input, ans) {
+  const v = strip(input); if (!v || accepts(input, ans)) return false;
+  return String(ans).split('|').some(a => { const t = strip(a); return t && Math.abs(t.length - v.length) <= 2 && lev(v, t) <= (t.length >= 4 && v[0] === t[0] ? 2 : 1); });
+}
+const typoNote = t => t.length ? `<br><small>Rechtschreibung zählt, „fast richtig“ gibt keinen Punkt: ${esc(t.join(' · '))}</small>` : '';
 
 /* ---------- data ---------- */
-let G = {}, V = [];
+let G = {}, V = [], ALLV = [];
 const byId = {};
 
 /* ---------- question blocks ----------
@@ -61,12 +73,12 @@ function showFb(box, ok, html, why) {
   box.className = 'fb show ' + ok; box.innerHTML = html + (why ? `<small>${esc(why)}</small>` : '');
 }
 function markInputs(list, show) {
-  let ok = 0; const wrong = [];
+  let ok = 0, near = 0; const wrong = [], typo = [];
   list.forEach(({inp, a}) => {
-    const r = accepts(inp.value, a); if (r) ok++; else wrong.push(firstAns(a));
+    const r = accepts(inp.value, a); if (r) ok++; else { wrong.push(firstAns(a)); if (isNear(inp.value, a)) { near++; typo.push(`${inp.value.trim()} → ${firstAns(a)}`); } }
     if (show) { inp.classList.toggle('ok', r); inp.classList.toggle('bad', !r); inp.disabled = true; }
   });
-  return {ok, wrong};
+  return {ok, wrong, near, typo};
 }
 function gapBlock(item) {
   const ins = [], p = h('p', {class: 'sent'}), parts = item.s.split('___');
@@ -74,9 +86,9 @@ function gapBlock(item) {
   const fb = fbBox(), w = 0.5;
   return {id: item.id, tag: item.tag, kind: 'gap', w: w * 1, el: h('div', {class: 'q'}, p, fb),
     check(show) {
-      const {ok, wrong} = markInputs(ins, show), all = ok === ins.length;
-      if (show) showFb(fb, all ? 'ok' : 'bad', all ? 'Richtig.' : `Noch nicht ganz. Richtig: <b>${esc(wrong.join(' · '))}</b>`, item.why);
-      return {got: w * ok / ins.length, max: w};
+      const {ok, wrong, near, typo} = markInputs(ins, show), all = ok === ins.length;
+      if (show) showFb(fb, all ? 'ok' : 'bad', all ? 'Richtig.' : `Noch nicht ganz. Richtig: <b>${esc(wrong.join(' · '))}</b>${typoNote(typo)}`, item.why);
+      return {got: w * ok / ins.length, max: w, near};
     }};
 }
 function choiceBlock(item, w) {
@@ -135,7 +147,7 @@ function transformBlock(item) {
     }};
 }
 function bankBlock(set, kind) {
-  const ins = [], rows = [], fb = fbBox(), w = 0.5;
+  const ins = [], rows = [], fb = fbBox(), w = set.w || 0.5;
   set.items.forEach(it => {
     const parts = it.s.split('___'), p = h('p', {class: 'sent'});
     parts.forEach((t, i) => { p.append(t); if (i < parts.length - 1) { const inp = gapInput(it.a[i]); ins.push({inp, a: it.a[i] || ''}); p.append(inp); } });
@@ -147,9 +159,9 @@ function bankBlock(set, kind) {
   const hint = set.open ? h('p', {class: 'hint'}, 'Open cloze: ein Wort pro Lücke (oft eine Präposition oder ein Fachbegriff). Kein Wortkasten.') : kind === 'verbbank' ? h('p', {class: 'hint'}, 'Setze das passende Verb in der richtigen Zeitform ein (jedes Verb nur einmal).') : h('p', {class: 'hint'}, 'Tippe auf ein Wort, um es in die markierte Lücke zu setzen, oder schreibe es selbst.');
   return {id: set.id, tag: 'vocab', kind, w, el: h('div', {class: 'q'}, hint, bank, rows, fb),
     check(show) {
-      const {ok, wrong} = markInputs(ins, show);
-      if (show) showFb(fb, ok === ins.length ? 'ok' : 'bad', ok === ins.length ? 'Alles richtig.' : `${ok} von ${ins.length} richtig. Fehlend/falsch – richtig wäre: <b>${esc(wrong.join(' · '))}</b>`);
-      return {got: w * ok, max: w * ins.length};
+      const {ok, wrong, near, typo} = markInputs(ins, show);
+      if (show) showFb(fb, ok === ins.length ? 'ok' : 'bad', ok === ins.length ? 'Alles richtig.' : `${ok} von ${ins.length} richtig. Fehlend/falsch – richtig wäre: <b>${esc(wrong.join(' · '))}</b>${typoNote(typo)}`);
+      return {got: w * ok, max: w * ins.length, near};
     }};
 }
 function missingBlock(item) {
@@ -157,18 +169,18 @@ function missingBlock(item) {
   inp.size = Math.max(10, item.w.length + 2);
   return {id: item.s, tag: 'spelling', kind: 'missing', w, el: h('div', {class: 'q'}, h('p', {class: 'sent'}, item.s), h('p', {}, 'Ganzes Wort: ', inp, NODICT ? null : h('span', {class: 'hint'}, ' (' + item.h + ')')), fb),
     check(show) {
-      const r = accepts(inp.value, item.w);
-      if (show) { inp.classList.toggle('ok', r); inp.classList.toggle('bad', !r); inp.disabled = true; showFb(fb, r ? 'ok' : 'bad', r ? 'Richtig.' : `Richtig: <b>${esc(item.w)}</b>`); }
-      return {got: r ? w : 0, max: w};
+      const r = accepts(inp.value, item.w), nr = isNear(inp.value, item.w);
+      if (show) { inp.classList.toggle('ok', r); inp.classList.toggle('bad', !r); inp.disabled = true; showFb(fb, r ? 'ok' : 'bad', r ? 'Richtig.' : `Richtig: <b>${esc(item.w)}</b>${typoNote(nr ? [inp.value.trim() + ' → ' + item.w] : [])}`); }
+      return {got: r ? w : 0, max: w, near: nr ? 1 : 0};
     }};
 }
 function vocabBlock(v) {
   const inp = h('input', {class: 'txt', type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: 'English …'}), fb = fbBox(), w = 0.5;
   return {id: v.id, tag: 'direct', kind: 'vocab', w, el: h('div', {class: 'q'}, h('p', {class: 'de'}, v.de), inp, fb),
     check(show) {
-      const r = accepts(inp.value, v.en.join('|'));
-      if (show) { inp.classList.toggle('ok', r); inp.classList.toggle('bad', !r); inp.disabled = true; showFb(fb, r ? 'ok' : 'bad', r ? 'Richtig.' : `Richtig: <b>${esc(v.en.join(' / '))}</b>`); }
-      return {got: r ? w : 0, max: w};
+      const r = accepts(inp.value, v.en.join('|')), nr = isNear(inp.value, v.en.join('|'));
+      if (show) { inp.classList.toggle('ok', r); inp.classList.toggle('bad', !r); inp.disabled = true; showFb(fb, r ? 'ok' : 'bad', r ? 'Richtig.' : `Richtig: <b>${esc(v.en.join(' / '))}</b>${typoNote(nr ? [inp.value.trim() + ' → ' + v.en[0]] : [])}`); }
+      return {got: r ? w : 0, max: w, near: nr ? 1 : 0};
     }};
 }
 
@@ -207,7 +219,7 @@ function letterChecks(t, task) {
   ].map(([l, ok]) => ({l, ok}));
 }
 function letterBlock(task) {
-  const ta = h('textarea', {class: 'txt', rows: 14, placeholder: 'Dear Sir or Madam, …', spellcheck: 'false', autocapitalize: 'sentences'}), cnt = h('div', {class: 'hint'}, '0 Wörter'), fb = fbBox(), w = 10;
+  const ta = h('textarea', {class: 'txt', rows: 14, placeholder: 'Dear Sir or Madam, …', spellcheck: 'false', autocapitalize: 'sentences'}), cnt = h('div', {class: 'hint'}, '0 Wörter'), fb = fbBox(), w = 15;
   ta.addEventListener('input', () => { cnt.textContent = (ta.value.trim().match(/\S+/g) || []).length + ' Wörter (Ziel ' + task.min + '–' + task.max + ')'; });
   const sc = () => { const c = letterChecks(ta.value, task); return w * c.filter(x => x.ok).length / c.length; };
   return {id: task.id, tag: 'letter', kind: 'letter', w, el: h('div', {class: 'q'}, h('p', {class: 'hint'}, 'Schreibe eine Bewerbung auf diese Anzeige:'), h('div', {class: 'card'}, task.ad), ta, cnt, fb),
@@ -230,14 +242,15 @@ const KINDS = {
   verbbank:  {label: 'Verbkasten', sub: 'Kontext · 5 P.', pool: () => G.verbbank, make: i => bankBlock(i, 'verbbank'), n: 1, sec: 'Vocabulary in context · Verb bank', pts: 5},
   defmatch:  {label: 'Definitionen zuordnen', sub: 'Definition → Begriff · 5 P.', pool: () => G.defmatch, make: i => defBlock(i), n: 1, sec: 'Vocabulary · Definition matching', pts: 5},
   orgcloze:  {label: 'Cloze: Unternehmen', sub: 'Organisation & Strategie · 5 P.', pool: () => G.orgcloze, make: i => bankBlock(i, 'orgcloze'), n: 1, sec: 'Cloze · Company organisation', pts: 5},
-  letter:    {label: 'Bewerbungsbrief', sub: 'Schreiben · 10 P.', pool: () => G.letters, make: i => letterBlock(i), n: 1, sec: 'Writing · Cover letter', pts: 10},
+  letter:    {label: 'Bewerbungsbrief', sub: 'Schreiben · 15 P. (eigener Track)', pool: () => G.letters, make: i => letterBlock(i), n: 1, sec: 'Writing · Cover letter (separater 15-P.-Track)', pts: 15},
   vocab:     {label: 'Direkte Vokabeln', sub: '28 Wörter DE → EN · 14 P.', pool: () => V, make: v => vocabBlock(v), n: 28, sec: 'Direct vocabulary · DE → EN', pts: 14}
 };
 const CORE = ['gap', 'mc', 'trans', 'transform', 'wordbank', 'opt3', 'opt2', 'missing', 'verbbank', 'vocab'];
-const EXT = ['defmatch', 'orgcloze', 'letter'];
+const EXT = ['defmatch', 'orgcloze'], LETTER_PTS = 15;
 const ORDER = CORE.concat(['defmatch', 'orgcloze']);
 function sample(kind, n, weak, exact) {
   const K = KINDS[kind]; let pool = shuffle(K.pool());
+  if (exact && kind === 'vocab') pool = pool.filter(x => !x.prov);
   if (exact && (kind === 'wordbank' || kind === 'verbbank')) pool = pool.filter(x => x.items.reduce((a, i) => a + i.a.length, 0) === (kind === 'wordbank' ? 9 : 10));
   if (weak) pool.sort((a, b) => (S.miss[b.id || b.s] || 0) - (S.miss[a.id || a.s] || 0));
   return pool.slice(0, n || K.n).map(it => { const b = K.make(it); b.kindKey = kind; return b; });
@@ -245,6 +258,7 @@ function sample(kind, n, weak, exact) {
 function record(b, r) {
   const f = r.max ? r.got / r.max : 0, st = S.stats[b.tag] = S.stats[b.tag] || {ok: 0, n: 0};
   st.ok += f; st.n += 1;
+  if (r.near) { const sp = S.stats.spelling = S.stats.spelling || {ok: 0, n: 0}; sp.n += r.near; }
   if (f < 1) S.miss[b.id] = Math.min(9, (S.miss[b.id] || 0) + 1); else if (S.miss[b.id]) { S.miss[b.id]--; if (!S.miss[b.id]) delete S.miss[b.id]; }
 }
 
@@ -279,7 +293,7 @@ function viewLearn() {
   };
   show('q1');
   const trap = (t, body) => h('details', {}, h('summary', {}, t), h('div', {html: body}));
-  setPage(h('h1', {}, 'Lernen'), h('p', {class: 'lead'}, 'Eine Seite, die du am Freitagmorgen noch einmal ansehen kannst. Beginne mit dem Entscheidungsbaum.'), box,
+  setPage(h('h1', {}, 'Lernen'), h('p', {class: 'lead'}, 'Eine Seite, die du am Freitagmorgen noch einmal ansehen kannst. Beginne mit dem Entscheidungsbaum.'), h('div', {class: 'card'}, h('b', {}, 'Prüfungsmorgen'), h('p', {class: 'hint'}, 'Alles Wichtige auf einer Seite.'), h('button', {class: 'btn primary', onclick: () => { location.hash = '#cheat'; }}, 'Spickzettel öffnen')), box,
     h('div', {class: 'card'}, h('h3', {}, 'Die drei Zeiten'), h('div', {html: `<table><tr><th>Zeit</th><th>Bildung</th><th>Signal</th></tr>
       <tr><td><b>Past Simple</b></td><td>2. Form · did + Grundform</td><td>yesterday, last week, in 2020, ago</td></tr>
       <tr><td><b>Present Perfect Simple</b></td><td>have/has + 3. Form</td><td>so far, already, yet, ever, never, how many</td></tr>
@@ -387,43 +401,63 @@ function runCards(queue) {
 const MOCK_MIN = 90;
 function viewMock() {
   const last = S.mocks[S.mocks.length - 1];
-  const ext = h('input', {type: 'checkbox', id: 'ext'}), nd = h('input', {type: 'checkbox', id: 'nd', checked: true});
-  const total = (e) => CORE.concat(e ? EXT : []).reduce((a, k) => a + KINDS[k].pts, 0);
+  const ext = h('input', {type: 'checkbox', id: 'ext'}), nd = h('input', {type: 'checkbox', id: 'nd', checked: true}), lt = h('input', {type: 'checkbox', id: 'lt'});
+  const total = e => CORE.concat(e ? EXT : []).reduce((a, k) => a + KINDS[k].pts, 0);
+  const opts = () => ({ext: ext.checked, nodict: nd.checked, letter: lt.checked});
   setPage(h('h1', {}, 'Probeklausur'), h('p', {class: 'lead'}, `${MOCK_MIN} Minuten, alle Aufgabenformate, kein Wörterbuch. Rückmeldung gibt es erst am Ende.`),
-    h('div', {class: 'card'}, h('div', {html: `<table>${CORE.concat(EXT).map(k => `<tr><td>${esc(KINDS[k].sec)}</td><td>${fmt(KINDS[k].pts)} P.</td></tr>`).join('')}</table>`}),
-      h('p', {class: 'hint'}, `Standard-Klausur: ${fmt(total(false))} P. Mit Definitionen, Cloze und Brief: ${fmt(total(true))} P.`),
-      h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, ext, 'Erweiterte Teile (Definitionen, Cloze, Bewerbungsbrief)'),
+    h('div', {class: 'card'}, h('div', {html: `<table>${CORE.concat(EXT).map(k => `<tr><td>${esc(KINDS[k].sec)}</td><td>${fmt(KINDS[k].pts)} P.</td></tr>`).join('')}<tr><td>${esc(KINDS.letter.sec)}</td><td>${fmt(LETTER_PTS)} P.</td></tr></table>`}),
+      h('p', {class: 'hint'}, `Kern-Klausur: ${fmt(total(false))} P. Mit Definitionen und Cloze: ${fmt(total(true))} P. Der Bewerbungsbrief ist ein eigener Track (${LETTER_PTS} P.) und wird getrennt ausgewiesen.`),
+      h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, ext, 'Erweiterte Teile (Definitionen, Cloze) bei zufälliger Klausur und Klausur 1–3'),
+      h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, lt, `Bewerbungsbrief-Track dazu (separat, ${LETTER_PTS} P.)`),
       h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, nd, 'Ohne Wörterbuch und ohne Hilfen')),
-    last ? h('p', {class: 'hint'}, `Letzter Versuch: ${fmt(last.got)} / ${fmt(last.max)} Punkte (${new Date(last.t).toLocaleDateString('de-DE')}).`) : null,
-    h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: () => runMock({ext: ext.checked, nodict: nd.checked})}, 'Zufällige Probeklausur'), (G.mocks || []).map((m, i) => h('button', {class: 'btn', onclick: () => runMock({ext: ext.checked, nodict: nd.checked, mock: i})}, 'Feste Klausur ' + (i + 1)))));
+    last ? h('p', {class: 'hint'}, `Letzter Versuch: ${fmt(last.got)} / ${fmt(last.max)} Punkte${last.letter != null ? ' · Brief ' + fmt(last.letter) + ' / ' + LETTER_PTS : ''} (${new Date(last.t).toLocaleDateString('de-DE')}).`) : null,
+    h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: () => runMock(opts())}, 'Zufällige Probeklausur'), (G.mocks || []).map((m, i) => h('button', {class: 'btn', onclick: () => runMock(Object.assign(opts(), {mock: i}))}, m.btn || 'Feste Klausur ' + (i + 1)))),
+    h('p', {class: 'hint'}, 'Festgepinnt: Klausuren 1–4 sind geprüft und ändern sich nicht. Klausur 4 hat 65 Kern-Punkte (Gemini R4, 90 Minuten) und bringt ihren eigenen Brief mit.'));
+}
+function sectionBlocks(sp) {
+  const ch = i => choiceBlock(i, 0.5);
+  const B = {gap: () => sp.items.map(gapBlock), mc: () => sp.items.map(ch), opt3: () => sp.items.map(ch), trans: () => sp.items.map(transBlock), transform: () => sp.items.map(transformBlock), opt2: () => sp.items.map(ch), missing: () => sp.items.map(missingBlock),
+    vocab: () => sp.items.map(vocabBlock), orgcloze: () => [bankBlock(sp.set, 'orgcloze')], wordbank: () => [bankBlock(sp.set, 'wordbank')], verbbank: () => [bankBlock(sp.set, 'verbbank')], defmatch: () => [defBlock(sp.set)]};
+  return B[sp.k]().map(b => { b.kindKey = sp.k; return b; });
 }
 function fixedBlocks(mk, k) {
-  const pick = {gap: () => mk.gap.map(gapBlock), mc: () => mk.mc.map(i => choiceBlock(i, 0.5)), trans: () => mk.trans.map(transBlock), transform: () => mk.transform.map(transformBlock),
-    wordbank: () => [bankBlock(mk.wordbank, 'wordbank')], opt3: () => mk.opt3.map(i => choiceBlock(i, 0.5)), opt2: () => mk.opt2.map(i => choiceBlock(i, 0.5)), missing: () => mk.missing.map(missingBlock),
-    verbbank: () => [bankBlock(mk.verbbank, 'verbbank')], vocab: () => mk.vocab.map(vocabBlock)};
-  return pick[k]().map(b => { b.kindKey = k; return b; });
+  if (!mk[k]) return [];
+  return sectionBlocks({k, items: mk[k], set: mk[k]});
 }
 function runMock(o) {
   o = o || {ext: true, nodict: true}; NODICT = !!o.nodict;
-  const fixed = o.mock != null ? G.mocks[o.mock] : null;
-  const sections = CORE.map(k => ({k, blocks: fixed ? fixedBlocks(fixed, k) : sample(k, null, false, true)})).concat(o.ext ? EXT.map(k => ({k, blocks: sample(k)})) : []);
-  let left = MOCK_MIN * 60, submitted = false;
+  const fixed = o.mock != null ? G.mocks[o.mock] : null, MIN = fixed && fixed.min || MOCK_MIN;
+  let sections;
+  if (fixed && fixed.sections) {
+    sections = fixed.sections.map(s => ({k: s.k, title: s.title || KINDS[s.k].sec, blocks: sectionBlocks(s)}));
+    if (o.letter) sections.push({k: 'letter', title: KINDS.letter.sec, track: 'letter', blocks: [letterBlock(fixed.letter)]});
+  } else {
+    sections = CORE.map(k => ({k, title: KINDS[k].sec, blocks: fixed ? fixedBlocks(fixed, k) : sample(k, null, false, true)}));
+    if (o.ext) EXT.forEach(k => sections.push({k, title: KINDS[k].sec, blocks: sample(k)}));
+    if (o.letter) sections.push({k: 'letter', title: KINDS.letter.sec, track: 'letter', blocks: sample('letter')});
+  }
+  let left = MIN * 60, submitted = false;
   const clock = h('b', {}, ''), summary = h('div');
   const tick = () => { clock.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); };
   const parts = [];
   sections.forEach(s => {
     const max = s.blocks.reduce((a, b) => a + b.check(false).max, 0);
-    parts.push(h('div', {class: 'sec'}, h('h3', {}, KINDS[s.k].sec), h('span', {}, fmt(max) + ' P.')));
+    parts.push(h('div', {class: 'sec'}, h('h3', {}, s.title), h('span', {}, fmt(max) + ' P.')));
     s.blocks.forEach(b => parts.push(h('div', {class: 'mockq'}, b.el)));
   });
   const compute = () => {
-    let got = 0, max = 0; const rows = sections.map(s => { const r = s.blocks.reduce((a, b) => { const c = b.check(false); return {got: a.got + c.got, max: a.max + c.max}; }, {got: 0, max: 0}); got += r.got; max += r.max; return [KINDS[s.k].sec, r]; });
-    return {got, max, rows};
+    let got = 0, max = 0, lg = null; const rows = [];
+    sections.forEach(s => {
+      const r = s.blocks.reduce((a, b) => { const c = b.check(false); return {got: a.got + c.got, max: a.max + c.max}; }, {got: 0, max: 0});
+      if (s.track === 'letter') lg = r; else { got += r.got; max += r.max; rows.push([s.title, r]); }
+    });
+    return {got, max, rows, letter: lg};
   };
   const showSummary = () => {
     const c = compute(), pct = Math.round(c.got / c.max * 100);
-    S.mocks[S.mocks.length - 1] = {t: Date.now(), got: c.got, max: c.max}; save();
-    summary.replaceChildren(h('div', {class: 'card'}, h('div', {class: 'big'}, `${fmt(c.got)} / ${fmt(c.max)}`), h('p', {class: 'lead'}, `${pct} %. ${pct >= 50 ? 'Bestanden-Bereich. Schau dir unten jede Korrektur in Ruhe an.' : 'Noch nicht ganz. Die Korrekturen unten zeigen dir genau, wo die Punkte liegen.'} Übersetzungen, Umformungen und der Brief (Schätzung) sind teils Selbstbewertung.`),
+    S.mocks[S.mocks.length - 1] = {t: Date.now(), got: c.got, max: c.max, letter: c.letter ? c.letter.got : null}; save();
+    summary.replaceChildren(h('div', {class: 'card'}, h('div', {class: 'big'}, `${fmt(c.got)} / ${fmt(c.max)}`), h('p', {class: 'lead'}, `${pct} %. ${pct >= 50 ? 'Bestanden-Bereich. Schau dir unten jede Korrektur in Ruhe an.' : 'Noch nicht ganz. Die Korrekturen unten zeigen dir genau, wo die Punkte liegen.'} Übersetzungen und Umformungen sind teils Selbstbewertung.`),
+      c.letter ? h('p', {class: 'lead'}, `Bewerbungsbrief-Track (separat): ${fmt(c.letter.got)} / ${fmt(c.letter.max)} P. (automatische Schätzung nach Rubrik)`) : null,
       h('div', {html: `<table>${c.rows.map(([n, r]) => `<tr><td>${esc(n)}</td><td>${fmt(r.got)} / ${fmt(r.max)}</td></tr>`).join('')}</table>`}),
       h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: startWeak}, 'Fehler üben'), h('button', {class: 'btn', onclick: viewMock}, 'Fertig'))));
   };
@@ -468,6 +502,25 @@ function viewLetter() {
   setPage(h('h1', {}, 'Bewerbungsbrief'), h('p', {class: 'lead'}, 'Eine Bewerbung in Ruhe aufbauen. Dein Entwurf wird automatisch auf diesem Gerät gespeichert.'), wrap);
 }
 
+/* ---------- exam-morning cheat sheet ---------- */
+function viewCheat() {
+  const T = (head, rows) => h('div', {html: `<table><tr>${head.map(x => `<th>${x}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`});
+  const card = (title, ...kids) => h('div', {class: 'card'}, h('h3', {}, title), ...kids);
+  const list = items => h('ul', {html: items.map(i => `<li>${i}</li>`).join('')});
+  setPage(h('h1', {}, 'Spickzettel für Freitag'), h('p', {class: 'lead'}, 'Fünf Minuten vor der Klausur lesen, nicht mehr lernen. Funktioniert offline. Drucken oder als PDF sichern über das Teilen-Menü.'),
+    h('div', {class: 'row noprint'}, h('button', {class: 'btn', onclick: () => window.print()}, 'Drucken')),
+    card('1 · Ablauf (90 Minuten, kein Wörterbuch)', list(['Zeitplan Klausur 4: Grammatik 20 · Cloze 12 · Definitionen 10 · Vokabeln im Kontext 13 · direkte Vokabeln 10 · Brief 25 Minuten.', 'Zuerst, was sicher geht: Lückentexte und Vokabeln. Übersetzungen und Brief nicht bis zum Schluss aufschieben.', 'Jeden Satz zu Ende lesen: Zeitangabe suchen (yesterday, ago, so far, since, for, all morning, today).', 'Am Ende 5 Minuten: Rechtschreibung (paid, brought, led, dealt) und Schlüsselwort unverändert.'])),
+    card('2 · Die drei Zeiten', T(['Zeit', 'Bildung', 'Signal'], [['<b>Past Simple</b>', '2. Form · did + Grundform', 'yesterday, last …, in 2020, ago, Between 2021 and 2024'], ['<b>Present Perfect Simple</b>', 'have/has + 3. Form', 'so far, already, yet, ever, today, Zahl/Ergebnis'], ['<b>Present Perfect Progressive</b>', 'have/has been + -ing', 'since, for, how long, all morning, Folge sichtbar']]),
+      list(['<b>Zeitpunkt genannt → Past Simple</b>, auch wenn das Deutsche Perfekt benutzt („gestern hat er bezahlt“ = <i>paid</i>).', '<b>so far + Zahl</b> → Present Perfect Simple: <i>has closed 19 contracts</i>.', '<b>Zustandsverben</b> (know, be, have = besitzen, want, need, own) → nie -ing: <i>have known</i>.', '<b>Zahl oder Betrag</b> (by 12 %, three reports) → Simple. <b>Dauer/Tätigkeit</b> → Progressive.', '„seit“ im Deutschen steht im Präsens, im Englischen <b>Present Perfect</b>: <i>have been working since 2021</i>.'])),
+    card('3 · Umformung mit Schlüsselwort', list(['Schlüsselwort <b>nie ändern</b>, vorgegebene Nomen behalten, Wortzahl beachten.', 'first/second time: <i>This is <b>the second time (that)</b> our counsel has reviewed it.</i>', 'ago → since: <i>It has <b>been two years since the board</b> approved …</i>', 'last time … → <i>has not … since</i> · started in 2021 → <i>has been working … since 2021</i>.'])),
+    card('4 · Rechtschreibfallen (zählt strikt)', T(['richtig', 'nie'], [['paid · said · laid', '<s>payed</s>'], ['brought · bought · taught', '<s>brang, bringed, teached</s>'], ['led (Vergangenheit)', '<s>lead</s> (= Metall/Verb Gegenwart)'], ['dealt · built · spent · held · sold · sent', '<s>dealed, builded, spended</s>'], ['<b>discreet</b> = verschwiegen', '<b>discrete</b> = einzeln, getrennt'], ['economical = sparsam', 'economic = wirtschaftlich (Volkswirtschaft)'], ['affect (Verb) · effect (Nomen)', 'actual = tatsächlich · current = aktuell'], ['eventually = schließlich', 'possibly = möglicherweise'], ['personnel = Personal', 'personal = persönlich'], ['stakeholder = Interessenträger', 'shareholder = Aktionär']]),
+      h('p', {class: 'hint'}, 'Wörter mit Falle: consensus · bottleneck · stakeholder · outsource · headquarters · accommodation · necessary · separate · received · definitely · colleague · environment · independent · recommend · responsible · occurred · committed.')),
+    card('5 · Organisations-Cloze: feste Verbindungen', list(['headquartered <b>in</b> · reports <b>to</b> · in <b>charge</b> of · responsible <b>for</b> · owned <b>by</b> · outsource … <b>to</b>', 'flat <b>hierarchy</b> · lines of <b>accountability</b> / authority / command · reporting lines', 'subsidiary = Tochter · parent company = Mutter · branch = Zweigstelle · board of directors = Vorstand · supervisory board = Aufsichtsrat'])),
+    card('6 · Wichtige Vokabelpaare', T(['Deutsch', 'English'], [['Jahresabschluss', 'annual financial statements'], ['Gemeinkosten', 'overhead'], ['Verbindlichkeit (Bilanz)', 'liability'], ['Umsatz', 'revenue / turnover'], ['Gewinnschwelle', 'break-even point'], ['Probezeit', 'probationary period'], ['Kündigungsfrist', 'notice period'], ['Abfindung', 'severance pay'], ['Vorstandsvorsitzender', 'chief executive officer (keine Abkürzung!)'], ['Beschaffung / Einkauf', 'procurement / purchasing'], ['Übernahme / Fusion', 'acquisition / merger'], ['Zielgruppe', 'target audience']])),
+    card('7 · Bewerbungsbrief (eigener 15-Punkte-Teil)', list(['Aufbau in vier Absätzen: Stelle + Quelle + Datum + Studium · Studium (Past Simple) · laufende Erfahrung (Present Perfect) + Motivation · Anlagen + Interview + Schluss.', '<b>Dear Ms. Richter</b> → <b>Yours sincerely</b> · <b>Dear Sir or Madam</b> → <b>Yours faithfully</b> (falsches Paar: −1 P.).', 'Datum: <b>18 December 2026</b>. Keine Kurzformen (−0,5 je). <b>I look forward to hearing from you</b> (nicht „to hear“, −0,5).', 'I am writing to apply <b>for</b> the position of … as advertised on … on …', 'Last summer I <b>conducted</b> … (Past Simple) · I <b>have worked</b> … since October 2025 (Present Perfect).', 'Länge einhalten: 180–240 Wörter. Mehr als 15 Wörter daneben: −1 P.'])),
+    h('p', {class: 'hint'}, 'Du hast das geübt. Ruhig atmen, Satz für Satz.'));
+}
+
 /* ---------- weakness tracker ---------- */
 function viewWeak() {
   const tags = Object.keys(S.stats).map(t => [t, S.stats[t].ok / S.stats[t].n, S.stats[t].n]).sort((a, b) => a[1] - b[1]);
@@ -484,7 +537,7 @@ function viewWeak() {
 }
 
 /* ---------- router, theme, boot ---------- */
-const ROUTES = {learn: viewLearn, drill: viewDrill, cards: viewCards, letter: viewLetter, mock: viewMock, weak: viewWeak};
+const ROUTES = {learn: viewLearn, drill: viewDrill, cards: viewCards, letter: viewLetter, mock: viewMock, weak: viewWeak, cheat: viewCheat};
 function route() {
   app().onkeydown = null;
   const r = (location.hash || '#learn').slice(1), name = ROUTES[r] ? r : 'learn';
@@ -495,10 +548,13 @@ function applyTheme() { if (S.theme) document.documentElement.setAttribute('data
 applyTheme();
 $('#theme').addEventListener('click', () => { const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!S.theme && matchMedia('(prefers-color-scheme:dark)').matches); S.theme = dark ? 'light' : 'dark'; save(); applyTheme(); });
 window.addEventListener('hashchange', route);
-Promise.all(['grammar', 'vocab', 'extra', 'r2'].map(n => fetch('data/' + n + '.json').then(r => r.json()))).then(([g, v, x, r]) => {
+Promise.all(['grammar', 'vocab', 'extra', 'r2', 'r4', 'c1'].map(n => fetch('data/' + n + '.json').then(r => r.json()))).then(([g, v, x, r, r4, c1]) => {
   G = Object.assign(g, x);
   ['gap', 'mc', 'trans', 'transform', 'wordbank', 'opt3', 'opt2', 'missing', 'verbbank'].forEach(k => { G[k] = (G[k] || []).concat(r[k] || []); });
-  G.mocks = r.mocks || []; V = v.concat(r.vocab || []); route();
+  G.mocks = (r.mocks || []).concat([Object.assign(r4.mock, {btn: 'Klausur 4 (R4, 90 Min.)'})]);
+  /* exam_eligible gate: excluded topics, abbreviations and multi-translation prompts never reach cards, drills or mocks */
+  G.letters = (G.letters || []).concat([r4.mock.letter]); G.models = (G.models || []).concat([r4.mock.letter_model]);
+  ALLV = v.concat(r.vocab || [], c1); V = ALLV.filter(i => i.exam_eligible !== false); route();
 })
   .catch(() => { app().textContent = 'Inhalte konnten nicht geladen werden. Bitte einmal mit Internet öffnen.'; });
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

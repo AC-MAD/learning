@@ -1,5 +1,5 @@
-const V='lx-v4';
-const ASSETS=['./','index.html','style.css','app.js','manifest.webmanifest','data/grammar.json','data/vocab.json','data/extra.json','data/r2.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
+const V='lx-v5';
+const ASSETS=['./','index.html','style.css','app.js','manifest.webmanifest','data/grammar.json','data/vocab.json','data/extra.json','data/r2.json','data/r4.json','data/c1.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

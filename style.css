@@ -91,3 +91,6 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{font:600 18px
   .card { break-inside: avoid; box-shadow: none; border: 1px solid #bbb; }
   h1 { font-size: 20px; }
 }
+.trap{display:inline-block;background:#f3d9a4;color:#5b3b00;border-radius:6px;padding:0 6px;font-size:.8em;font-weight:600;margin-right:6px}
+@media (prefers-color-scheme:dark){.trap{background:#5b4515;color:#f6e2b6}}
+[data-theme="dark"] .trap{background:#5b4515;color:#f6e2b6}

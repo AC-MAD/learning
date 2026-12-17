@@ -51,14 +51,22 @@ function lev(a, b) {
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return d[a.length][b.length];
 }
+const TRAPS = {payed: 'paid', brang: 'brought', bringed: 'brought', layed: 'laid', dealed: 'dealt', costed: 'cost', leaded: 'led', lead: 'led', teached: 'taught', builded: 'built', spended: 'spent', discrete: 'discreet', discreet: 'discrete', economic: 'economical', economical: 'economic', effect: 'affect', affect: 'effect'};
+function trapFix(input, ans) { /* deterministic spelling-trap pre-check: a known trap word that becomes correct when replaced */
+  const n = nz(input); if (!n || accepts(input, ans)) return false;
+  const rep = n.split(' ').map(t => TRAPS[t] || t).join(' ');
+  return rep !== n && accepts(rep, ans);
+}
 function isNear(input, ans) {
   const v = strip(input); if (!v || accepts(input, ans)) return false;
+  if (trapFix(input, ans)) return true;
   return String(ans).split('|').some(a => { const t = strip(a); return t && Math.abs(t.length - v.length) <= 2 && lev(v, t) <= (t.length >= 4 && v[0] === t[0] ? 2 : 1); });
 }
-const typoNote = t => t.length ? `<br><small>Rechtschreibung zählt, „fast richtig“ gibt keinen Punkt: ${esc(t.join(' · '))}</small>` : '';
+const typoNote = t => t.length ? `<br><small><span class="trap">Spelling Trap</span> Rechtschreibung zählt, „fast richtig“ gibt keinen Punkt: ${esc(t.join(' · '))}</small>` : '';
 
 /* ---------- data ---------- */
 let G = {}, V = [], ALLV = [];
+const rebuildV = () => { V = ALLV.filter(i => i.exam_eligible !== false && (S.prov || !i.prov)); };
 const byId = {};
 
 /* ---------- question blocks ----------
@@ -112,7 +120,7 @@ function transBlock(item) {
   const w = 2, ta = h('textarea', {class: 'txt', rows: 3, placeholder: 'Deine englische Übersetzung …', autocapitalize: 'sentences', spellcheck: 'false'});
   let rating = null, shown = false, onRate = () => {};
   const fb = fbBox(), rate = h('div', {class: 'rate3'});
-  const blk = {id: item.id, tag: item.tag, kind: 'trans', w, el: h('div', {class: 'q'}, h('p', {class: 'de'}, item.de), item.hint ? h('p', {class: 'hint'}, 'Hilfe: ' + item.hint) : null, ta, fb, rate), set onRate(f) { onRate = f; },
+  const blk = {id: item.id, tag: item.tag, kind: 'trans', w, el: h('div', {class: 'q'}, h('p', {class: 'de'}, item.de), item.hint && !NODICT ? h('p', {class: 'hint'}, 'Hilfe: ' + item.hint) : null, ta, fb, rate), set onRate(f) { onRate = f; },
     check(show) {
       if (show && !shown) {
         shown = true; ta.disabled = true;
@@ -176,7 +184,7 @@ function missingBlock(item) {
 }
 function vocabBlock(v) {
   const inp = h('input', {class: 'txt', type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: 'English …'}), fb = fbBox(), w = 0.5;
-  return {id: v.id, tag: 'direct', kind: 'vocab', w, el: h('div', {class: 'q'}, h('p', {class: 'de'}, v.de), inp, fb),
+  return {id: v.id, tag: 'direct', kind: 'vocab', w, el: h('div', {class: 'q'}, h('p', {class: 'de'}, v.de, v.prov ? h('span', {class: 'tag'}, ' provisorisch') : null), inp, fb),
     check(show) {
       const r = accepts(inp.value, v.en.join('|')), nr = isNear(inp.value, v.en.join('|'));
       if (show) { inp.classList.toggle('ok', r); inp.classList.toggle('bad', !r); inp.disabled = true; showFb(fb, r ? 'ok' : 'bad', r ? 'Richtig.' : `Richtig: <b>${esc(v.en.join(' / '))}</b>${typoNote(nr ? [inp.value.trim() + ' → ' + v.en[0]] : [])}`); }
@@ -317,6 +325,7 @@ function viewDrill() {
     weak ? h('div', {class: 'card'}, h('b', {}, `${weak} Aufgaben noch nicht sicher`), h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: () => startWeak()}, 'Meine Schwächen üben'))) : null,
     h('div', {class: 'grid'}, ORDER.map(k => h('button', {class: 'tile', onclick: () => startDrill(k)}, h('b', {}, KINDS[k].label), h('span', {}, KINDS[k].sub))), h('button', {class: 'tile', onclick: () => { location.hash = '#letter'; }}, h('b', {}, 'Bewerbungsbrief'), h('span', {}, 'Schreibstudio · Rubrik · Entwurf')), h('button', {class: 'tile', onclick: startLetterDrills}, h('b', {}, 'Brief-Drills'), h('span', {}, `${(G.letterDrills || []).length} kurze Übungen · Anrede, Zeiten, Register`))));
 }
+const TENSE_TAGS = ['pp_prog', 'pp_simple', 'so_far', 'tenses'];
 function startDrill(kind) { const n = kind === 'vocab' ? 10 : kind === 'gap' ? 8 : kind === 'trans' ? 4 : null; runDrill(KINDS[kind].label, sample(kind, n), () => startDrill(kind)); }
 function letterDrillBlock(d) {
   let b;
@@ -333,14 +342,21 @@ function startWeak() {
 }
 function runDrill(title, blocks, again) {
   if (!blocks.length) { setPage(h('h1', {}, title), h('p', {class: 'lead'}, 'Hier ist noch nichts offen. Gut so.'), h('button', {class: 'btn', onclick: viewDrill}, 'Zurück')); return; }
-  let i = 0, got = 0, max = 0;
+  let i = 0, got = 0, max = 0; const streak = {};
   const step = () => {
     if (i >= blocks.length) return done();
     const b = blocks[i]; let checked = false;
     const bar = h('i'); bar.style.width = (i / blocks.length * 100) + '%';
     const btn = h('button', {class: 'btn primary', type: 'button'}, 'Prüfen');
     btn.onclick = () => {
-      if (!checked) { b.check(true); checked = true; btn.textContent = i + 1 < blocks.length ? 'Weiter' : 'Fertig'; }
+      if (!checked) {
+        b.check(true); checked = true; btn.textContent = i + 1 < blocks.length ? 'Weiter' : 'Fertig';
+        const r = b.check(false), f = r.max ? r.got / r.max : 0;
+        if (b.kind !== 'trans' && TENSE_TAGS.includes(b.tag)) {
+          streak[b.tag] = f < 1 ? (streak[b.tag] || 0) + 1 : 0;
+          if (streak[b.tag] >= 2) b.el.append(h('details', {class: 'card', open: true}, h('summary', {}, 'Merkhilfe: 4-Schritte-Baum'), h('p', {html: '1) Abgeschlossene Zeit (yesterday, ago, last …, in 2023)? → <b>Past Simple</b>. 2) Sonst: Zahl, Ergebnis, Zustandsverb? → <b>Present Perfect Simple</b>. 3) Dauer oder sichtbare Folge (since, all morning, exhausted)? → <b>Present Perfect Progressive</b>.'})));
+        }
+      }
       else { const r = b.check(false); record(b, r); got += r.got; max += r.max; save(); i++; step(); }
     };
     setPage(h('div', {class: 'meta'}, h('span', {}, title), h('span', {}, `${i + 1} / ${blocks.length}`)), h('div', {class: 'prog'}, bar), b.el, h('div', {class: 'row end'}, h('button', {class: 'btn ghost', onclick: viewDrill}, 'Beenden'), btn));
@@ -361,6 +377,10 @@ function runDrill(title, blocks, again) {
 }
 
 /* ---------- flashcards (SM-2 light) ---------- */
+const EXAM_DEFAULT = '2026-12-18T08:00';
+const examMs = () => new Date(S.exam || EXAM_DEFAULT).getTime();
+const cram = () => { const d = examMs() - Date.now(); return d > 0 && d < 24 * 36e5; };   /* exam within 24 h: no interval longer than 6 h */
+const cardDue = (c, t) => c.dueAt ? c.dueAt <= Date.now() : c.due <= t;
 function rateCard(id, q) { // q: 0 again, 1 hard, 2 good, 3 easy
   const c = S.cards[id] = S.cards[id] || {ef: 2.5, iv: 0, n: 0, due: 0, lapses: 0};
   if (q === 0) { c.n = 0; c.iv = 0; c.lapses++; c.ef = Math.max(1.3, c.ef - 0.2); c.due = today(); }
@@ -369,14 +389,19 @@ function rateCard(id, q) { // q: 0 again, 1 hard, 2 good, 3 easy
     c.iv = c.n === 0 ? (q === 3 ? 3 : 1) : c.n === 1 ? (q === 3 ? 6 : 3) : Math.round(c.iv * c.ef * (q === 1 ? 0.8 : q === 3 ? 1.3 : 1));
     c.n++; c.due = today() + Math.max(1, c.iv);
   }
+  if (cram()) c.dueAt = Date.now() + [10 * 6e4, 60 * 6e4, 3 * 36e5, 6 * 36e5][q]; else delete c.dueAt;
   save();
 }
 function viewCards() {
   const t = today(), left = Math.max(0, 20 - (S.newDay.d === t ? S.newDay.n : 0));
-  const due = V.filter(v => S.cards[v.id] && S.cards[v.id].due <= t).sort((a, b) => S.cards[a.id].due - S.cards[b.id].due);
+  const due = V.filter(v => S.cards[v.id] && cardDue(S.cards[v.id], t)).sort((a, b) => (S.cards[a.id].dueAt || S.cards[a.id].due * 864e5) - (S.cards[b.id].dueAt || S.cards[b.id].due * 864e5));
   const fresh = V.filter(v => !S.cards[v.id]).slice(0, left);
   const known = Object.keys(S.cards).length;
+  const pv = h('input', {type: 'checkbox', checked: !!S.prov, onchange: e => { S.prov = e.target.checked; save(); rebuildV(); viewCards(); }});
+  const ex = h('input', {type: 'datetime-local', class: 'txt', value: S.exam || EXAM_DEFAULT, onchange: e => { S.exam = e.target.value || null; save(); viewCards(); }});
   setPage(h('h1', {}, 'Karteikarten'), h('p', {class: 'lead'}, 'Deutsch → Englisch. Die Abstände wachsen, sobald du eine Karte sicher kannst.'),
+    cram() ? h('div', {class: 'card'}, h('b', {}, 'Prüfungsmodus: Klausur in weniger als 24 Stunden'), h('p', {class: 'hint'}, 'Karten kommen jetzt nach 10 Minuten bis höchstens 6 Stunden wieder.')) : null,
+    h('details', {class: 'noprint'}, h('summary', {}, 'Einstellungen'), h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, pv, 'Erweiterte, ungeprüfte Karten (provisorische Liste) einbeziehen'), h('label', {style: 'display:block'}, 'Klausurbeginn (bitte korrigieren)', ex)),
     h('div', {class: 'grid'}, [['Fällig', due.length], ['Neu heute', fresh.length], ['Schon gelernt', known]].map(([l, n]) => h('div', {class: 'card'}, h('div', {class: 'big'}, n), h('span', {class: 'hint'}, l)))),
     (due.length + fresh.length) ? h('button', {class: 'btn primary', onclick: () => runCards(due.concat(fresh))}, 'Starten') : h('p', {class: 'lead'}, 'Für heute ist alles erledigt. Morgen warten neue Karten.'));
 }
@@ -419,8 +444,9 @@ function viewMock() {
       h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, lt, `Bewerbungsbrief-Track dazu (separat, ${LETTER_PTS} P.)`),
       h('label', {style: 'display:flex;gap:10px;align-items:center;min-height:44px'}, nd, 'Ohne Wörterbuch und ohne Hilfen')),
     last ? h('p', {class: 'hint'}, `Letzter Versuch: ${fmt(last.got)} / ${fmt(last.max)} Punkte${last.letter != null ? ' · Brief ' + fmt(last.letter) + ' / ' + LETTER_PTS : ''} (${new Date(last.t).toLocaleDateString('de-DE')}).`) : null,
-    h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: () => runMock(opts())}, 'Zufällige Probeklausur'), (G.mocks || []).map((m, i) => h('button', {class: 'btn', onclick: () => runMock(Object.assign(opts(), {mock: i}))}, m.btn || 'Feste Klausur ' + (i + 1)))),
-    h('p', {class: 'hint'}, 'Festgepinnt: Klausuren 1–4 sind geprüft und ändern sich nicht. Klausur 4 hat 65 Kern-Punkte (Gemini R4, 90 Minuten) und bringt ihren eigenen Brief mit.'));
+    h('p', {class: 'hint'}, 'Geprüfte, festgepinnte Klausuren:'), h('div', {class: 'row'}, [3, 0, 1, 2].filter(i => G.mocks && G.mocks[i]).map((i, k) => h('button', {class: 'btn' + (k === 0 ? ' primary' : ''), onclick: () => runMock(Object.assign(opts(), {mock: i}))}, G.mocks[i].btn || 'Feste Klausur ' + (i + 1)))),
+    h('details', {}, h('summary', {}, 'Zufällige Übungsklausur (nicht fest geprüft)'), h('div', {class: 'row'}, h('button', {class: 'btn', onclick: () => runMock(opts())}, 'Zufällige Probeklausur'))),
+    h('p', {class: 'hint'}, 'Klausur 4 hat 65 Kern-Punkte (90 Minuten, Brief separat 15 P.). Klausuren 1 bis 3 haben 50 Kern-Punkte.'));
 }
 function sectionBlocks(sp) {
   const ch = i => choiceBlock(i, 0.5);
@@ -510,22 +536,56 @@ function viewLetter() {
   setPage(h('h1', {}, 'Bewerbungsbrief'), h('p', {class: 'lead'}, 'Eine Bewerbung in Ruhe aufbauen. Dein Entwurf wird automatisch auf diesem Gerät gespeichert.'), wrap);
 }
 
-/* ---------- exam-morning cheat sheet ---------- */
+/* ---------- exam-morning cheat sheet (own R3 sheet + Gemini R5 15-minute sheet, merged) ---------- */
 function viewCheat() {
   const T = (head, rows) => h('div', {html: `<table><tr>${head.map(x => `<th>${x}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`});
   const card = (title, ...kids) => h('div', {class: 'card'}, h('h3', {}, title), ...kids);
   const list = items => h('ul', {html: items.map(i => `<li>${i}</li>`).join('')});
-  setPage(h('h1', {}, 'Spickzettel für Freitag'), h('p', {class: 'lead'}, 'Fünf Minuten vor der Klausur lesen, nicht mehr lernen. Funktioniert offline. Drucken oder als PDF sichern über das Teilen-Menü.'),
+  setPage(h('h1', {}, 'Spickzettel für Freitag'), h('p', {class: 'lead'}, '15 Minuten vor der Klausur lesen, nicht mehr lernen. Funktioniert offline. Drucken oder als PDF sichern über das Teilen-Menü.'),
     h('div', {class: 'row noprint'}, h('button', {class: 'btn', onclick: () => window.print()}, 'Drucken')),
-    card('1 · Ablauf (90 Minuten, kein Wörterbuch)', list(['Zeitplan Klausur 4: Grammatik 20 · Cloze 12 · Definitionen 10 · Vokabeln im Kontext 13 · direkte Vokabeln 10 · Brief 25 Minuten.', 'Zuerst, was sicher geht: Lückentexte und Vokabeln. Übersetzungen und Brief nicht bis zum Schluss aufschieben.', 'Jeden Satz zu Ende lesen: Zeitangabe suchen (yesterday, ago, so far, since, for, all morning, today).', 'Am Ende 5 Minuten: Rechtschreibung (paid, brought, led, dealt) und Schlüsselwort unverändert.'])),
-    card('2 · Die drei Zeiten', T(['Zeit', 'Bildung', 'Signal'], [['<b>Past Simple</b>', '2. Form · did + Grundform', 'yesterday, last …, in 2020, ago, Between 2021 and 2024'], ['<b>Present Perfect Simple</b>', 'have/has + 3. Form', 'so far, already, yet, ever, today, Zahl/Ergebnis'], ['<b>Present Perfect Progressive</b>', 'have/has been + -ing', 'since, for, how long, all morning, Folge sichtbar']]),
-      list(['<b>Zeitpunkt genannt → Past Simple</b>, auch wenn das Deutsche Perfekt benutzt („gestern hat er bezahlt“ = <i>paid</i>).', '<b>so far + Zahl</b> → Present Perfect Simple: <i>has closed 19 contracts</i>.', '<b>Zustandsverben</b> (know, be, have = besitzen, want, need, own) → nie -ing: <i>have known</i>.', '<b>Zahl oder Betrag</b> (by 12 %, three reports) → Simple. <b>Dauer/Tätigkeit</b> → Progressive.', '„seit“ im Deutschen steht im Präsens, im Englischen <b>Present Perfect</b>: <i>have been working since 2021</i>.'])),
-    card('3 · Umformung mit Schlüsselwort', list(['Schlüsselwort <b>nie ändern</b>, vorgegebene Nomen behalten, Wortzahl beachten.', 'first/second time: <i>This is <b>the second time (that)</b> our counsel has reviewed it.</i>', 'ago → since: <i>It has <b>been two years since the board</b> approved …</i>', 'last time … → <i>has not … since</i> · started in 2021 → <i>has been working … since 2021</i>.'])),
-    card('4 · Rechtschreibfallen (zählt strikt)', T(['richtig', 'nie'], [['paid · said · laid', '<s>payed</s>'], ['brought · bought · taught', '<s>brang, bringed, teached</s>'], ['led (Vergangenheit)', '<s>lead</s> (= Metall/Verb Gegenwart)'], ['dealt · built · spent · held · sold · sent', '<s>dealed, builded, spended</s>'], ['<b>discreet</b> = verschwiegen', '<b>discrete</b> = einzeln, getrennt'], ['economical = sparsam', 'economic = wirtschaftlich (Volkswirtschaft)'], ['affect (Verb) · effect (Nomen)', 'actual = tatsächlich · current = aktuell'], ['eventually = schließlich', 'possibly = möglicherweise'], ['personnel = Personal', 'personal = persönlich'], ['stakeholder = Interessenträger', 'shareholder = Aktionär']]),
-      h('p', {class: 'hint'}, 'Wörter mit Falle: consensus · bottleneck · stakeholder · outsource · headquarters · accommodation · necessary · separate · received · definitely · colleague · environment · independent · recommend · responsible · occurred · committed.')),
-    card('5 · Organisations-Cloze: feste Verbindungen', list(['headquartered <b>in</b> · reports <b>to</b> · in <b>charge</b> of · responsible <b>for</b> · owned <b>by</b> · outsource … <b>to</b>', 'flat <b>hierarchy</b> · lines of <b>accountability</b> / authority / command · reporting lines', 'subsidiary = Tochter · parent company = Mutter · branch = Zweigstelle · board of directors = Vorstand · supervisory board = Aufsichtsrat'])),
-    card('6 · Wichtige Vokabelpaare', T(['Deutsch', 'English'], [['Jahresabschluss', 'annual financial statements'], ['Gemeinkosten', 'overhead'], ['Verbindlichkeit (Bilanz)', 'liability'], ['Umsatz', 'revenue / turnover'], ['Gewinnschwelle', 'break-even point'], ['Probezeit', 'probationary period'], ['Kündigungsfrist', 'notice period'], ['Abfindung', 'severance pay'], ['Vorstandsvorsitzender', 'chief executive officer (keine Abkürzung!)'], ['Beschaffung / Einkauf', 'procurement / purchasing'], ['Übernahme / Fusion', 'acquisition / merger'], ['Zielgruppe', 'target audience']])),
-    card('7 · Bewerbungsbrief (eigener 15-Punkte-Teil)', list(['Aufbau in vier Absätzen: Stelle + Quelle + Datum + Studium · Studium (Past Simple) · laufende Erfahrung (Present Perfect) + Motivation · Anlagen + Interview + Schluss.', '<b>Dear Ms. Richter</b> → <b>Yours sincerely</b> · <b>Dear Sir or Madam</b> → <b>Yours faithfully</b> (falsches Paar: −1 P.).', 'Datum: <b>18 December 2026</b>. Keine Kurzformen (−0,5 je). <b>I look forward to hearing from you</b> (nicht „to hear“, −0,5).', 'I am writing to apply <b>for</b> the position of … as advertised on … on …', 'Last summer I <b>conducted</b> … (Past Simple) · I <b>have worked</b> … since October 2025 (Present Perfect).', 'Länge einhalten: 180–240 Wörter. Mehr als 15 Wörter daneben: −1 P.'])),
+    card('1 · Der Entscheidungsbaum (2 Min.)', list([
+      '<b>Schritt 1: Abgeschlossene Zeit?</b> (yesterday, last week/quarter, in 2023, two days ago, when I joined) → <b>Past Simple</b> (worked, rose, paid, brought, led, dealt, laid, cost). Deutsches Perfekt + abgeschlossene Zeit wird im Englischen Past Simple.',
+      '<b>Schritt 2: Offene Zeit / Bezug zu jetzt?</b> (so far, up to now, yet, already, just, today, this week/quarter, since, for) → weiter zu Schritt 3.',
+      '<b>Schritt 3: Zahl, Prozent, fertiges Ergebnis oder Zustandsverb?</b> (by 15 %, 4 emails, 12 clients, completed today; know, own, belong, need, hold rights) → <b>Present Perfect Simple</b> (has risen by 15 %, have signed 14 deals, have known).',
+      '<b>Schritt 4: Andauernde Tätigkeit oder sichtbare Folge?</b> (all morning, since 8 a.m., for 4 hours; exhausted, hoarse voice, messy desk) → <b>Present Perfect Progressive</b> (have been negotiating).'])),
+    card('2 · Die sechs Sperren', list([
+      '<b>Zahl/Betrag = Simple:</b> has risen by 15 % (nie: has been rising by 15 %).',
+      '<b>so far / up to now + Anzahl = Simple:</b> So far this quarter, we have closed 19 deals (nie Past Simple).',
+      '<b>Heute schon fertig = Simple:</b> I have finished three reports today.',
+      '<b>Schlüsselwort (BOLD) nie ändern</b> und alle Nomen des Ausgangssatzes behalten, sonst 0 P.',
+      '<b>first / second / third time:</b> This is the second time (that) our CEO has pitched … (Present Perfect).',
+      '<b>ages / X years since:</b> It is ages since we last met · It has been two years since the board approved … (Past Simple nach since).',
+      '<b>„seit“ im Deutschen steht im Präsens, im Englischen Present Perfect:</b> have been working since 2021.'])),
+    card('3 · Rechtschreib- und Verwechslungsfallen (strikt, 0 P.)', T(['richtig', 'falsch'], [
+      ['<b>brought</b>', '<s>brang, bringed</s>'], ['<b>paid</b>', '<s>payed</s>'], ['<b>laid</b>', '<s>layed</s>'], ['<b>dealt</b>', '<s>dealed</s>'], ['<b>led</b>', '<s>lead, leaded</s>'], ['<b>cost</b> (Preis)', '<s>costed</s>'],
+      ['<b>discreet</b> = verschwiegen · <b>discrete</b> = einzeln, getrennt', 'nicht vertauschen'], ['<b>economical</b> = sparsam · economic = wirtschaftlich', '<s>economic van</s>'],
+      ['<b>affect</b> (Verb) · effect (Nomen)', '<s>will effect margin</s>'], ['<b>current</b> = aktuell · actual = tatsächlich', '<s>my actual CEO</s>'],
+      ['<b>possibly</b> = eventuell · eventually = schließlich', '<s>could eventually relocate</s>'], ['<b>ensure</b> = sicherstellen · insure = versichern', '<s>insure quality</s>'],
+      ['<b>principle</b> = Grundsatz · principal = Haupt-/Leiter', '<s>core principal</s>'], ['<b>stationery</b> = Schreibwaren · stationary = stillstehend', '<s>office stationary</s>'],
+      ['<b>complement</b> = ergänzen · compliment = loben', '<s>compliment our suite</s>'], ['<b>minutes</b> (Sitzungsprotokoll, immer Plural)', '<s>protocol</s>'],
+      ['<b>headquarters</b> (immer mit -s; keine Abkürzung)', '<s>headquarter, HQ</s>'], ['<b>subsidiary</b> · parent company', '<s>subsidary, mother company</s>'],
+      ['<b>personnel</b> = Personal · personal = persönlich', '<s>personal files (HR)</s>'], ['<b>stakeholder</b> = Interessenträger · shareholder = Aktionär', 'nicht vertauschen']]),
+      h('p', {class: 'hint'}, 'Weitere Wörter mit Falle: consensus · bottleneck · outsource · accommodation · necessary · separate · received · definitely · colleague · environment · independent · recommend · responsible · occurred · committed. Keine Abkürzungen: chief executive officer, annual general meeting, unique selling proposition, curriculum vitae.')),
+    card('4 · Cloze Unternehmensorganisation: feste Verbindungen', list([
+      'headquartered <b>in</b> · based <b>in</b> · reports <b>to</b> · accountable <b>to</b> … <b>for</b> · in <b>charge</b> of · responsible <b>for</b> · owned <b>by</b> · outsource … <b>to</b> · delegate … <b>to</b>',
+      'flat <b>hierarchy</b> · matrix structure · lines of <b>accountability</b> / authority / command · reporting lines',
+      'board of directors (Vorstand) · supervisory board (Aufsichtsrat) · annual general meeting · parent company · subsidiary · branch · spin off · head up · preside over'])),
+    card('5 · Wichtige Vokabelpaare', T(['Deutsch', 'English'], [['Jahresabschluss', 'annual financial statements'], ['Gemeinkosten', 'overhead'], ['Verbindlichkeit (Bilanz)', 'liability'], ['Umsatz', 'revenue / turnover'], ['Gewinnschwelle', 'break-even point'], ['Probezeit', 'probationary period'], ['Kündigungsfrist', 'notice period'], ['Abfindung', 'severance pay'], ['Vorstandsvorsitzender', 'chief executive officer'], ['Beschaffung / Einkauf', 'procurement / purchasing'], ['Übernahme / Fusion', 'acquisition / merger'], ['Zielgruppe', 'target audience']])),
+    card('6 · Bewerbungsbrief (eigener 15-Punkte-Teil)', list([
+      '<b>Dear Ms. Richter</b> / Dear Mr. Schmidt → <b>Yours sincerely</b> · <b>Dear Sir or Madam</b> → <b>Yours faithfully</b> (falsches Paar: −1 P.). Merkhilfe: Sir passt nie zu sincerely.',
+      'Datum: <b>18 December 2026</b> (ohne th, ohne Komma).',
+      '<b>Absatz 1</b> (2 Sätze): I am writing to apply for the position of … as advertised on … on … · Studium und Semester.',
+      '<b>Absatz 2</b> (Past Simple): Last summer, I completed an internship at …, where I conducted … led … brought …',
+      '<b>Absatz 3</b> (Present Perfect): So far in my studies, I have completed … and have developed … · warum diese Firma.',
+      '<b>Absatz 4</b>: Please find my curriculum vitae enclosed. I would welcome the opportunity to discuss my application in an interview and look forward to <b>hearing</b> from you.',
+      '<b>Schlusskontrolle:</b> 1 keine Kurzformen (I am, nicht I\'m, −0,5 je) · 2 look forward to <b>hearing</b> · 3 apply <b>for</b> a position · 4 sincerely (mit e) / faithfully (ll) · 5 180–240 Wörter.'])),
+    card('7 · Zeitplan: 90 Minuten, kein Wörterbuch', list([
+      '<b>0–20 Min. Grammatik:</b> Baum mechanisch anwenden, paid / brought / led prüfen, Schlüsselwort unverändert.',
+      '<b>20–42 Min. Cloze und Definitionen:</b> Sichere Paare zuerst, benutzte Wörter im Kasten sofort durchstreichen.',
+      '<b>42–65 Min. Vokabeln im Kontext und direkte Vokabeln:</b> keine Abkürzungen, Rechtschreibung genau.',
+      '<b>65–87 Min. Brief:</b> 3 Min. Gliederung, 17 Min. schreiben, 2 Min. Schlusskontrolle.',
+      '<b>87–90 Min. Fallen-Check:</b> brang/payed, discreet/discrete, veränderte Schlüsselwörter, Anrede und Schluss passend.',
+      'Sicher gehen zuerst: Lückentexte und Vokabeln. Übersetzungen und Brief nicht bis zum Schluss aufschieben.'])),
     h('p', {class: 'hint'}, 'Du hast das geübt. Ruhig atmen, Satz für Satz.'));
 }
 
@@ -556,14 +616,16 @@ function applyTheme() { if (S.theme) document.documentElement.setAttribute('data
 applyTheme();
 $('#theme').addEventListener('click', () => { const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!S.theme && matchMedia('(prefers-color-scheme:dark)').matches); S.theme = dark ? 'light' : 'dark'; save(); applyTheme(); });
 window.addEventListener('hashchange', route);
-Promise.all(['grammar', 'vocab', 'extra', 'r2', 'r4', 'c1', 'r5'].map(n => fetch('data/' + n + '.json').then(r => r.json()))).then(([g, v, x, r, r4, c1, r5]) => {
+Promise.all(['grammar', 'vocab', 'extra', 'r2', 'r4', 'c1', 'r5', 'inbox'].map(n => fetch('data/' + n + '.json').then(r => r.json()).catch(() => n === 'inbox' ? [] : Promise.reject(n)))).then(([g, v, x, r, r4, c1, r5, inbox]) => {
   G = Object.assign(g, x);
   ['gap', 'mc', 'trans', 'transform', 'wordbank', 'opt3', 'opt2', 'missing', 'verbbank'].forEach(k => { G[k] = (G[k] || []).concat(r[k] || [], r5[k] || []); });
   G.letterDrills = r5.letterDrills || [];
   G.mocks = (r.mocks || []).concat([Object.assign(r4.mock, {btn: 'Klausur 4 (R4, 90 Min.)'})]);
   /* exam_eligible gate: excluded topics, abbreviations and multi-translation prompts never reach cards, drills or mocks */
   G.letters = (G.letters || []).concat([r4.mock.letter]); G.models = (G.models || []).concat([r4.mock.letter_model]);
-  ALLV = v.concat(r.vocab || [], c1); V = ALLV.filter(i => i.exam_eligible !== false); route();
+  ALLV = v.concat(r.vocab || [], c1, inbox || []); ALLV.sort((a, b) => (a.rank || 9999) - (b.rank || 9999)); rebuildV(); route();
 })
   .catch(() => { app().textContent = 'Inhalte konnten nicht geladen werden. Bitte einmal mit Internet öffnen.'; });
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+document.addEventListener('focusin', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) setTimeout(() => { try { e.target.scrollIntoView({block: 'center', behavior: 'smooth'}); } catch (x) {} }, 300); });
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

@@ -147,7 +147,7 @@
   "id": "t07"
  },
  {
-  "s": "This week the payroll team ________ (send) over two hundred payslips to employees, and every one has been checked twice.",
+  "s": "So far this week the payroll team ________ (send) over two hundred payslips to employees, and every one has been checked twice.",
   "o": [
    "sent",
    "has been sending",
@@ -231,7 +231,7 @@
   "id": "t11"
  },
  {
-  "s": "Our legal team ________ (write) twelve new employment contracts this week, and each one includes a probation period.",
+  "s": "Our legal team ________ (write) twelve new employment contracts so far this week, and each one includes a probation period.",
   "o": [
    "wrote",
    "has been writing",
@@ -336,7 +336,7 @@
   "id": "t16"
  },
  {
-  "s": "She ________ (take) evening classes in labour law for two years and still attends every Tuesday to earn her qualification.",
+  "s": "She ________ (take) evening classes in labour law for two years and is still going, with a new class every Tuesday to earn her qualification.",
   "o": [
    "took",
    "has been taking",
@@ -357,7 +357,7 @@
   "id": "t17"
  },
  {
-  "s": "The company ________ (seek) a new financial controller since September, but the vacancy is still open and the headhunter is searching.",
+  "s": "The company ________ (seek) a new financial controller since September, and the search is still going on and the headhunter is searching.",
   "o": [
    "has sought",
    "has been seeking",
@@ -456,7 +456,7 @@
   "v": [
    [
     "liability",
-    "Verbindlichkeit"
+    "Verbindlichkeit, Haftung"
    ],
    [
     "auditor",
@@ -596,7 +596,7 @@
   "id": "t28"
  },
  {
-  "s": "This week our sales team ________ (make) twelve deals with new distributors, which already covers the break-even point.",
+  "s": "So far this week our sales team ________ (make) twelve deals with new distributors, which already covers the break-even point.",
   "o": [
    "has been making",
    "made",
@@ -680,7 +680,7 @@
   "id": "t32"
  },
  {
-  "s": "Our start-up ________ (seek) venture capital for six months, but no bank has made an offer so far.",
+  "s": "Our start-up ________ (seek) venture capital for six months and is still looking, because no bank has made an offer so far.",
   "o": [
    "sought",
    "has sought",
@@ -722,7 +722,7 @@
   "id": "t34"
  },
  {
-  "s": "This month the central bank ________ (raise) the interest rate twice, so borrowers now face higher repayments.",
+  "s": "So far this month the central bank ________ (raise) the interest rate twice, so borrowers now face higher repayments.",
   "o": [
    "raised",
    "has raised",
@@ -869,7 +869,7 @@
   "id": "t41"
  },
  {
-  "s": "Our logistics department ________ (build) a new distribution network since March, which should give us a competitive advantage.",
+  "s": "Our logistics department ________ (build) a new distribution network since March and is still not finished, which should give us a competitive advantage.",
   "o": [
    "has been building",
    "built",
@@ -911,7 +911,7 @@
   "id": "t43"
  },
  {
-  "s": "We ________ (spend) our entire headcount budget today, so the restructuring will have to wait until next quarter.",
+  "s": "We ________ (spend) our entire headcount budget so far today, so the restructuring will have to wait until next quarter.",
   "o": [
    "spent",
    "have spent",
@@ -1037,7 +1037,7 @@
   "id": "t49"
  },
  {
-  "s": "The new chief executive ________ (hold) four meetings with the works council this week to discuss the plant closure.",
+  "s": "The new chief executive ________ (hold) four meetings with the works council so far this week to discuss the plant closure.",
   "o": [
    "held",
    "has held",
@@ -1058,7 +1058,7 @@
   "id": "t50"
  },
  {
-  "s": "Since 8 this morning the planning department ________ (write) a report on the bottleneck at the warehouse.",
+  "s": "Since 8 this morning the planning department ________ (write) a report on the bottleneck at the warehouse and is still not finished.",
   "o": [
    "has been writing",
    "wrote",
@@ -1100,7 +1100,7 @@
   "id": "t52"
  },
  {
-  "s": "The firm ________ (sign) five contracts with new distributors this month, so the sales target is already met.",
+  "s": "The firm ________ (sign) five contracts with new distributors so far this month, so the sales target is already met.",
   "o": [
    "signed",
    "has signed",
@@ -1318,7 +1318,7 @@
   "id": "t62"
  },
  {
-  "s": "This week the faulty batch ________ (cost) the company five thousand euros in compensation for dissatisfied customers.",
+  "s": "So far this week the faulty batch ________ (cost) the company five thousand euros in compensation for dissatisfied customers.",
   "o": [
    "cost",
    "has been costing",
@@ -1339,7 +1339,7 @@
   "id": "t63"
  },
  {
-  "s": "Our remote team ________ (hold) five video conferences today to discuss telecommuting rules.",
+  "s": "Our remote team ________ (hold) five video conferences so far today to discuss telecommuting rules.",
   "o": [
    "held",
    "has held",
@@ -1423,7 +1423,7 @@
   "id": "t67"
  },
  {
-  "s": "We ________ (negotiate) with the supplier since March about the delivery schedule and the unit price.",
+  "s": "We ________ (negotiate) with the supplier since March about the delivery schedule and the unit price and still have not agreed.",
   "o": [
    "negotiated",
    "have been negotiating",

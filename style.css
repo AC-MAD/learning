@@ -102,3 +102,5 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{font:600 18px
 .gq{border-top:1px solid var(--soft);padding-top:10px}
 .gbar{margin:6px 0}.gtrack{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}.gtrack i{display:block;height:100%;background:var(--ok)}
 @media print{.gsol.hid{filter:none}}
+.gs{background:#d6e4f5;color:#1c3b66}.gv{background:#ece3f5;color:#43306b}
+.gq+.gq{margin-top:0}

@@ -45,15 +45,15 @@
     "for a living",
     "sale",
     "employ",
-    "headquarters",
-    "subsidiary",
-    "procurement",
-    "deadline",
-    "freelancer",
-    "onboarding",
-    "turnover",
-    "wholesaler",
-    "agenda"
+    "foreman",
+    "producer",
+    "trainee",
+    "agent",
+    "industrialist",
+    "competitor",
+    "labourer",
+    "dealer",
+    "executive"
    ]
   },
   {
@@ -117,114 +117,203 @@
    ]
   },
   {
-   "id": "FG-G1-02",
+   "id": "SRC-G1-a",
    "sec": "G1",
-   "origin": "derived",
-   "rule": "Quantified result (by 15%) in an unfinished period → Present Perfect Simple.",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.3 a)",
    "pts": 0.5,
-   "prompt": "Our annual revenue ________ (rise) by 15% since January.",
-   "sol": "has risen",
+   "prompt": "So far we ________ (not/notice) anything unusual, but we ________ (not/pay) very close attention.",
+   "sol": "haven't noticed · haven't been paying",
    "acc": [
-    "has risen"
-   ]
+    "haven't noticed · haven't been paying"
+   ],
+   "rule": "So far = Present Perfect; Dauer der Unaufmerksamkeit → haven't been paying (Progressive).",
+   "gaps": [
+    [
+     "have not noticed"
+    ],
+    [
+     "have not been paying",
+     "have not paid"
+    ]
+   ],
+   "keyBy": "notebooklm"
   },
   {
-   "id": "FG-G1-03",
+   "id": "SRC-G1-b",
    "sec": "G1",
-   "origin": "derived",
-   "rule": "Ongoing activity (all morning) + visible physical effect (exhausted) → PP Progressive.",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.3 b)",
    "pts": 0.5,
-   "prompt": "The legal team ________ (negotiate) the merger terms all morning and they look exhausted.",
-   "sol": "has been negotiating",
+   "prompt": "I'm sorry I ________ (not/come) to class lately.",
+   "sol": "haven't been coming",
    "acc": [
-    "has been negotiating",
-    "have been negotiating"
-   ]
+    "haven't been coming"
+   ],
+   "rule": "lately = bis jetzt andauernd → Present Perfect Progressive.",
+   "gaps": [
+    [
+     "have not been coming",
+     "have not come"
+    ]
+   ],
+   "keyBy": "notebooklm"
   },
   {
-   "id": "FG-G1-04",
+   "id": "SRC-G1-c",
    "sec": "G1",
-   "origin": "derived",
-   "rule": "Completed count (three proposals) within an unfinished day (today) → PP Simple.",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.3 c)",
    "pts": 0.5,
-   "prompt": "I ________ (complete) three client proposals today.",
-   "sol": "have completed",
+   "prompt": "I ________ (work) late in the evenings for the past fortnight.",
+   "sol": "have been working",
    "acc": [
-    "have completed"
-   ]
+    "have been working"
+   ],
+   "rule": "for the past fortnight = Dauer bis jetzt → Present Perfect Progressive.",
+   "gaps": [
+    [
+     "have been working"
+    ]
+   ],
+   "keyBy": "notebooklm"
   },
   {
-   "id": "FG-G1-05",
+   "id": "SRC-G1-d",
    "sec": "G1",
-   "origin": "derived",
-   "rule": "So far + exact count (14) → Present Perfect Simple.",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.3 d)",
    "pts": 0.5,
-   "prompt": "So far this quarter, HR ________ (hire) 14 new software engineers.",
-   "sol": "has hired",
+   "prompt": "I wonder if Mary ________ (reach) home yet? She ________ (leave) too late to catch the bus.",
+   "sol": "has reached · left",
    "acc": [
-    "has hired",
-    "have hired"
-   ]
+    "has reached · left"
+   ],
+   "rule": "yet = Present Perfect; she left too late = abgeschlossenes Ereignis → Past Simple.",
+   "gaps": [
+    [
+     "has reached"
+    ],
+    [
+     "left",
+     "has left"
+    ]
+   ],
+   "keyBy": "notebooklm"
   },
   {
-   "id": "FG-G1-06",
+   "id": "SRC-G1-f",
    "sec": "G1",
-   "origin": "derived",
-   "rule": "Finished past marker (Last Friday) → Past Simple; irregular spelling is paid (never payed).",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.3 f)",
    "pts": 0.5,
-   "prompt": "Last Friday, the accounting department ________ (pay) all overdue supplier invoices.",
-   "sol": "paid",
+   "prompt": "________ (you/make up) your minds? What ________ (you/decide) to do?",
+   "sol": "Did you make up · have you decided",
    "acc": [
-    "paid"
-   ]
+    "Did you make up · have you decided"
+   ],
+   "rule": "Frage nach Entscheidung → Did you make up; Ergebnis bis jetzt → have you decided.",
+   "gaps": [
+    [
+     "did you make up",
+     "have you made up"
+    ],
+    [
+     "have you decided"
+    ]
+   ],
+   "keyBy": "notebooklm"
   },
   {
-   "id": "FG-G1-07",
+   "id": "SRC-G1-g",
    "sec": "G1",
-   "origin": "derived",
-   "rule": "Finished past event (yesterday's) → Past Simple; irregular form is brought (never brang).",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.3 g)",
    "pts": 0.5,
-   "prompt": "The R&D director ________ (bring) two prototypes to yesterday’s board meeting.",
-   "sol": "brought",
+   "prompt": "Harry ________ (leave) home rather suddenly and we ________ (not/hear) from him since.",
+   "sol": "left · haven't heard",
    "acc": [
-    "brought"
-   ]
+    "left · haven't heard"
+   ],
+   "rule": "Abgeschlossenes Ereignis → Past Simple; since + Zustand → haven't heard (never progressive).",
+   "gaps": [
+    [
+     "left"
+    ],
+    [
+     "have not heard"
+    ]
+   ],
+   "keyBy": "notebooklm"
   },
   {
-   "id": "FG-G1-08",
+   "id": "SRC-G1-h",
    "sec": "G1",
-   "origin": "derived",
-   "rule": "Stative verb (know) + unfinished duration (for over ten years) → PP Simple (never progressive).",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.3 h)",
    "pts": 0.5,
-   "prompt": "We ________ (know) our Swiss logistics partner for over ten years.",
-   "sol": "have known",
+   "prompt": "Recent research ________ (show) that Columbus ________ (not/discover) America, but that Vikings ________ (land) there five hundred years before him.",
+   "sol": "has shown · did not discover · landed",
    "acc": [
-    "have known"
-   ]
+    "has shown · did not discover · landed"
+   ],
+   "rule": "Recent research = Present Perfect; historische Ereignisse → Past Simple.",
+   "gaps": [
+    [
+     "has shown"
+    ],
+    [
+     "did not discover"
+    ],
+    [
+     "landed"
+    ]
+   ],
+   "keyBy": "notebooklm"
   },
   {
-   "id": "FG-G1-09",
+   "id": "SRC-G1-j",
    "sec": "G1",
-   "origin": "derived",
-   "rule": "Closed past timeframe (during last month's outage) → Past Simple; spelling is dealt (never dealed).",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.3 j)",
    "pts": 0.5,
-   "prompt": "Customer support ________ (deal) with more than 200 complaints during last month's outage.",
-   "sol": "dealt",
+   "prompt": "________ (something/happen) to the phone lines? I ________ (try) to get through to Glasgow for the past hour.",
+   "sol": "Has something happened · have been trying",
    "acc": [
-    "dealt"
-   ]
+    "Has something happened · have been trying"
+   ],
+   "rule": "Folge jetzt → Present Perfect; for the past hour (Dauer) → Progressive.",
+   "gaps": [
+    [
+     "has something happened"
+    ],
+    [
+     "have been trying"
+    ]
+   ],
+   "keyBy": "notebooklm"
   },
   {
-   "id": "FG-G1-10",
+   "id": "SRC-G1-k",
    "sec": "G1",
-   "origin": "derived",
-   "rule": "Finished past year (in 2023) → Past Simple; past tense of lead is led (not lead).",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.3 k)",
    "pts": 0.5,
-   "prompt": "Ms. Weber ________ (lead) the restructuring task force in 2023 before moving to Zurich.",
-   "sol": "led",
+   "prompt": "Bill ________ (get) that new job, but he ________ (complain) about it ever since.",
+   "sol": "got · has been complaining",
    "acc": [
-    "led"
-   ]
+    "got · has been complaining"
+   ],
+   "rule": "Abgeschlossenes Ereignis → Past Simple; ever since + Tätigkeit → Present Perfect Progressive.",
+   "gaps": [
+    [
+     "got"
+    ],
+    [
+     "has been complaining"
+    ]
+   ],
+   "keyBy": "notebooklm"
   },
   {
    "id": "FG-G2-01",
@@ -244,72 +333,77 @@
    ]
   },
   {
-   "id": "FG-G2-02",
+   "id": "SRC-G2-1",
    "sec": "G2",
-   "origin": "derived",
-   "rule": "Exact numerical figure (by 4.2%) + since → Present Perfect Simple.",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.1 a",
    "pts": 0.5,
-   "prompt": "Production costs ________ by 4.2% since we automated the assembly line.",
-   "opts": [
-    "have been dropping",
-    "have dropped",
-    "dropped"
-   ],
-   "sol": "have dropped",
+   "prompt": "I can't believe it, Inspector. You mean that Smith ________ money from the till all this time!",
+   "sol": "has been stealing",
    "acc": [
-    "have dropped"
-   ]
+    "has been stealing"
+   ],
+   "rule": "all this time = Dauer bis jetzt → Present Perfect Progressive.",
+   "opts": [
+    "stole",
+    "has stolen",
+    "has been stealing"
+   ],
+   "keyBy": "trainer"
   },
   {
-   "id": "FG-G2-03",
+   "id": "SRC-G2-2",
    "sec": "G2",
-   "origin": "derived",
-   "rule": "Completed past sequence (two days before... kicked off) → Past Simple (paid, never payed).",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.5 a",
    "pts": 0.5,
-   "prompt": "The client ________ the deposit two days before the project kicked off.",
-   "opts": [
-    "has paid",
-    "payed",
-    "paid"
-   ],
-   "sol": "paid",
+   "prompt": "The price of petrol ________ by 15% over the past year.",
+   "sol": "has risen",
    "acc": [
-    "paid"
-   ]
+    "has risen"
+   ],
+   "rule": "Zahl (by 15 %) = Ergebnis → Present Perfect Simple.",
+   "opts": [
+    "has risen",
+    "has been rising"
+   ],
+   "keyBy": "trainer"
   },
   {
-   "id": "FG-G2-04",
+   "id": "SRC-G2-3",
    "sec": "G2",
-   "origin": "derived",
-   "rule": "So far + completed quantity (65) → Present Perfect Simple.",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.5 b",
    "pts": 0.5,
-   "prompt": "So far this week, our sales representatives ________ 65 product demos.",
-   "opts": [
-    "have booked",
-    "booked",
-    "have been booking"
-   ],
-   "sol": "have booked",
+   "prompt": "No wonder you are overweight! ________ chocolates all day long!",
+   "sol": "You have been eating",
    "acc": [
-    "have booked"
-   ]
+    "You have been eating"
+   ],
+   "rule": "all day long = Dauer → Present Perfect Progressive.",
+   "opts": [
+    "You have eaten",
+    "You have been eating"
+   ],
+   "keyBy": "trainer"
   },
   {
-   "id": "FG-G2-05",
+   "id": "SRC-G2-4",
    "sec": "G2",
-   "origin": "derived",
-   "rule": "Specific past time (when she joined in 2024) → Past Simple (brought, never brang).",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.5 i",
    "pts": 0.5,
-   "prompt": "The new CEO ________ fresh capital into the subsidiary when she joined in 2024.",
-   "opts": [
-    "has brought",
-    "brought",
-    "brang"
-   ],
-   "sol": "brought",
+   "prompt": "Jack ________ for a pay-rise three times this year.",
+   "sol": "has asked",
    "acc": [
-    "brought"
-   ]
+    "has asked"
+   ],
+   "rule": "three times = Anzahl → Present Perfect Simple.",
+   "opts": [
+    "has asked",
+    "has been asking"
+   ],
+   "keyBy": "trainer"
   },
   {
    "id": "FG-G3-01",
@@ -394,19 +488,21 @@
    ]
   },
   {
-   "id": "FG-G4-02",
+   "id": "SRC-G4-c",
    "sec": "G4",
-   "origin": "derived",
-   "rule": "Fixed pattern: This is the first time + PP Simple; keep time unchanged; retain distributor.",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.4 c)",
    "pts": 1.0,
-   "bold": "time",
-   "prompt": "We have never negotiated with a Japanese distributor before. | [Schlüsselwort: time] | This is the ________ with a Japanese distributor.",
-   "sol": "first time we have negotiated",
+   "prompt": "Tony hasn't been to Paris before. | [Schlüsselwort: first] | It's ________ to Paris.",
+   "sol": "the first time Tony has been",
    "acc": [
-    "first time we have negotiated",
-    "first time that we have negotiated",
-    "first time we've negotiated"
-   ]
+    "the first time Tony has been",
+    "the first time that Tony has been",
+    "the first time Tony's been"
+   ],
+   "rule": "It's the first time + Present Perfect; Schlüsselwort first unverändert.",
+   "bold": "first",
+   "keyBy": "trainer"
   },
   {
    "id": "FG-V1-01",
@@ -447,76 +543,88 @@
    ]
   },
   {
-   "id": "FG-V1-04",
+   "id": "SRC-V1-b",
    "sec": "V1",
-   "origin": "derived",
-   "rule": "Plural-form noun taking a plural verb (are) for the main administrative center.",
+   "origin": "source",
+   "src": "Work.pdf Ex.4 b)",
    "pts": 0.5,
-   "prompt": "Although we operate globally, our corporate ________ are still located in Munich.",
-   "sol": "headquarters",
+   "prompt": "If you have any problems with your work, talk to the ________.",
+   "sol": "foreman",
    "acc": [
-    "headquarters"
-   ]
+    "foreman"
+   ],
+   "rule": "Wortschatz Work: foreman.",
+   "keyBy": "trainer"
   },
   {
-   "id": "FG-V1-05",
+   "id": "SRC-V1-c",
    "sec": "V1",
-   "origin": "derived",
-   "rule": "A company controlled or owned by a parent company (wholly owned subsidiary).",
+   "origin": "source",
+   "src": "Work.pdf Ex.4 c)",
    "pts": 0.5,
-   "prompt": "To enter the Asian market, the group established a wholly owned ________ in Singapore.",
-   "sol": "subsidiary",
+   "prompt": "'Happy Chips' is the number one ________ of potato crisps in the country.",
+   "sol": "producer",
    "acc": [
-    "subsidiary"
-   ]
+    "producer"
+   ],
+   "rule": "Wortschatz Work: producer.",
+   "keyBy": "trainer"
   },
   {
-   "id": "FG-V1-06",
+   "id": "SRC-V1-d",
    "sec": "V1",
-   "origin": "derived",
-   "rule": "Business function responsible for purchasing goods and sourcing suppliers.",
+   "origin": "source",
+   "src": "Work.pdf Ex.4 d)",
    "pts": 0.5,
-   "prompt": "Our ________ department negotiates raw-material contracts with certified suppliers.",
-   "sol": "procurement",
+   "prompt": "I'm starting next week as a ________ chef in a large hotel.",
+   "sol": "trainee",
    "acc": [
-    "procurement"
-   ]
+    "trainee"
+   ],
+   "rule": "Wortschatz Work: trainee.",
+   "keyBy": "trainer"
   },
   {
-   "id": "FG-V1-07",
+   "id": "SRC-V1-e",
    "sec": "V1",
-   "origin": "derived",
-   "rule": "Fixed time limit by which a task or submission must be completed.",
+   "origin": "source",
+   "src": "Work.pdf Ex.4 e)",
    "pts": 0.5,
-   "prompt": "All grant applications must be submitted before the strict Friday ________.",
-   "sol": "deadline",
+   "prompt": "Our company is the ________ for several large insurance companies.",
+   "sol": "agent",
    "acc": [
-    "deadline"
-   ]
+    "agent"
+   ],
+   "rule": "Wortschatz Work: agent.",
+   "keyBy": "trainer"
   },
   {
-   "id": "FG-V1-08",
+   "id": "SRC-V1-f",
    "sec": "V1",
-   "origin": "derived",
-   "rule": "Independent contractor working per project rather than on permanent payroll.",
+   "origin": "source",
+   "src": "Work.pdf Ex.4 f)",
    "pts": 0.5,
-   "prompt": "Instead of hiring a full-time graphic designer, we contracted a self-employed ________.",
-   "sol": "freelancer",
+   "prompt": "David was not content until he had become a rich ________.",
+   "sol": "industrialist",
    "acc": [
-    "freelancer"
-   ]
+    "industrialist"
+   ],
+   "rule": "Wortschatz Work: industrialist.",
+   "keyBy": "trainer"
   },
   {
-   "id": "FG-V1-09",
+   "id": "SRC-V1-g",
    "sec": "V1",
-   "origin": "derived",
-   "rule": "HR process of integrating and training newly hired employees.",
+   "origin": "source",
+   "src": "Work.pdf Ex.4 g)",
    "pts": 0.5,
-   "prompt": "Our structured ________ program helps new hires integrate during their first 30 days.",
-   "sol": "onboarding",
+   "prompt": "Our firm is quite a long way ahead of our nearest ________.",
+   "sol": "competitor",
    "acc": [
-    "onboarding"
-   ]
+    "competitor"
+   ],
+   "rule": "Wortschatz Work: competitor.",
+   "keyBy": "trainer"
   },
   {
    "id": "FG-V2-01",
@@ -620,52 +728,58 @@
    ]
   },
   {
-   "id": "FG-V3-02",
+   "id": "SRC-V3-1",
    "sec": "V3",
-   "origin": "derived",
-   "rule": "discreet (-eet) = tactful, keeping secrets confidential.",
+   "origin": "source",
+   "src": "A good fit.pdf Ex.7 A",
    "pts": 0.5,
-   "prompt": "Private banking advisors must be extremely ________ when handling client wealth.",
-   "opts": [
-    "discreet",
-    "discrete"
+   "prompt": "What sets me apart is my technical ________.",
+   "sol": "knowledge",
+   "acc": [
+    "knowledge"
    ],
+   "rule": "knowledge = Wissen (Nomen); knowing ist kein Nomen.",
+   "opts": [
+    "knowing",
+    "knowledge"
+   ],
+   "keyBy": "trainer"
+  },
+  {
+   "id": "SRC-V3-2",
+   "sec": "V3",
+   "origin": "source",
+   "src": "I'm so confused_vocabulary.pdf Ex.1 A",
+   "pts": 0.5,
+   "prompt": "This is a ________ bracelet. No one will ever notice that you are wearing a medical device.",
    "sol": "discreet",
    "acc": [
     "discreet"
-   ]
-  },
-  {
-   "id": "FG-V3-03",
-   "sec": "V3",
-   "origin": "derived",
-   "rule": "discrete (-ete) = separate, distinct, non-overlapping.",
-   "pts": 0.5,
-   "prompt": "The audit divided the supply chain into four ________ operational phases.",
+   ],
+   "rule": "discreet (-eet) = unauffällig, diskret; discrete = getrennt.",
    "opts": [
     "discreet",
     "discrete"
    ],
-   "sol": "discrete",
-   "acc": [
-    "discrete"
-   ]
+   "keyBy": "trainer"
   },
   {
-   "id": "FG-V3-04",
+   "id": "SRC-V3-3",
    "sec": "V3",
-   "origin": "derived",
-   "rule": "economical = cost-saving, thrifty (economic = relating to the economy/trade).",
+   "origin": "source",
+   "src": "I'm so confused_vocabulary.pdf Ex.1 E",
    "pts": 0.5,
-   "prompt": "Switching to LED lighting proved to be an ________ decision that cut power bills by 30%.",
-   "opts": [
-    "economic",
-    "economical"
-   ],
-   "sol": "economical",
+   "prompt": "While our bracelet is not a replacement for regular medical checkups, it can serve as an important ________ to them.",
+   "sol": "complement",
    "acc": [
-    "economical"
-   ]
+    "complement"
+   ],
+   "rule": "complement = Ergänzung; compliment = Lob.",
+   "opts": [
+    "complement",
+    "compliment"
+   ],
+   "keyBy": "trainer"
   },
   {
    "id": "FG-V4-01",
@@ -680,52 +794,64 @@
    ]
   },
   {
-   "id": "FG-V4-02",
+   "id": "SRC-V4-A",
    "sec": "V4",
-   "origin": "derived",
-   "rule": "s-u-b-s-i-d-i-a-r-y — company owned by a parent firm (-iary ending).",
+   "origin": "source",
+   "src": "A good fit.pdf Ex.2 A",
    "pts": 0.5,
-   "prompt": "Our French s _ _ _ _ _ _ _ _ y handles all distribution across Southern Europe.",
-   "sol": "subsidiary",
+   "prompt": "The company wanted a video pi _ _ _ , even though the job has nothing to do with making videos.",
+   "sol": "pitch",
    "acc": [
-    "subsidiary"
-   ]
+    "pitch"
+   ],
+   "rule": "pitch = Präsentation/Vorstellung.",
+   "keyBy": "trainer",
+   "note": "Quelle gibt die ersten zwei Buchstaben vor; Buchstabenzahl von uns ergänzt."
   },
   {
-   "id": "FG-V4-03",
+   "id": "SRC-V4-B",
    "sec": "V4",
-   "origin": "derived",
-   "rule": "d-i-s-c-r-e-e-t — confidential/tactful (-eet = keeping secrets).",
+   "origin": "source",
+   "src": "A good fit.pdf Ex.2 B",
    "pts": 0.5,
-   "prompt": "HR conducted a d _ _ _ _ _ _ t background check before extending the executive offer.",
-   "sol": "discreet",
+   "prompt": "I had to fill in an online qu _ _ _ _ _ _ _ _ _ _ _ that had five different sections.",
+   "sol": "questionnaire",
    "acc": [
-    "discreet"
-   ]
+    "questionnaire"
+   ],
+   "rule": "questionnaire = Fragebogen (doppeltes n).",
+   "keyBy": "trainer",
+   "note": "Quelle gibt die ersten zwei Buchstaben vor; Buchstabenzahl von uns ergänzt."
   },
   {
-   "id": "FG-V4-04",
+   "id": "SRC-V4-D",
    "sec": "V4",
-   "origin": "derived",
-   "rule": "d-i-s-c-r-e-t-e — separate/distinct (-ete = separate).",
+   "origin": "source",
+   "src": "A good fit.pdf Ex.2 D",
    "pts": 0.5,
-   "prompt": "Each module operates as a d _ _ _ _ _ _ e unit within the ERP software suite.",
-   "sol": "discrete",
+   "prompt": "I had to prepare an original co _ _ _ _ _ _ letter.",
+   "sol": "covering",
    "acc": [
-    "discrete"
-   ]
+    "covering"
+   ],
+   "rule": "covering letter = Anschreiben.",
+   "keyBy": "trainer",
+   "note": "Quelle gibt die ersten zwei Buchstaben vor; Buchstabenzahl von uns ergänzt."
   },
   {
-   "id": "FG-V4-05",
+   "id": "SRC-V4-I",
    "sec": "V4",
-   "origin": "derived",
-   "rule": "p-r-o-c-u-r-e-m-e-n-t — strategic purchasing and sourcing (pro-cure-ment).",
+   "origin": "source",
+   "src": "A good fit.pdf Ex.2 I",
    "pts": 0.5,
-   "prompt": "Sustainable p _ _ _ _ _ _ _ _ _ t requires auditing every Tier-1 supplier for compliance.",
-   "sol": "procurement",
+   "prompt": "They might ask you to take part in a phone sc _ _ _ _ _ _ _ at first.",
+   "sol": "screening",
    "acc": [
-    "procurement"
-   ]
+    "screening"
+   ],
+   "rule": "phone screening = telefonische Vorauswahl.",
+   "keyBy": "trainer",
+   "note": "Quelle gibt die ersten zwei Buchstaben vor; Buchstabenzahl von uns ergänzt."
   },
   {
    "id": "FG-V5-01",
@@ -794,7 +920,7 @@
   {
    "id": "FG-T1-01",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Always ends in -s (headquarters), even for one building.",
    "pts": 0.5,
    "de": "Hauptsitz / Unternehmenszentrale",
@@ -802,12 +928,13 @@
    "sol": "headquarters",
    "acc": [
     "headquarters"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-02",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Ends in -iary (sub-sid-i-ary).",
    "pts": 0.5,
    "de": "Tochtergesellschaft",
@@ -815,12 +942,13 @@
    "sol": "subsidiary",
    "acc": [
     "subsidiary"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-03",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Two words (parent company, not mother company).",
    "pts": 0.5,
    "de": "Muttergesellschaft",
@@ -828,12 +956,13 @@
    "sol": "parent company",
    "acc": [
     "parent company"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-04",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Non-executive board overseeing management in two-tier systems.",
    "pts": 0.5,
    "de": "Aufsichtsrat",
@@ -841,12 +970,13 @@
    "sol": "supervisory board",
    "acc": [
     "supervisory board"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-05",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Executive governing body elected by shareholders.",
    "pts": 0.5,
    "de": "Vorstand / Verwaltungsrat",
@@ -854,12 +984,13 @@
    "sol": "board of directors",
    "acc": [
     "board of directors"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-06",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Strategic corporate purchasing (pro-cure-ment).",
    "pts": 0.5,
    "de": "Einkauf / Beschaffung",
@@ -867,12 +998,13 @@
    "sol": "procurement",
    "acc": [
     "procurement"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-07",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Process of attracting and hiring candidates (re-cruit-ment).",
    "pts": 0.5,
    "de": "Personalbeschaffung",
@@ -880,12 +1012,13 @@
    "sol": "recruitment",
    "acc": [
     "recruitment"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-08",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Systematic prevention of defects (quality assurance).",
    "pts": 0.5,
    "de": "Qualitätssicherung",
@@ -893,12 +1026,13 @@
    "sol": "quality assurance",
    "acc": [
     "quality assurance"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-09",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Contracting external providers for internal functions.",
    "pts": 0.5,
    "de": "Auslagerung (von Aufgaben)",
@@ -906,12 +1040,13 @@
    "sol": "outsourcing",
    "acc": [
     "outsourcing"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-10",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Equals combining into one entity (merger).",
    "pts": 0.5,
    "de": "Fusion / Unternehmenszusammenschluss",
@@ -919,12 +1054,13 @@
    "sol": "merger",
    "acc": [
     "merger"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-11",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Spell carefully: a-c-q-u-i-s-i-t-i-o-n (acq-).",
    "pts": 0.5,
    "de": "Übernahme / Zukauf",
@@ -932,12 +1068,13 @@
    "sol": "acquisition",
    "acc": [
     "acquisition"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-12",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Bid made directly to shareholders against board opposition.",
    "pts": 0.5,
    "de": "feindliche Übernahme",
@@ -945,12 +1082,13 @@
    "sol": "hostile takeover",
    "acc": [
     "hostile takeover"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-13",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Shared business entity created by two or more partners.",
    "pts": 0.5,
    "de": "Gemeinschaftsunternehmen",
@@ -958,12 +1096,13 @@
    "sol": "joint venture",
    "acc": [
     "joint venture"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-14",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Edge over rivals (competitive advantage).",
    "pts": 0.5,
    "de": "Wettbewerbsvorteil",
@@ -971,12 +1110,13 @@
    "sol": "competitive advantage",
    "acc": [
     "competitive advantage"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-15",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Expanding into new products or markets (-ification).",
    "pts": 0.5,
    "de": "Diversifizierung",
@@ -984,12 +1124,13 @@
    "sol": "diversification",
    "acc": [
     "diversification"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-16",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Reducing workforce size to cut costs.",
    "pts": 0.5,
    "de": "Stellenabbau / Personalabbau",
@@ -997,12 +1138,13 @@
    "sol": "downsizing",
    "acc": [
     "downsizing"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-17",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Reorganizing corporate debt, operations, or structure.",
    "pts": 0.5,
    "de": "Restrukturierung / Umstrukturierung",
@@ -1010,12 +1152,13 @@
    "sol": "restructuring",
    "acc": [
     "restructuring"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-18",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Gathering data on consumers and competitors.",
    "pts": 0.5,
    "de": "Marktforschung",
@@ -1023,12 +1166,13 @@
    "sol": "market research",
    "acc": [
     "market research"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-19",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Percentage of total industry sales held by one company.",
    "pts": 0.5,
    "de": "Marktanteil",
@@ -1036,12 +1180,13 @@
    "sol": "market share",
    "acc": [
     "market share"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-20",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Point where demand is fully met and growth stalls.",
    "pts": 0.5,
    "de": "Marktsättigung",
@@ -1049,12 +1194,13 @@
    "sol": "market saturation",
    "acc": [
     "market saturation"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-21",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Intermediary selling in bulk to retailers (whole-saler).",
    "pts": 0.5,
    "de": "Großhändler",
@@ -1062,12 +1208,13 @@
    "sol": "wholesaler",
    "acc": [
     "wholesaler"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-22",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Merchant selling directly to end consumers (re-tailer).",
    "pts": 0.5,
    "de": "Einzelhändler",
@@ -1075,12 +1222,13 @@
    "sol": "retailer",
    "acc": [
     "retailer"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-23",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "End-to-end network from raw materials to end customer.",
    "pts": 0.5,
    "de": "Lieferkette",
@@ -1088,12 +1236,13 @@
    "sol": "supply chain",
    "acc": [
     "supply chain"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-24",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Scheduled list of items for a meeting.",
    "pts": 0.5,
    "de": "Tagesordnung",
@@ -1101,12 +1250,13 @@
    "sol": "agenda",
    "acc": [
     "agenda"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-25",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Always plural (minutes) when referring to meeting notes.",
    "pts": 0.5,
    "de": "Sitzungsprotokoll",
@@ -1114,12 +1264,13 @@
    "sol": "minutes",
    "acc": [
     "minutes"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-26",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Standard British (enquiry) or US (inquiry) business request.",
    "pts": 0.5,
    "de": "Anfrage",
@@ -1128,12 +1279,13 @@
    "acc": [
     "enquiry",
     "inquiry"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-27",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Integrating new employees into the organization.",
    "pts": 0.5,
    "de": "Einarbeitung (neuer Mitarbeiter)",
@@ -1141,12 +1293,13 @@
    "sol": "onboarding",
    "acc": [
     "onboarding"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   },
   {
    "id": "FG-T1-28",
    "sec": "T1",
-   "origin": "derived",
+   "origin": "vocablist",
    "rule": "Working remotely via digital communications (tele-commuting).",
    "pts": 0.5,
    "de": "Telearbeit / Fernarbeit",
@@ -1154,7 +1307,194 @@
    "sol": "telecommuting",
    "acc": [
     "telecommuting"
-   ]
+   ],
+   "src": "Vokabelliste Business Vocab bis S. 265 (die 28 Wörter selbst stehen nicht im Protokoll)"
   }
- ]
+ ],
+ "extras": [
+  {
+   "id": "SRC-G4-a",
+   "sec": "G4",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.4 a)",
+   "pts": 0,
+   "prompt": "This has been my home for thirty years. | [Schlüsselwort: lived] | I ________ for thirty years.",
+   "sol": "have lived here",
+   "acc": [
+    "have lived here"
+   ],
+   "rule": "Zustand bis jetzt, for thirty years → Present Perfect Simple (lived).",
+   "bold": "lived",
+   "keyBy": "trainer"
+  },
+  {
+   "id": "SRC-G4-b",
+   "sec": "G4",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.4 b)",
+   "pts": 0,
+   "prompt": "Eating Chinese food is new to me. | [Schlüsselwort: never] | I ________ before.",
+   "sol": "have never eaten Chinese food",
+   "acc": [
+    "have never eaten Chinese food"
+   ],
+   "rule": "new to me = nie zuvor → have never eaten.",
+   "bold": "never",
+   "keyBy": "trainer"
+  },
+  {
+   "id": "SRC-G4-d",
+   "sec": "G4",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.4 d)",
+   "pts": 0,
+   "prompt": "We haven't been swimming for ages. | [Schlüsselwort: since] | It's ________ swimming.",
+   "sol": "ages since we went",
+   "acc": [
+    "ages since we went",
+    "a long time since we went",
+    "ages since we last went",
+    "ages since we have been"
+   ],
+   "rule": "It's ages since + Past Simple.",
+   "bold": "since",
+   "keyBy": "trainer"
+  },
+  {
+   "id": "SRC-G4-e",
+   "sec": "G4",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.4 e)",
+   "pts": 0,
+   "prompt": "Mary started learning French five years ago. | [Schlüsselwort: has] | Mary ________ five years.",
+   "sol": "has been learning French for",
+   "acc": [
+    "has been learning French for",
+    "has learnt French for",
+    "has learned French for"
+   ],
+   "rule": "five years ago → has been learning ... for five years.",
+   "bold": "has",
+   "keyBy": "trainer"
+  },
+  {
+   "id": "SRC-G4-f",
+   "sec": "G4",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.4 f)",
+   "pts": 0,
+   "prompt": "I am on the tenth page of this letter I am writing. | [Schlüsselwort: ten] | So far I ________ of this letter.",
+   "sol": "have written ten pages",
+   "acc": [
+    "have written ten pages"
+   ],
+   "rule": "So far + Anzahl → Present Perfect Simple.",
+   "bold": "ten",
+   "keyBy": "trainer"
+  },
+  {
+   "id": "SRC-G4-g",
+   "sec": "G4",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.4 g)",
+   "pts": 0,
+   "prompt": "It's over twenty years since they got married. | [Schlüsselwort: for] | They have ________ than twenty years.",
+   "sol": "been married for more",
+   "acc": [
+    "been married for more"
+   ],
+   "rule": "for + Dauer → have been married for more than twenty years.",
+   "bold": "for",
+   "keyBy": "trainer"
+  },
+  {
+   "id": "SRC-G4-h",
+   "sec": "G4",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.4 h)",
+   "pts": 0,
+   "prompt": "The last time I saw Dick was in 1995. | [Schlüsselwort: seen] | I haven't ________ 1995.",
+   "sol": "seen Dick since",
+   "acc": [
+    "seen Dick since"
+   ],
+   "rule": "haven't seen ... since 1995.",
+   "bold": "seen",
+   "keyBy": "trainer"
+  },
+  {
+   "id": "SRC-G4-i",
+   "sec": "G4",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.4 i)",
+   "pts": 0,
+   "prompt": "There is a definite improvement in your work. | [Schlüsselwort: has] | Lately ________ improved.",
+   "sol": "your work has",
+   "acc": [
+    "your work has"
+   ],
+   "rule": "Lately + Present Perfect: your work has improved.",
+   "bold": "has",
+   "keyBy": "trainer"
+  },
+  {
+   "id": "SRC-G4-j",
+   "sec": "G4",
+   "origin": "source",
+   "src": "Present Perfect_Vince.pdf Ex.4 j)",
+   "pts": 0,
+   "prompt": "This is my second visit to Hungary. | [Schlüsselwort: visited] | This is the ________ Hungary.",
+   "sol": "second time I have visited",
+   "acc": [
+    "second time I have visited",
+    "second time I've visited"
+   ],
+   "rule": "This is the second time + Present Perfect.",
+   "bold": "visited",
+   "keyBy": "trainer"
+  }
+ ],
+ "counts": {
+  "G1": {
+   "protocol": 1,
+   "source": 9
+  },
+  "G2": {
+   "protocol": 1,
+   "source": 4
+  },
+  "G3": {
+   "protocol": 1,
+   "derived": 4
+  },
+  "G4": {
+   "protocol": 1,
+   "source": 1
+  },
+  "V1": {
+   "protocol": 1,
+   "derived": 2,
+   "source": 6
+  },
+  "V2": {
+   "protocol": 1,
+   "derived": 4
+  },
+  "V3": {
+   "protocol": 1,
+   "source": 3
+  },
+  "V4": {
+   "protocol": 1,
+   "source": 4
+  },
+  "V5": {
+   "protocol": 1,
+   "derived": 4
+  },
+  "T1": {
+   "vocablist": 28
+  }
+ },
+ "source_note": "R11: real items from uploaded PDFs where matched; keys for non-NotebookLM items set by us (keyBy=trainer)."
 }

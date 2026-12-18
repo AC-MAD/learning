@@ -622,11 +622,17 @@ try { Object.assign(GS, JSON.parse(localStorage.getItem(GK)) || {}); } catch (e)
 const gsave = () => { try { localStorage.setItem(GK, JSON.stringify(GS)); } catch (e) {} };
 let GD = null, gTab = 'memo';
 const gst = id => (GS.st[id] = GS.st[id] || {s: 0, last: -9, m: false, miss: 0, seen: 0});
-const gBadge = it => h('span', {class: 'tag ' + (it.origin === 'protocol' ? 'gp' : 'gd')}, it.origin === 'protocol' ? 'Protokoll 1:1' : 'abgeleitet');
+const GORIGIN = {protocol: ['gp', 'Protokoll 1:1'], source: ['gs', 'Echte Aufgabe aus Quelle'], vocablist: ['gv', 'Aus Vokabelliste'], derived: ['gd', 'abgeleitet/erfunden · kein Match in den Quellen']};
+const gBadge = it => h('span', {class: 'tag ' + GORIGIN[it.origin][0]}, GORIGIN[it.origin][1]);
+const gSrc = it => it.src ? h('p', {class: 'hint'}, (it.origin === 'source' ? 'Quelle: ' : 'Liste: ') + it.src + (it.keyBy === 'trainer' ? ' · Lösung von uns bestimmt (Quelle ohne Schlüssel)' : it.keyBy === 'notebooklm' ? ' · Lösung laut NotebookLM-Abgleich' : '') + (it.note ? ' · ' + it.note : '')) : null;
 const GFILT = {
-  all: ['Alle', i => true], proto: ['Nur Protokoll', i => i.origin === 'protocol'], gram: ['Grammatik', i => i.sec[0] === 'G'], voc: ['Vokabeln', i => i.sec[0] === 'V'],
+  all: ['Alle', i => true], proto: ['Nur Protokoll', i => i.origin === 'protocol'], src: ['Echte Quellen', i => i.origin === 'source'], extra: ['Zusatz Vince Ex.4', i => true], gram: ['Grammatik', i => i.sec[0] === 'G'], voc: ['Vokabeln', i => i.sec[0] === 'V'],
   de: ['DE → EN', i => i.sec === 'T1'], open: ['Noch nicht gemeistert', i => !gst(i.id).m]
 };
+function gLead() {
+  const c = o => GD.items.filter(i => i.origin === o).length;
+  return `Gedächtnisprotokoll WiSe 25/26: ${GD.items.length} Aufgaben, 50 Punkte, 60 Minuten, kein Brief. Herkunft: ${c('protocol')} 1:1 aus dem Protokoll, ${c('source')} echte Aufgaben aus deinen Kursunterlagen (Vince, Work, A good fit, I'm so confused), ${c('vocablist')} aus der Vokabelliste, ${c('derived')} erfunden ohne Quelle (G3, V2, V5, zwei V1). Dieser Modus ist von den Probeklausuren getrennt.`;
+}
 function gBars() {
   const P = GD.items.filter(i => i.origin === 'protocol'), mp = P.filter(i => gst(i.id).m).length, ma = GD.items.filter(i => gst(i.id).m).length;
   const bar = (l, a, b) => h('div', {class: 'gbar'}, h('span', {}, `${l}: ${a}/${b}`), h('div', {class: 'gtrack'}, h('i', {style: `width:${b ? Math.round(100 * a / b) : 0}%`})));
@@ -638,7 +644,7 @@ function viewGruener() {
 const gload = () => GD ? Promise.resolve(GD) : fetch('data/gruener.json').then(r => r.json()).then(d => (GD = d));
 function gView() {
   const tabs = h('div', {class: 'row noprint'}, [['memo', 'Alle Lösungen lernen'], ['drill', 'Drill bis 100 %']].map(([k, l]) => h('button', {class: 'btn' + (gTab === k ? ' primary' : ''), 'aria-pressed': String(gTab === k), onclick: () => { gTab = k; gView(); }}, l)));
-  const head = [h('h1', {}, 'Frau Grüner Klausur'), h('p', {class: 'lead'}, 'Gedächtnisprotokoll WiSe 25/26: 78 Aufgaben, 50 Punkte. 9 Aufgaben stammen 1:1 aus dem Protokoll, 69 sind abgeleitete Übung. Die Klausur hat genau 50 Punkte, dauert 60 Minuten und hat keinen Brief. Dieser Modus ist von den Probeklausuren getrennt.'), tabs, gBars()];
+  const head = [h('h1', {}, 'Frau Grüner Klausur'), h('p', {class: 'lead'}, gLead()), tabs, gBars()];
   if (gTab === 'memo') return setPage(...head, ...gMemo());
   gMenu(head);
 }
@@ -650,16 +656,18 @@ function gMemo() {
       sec.bank ? h('p', {class: 'hint'}, 'Wortkasten: ' + sec.bank.join(' · ')) : null,
       its.map(it => {
         const sol = h('div', {class: 'gsol' + (GS.hide ? ' hid' : ''), tabindex: 0, role: 'button', onclick: e => e.currentTarget.classList.toggle('hid')}, it.sol, it.acc.length > 1 ? h('small', {}, ' · auch: ' + it.acc.slice(1).join(' / ')) : null);
-        return h('div', {class: 'q gq'}, h('p', {class: 'de'}, gBadge(it), ' ', it.prompt), it.opts ? h('p', {class: 'hint'}, it.opts.map((o, k) => 'abc'[k] + ') ' + o).join('   ')) : null, sol, h('p', {class: 'hint'}, it.rule), gst(it.id).m ? h('span', {class: 'tag'}, 'gemeistert') : null);
+        return h('div', {class: 'q gq'}, h('p', {class: 'de'}, gBadge(it), ' ', it.prompt), it.opts ? h('p', {class: 'hint'}, it.opts.map((o, k) => 'abc'[k] + ') ' + o).join('   ')) : null, sol, h('p', {class: 'hint'}, it.rule), gSrc(it), gst(it.id).m ? h('span', {class: 'tag'}, 'gemeistert') : null);
       })));
   });
+  if ((GD.extras || []).length) out.push(h('div', {class: 'card'}, h('h3', {}, 'Zusatz · weitere echte Aufgaben aus Vince Ex.4 (zählen nicht zu den 78)'), h('p', {class: 'hint'}, 'Die Prüfung nimmt "basically Vince Nr. 4 mit anderen Sätzen". Hier die übrigen Sätze aus der Quelle zum Üben.'),
+    GD.extras.map(it => h('div', {class: 'q gq'}, h('p', {class: 'de'}, gBadge(it), ' ', it.prompt), h('div', {class: 'gsol' + (GS.hide ? ' hid' : ''), tabindex: 0, role: 'button', onclick: e => e.currentTarget.classList.toggle('hid')}, it.sol), h('p', {class: 'hint'}, it.rule), gSrc(it)))));
   const tot = GD.items.reduce((a, i) => a + i.pts, 0);
   out.push(h('div', {class: 'card'}, h('b', {}, `Summe: ${GD.items.length} Aufgaben · ${fmt(tot)} Punkte · Grammatik 19,5 + Kontext-Vokabeln 16,5 + Direkte Vokabeln 14`)));
   return out;
 }
 function gMenu(head) {
-  const pills = h('div', {class: 'row'}, Object.entries(GFILT).map(([k, [l, f]]) => h('button', {class: 'btn' + (GS.filter === k ? ' primary' : ''), 'aria-pressed': String(GS.filter === k), onclick: () => { GS.filter = k; gsave(); gView(); }}, `${l} (${GD.items.filter(f).length})`)));
-  const set = GD.items.filter(GFILT[GS.filter][1]).filter(i => !gst(i.id).m);
+  const pills = h('div', {class: 'row'}, Object.entries(GFILT).map(([k, [l, f]]) => h('button', {class: 'btn' + (GS.filter === k ? ' primary' : ''), 'aria-pressed': String(GS.filter === k), onclick: () => { GS.filter = k; gsave(); gView(); }}, `${l} (${(k === 'extra' ? GD.extras || [] : GD.items).filter(f).length})`)));
+  const set = (GS.filter === 'extra' ? GD.extras || [] : GD.items).filter(GFILT[GS.filter][1]).filter(i => !gst(i.id).m);
   setPage(...head, h('div', {class: 'card'}, h('h3', {}, 'Was drillen?'), pills, h('p', {class: 'hint'}, `${set.length} offene Aufgaben in dieser Auswahl. Gemeistert heißt: zweimal richtig, mit mindestens 2 anderen Karten dazwischen, ohne Hinweis und ohne Rechtschreibfalle. Ein Fehler setzt zurück und bringt die Karte nach 3 Karten wieder.`),
     h('div', {class: 'row'}, h('button', {class: 'btn primary', disabled: !set.length, onclick: () => gRun(gOrder(set, false))}, 'Der Reihe nach (Protokoll zuerst)'), h('button', {class: 'btn', disabled: !set.length, onclick: () => gRun(gOrder(set, true))}, 'Gemischt'),
       h('button', {class: 'btn ghost', onclick: () => { if (confirm('Fortschritt in diesem Modus zurücksetzen?')) { GS.st = {}; GS.pos = 0; gsave(); gView(); } }}, 'Zurücksetzen'))));
@@ -673,7 +681,7 @@ function gRun(queue) {
       return setPage(h('h1', {}, 'Geschafft'), h('div', {class: 'card'}, h('p', {}, `${total} Aufgaben gemeistert. Gesamt: ${GD.items.filter(i => gst(i.id).m).length}/${GD.items.length}.`)), gBars(), h('button', {class: 'btn primary', onclick: gView}, 'Zurück'));
     }
     const it = queue[0], stt = gst(it.id), typed = !it.opts;
-    let hint = false, done = false, inp = null, chosen = null;
+    let hint = false, done = false, inp = null, chosen = null, inps = [];
     const fb = fbBox(), sec = GD.sections.find(s => s.id === it.sec);
     const finish = (clean, html) => {
       if (done) return; done = true; queue.shift();
@@ -687,23 +695,24 @@ function gRun(queue) {
       gsave();
       showFb(fb, clean ? 'ok' : 'bad', html + `<br>Lösung: <b>${esc(it.sol)}</b>${it.acc.length > 1 ? '<small>Auch richtig: ' + esc(it.acc.slice(1).join(' / ')) + '</small>' : ''}<small>${esc(it.rule)}</small><small>${stt.m ? 'Gemeistert.' : clean ? 'Noch einmal richtig, dann ist sie gemeistert.' : 'Kommt in 3 Karten wieder.'}</small>`);
       go.textContent = 'Weiter'; go.onclick = step; if (!clean && (it.sec === 'G3' || it.sec === 'G4')) fb.append(h('button', {class: 'btn', type: 'button', onclick: () => { stt.s = 1; stt.last = GS.pos; stt.m = false; gsave(); fb.append(h('p', {}, 'Als richtig gewertet (eigene Variante). Die Karte kommt noch einmal.')); }}, 'Meine Variante war auch richtig'));
-      show.disabled = true; if (inp) inp.disabled = true; opts && [...opts.children].forEach(b => b.disabled = true);
+      show.disabled = true; if (inp) inp.disabled = true; inps.forEach(x => x.disabled = true); opts && [...opts.children].forEach(b => b.disabled = true);
     };
     const check = () => {
-      if (done) return; const val = typed ? inp.value : chosen; if (!val || !String(val).trim()) return;
-      const ok = accepts(val, it.acc.join('|'));
+      if (done) return; const val = typed ? (it.gaps ? inps.map(x => x.value).join(' ') : inp.value) : chosen; if (!val || !String(val).trim() || (it.gaps && inps.some(x => !x.value.trim()))) return;
+      const gl = it.gaps || null, ok = gl ? gl.every((a, k) => accepts(inps[k].value, a.join('|'))) : accepts(val, it.acc.join('|'));
       if (ok) return finish(!hint, hint ? 'Richtig, aber mit Hinweis. Zählt nicht.' : 'Richtig.');
-      const trap = typed && (trapFix(val, it.acc.join('|')) || isNear(val, it.acc.join('|')));
+      const trap = typed && (it.gaps ? it.gaps.some((a, k) => !accepts(inps[k].value, a.join('|')) && (trapFix(inps[k].value, a.join('|')) || isNear(inps[k].value, a.join('|')))) : (trapFix(val, it.acc.join('|')) || isNear(val, it.acc.join('|'))));
       finish(false, trap ? '<span class="trap">Spelling Trap</span> Rechtschreibung zählt, „fast richtig“ gibt keinen Punkt.' : 'Nicht ganz.');
     };
     const showSol = () => { if (done) return; hint = true; finish(false, 'Lösung angesehen. Das zählt als Fehler.'); };
     const go = h('button', {class: 'btn primary', type: 'button', onclick: check}, 'Prüfen'), show = h('button', {class: 'btn ghost', type: 'button', onclick: showSol}, 'Lösung zeigen');
     let opts = null;
-    if (typed) inp = h('input', {class: 'txt', type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: it.sec === 'T1' ? 'English …' : 'Deine Antwort …', onkeydown: e => { if (e.key === 'Enter') (done ? step : check)(); }});
+    if (typed && it.gaps) { inps = it.gaps.map((a, k) => h('input', {class: 'txt', type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: `Lücke ${k + 1} …`, onkeydown: e => { if (e.key === 'Enter') (done ? step : check)(); }})); inp = h('div', {}, inps); }
+    else if (typed) inp = h('input', {class: 'txt', type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: it.sec === 'T1' ? 'English …' : 'Deine Antwort …', onkeydown: e => { if (e.key === 'Enter') (done ? step : check)(); }});
     else opts = h('div', {class: 'opts'}, it.opts.map(o => h('button', {class: 'btn', type: 'button', onclick: e => { chosen = o; [...opts.children].forEach(c => c.classList.remove('primary')); e.currentTarget.classList.add('primary'); check(); }}, o)));
     const bank = sec.bank && (it.sec === 'V1' || it.sec === 'V5') ? h('p', {class: 'hint'}, 'Wortkasten: ' + shuffle(sec.bank).join(' · ')) : null;
-    setPage(h('h1', {}, 'Frau Grüner Klausur'), h('p', {class: 'hint'}, `${GD.items.filter(i => gst(i.id).m).length}/${GD.items.length} gemeistert · noch ${queue.length} Karten in dieser Runde`), h('div', {class: 'card'}, h('p', {class: 'hint'}, `${sec.id} · ${sec.title} `, gBadge(it)), h('p', {class: 'de'}, it.prompt), bank, inp, opts, fb, h('div', {class: 'row'}, go, show), h('div', {class: 'row noprint'}, h('button', {class: 'btn ghost', onclick: gView}, 'Beenden'))));
-    if (inp) setTimeout(() => inp.focus(), 50);
+    setPage(h('h1', {}, 'Frau Grüner Klausur'), h('p', {class: 'hint'}, `${GD.items.filter(i => gst(i.id).m).length}/${GD.items.length} gemeistert · noch ${queue.length} Karten in dieser Runde`), h('div', {class: 'card'}, h('p', {class: 'hint'}, `${sec.id} · ${sec.title} `, gBadge(it)), h('p', {class: 'de'}, it.prompt), gSrc(it), bank, inp, opts, fb, h('div', {class: 'row'}, go, show), h('div', {class: 'row noprint'}, h('button', {class: 'btn ghost', onclick: gView}, 'Beenden'))));
+    if (inp) setTimeout(() => (inps[0] || inp).focus(), 50);
   };
   step();
 }

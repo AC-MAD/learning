@@ -323,7 +323,7 @@ function viewLearn() {
   const wk = Object.entries(S.stats).filter(([t, x]) => t !== 'spelling' && x.n >= 3).map(([t, x]) => [t, x.ok / x.n, x.n]).sort((a, b) => a[1] - b[1]).slice(0, 3);
   const heute = h('div', {class: 'card'}, h('h3', {}, left > 0 ? `Noch ${hrs} Std. bis zur Klausur` : 'Heute'),
     h('p', {class: 'hint'}, wk.length ? 'Schwächste Themen: ' + wk.map(([t, r, n]) => `${t} ${Math.round(r * 100)} % (${n})`).join(' · ') : 'Noch zu wenig Daten. Zwei Drills, dann zeigt sich, wo es hakt.'),
-    h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: startWeak}, `Meine Schwächen (${nMiss}${gDue ? ', ' + gDue + ' jetzt fällig' : ''})`), h('button', {class: 'btn', onclick: () => { location.hash = '#cards'; }}, `Karten fällig (${dueN})`), h('button', {class: 'btn', onclick: () => { location.hash = '#mock'; }}, 'Probeklausur'), h('button', {class: 'btn', onclick: () => { location.hash = '#gruener'; }}, 'Frau Grüner Klausur')));
+    h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: startWeak}, `Meine Schwächen (${nMiss}${gDue ? ', ' + gDue + ' jetzt fällig' : ''})`), h('button', {class: 'btn', onclick: () => { location.hash = '#cards'; }}, `Karten fällig (${dueN})`), h('button', {class: 'btn', onclick: () => { location.hash = '#mock'; }}, 'Probeklausur'), h('button', {class: 'btn', onclick: () => { location.hash = '#gruener'; }}, 'Frau Grüner Klausur'), h('button', {class: 'btn', onclick: () => { location.hash = '#tenses'; }}, '70 Zeitformen-Sätze')));
   setPage(h('h1', {}, 'Lernen'), h('p', {class: 'lead'}, 'Eine Seite, die du am Freitagmorgen noch einmal ansehen kannst. Beginne mit dem Entscheidungsbaum.'), heute, h('div', {class: 'card'}, h('b', {}, 'Prüfungsmorgen'), h('p', {class: 'hint'}, 'Alles Wichtige auf einer Seite.'), h('button', {class: 'btn primary', onclick: () => { location.hash = '#cheat'; }}, 'Spickzettel öffnen')), box,
     h('div', {class: 'card'}, h('h3', {}, 'Die drei Zeiten'), h('div', {html: `<table><tr><th>Zeit</th><th>Bildung</th><th>Signal</th></tr>
       <tr><td><b>Past Simple</b></td><td>2. Form · did + Grundform</td><td>yesterday, last week, in 2020, ago</td></tr>
@@ -716,8 +716,55 @@ function gRun(queue) {
   };
   step();
 }
+/* ---------- 70 tense sentences with clickable vocabulary (own storage key) ---------- */
+const TK = 'tense70_v1'; let TS = {done: {}, wrong: {}};
+try { Object.assign(TS, JSON.parse(localStorage.getItem(TK)) || {}); } catch (e) {}
+const tsave = () => { try { localStorage.setItem(TK, JSON.stringify(TS)); } catch (e) {} };
+let TD = null;
+function viewTenses() {
+  (TD ? Promise.resolve(TD) : fetch('data/tenses.json').then(r => r.json()).then(d => (TD = d))).then(tMenu)
+    .catch(() => setPage(h('h1', {}, 'Zeitformen-Sätze'), h('p', {class: 'lead'}, 'Daten nicht geladen. Einmal online öffnen, danach geht es offline.')));
+}
+function tMenu() {
+  const n = TD.length, ok = Object.keys(TS.done).length, bad = Object.keys(TS.wrong).length;
+  setPage(h('h1', {}, 'Zeitformen-Sätze'), h('p', {class: 'lead'}, `${n} Sätze. Wähle die richtige Form: Past Simple, Present Perfect Simple oder Present Perfect Progressive. Tippe auf ein markiertes Wort, um die deutsche Übersetzung zu sehen.`),
+    h('div', {class: 'card'}, h('p', {}, `Richtig gelöst: ${ok}/${n} · Offene Fehler: ${bad}`),
+      h('div', {class: 'row'}, h('button', {class: 'btn primary', onclick: () => tRun(TD.filter(x => !TS.done[x.id]))}, 'Weiter (offene Sätze)'), h('button', {class: 'btn', onclick: () => tRun(shuffle(TD))}, 'Alle gemischt'),
+        h('button', {class: 'btn', disabled: !bad, onclick: () => tRun(TD.filter(x => TS.wrong[x.id]))}, `Nur Fehler (${bad})`), h('button', {class: 'btn ghost', onclick: () => { if (confirm('Fortschritt zurücksetzen?')) { TS = {done: {}, wrong: {}}; tsave(); tMenu(); } }}, 'Zurücksetzen'))));
+}
+function tSentence(it) {
+  const p = h('p', {class: 'de'}), pop = h('div', {class: 'fb info show', style: 'display:none'}); let rest = it.s;
+  const vs = (it.v || []).map(([w, de]) => ({w, de, i: rest.toLowerCase().indexOf(w.toLowerCase())})).filter(x => x.i >= 0).sort((a, b) => a.i - b.i);
+  let pos = 0;
+  vs.forEach(x => {
+    if (x.i < pos) return;
+    p.append(document.createTextNode(rest.slice(pos, x.i)));
+    p.append(h('button', {type: 'button', class: 'vw', onclick: () => { pop.style.display = 'block'; pop.innerHTML = `<b>${esc(x.w)}</b> = ${esc(x.de)}`; }}, rest.slice(x.i, x.i + x.w.length)));
+    pos = x.i + x.w.length;
+  });
+  p.append(document.createTextNode(rest.slice(pos)));
+  return [p, pop];
+}
+function tRun(queue) {
+  queue = queue.slice(); const total = queue.length; let seen = 0;
+  const step = () => {
+    if (!queue.length) return setPage(h('h1', {}, 'Runde fertig'), h('div', {class: 'card'}, h('p', {}, `Gesamt richtig gelöst: ${Object.keys(TS.done).length}/${TD.length}. Offene Fehler: ${Object.keys(TS.wrong).length}.`)), h('button', {class: 'btn primary', onclick: tMenu}, 'Zurück'));
+    const it = queue.shift(), fb = fbBox(); let answered = false;
+    const [p, pop] = tSentence(it);
+    const opts = h('div', {class: 'opts'}, shuffle(it.o).map(o => h('button', {class: 'btn', type: 'button', onclick: e => {
+      if (answered) return; answered = true; const ok = o === it.a; seen++;
+      if (ok) { TS.done[it.id] = 1; delete TS.wrong[it.id]; } else { TS.wrong[it.id] = 1; queue.splice(Math.min(3, queue.length), 0, it); }
+      tsave(); e.currentTarget.classList.add('primary'); [...opts.children].forEach(b => b.disabled = true);
+      showFb(fb, ok ? 'ok' : 'bad', `${ok ? 'Richtig' : 'Nicht ganz'}: <b>${esc(it.a)}</b><small>${esc(it.why)}</small>` + (it.v || []).map(([w, de]) => `<small>${esc(w)} = ${esc(de)}</small>`).join(''));
+      next.style.display = '';
+    }}, o)));
+    const next = h('button', {class: 'btn primary', type: 'button', style: 'display:none', onclick: step}, 'Weiter');
+    setPage(h('h1', {}, 'Zeitformen-Sätze'), h('p', {class: 'hint'}, `Noch ${queue.length + 1} in dieser Runde · richtig gelöst ${Object.keys(TS.done).length}/${TD.length}`), h('div', {class: 'card'}, p, pop, opts, fb, h('div', {class: 'row'}, next, h('button', {class: 'btn ghost', onclick: tMenu}, 'Beenden'))));
+  };
+  step();
+}
 
-const ROUTES = {gruener: viewGruener, learn: viewLearn, drill: viewDrill, cards: viewCards, letter: viewLetter, mock: viewMock, weak: viewWeak, cheat: viewCheat};
+const ROUTES = {tenses: viewTenses, gruener: viewGruener, learn: viewLearn, drill: viewDrill, cards: viewCards, letter: viewLetter, mock: viewMock, weak: viewWeak, cheat: viewCheat};
 function route() {
   app().onkeydown = null;
   const r = (location.hash || '#learn').slice(1), name = ROUTES[r] ? r : 'learn';

@@ -1,0 +1,1492 @@
+[
+ {
+  "s": "The company ________ (pay) all freelancers their overdue invoices last Friday, after the accounting department corrected the error.",
+  "o": [
+   "has paid",
+   "paid",
+   "has been paying"
+  ],
+  "a": "paid",
+  "why": "'last Friday' ist ein abgeschlossener Zeitpunkt in der Vergangenheit, also Past Simple.",
+  "v": [
+   [
+    "freelancers",
+    "Freiberufler"
+   ],
+   [
+    "invoices",
+    "Rechnungen"
+   ]
+  ],
+  "id": "t01"
+ },
+ {
+  "s": "Our recruitment agency ________ (bring) three strong candidates to the first interview in March 2023.",
+  "o": [
+   "has been bringing",
+   "has brought",
+   "brought"
+  ],
+  "a": "brought",
+  "why": "'in March 2023' nennt einen abgeschlossenen Zeitpunkt, also Past Simple.",
+  "v": [
+   [
+    "recruitment",
+    "Personalbeschaffung"
+   ],
+   [
+    "candidates",
+    "Bewerber"
+   ]
+  ],
+  "id": "t02"
+ },
+ {
+  "s": "The new director ________ (lead) the restructuring of the subsidiary two years ago, which saved the group millions.",
+  "o": [
+   "led",
+   "has led",
+   "has been leading"
+  ],
+  "a": "led",
+  "why": "'two years ago' ist eine abgeschlossene Zeitangabe, also Past Simple.",
+  "v": [
+   [
+    "restructuring",
+    "Umstrukturierung"
+   ],
+   [
+    "subsidiary",
+    "Tochtergesellschaft"
+   ]
+  ],
+  "id": "t03"
+ },
+ {
+  "s": "When the redundancy plan was announced, the union ________ (deal) with the board directly and demanded generous severance pay.",
+  "o": [
+   "has dealt",
+   "dealt",
+   "has been dealing"
+  ],
+  "a": "dealt",
+  "why": "'When ... was announced' verweist auf einen abgeschlossenen Moment in der Vergangenheit, also Past Simple.",
+  "v": [
+   [
+    "redundancy",
+    "Entlassung aus betrieblichen Gründen"
+   ],
+   [
+    "severance pay",
+    "Abfindung"
+   ]
+  ],
+  "id": "t04"
+ },
+ {
+  "s": "Last year the firm ________ (spend) a large part of its training budget on an onboarding programme for apprentices.",
+  "o": [
+   "has been spending",
+   "spent",
+   "has spent"
+  ],
+  "a": "spent",
+  "why": "'Last year' ist ein abgeschlossener Zeitraum, also Past Simple.",
+  "v": [
+   [
+    "onboarding",
+    "Einarbeitung"
+   ],
+   [
+    "apprentices",
+    "Auszubildende"
+   ]
+  ],
+  "id": "t05"
+ },
+ {
+  "s": "In 2019 the board ________ (build) a new headquarters, and the whole workforce moved there in the spring.",
+  "o": [
+   "built",
+   "has built",
+   "has been building"
+  ],
+  "a": "built",
+  "why": "'In 2019' ist ein abgeschlossenes Datum, also Past Simple.",
+  "v": [
+   [
+    "headquarters",
+    "Hauptsitz, Zentrale"
+   ],
+   [
+    "workforce",
+    "Belegschaft"
+   ]
+  ],
+  "id": "t06"
+ },
+ {
+  "s": "So far this quarter, the personnel department ________ (teach) four workshops on conflict management to new supervisors.",
+  "o": [
+   "has taught",
+   "taught",
+   "has been teaching"
+  ],
+  "a": "has taught",
+  "why": "'So far' und die genaue Anzahl (four workshops) verlangen Present Perfect Simple.",
+  "v": [
+   [
+    "personnel department",
+    "Personalabteilung"
+   ],
+   [
+    "supervisors",
+    "Vorgesetzte"
+   ]
+  ],
+  "id": "t07"
+ },
+ {
+  "s": "This week the payroll team ________ (send) over two hundred payslips to employees, and every one has been checked twice.",
+  "o": [
+   "sent",
+   "has been sending",
+   "has sent"
+  ],
+  "a": "has sent",
+  "why": "'This week' mit einer genauen Zahl (over two hundred) zeigt ein Ergebnis, also Present Perfect Simple.",
+  "v": [
+   [
+    "payroll",
+    "Gehaltsabrechnung"
+   ],
+   [
+    "payslips",
+    "Gehaltsabrechnungen (Lohnzettel)"
+   ]
+  ],
+  "id": "t08"
+ },
+ {
+  "s": "Since January the company ________ (lay) off only two employees, although the shareholders are worried about falling turnover.",
+  "o": [
+   "has been laying",
+   "has laid",
+   "laid"
+  ],
+  "a": "has laid",
+  "why": "'Since January' mit einer genauen Zahl (only two employees) verlangt Present Perfect Simple.",
+  "v": [
+   [
+    "shareholders",
+    "Aktionäre"
+   ],
+   [
+    "turnover",
+    "Umsatz"
+   ]
+  ],
+  "id": "t09"
+ },
+ {
+  "s": "Hiring the new engineer ________ (cost) us over ten thousand euros so far, including relocation and agency fees.",
+  "o": [
+   "cost",
+   "has been costing",
+   "has cost"
+  ],
+  "a": "has cost",
+  "why": "'so far' mit einem Gesamtbetrag (ten thousand euros) verlangt Present Perfect Simple.",
+  "v": [
+   [
+    "relocation",
+    "Umzug, Versetzung"
+   ],
+   [
+    "agency fees",
+    "Vermittlungsgebühren"
+   ]
+  ],
+  "id": "t10"
+ },
+ {
+  "s": "The works council ________ (know) about the planned pay cut since Monday, and negotiations with the board begin tomorrow.",
+  "o": [
+   "has known",
+   "knew",
+   "has been knowing"
+  ],
+  "a": "has known",
+  "why": "'know' ist ein Zustandsverb mit 'since', also Present Perfect Simple.",
+  "v": [
+   [
+    "works council",
+    "Betriebsrat"
+   ],
+   [
+    "negotiations",
+    "Verhandlungen"
+   ]
+  ],
+  "id": "t11"
+ },
+ {
+  "s": "Our legal team ________ (write) twelve new employment contracts this week, and each one includes a probation period.",
+  "o": [
+   "wrote",
+   "has been writing",
+   "has written"
+  ],
+  "a": "has written",
+  "why": "'this week' und die abgeschlossene Anzahl (twelve contracts) verlangen Present Perfect Simple.",
+  "v": [
+   [
+    "employment contracts",
+    "Arbeitsverträge"
+   ],
+   [
+    "probation period",
+    "Probezeit"
+   ]
+  ],
+  "id": "t12"
+ },
+ {
+  "s": "The interviewers ________ (run) the assessment centre all morning, and the applicants are still queuing in the corridor.",
+  "o": [
+   "ran",
+   "have run",
+   "have been running"
+  ],
+  "a": "have been running",
+  "why": "'all morning' betont die andauernde Tätigkeit, also Present Perfect Progressive.",
+  "v": [
+   [
+    "assessment centre",
+    "Auswahlverfahren (Assessment-Center)"
+   ],
+   [
+    "applicants",
+    "Bewerber"
+   ]
+  ],
+  "id": "t13"
+ },
+ {
+  "s": "The employee representatives ________ (hold) talks with the board since eight o'clock about shift allowances and flexible working hours.",
+  "o": [
+   "held",
+   "have held",
+   "have been holding"
+  ],
+  "a": "have been holding",
+  "why": "'since eight o'clock' zeigt eine bis jetzt andauernde Tätigkeit, also Present Perfect Progressive.",
+  "v": [
+   [
+    "shift allowances",
+    "Schichtzulagen"
+   ],
+   [
+    "flexible working hours",
+    "flexible Arbeitszeiten"
+   ]
+  ],
+  "id": "t14"
+ },
+ {
+  "s": "The accountant looks exhausted because she ________ (make) calculations for the pension scheme and the audit all night.",
+  "o": [
+   "has been making",
+   "made",
+   "has made"
+  ],
+  "a": "has been making",
+  "why": "'all night' und sichtbares Ergebnis (looks exhausted) verlangen Present Perfect Progressive.",
+  "v": [
+   [
+    "pension scheme",
+    "Betriebsrente, Altersvorsorge"
+   ],
+   [
+    "audit",
+    "Prüfung"
+   ]
+  ],
+  "id": "t15"
+ },
+ {
+  "s": "Our mentor ________ (give) new graduates career advice at the job fair since nine o'clock, and the queue is still long.",
+  "o": [
+   "gave",
+   "has given",
+   "has been giving"
+  ],
+  "a": "has been giving",
+  "why": "'since nine o'clock' und 'the queue is still long' zeigen eine andauernde Tätigkeit, also Present Perfect Progressive.",
+  "v": [
+   [
+    "graduates",
+    "Hochschulabsolventen"
+   ],
+   [
+    "job fair",
+    "Karrieremesse, Jobmesse"
+   ]
+  ],
+  "id": "t16"
+ },
+ {
+  "s": "She ________ (take) evening classes in labour law for two years and still attends every Tuesday to earn her qualification.",
+  "o": [
+   "took",
+   "has been taking",
+   "has taken"
+  ],
+  "a": "has been taking",
+  "why": "'for two years' und 'still attends' zeigen eine andauernde Tätigkeit, also Present Perfect Progressive.",
+  "v": [
+   [
+    "labour law",
+    "Arbeitsrecht"
+   ],
+   [
+    "qualification",
+    "Qualifikation, Abschluss"
+   ]
+  ],
+  "id": "t17"
+ },
+ {
+  "s": "The company ________ (seek) a new financial controller since September, but the vacancy is still open and the headhunter is searching.",
+  "o": [
+   "has sought",
+   "has been seeking",
+   "sought"
+  ],
+  "a": "has been seeking",
+  "why": "'since September' und 'still open' zeigen eine andauernde Suche, also Present Perfect Progressive.",
+  "v": [
+   [
+    "vacancy",
+    "offene Stelle"
+   ],
+   [
+    "headhunter",
+    "Personalvermittler, Headhunter"
+   ]
+  ],
+  "id": "t18"
+ },
+ {
+  "s": "Last March the retailer ________ (pay) the outstanding invoice, but only after the third written reminder.",
+  "o": [
+   "has been paying",
+   "paid",
+   "has paid"
+  ],
+  "a": "paid",
+  "why": "\"Last March\" ist ein abgeschlossener Zeitpunkt in der Vergangenheit.",
+  "v": [
+   [
+    "retailer",
+    "Einzelhändler"
+   ],
+   [
+    "invoice",
+    "Rechnung"
+   ]
+  ],
+  "id": "t19"
+ },
+ {
+  "s": "So far this year the new subsidiary ________ (bring) in revenue of two million euros, which exceeds the forecast.",
+  "o": [
+   "has brought",
+   "brought",
+   "has been bringing"
+  ],
+  "a": "has brought",
+  "why": "\"So far\" und die genannte Summe zeigen ein Ergebnis bis jetzt.",
+  "v": [
+   [
+    "subsidiary",
+    "Tochtergesellschaft"
+   ],
+   [
+    "revenue",
+    "Umsatz"
+   ],
+   [
+    "forecast",
+    "Prognose"
+   ]
+  ],
+  "id": "t20"
+ },
+ {
+  "s": "She is exhausted because she ________ (lead) the contract talks with the wholesaler since eight o'clock this morning.",
+  "o": [
+   "led",
+   "has been leading",
+   "has led"
+  ],
+  "a": "has been leading",
+  "why": "\"since eight o'clock\" und \"exhausted\" zeigen eine andauernde Tätigkeit.",
+  "v": [
+   [
+    "wholesaler",
+    "Großhändler"
+   ],
+   [
+    "contract",
+    "Vertrag"
+   ]
+  ],
+  "id": "t21"
+ },
+ {
+  "s": "In 2023 the bank ________ (deal) with a serious liability problem after its auditor found hidden debts.",
+  "o": [
+   "has dealt",
+   "has been dealing",
+   "dealt"
+  ],
+  "a": "dealt",
+  "why": "\"In 2023\" ist ein abgeschlossener Zeitpunkt in der Vergangenheit.",
+  "v": [
+   [
+    "liability",
+    "Verbindlichkeit"
+   ],
+   [
+    "auditor",
+    "Wirtschaftsprüfer"
+   ]
+  ],
+  "id": "t22"
+ },
+ {
+  "s": "Since January the firm ________ (lay) off forty employees in order to reduce its overhead and its payroll.",
+  "o": [
+   "has laid",
+   "laid",
+   "has been laying"
+  ],
+  "a": "has laid",
+  "why": "Die genaue Zahl (forty) zeigt ein abgeschlossenes Ergebnis seit Januar.",
+  "v": [
+   [
+    "overhead",
+    "Gemeinkosten"
+   ],
+   [
+    "payroll",
+    "Lohn- und Gehaltssumme"
+   ]
+  ],
+  "id": "t23"
+ },
+ {
+  "s": "Two years ago the shareholders ________ (hold) an emergency meeting after the merger collapsed.",
+  "o": [
+   "has been holding",
+   "held",
+   "has held"
+  ],
+  "a": "held",
+  "why": "\"Two years ago\" ist ein abgeschlossener Zeitpunkt in der Vergangenheit.",
+  "v": [
+   [
+    "merger",
+    "Fusion"
+   ],
+   [
+    "shareholders",
+    "Aktionäre"
+   ]
+  ],
+  "id": "t24"
+ },
+ {
+  "s": "The accountants are tired because they ________ (build) the annual budget model all week, and the deadline is tomorrow.",
+  "o": [
+   "built",
+   "have built",
+   "have been building"
+  ],
+  "a": "have been building",
+  "why": "\"all week\" und \"tired\" zeigen eine andauernde Tätigkeit mit sichtbarem Ergebnis.",
+  "v": [
+   [
+    "accountants",
+    "Buchhalter"
+   ],
+   [
+    "budget",
+    "Haushaltsplan, Budget"
+   ],
+   [
+    "deadline",
+    "Frist"
+   ]
+  ],
+  "id": "t25"
+ },
+ {
+  "s": "So far this term the professor ________ (teach) five lectures on depreciation and the balance sheet.",
+  "o": [
+   "taught",
+   "has been teaching",
+   "has taught"
+  ],
+  "a": "has taught",
+  "why": "\"So far\" und die Zahl (five) zeigen eine bisher abgeschlossene Menge.",
+  "v": [
+   [
+    "depreciation",
+    "Abschreibung"
+   ],
+   [
+    "balance sheet",
+    "Bilanz"
+   ]
+  ],
+  "id": "t26"
+ },
+ {
+  "s": "Last week the marketing team ________ (spend) most of the quarterly allocation on one single advertising campaign.",
+  "o": [
+   "has spent",
+   "spent",
+   "has been spending"
+  ],
+  "a": "spent",
+  "why": "\"Last week\" ist ein abgeschlossener Zeitraum in der Vergangenheit.",
+  "v": [
+   [
+    "allocation",
+    "Zuteilung, Mittelzuweisung"
+   ],
+   [
+    "advertising campaign",
+    "Werbekampagne"
+   ]
+  ],
+  "id": "t27"
+ },
+ {
+  "s": "The warehouse is nearly empty because customers ________ (buy) our winter stock at a big discount since Monday.",
+  "o": [
+   "bought",
+   "have bought",
+   "have been buying"
+  ],
+  "a": "have been buying",
+  "why": "\"since Monday\" und das sichtbare Ergebnis (leeres Lager) zeigen eine andauernde Tätigkeit.",
+  "v": [
+   [
+    "warehouse",
+    "Lager"
+   ],
+   [
+    "discount",
+    "Rabatt"
+   ]
+  ],
+  "id": "t28"
+ },
+ {
+  "s": "This week our sales team ________ (make) twelve deals with new distributors, which already covers the break-even point.",
+  "o": [
+   "has been making",
+   "made",
+   "has made"
+  ],
+  "a": "has made",
+  "why": "\"This week\" und die Zahl (twelve) zeigen ein abgeschlossenes Ergebnis.",
+  "v": [
+   [
+    "distributors",
+    "Vertriebspartner"
+   ],
+   [
+    "break-even point",
+    "Gewinnschwelle"
+   ]
+  ],
+  "id": "t29"
+ },
+ {
+  "s": "In 2022 the founder ________ (sell) a large stake in her company to a private investor.",
+  "o": [
+   "has sold",
+   "sold",
+   "has been selling"
+  ],
+  "a": "sold",
+  "why": "\"In 2022\" ist ein abgeschlossener Zeitpunkt in der Vergangenheit.",
+  "v": [
+   [
+    "stake",
+    "Beteiligung"
+   ],
+   [
+    "investor",
+    "Investor, Geldgeber"
+   ]
+  ],
+  "id": "t30"
+ },
+ {
+  "s": "Your accountant asks how long the firm ________ (run) at a loss, because the creditors want a clear answer.",
+  "o": [
+   "has been running",
+   "has run",
+   "ran"
+  ],
+  "a": "has been running",
+  "why": "\"how long\" fragt nach der Dauer einer noch andauernden Situation.",
+  "v": [
+   [
+    "loss",
+    "Verlust"
+   ],
+   [
+    "creditors",
+    "Gläubiger"
+   ]
+  ],
+  "id": "t31"
+ },
+ {
+  "s": "The family ________ (own) the supermarket chain since 1998, so the heirs now control all of its assets.",
+  "o": [
+   "owned",
+   "has been owning",
+   "has owned"
+  ],
+  "a": "has owned",
+  "why": "\"own\" ist ein Zustandsverb, daher Present Perfect Simple mit \"since 1998\".",
+  "v": [
+   [
+    "heirs",
+    "Erben"
+   ],
+   [
+    "assets",
+    "Vermögenswerte"
+   ]
+  ],
+  "id": "t32"
+ },
+ {
+  "s": "Our start-up ________ (seek) venture capital for six months, but no bank has made an offer so far.",
+  "o": [
+   "sought",
+   "has sought",
+   "has been seeking"
+  ],
+  "a": "has been seeking",
+  "why": "\"for six months\" zeigt eine andauernde Tätigkeit mit Dauer.",
+  "v": [
+   [
+    "start-up",
+    "Neugründung, Start-up"
+   ],
+   [
+    "venture capital",
+    "Risikokapital"
+   ]
+  ],
+  "id": "t33"
+ },
+ {
+  "s": "Yesterday the firm ________ (lose) the public tender because a rival offered much lower prices.",
+  "o": [
+   "lost",
+   "has lost",
+   "has been losing"
+  ],
+  "a": "lost",
+  "why": "\"Yesterday\" ist ein abgeschlossener Zeitpunkt in der Vergangenheit.",
+  "v": [
+   [
+    "tender",
+    "Ausschreibung"
+   ],
+   [
+    "rival",
+    "Konkurrent"
+   ]
+  ],
+  "id": "t34"
+ },
+ {
+  "s": "This month the central bank ________ (raise) the interest rate twice, so borrowers now face higher repayments.",
+  "o": [
+   "raised",
+   "has raised",
+   "has been raising"
+  ],
+  "a": "has raised",
+  "why": "\"This month\" und \"twice\" zeigen ein abgeschlossenes Ergebnis mit Zählung.",
+  "v": [
+   [
+    "interest rate",
+    "Zinssatz"
+   ],
+   [
+    "borrowers",
+    "Kreditnehmer"
+   ]
+  ],
+  "id": "t35"
+ },
+ {
+  "s": "The consultant looks tired because he ________ (read) tax returns and bank statements all morning.",
+  "o": [
+   "has read",
+   "read",
+   "has been reading"
+  ],
+  "a": "has been reading",
+  "why": "\"all morning\" und \"looks tired\" zeigen eine andauernde Tätigkeit mit sichtbarem Ergebnis.",
+  "v": [
+   [
+    "consultant",
+    "Berater"
+   ],
+   [
+    "tax returns",
+    "Steuererklärungen"
+   ]
+  ],
+  "id": "t36"
+ },
+ {
+  "s": "In 2023 the chief executive ________ (lead) the hostile takeover of our main competitor, and the supervisory board approved it.",
+  "o": [
+   "has led",
+   "led",
+   "has been leading"
+  ],
+  "a": "led",
+  "why": "'In 2023' ist eine abgeschlossene Zeitangabe, also Past Simple.",
+  "v": [
+   [
+    "hostile takeover",
+    "feindliche Übernahme"
+   ],
+   [
+    "supervisory board",
+    "Aufsichtsrat"
+   ]
+  ],
+  "id": "t37"
+ },
+ {
+  "s": "Our company ________ (pay) three million euros in dividends to its shareholders so far this year, and the supply chain remains stable.",
+  "o": [
+   "paid",
+   "has been paying",
+   "has paid"
+  ],
+  "a": "has paid",
+  "why": "'so far this year' mit konkreter Menge verlangt Present Perfect Simple.",
+  "v": [
+   [
+    "shareholders",
+    "Aktionäre"
+   ],
+   [
+    "supply chain",
+    "Lieferkette"
+   ]
+  ],
+  "id": "t38"
+ },
+ {
+  "s": "The project team ________ (deal) with the outsourcing contract all morning, so the agenda is still unfinished.",
+  "o": [
+   "has been dealing",
+   "dealt",
+   "has dealt"
+  ],
+  "a": "has been dealing",
+  "why": "'all morning' beschreibt eine andauernde Tätigkeit, also Present Perfect Progressive.",
+  "v": [
+   [
+    "outsourcing",
+    "Auslagerung"
+   ],
+   [
+    "agenda",
+    "Tagesordnung"
+   ]
+  ],
+  "id": "t39"
+ },
+ {
+  "s": "Our parent company ________ (bring) in a new consultant two years ago to plan the downsizing.",
+  "o": [
+   "has brought",
+   "has been bringing",
+   "brought"
+  ],
+  "a": "brought",
+  "why": "'two years ago' ist ein abgeschlossener Zeitpunkt, also Past Simple.",
+  "v": [
+   [
+    "parent company",
+    "Muttergesellschaft"
+   ],
+   [
+    "downsizing",
+    "Stellenabbau"
+   ]
+  ],
+  "id": "t40"
+ },
+ {
+  "s": "The merger ________ (cost) the group nearly two billion euros so far, although the due diligence report predicted much less.",
+  "o": [
+   "cost",
+   "has been costing",
+   "has cost"
+  ],
+  "a": "has cost",
+  "why": "'so far' mit einer Summe (Ergebnis) verlangt Present Perfect Simple.",
+  "v": [
+   [
+    "merger",
+    "Fusion"
+   ],
+   [
+    "due diligence",
+    "Sorgfaltsprüfung"
+   ]
+  ],
+  "id": "t41"
+ },
+ {
+  "s": "Our logistics department ________ (build) a new distribution network since March, which should give us a competitive advantage.",
+  "o": [
+   "has been building",
+   "built",
+   "has built"
+  ],
+  "a": "has been building",
+  "why": "'since March' bei einer noch laufenden Tätigkeit verlangt Present Perfect Progressive.",
+  "v": [
+   [
+    "logistics",
+    "Logistik"
+   ],
+   [
+    "competitive advantage",
+    "Wettbewerbsvorteil"
+   ]
+  ],
+  "id": "t42"
+ },
+ {
+  "s": "Last week the chairman ________ (teach) the new managers how to write minutes during a board meeting.",
+  "o": [
+   "has taught",
+   "taught",
+   "has been teaching"
+  ],
+  "a": "taught",
+  "why": "'Last week' ist eine abgeschlossene Zeitangabe, also Past Simple.",
+  "v": [
+   [
+    "chairman",
+    "Vorsitzender"
+   ],
+   [
+    "minutes",
+    "Protokoll"
+   ]
+  ],
+  "id": "t43"
+ },
+ {
+  "s": "We ________ (spend) our entire headcount budget today, so the restructuring will have to wait until next quarter.",
+  "o": [
+   "spent",
+   "have spent",
+   "have been spending"
+  ],
+  "a": "have spent",
+  "why": "'today' (Zeitraum noch nicht beendet) mit abgeschlossenem Ergebnis verlangt Present Perfect Simple.",
+  "v": [
+   [
+    "headcount",
+    "Personalbestand"
+   ],
+   [
+    "restructuring",
+    "Umstrukturierung"
+   ]
+  ],
+  "id": "t44"
+ },
+ {
+  "s": "The management ________ (lay) plans for redundancies all week, and the workforce is understandably nervous.",
+  "o": [
+   "has been laying",
+   "laid",
+   "has laid"
+  ],
+  "a": "has been laying",
+  "why": "'all week' beschreibt eine andauernde Tätigkeit mit sichtbarem Ergebnis, also Present Perfect Progressive.",
+  "v": [
+   [
+    "redundancies",
+    "Entlassungen"
+   ],
+   [
+    "workforce",
+    "Belegschaft"
+   ]
+  ],
+  "id": "t45"
+ },
+ {
+  "s": "The group ________ (sell) its logistics unit in 2021 in a spin off to focus on its core business.",
+  "o": [
+   "has sold",
+   "has been selling",
+   "sold"
+  ],
+  "a": "sold",
+  "why": "'in 2021' ist eine abgeschlossene Zeitangabe, also Past Simple.",
+  "v": [
+   [
+    "spin off",
+    "Ausgliederung"
+   ],
+   [
+    "core business",
+    "Kerngeschäft"
+   ]
+  ],
+  "id": "t46"
+ },
+ {
+  "s": "The chief executive ________ (know) the owner of the target company for ten years, so the acquisition talks are going smoothly.",
+  "o": [
+   "knew",
+   "has been knowing",
+   "has known"
+  ],
+  "a": "has known",
+  "why": "'know' ist ein Zustandsverb und 'for ten years' verlangt Present Perfect Simple.",
+  "v": [
+   [
+    "target company",
+    "Zielunternehmen"
+   ],
+   [
+    "acquisition",
+    "Übernahme"
+   ]
+  ],
+  "id": "t47"
+ },
+ {
+  "s": "The finance team ________ (run) the cost simulation for three hours, and the stakeholders are still waiting for the forecast.",
+  "o": [
+   "ran",
+   "has been running",
+   "has run"
+  ],
+  "a": "has been running",
+  "why": "'for three hours' beschreibt eine andauernde Tätigkeit, also Present Perfect Progressive.",
+  "v": [
+   [
+    "stakeholders",
+    "Interessengruppen"
+   ],
+   [
+    "forecast",
+    "Prognose"
+   ]
+  ],
+  "id": "t48"
+ },
+ {
+  "s": "Yesterday our main competitor ________ (make) an offer for the patent portfolio of our subsidiary.",
+  "o": [
+   "has made",
+   "made",
+   "has been making"
+  ],
+  "a": "made",
+  "why": "'Yesterday' ist eine abgeschlossene Zeitangabe, also Past Simple.",
+  "v": [
+   [
+    "patent portfolio",
+    "Patentportfolio"
+   ],
+   [
+    "subsidiary",
+    "Tochtergesellschaft"
+   ]
+  ],
+  "id": "t49"
+ },
+ {
+  "s": "The new chief executive ________ (hold) four meetings with the works council this week to discuss the plant closure.",
+  "o": [
+   "held",
+   "has held",
+   "has been holding"
+  ],
+  "a": "has held",
+  "why": "'this week' mit gezählter Anzahl (vier Meetings) verlangt Present Perfect Simple.",
+  "v": [
+   [
+    "works council",
+    "Betriebsrat"
+   ],
+   [
+    "plant closure",
+    "Werksschließung"
+   ]
+  ],
+  "id": "t50"
+ },
+ {
+  "s": "Since 8 this morning the planning department ________ (write) a report on the bottleneck at the warehouse.",
+  "o": [
+   "has been writing",
+   "wrote",
+   "has written"
+  ],
+  "a": "has been writing",
+  "why": "'Since 8 this morning' bei noch laufender Tätigkeit verlangt Present Perfect Progressive.",
+  "v": [
+   [
+    "bottleneck",
+    "Engpass"
+   ],
+   [
+    "warehouse",
+    "Lager"
+   ]
+  ],
+  "id": "t51"
+ },
+ {
+  "s": "When the founder retired, the board ________ (choose) a younger successor to lead the family business.",
+  "o": [
+   "has chosen",
+   "has been choosing",
+   "chose"
+  ],
+  "a": "chose",
+  "why": "'When' mit abgeschlossenem Ereignis in der Vergangenheit verlangt Past Simple.",
+  "v": [
+   [
+    "successor",
+    "Nachfolger"
+   ],
+   [
+    "family business",
+    "Familienunternehmen"
+   ]
+  ],
+  "id": "t52"
+ },
+ {
+  "s": "The firm ________ (sign) five contracts with new distributors this month, so the sales target is already met.",
+  "o": [
+   "signed",
+   "has signed",
+   "has been signing"
+  ],
+  "a": "has signed",
+  "why": "'this month' mit gezählter Anzahl (fünf Verträge) verlangt Present Perfect Simple.",
+  "v": [
+   [
+    "distributors",
+    "Vertriebspartner"
+   ],
+   [
+    "sales target",
+    "Verkaufsziel"
+   ]
+  ],
+  "id": "t53"
+ },
+ {
+  "s": "Our sales team ________ (pay) for the booth at the trade fair last week, but the catalogue arrived late.",
+  "o": [
+   "has paid",
+   "paid",
+   "has been paying"
+  ],
+  "a": "paid",
+  "why": "„last week“ ist eine abgeschlossene Zeitangabe, daher Past Simple.",
+  "v": [
+   [
+    "trade fair",
+    "Messe"
+   ],
+   [
+    "catalogue",
+    "Katalog"
+   ]
+  ],
+  "id": "t54"
+ },
+ {
+  "s": "The company ________ (bring) a new product line to the market in 2023 after extensive market research.",
+  "o": [
+   "brought",
+   "has been bringing",
+   "has brought"
+  ],
+  "a": "brought",
+  "why": "„in 2023“ ist ein abgeschlossener Zeitpunkt, daher Past Simple.",
+  "v": [
+   [
+    "product line",
+    "Produktlinie"
+   ],
+   [
+    "market research",
+    "Marktforschung"
+   ]
+  ],
+  "id": "t55"
+ },
+ {
+  "s": "Our logistics manager ________ (lead) the warehouse relocation two years ago, and delivery times improved immediately.",
+  "o": [
+   "has led",
+   "has been leading",
+   "led"
+  ],
+  "a": "led",
+  "why": "„two years ago“ verlangt das Past Simple.",
+  "v": [
+   [
+    "warehouse",
+    "Lager"
+   ],
+   [
+    "relocation",
+    "Umzug"
+   ]
+  ],
+  "id": "t56"
+ },
+ {
+  "s": "When the customer filed a complaint, the support agent ________ (deal) with it politely and offered a refund.",
+  "o": [
+   "dealt",
+   "has dealt",
+   "has been dealing"
+  ],
+  "a": "dealt",
+  "why": "„When“ mit abgeschlossener Handlung in der Vergangenheit, daher Past Simple.",
+  "v": [
+   [
+    "complaint",
+    "Beschwerde"
+   ],
+   [
+    "refund",
+    "Rückerstattung"
+   ]
+  ],
+  "id": "t57"
+ },
+ {
+  "s": "Yesterday the packaging team ________ (lay) out the new label design on the table for the quality inspector.",
+  "o": [
+   "has been laying",
+   "laid",
+   "has laid"
+  ],
+  "a": "laid",
+  "why": "„Yesterday“ ist eine abgeschlossene Zeitangabe, daher Past Simple.",
+  "v": [
+   [
+    "packaging",
+    "Verpackung"
+   ],
+   [
+    "label",
+    "Etikett"
+   ],
+   [
+    "inspector",
+    "Prüfer"
+   ]
+  ],
+  "id": "t58"
+ },
+ {
+  "s": "Our trainer ________ (teach) the new employees about customer loyalty programmes during the onboarding session last Monday.",
+  "o": [
+   "taught",
+   "has taught",
+   "has been teaching"
+  ],
+  "a": "taught",
+  "why": "„last Monday“ ist abgeschlossen, daher Past Simple.",
+  "v": [
+   [
+    "customer loyalty",
+    "Kundenbindung"
+   ],
+   [
+    "onboarding",
+    "Einarbeitung"
+   ]
+  ],
+  "id": "t59"
+ },
+ {
+  "s": "So far this quarter, the marketing department ________ (spend) over forty thousand euros on its advertising campaign.",
+  "o": [
+   "spent",
+   "has been spending",
+   "has spent"
+  ],
+  "a": "has spent",
+  "why": "„So far“ und eine genaue Summe (Ergebnis) verlangen das Present Perfect Simple.",
+  "v": [
+   [
+    "quarter",
+    "Quartal"
+   ],
+   [
+    "advertising campaign",
+    "Werbekampagne"
+   ]
+  ],
+  "id": "t60"
+ },
+ {
+  "s": "Our company ________ (build) three new distribution centres so far, which reduces shipping costs.",
+  "o": [
+   "has built",
+   "built",
+   "has been building"
+  ],
+  "a": "has built",
+  "why": "„three“ und „so far“ nennen eine Anzahl, daher Present Perfect Simple.",
+  "v": [
+   [
+    "distribution centres",
+    "Vertriebszentren"
+   ],
+   [
+    "shipping costs",
+    "Versandkosten"
+   ]
+  ],
+  "id": "t61"
+ },
+ {
+  "s": "Since 2020, our firm ________ (own) the trademark and the slogan used on every product leaflet.",
+  "o": [
+   "has been owning",
+   "owned",
+   "has owned"
+  ],
+  "a": "has owned",
+  "why": "„own“ ist ein Zustandsverb mit „since“, daher Present Perfect Simple.",
+  "v": [
+   [
+    "trademark",
+    "Markenzeichen"
+   ],
+   [
+    "slogan",
+    "Werbespruch"
+   ],
+   [
+    "leaflet",
+    "Flyer"
+   ]
+  ],
+  "id": "t62"
+ },
+ {
+  "s": "This week the faulty batch ________ (cost) the company five thousand euros in compensation for dissatisfied customers.",
+  "o": [
+   "cost",
+   "has been costing",
+   "has cost"
+  ],
+  "a": "has cost",
+  "why": "„This week“ und ein genauer Betrag (Ergebnis) verlangen das Present Perfect Simple.",
+  "v": [
+   [
+    "batch",
+    "Charge"
+   ],
+   [
+    "compensation",
+    "Entschädigung"
+   ]
+  ],
+  "id": "t63"
+ },
+ {
+  "s": "Our remote team ________ (hold) five video conferences today to discuss telecommuting rules.",
+  "o": [
+   "held",
+   "has held",
+   "has been holding"
+  ],
+  "a": "has held",
+  "why": "„five“ und „today“ nennen eine Anzahl, daher Present Perfect Simple.",
+  "v": [
+   [
+    "video conferences",
+    "Videokonferenzen"
+   ],
+   [
+    "telecommuting",
+    "Telearbeit"
+   ]
+  ],
+  "id": "t64"
+ },
+ {
+  "s": "The retailer ________ (know) its target audience for over ten years and rarely needs a new survey.",
+  "o": [
+   "has been knowing",
+   "has known",
+   "knew"
+  ],
+  "a": "has known",
+  "why": "„know“ ist ein Zustandsverb mit „for over ten years“, daher Present Perfect Simple.",
+  "v": [
+   [
+    "target audience",
+    "Zielgruppe"
+   ],
+   [
+    "survey",
+    "Umfrage"
+   ]
+  ],
+  "id": "t65"
+ },
+ {
+  "s": "Our copywriter ________ (write) the brochure text all morning, and her desk is covered with notes.",
+  "o": [
+   "wrote",
+   "has written",
+   "has been writing"
+  ],
+  "a": "has been writing",
+  "why": "„all morning“ und das sichtbare Ergebnis zeigen eine andauernde Tätigkeit.",
+  "v": [
+   [
+    "copywriter",
+    "Werbetexter"
+   ],
+   [
+    "brochure",
+    "Broschüre"
+   ]
+  ],
+  "id": "t66"
+ },
+ {
+  "s": "The dispatch team ________ (load) trucks at the loading dock for three hours, and the shipment is still not complete.",
+  "o": [
+   "has been loading",
+   "loaded",
+   "has loaded"
+  ],
+  "a": "has been loading",
+  "why": "„for three hours“ und „still not complete“ zeigen eine andauernde Tätigkeit.",
+  "v": [
+   [
+    "dispatch",
+    "Versand"
+   ],
+   [
+    "shipment",
+    "Lieferung"
+   ]
+  ],
+  "id": "t67"
+ },
+ {
+  "s": "We ________ (negotiate) with the supplier since March about the delivery schedule and the unit price.",
+  "o": [
+   "negotiated",
+   "have been negotiating",
+   "have negotiated"
+  ],
+  "a": "have been negotiating",
+  "why": "„since March“ beschreibt eine andauernde Tätigkeit mit Dauer.",
+  "v": [
+   [
+    "supplier",
+    "Lieferant"
+   ],
+   [
+    "unit price",
+    "Stückpreis"
+   ],
+   [
+    "delivery schedule",
+    "Lieferplan"
+   ]
+  ],
+  "id": "t68"
+ },
+ {
+  "s": "The sales representative ________ (talk) to potential clients at the exhibition stand since nine o'clock, so she is tired.",
+  "o": [
+   "talked",
+   "has been talking",
+   "has talked"
+  ],
+  "a": "has been talking",
+  "why": "„since nine o'clock“ und die Müdigkeit zeigen eine andauernde Tätigkeit.",
+  "v": [
+   [
+    "sales representative",
+    "Vertriebsmitarbeiter"
+   ],
+   [
+    "exhibition stand",
+    "Messestand"
+   ]
+  ],
+  "id": "t69"
+ },
+ {
+  "s": "Customers ________ (complain) about the late delivery all week, so the helpline is overloaded.",
+  "o": [
+   "complained",
+   "have complained",
+   "have been complaining"
+  ],
+  "a": "have been complaining",
+  "why": "„all week“ zeigt eine andauernde Tätigkeit mit sichtbarem Ergebnis.",
+  "v": [
+   [
+    "helpline",
+    "Hotline"
+   ],
+   [
+    "overloaded",
+    "überlastet"
+   ]
+  ],
+  "id": "t70"
+ }
+]

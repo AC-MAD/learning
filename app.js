@@ -694,7 +694,8 @@ function gRun(queue) {
       if (again) queue.splice(Math.min(3, queue.length), 0, it);
       gsave();
       showFb(fb, clean ? 'ok' : 'bad', html + `<br>Lösung: <b>${esc(it.sol)}</b>${it.acc.length > 1 ? '<small>Auch richtig: ' + esc(it.acc.slice(1).join(' / ')) + '</small>' : ''}<small>${esc(it.rule)}</small><small>${stt.m ? 'Gemeistert.' : clean ? 'Noch einmal richtig, dann ist sie gemeistert.' : 'Kommt in 3 Karten wieder.'}</small>`);
-      go.textContent = 'Weiter'; go.onclick = step; if (!clean && (it.sec === 'G3' || it.sec === 'G4')) fb.append(h('button', {class: 'btn', type: 'button', onclick: () => { stt.s = 1; stt.last = GS.pos; stt.m = false; gsave(); fb.append(h('p', {}, 'Als richtig gewertet (eigene Variante). Die Karte kommt noch einmal.')); }}, 'Meine Variante war auch richtig'));
+      let adv = false; const nxt = () => { if (adv) return; adv = true; step(); };
+      go.textContent = 'Weiter'; go.onclick = nxt; if (clean) setTimeout(nxt, 1200); if (!clean && (it.sec === 'G3' || it.sec === 'G4')) fb.append(h('button', {class: 'btn', type: 'button', onclick: () => { stt.s = 1; stt.last = GS.pos; stt.m = false; gsave(); fb.append(h('p', {}, 'Als richtig gewertet (eigene Variante). Die Karte kommt noch einmal.')); }}, 'Meine Variante war auch richtig'));
       show.disabled = true; if (inp) inp.disabled = true; inps.forEach(x => x.disabled = true); opts && [...opts.children].forEach(b => b.disabled = true);
     };
     const check = () => {
@@ -707,8 +708,8 @@ function gRun(queue) {
     const showSol = () => { if (done) return; hint = true; finish(false, 'Lösung angesehen. Das zählt als Fehler.'); };
     const go = h('button', {class: 'btn primary', type: 'button', onclick: check}, 'Prüfen'), show = h('button', {class: 'btn ghost', type: 'button', onclick: showSol}, 'Lösung zeigen');
     let opts = null;
-    if (typed && it.gaps) { inps = it.gaps.map((a, k) => h('input', {class: 'txt', type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: `Lücke ${k + 1} …`, onkeydown: e => { if (e.key === 'Enter') (done ? step : check)(); }})); inp = h('div', {}, inps); }
-    else if (typed) inp = h('input', {class: 'txt', type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: it.sec === 'T1' ? 'English …' : 'Deine Antwort …', onkeydown: e => { if (e.key === 'Enter') (done ? step : check)(); }});
+    if (typed && it.gaps) { inps = it.gaps.map((a, k) => h('input', {class: 'txt', type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: `Lücke ${k + 1} …`, onkeydown: e => { if (e.key === 'Enter') (done ? go.click() : check)(); }})); inp = h('div', {}, inps); }
+    else if (typed) inp = h('input', {class: 'txt', type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: it.sec === 'T1' ? 'English …' : 'Deine Antwort …', onkeydown: e => { if (e.key === 'Enter') (done ? go.click() : check)(); }});
     else opts = h('div', {class: 'opts'}, it.opts.map(o => h('button', {class: 'btn', type: 'button', onclick: e => { chosen = o; [...opts.children].forEach(c => c.classList.remove('primary')); e.currentTarget.classList.add('primary'); check(); }}, o)));
     const bank = sec.bank && (it.sec === 'V1' || it.sec === 'V5') ? h('p', {class: 'hint'}, 'Wortkasten: ' + shuffle(sec.bank).join(' · ')) : null;
     setPage(h('h1', {}, 'Frau Grüner Klausur'), h('p', {class: 'hint'}, `${GD.items.filter(i => gst(i.id).m).length}/${GD.items.length} gemeistert · noch ${queue.length} Karten in dieser Runde`), h('div', {class: 'card'}, h('p', {class: 'hint'}, `${sec.id} · ${sec.title} `, gBadge(it)), h('p', {class: 'de'}, it.prompt), gSrc(it), bank, inp, opts, fb, h('div', {class: 'row'}, go, show), h('div', {class: 'row noprint'}, h('button', {class: 'btn ghost', onclick: gView}, 'Beenden'))));
@@ -756,9 +757,10 @@ function tRun(queue) {
       if (ok) { TS.done[it.id] = 1; delete TS.wrong[it.id]; } else { TS.wrong[it.id] = 1; queue.splice(Math.min(3, queue.length), 0, it); }
       tsave(); e.currentTarget.classList.add('primary'); [...opts.children].forEach(b => b.disabled = true);
       showFb(fb, ok ? 'ok' : 'bad', `${ok ? 'Richtig' : 'Nicht ganz'}: <b>${esc(it.a)}</b><small>${esc(it.why)}</small>` + (it.v || []).map(([w, de]) => `<small>${esc(w)} = ${esc(de)}</small>`).join(''));
-      next.style.display = '';
+      next.style.display = ''; if (ok) setTimeout(go, 800);
     }}, o)));
-    const next = h('button', {class: 'btn primary', type: 'button', style: 'display:none', onclick: step}, 'Weiter');
+    let adv = false; const go = () => { if (adv) return; adv = true; step(); };
+    const next = h('button', {class: 'btn primary', type: 'button', style: 'display:none', onclick: go}, 'Weiter');
     setPage(h('h1', {}, 'Zeitformen-Sätze'), h('p', {class: 'hint'}, `Noch ${queue.length + 1} in dieser Runde · richtig gelöst ${Object.keys(TS.done).length}/${TD.length}`), h('div', {class: 'card'}, p, pop, opts, fb, h('div', {class: 'row'}, next, h('button', {class: 'btn ghost', onclick: tMenu}, 'Beenden'))));
   };
   step();

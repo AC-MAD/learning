@@ -34,13 +34,13 @@ details summary { cursor: pointer; min-height: 44px; display: flex; align-items:
 import { SUBJECTS, daysLeft } from './core/subjects.js';
 import { h } from './core/ui.js';
 import { plan, advice, minutesDone, BLOCK } from './core/plan.js';
+import { merge } from './core/merge.js';
+import { syncAll } from './core/sync.js';
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
-const week = Date.now() - 7 * 864e5;
-const rows = SUBJECTS.map((s) => ({ s, n: daysLeft(s.date), st: read(s.key) })).sort((a, b) => (a.n < 0) - (b.n < 0) || a.n - b.n);
-const next = rows.find((r) => r.n >= 0);
-const states = Object.fromEntries(SUBJECTS.map((s) => [s.id, read(s.key)])), box = h('section', { class: 'card', 'aria-label': 'Plan für heute' });
+const mine = (k) => k !== 'learning_vault' && !k.startsWith('sync_'); // key and sync notes belong to this device
+let week, rows, next, states, midnight;
+const box = h('section', { class: 'card', 'aria-label': 'Plan für heute' });
 const name = (id) => SUBJECTS.find((s) => s.id === id).short, hours = (n) => `${Math.floor((n * BLOCK) / 60)} h${(n * BLOCK) % 60 ? ` ${(n * BLOCK) % 60} min` : ''}`.replace(/^0 h /, '');
-const midnight = new Date().setHours(0, 0, 0, 0);
 function drawPlan() {
   let per = 4; try { per = Number(localStorage.getItem('lern_blocks')) || 4; } catch { /* private mode */ }
   const days = plan(SUBJECTS, states, per), t = days[0]; if (!t) return;
@@ -52,16 +52,28 @@ function drawPlan() {
     total ? h('p', { class: 'hint' }, 'Nach jeder Dreiviertelstunde fünf Minuten Pause.') : null,
     h('details', {}, h('summary', {}, 'Plan bis zur letzten Klausur'), h('div', { class: 'tbl-scroll' }, h('table', {}, days.slice(1).map((d) => h('tr', {}, h('td', {}, d.date.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })), h('td', {}, [...d.exams.map((id) => `Klausur ${name(id)}`), ...d.blocks.map((b) => `${name(b.id)} ${hours(b.n)}`)].join(' · ') || 'frei')))))));
 }
-drawPlan();
 function backup() {
-  const data = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k !== 'learning_vault') data[k] = localStorage.getItem(k); }
+  const data = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) data[k] = localStorage.getItem(k); }
   const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ app: 'learning', t: Date.now(), data })], { type: 'application/json' })), download: `lernstand-${new Date().toISOString().slice(0, 10)}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 const msg = h('p', { class: 'hint', role: 'status' }), file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async () => {
   try { const j = JSON.parse(await file.files[0].text()); if (j.app !== 'learning') throw 0;
-    for (const [k, v] of Object.entries(j.data)) if (k !== 'learning_vault' && typeof v === 'string') localStorage.setItem(k, v); location.reload();
+    for (const [k, v] of Object.entries(j.data)) if (mine(k) && typeof v === 'string') localStorage.setItem(k, SUBJECTS.some((s) => s.key === k) ? JSON.stringify(merge(null, read(k), JSON.parse(v))) : v); location.reload();
   } catch { msg.textContent = 'Diese Datei ist kein gesicherter Lernstand.'; } } });
-document.getElementById('app').append(
+const cloud = h('p', { class: 'hint', role: 'status', id: 'cloud' });
+const CLOUD = {
+  off: 'Dein Fortschritt liegt nur auf diesem Gerät. Für ein anderes Gerät hier sichern und dort laden.',
+  locked: 'Auf diesem Gerät noch nicht verbunden. Öffne ein Fach und gib einmal dein Passwort ein. Danach ist dein Fortschritt auf allen Geräten gleich.',
+  busy: 'Wird mit deinen anderen Geräten abgeglichen …',
+  ok: 'Auf allen Geräten gleich. Dein Fortschritt wird verschlüsselt gespeichert.',
+  fail: 'Der Abgleich geht gerade nicht, zum Beispiel ohne Internet. Hier ist alles gespeichert und wird später abgeglichen.',
+};
+function draw() {
+week = Date.now() - 7 * 864e5; midnight = new Date().setHours(0, 0, 0, 0);
+rows = SUBJECTS.map((s) => ({ s, n: daysLeft(s.date), st: read(s.key) })).sort((a, b) => (a.n < 0) - (b.n < 0) || a.n - b.n);
+next = rows.find((r) => r.n >= 0); states = Object.fromEntries(SUBJECTS.map((s) => [s.id, read(s.key)]));
+drawPlan();
+document.getElementById('app').replaceChildren(...[
   h('h1', {}, 'Semester 1'),
   h('p', { class: 'lead' }, next ? `Nächste Klausur: ${next.s.name}, ${next.n === 0 ? 'heute' : next.n === 1 ? 'morgen' : `in ${next.n} Tagen`}.` : 'Alle Klausuren sind geschrieben.'),
   h('details', { class: 'howto', open: !Object.values(states).some((s) => s.attempts?.length || s.settings?.steps) }, h('summary', {}, 'So funktioniert’s'), h('ol', { class: 'how' },
@@ -72,11 +84,22 @@ document.getElementById('app').append(
     return h('a', { class: 'exam' + (n < 0 ? ' past' : ''), href: s.id + '/' },
       h('span', { class: 'd' }, n < 0 ? '–' : n, h('small', {}, n === 1 ? 'Tag' : 'Tage')),
       h('span', {}, h('span', { class: 'n' }, s.name), h('div', { class: 'hint' }, `${new Date(s.date).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })} · ${s.minutes} min · ${s.who}`)),
-      h('span', { class: 's hint' }, a.length ? `${a.length} Aufgaben diese Woche` : 'diese Woche noch nichts', m ? h('div', {}, `letzte Probeklausur ${Math.round((m.got / m.max) * 100)} %`) : null));
+      h('span', { class: 's hint' }, a.length ? `${a.length} ${a.length === 1 ? 'Aufgabe' : 'Aufgaben'} diese Woche` : 'diese Woche noch nichts', m ? h('div', {}, `letzte Probeklausur ${Math.round((m.got / m.max) * 100)} %`) : null));
   }),
   h('a', { class: 'exam', href: 'english/' }, h('span', { class: 'd' }, '✓'), h('span', { class: 'n' }, 'Englisch'), h('span', { class: 's hint' }, 'Teil 1 geschrieben')),
-  h('h2', {}, 'Lernstand'), h('p', { class: 'hint' }, 'Dein Fortschritt liegt nur auf diesem Gerät. Für ein anderes Gerät hier sichern und dort laden. Laden ersetzt den Stand auf dem Gerät.'),
-  h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: backup }, 'Sichern'), h('button', { class: 'btn', type: 'button', onclick: () => file.click() }, 'Laden'), file), msg);
+  h('h2', {}, 'Lernstand'), cloud, h('p', { class: 'hint' }, 'Zusätzlich kannst du deinen Stand als Datei sichern. Beim Laden kommt er zum Stand auf diesem Gerät dazu, es geht nichts verloren.'),
+  h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: backup }, 'Sichern'), h('button', { class: 'btn', type: 'button', onclick: () => file.click() }, 'Laden'), file), msg].filter(Boolean));
+}
+let running = false;
+async function refresh() {
+  if (running) return; running = true; cloud.textContent = CLOUD.busy;
+  const r = await syncAll(SUBJECTS.map((s) => s.key)); running = false;
+  if (r.changed) draw(); cloud.textContent = CLOUD[r.state]; cloud.dataset.state = r.state;
+}
+draw(); refresh();
+addEventListener('pageshow', (e) => { if (e.persisted) { draw(); refresh(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
+addEventListener('online', refresh);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

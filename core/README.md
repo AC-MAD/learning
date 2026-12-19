@@ -13,6 +13,7 @@ Vanilla ES modules, no build step, no CDN, offline-capable PWA shell shared by a
 | `pad.js` | `createPad({ height, label, collapsed })` — Pointer Events handwriting canvas (Apple Pencil / touch / mouse), undo, clear, color toggle, DPR scaling, PNG export. |
 | `mock.js` | `runMockExam(container, cfg)` — blueprint-driven timed exam simulator with sticky timer, jump navigation, flag toggle, double-tap hand-in confirmation, per-subtask results, and weak-type training plan. |
 | `shell.js` | `createShell(config)` — hash router with cleanup hooks, dark/light/auto theme switcher, `Alt+1..N` keyboard navigation, Service Worker registration + update banner, `navigator.storage.persist()`. |
+| `sync.js`, `merge.js`, `sync-url.js` | Progress sync: local save first, then encrypted to a small worker. `merge(base, local, remote)` joins two devices without loss. Tests: `tools/mergetest.mjs`, `tools/synctest.py`. |
 | `core.css` | Shared responsive stylesheet (dark/light themes, bottom nav < 900 px / sidebar >= 900 px, >= 44 px touch targets, zero horizontal overflow, `@media print` rules for one-page Spickzettel). |
 
 ## How to Add a New Subject

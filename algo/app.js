@@ -7,6 +7,7 @@
  */
 import { loadData } from '../core/vault.js';
 import { createStore } from '../core/store.js';
+import { attachSync } from '../core/sync.js';
 import { createShell } from '../core/shell.js';
 import { newSeed } from '../core/rng.js';
 import { masteryProgress } from '../core/schedule.js';
@@ -360,7 +361,7 @@ const shell = createShell({
   parents: { loop: 'home', weak: 'home' },
 });
 
-ensureData().then(() => shell.renderRoute()).catch(err => {
+ensureData().then(() => attachSync(store, () => { if (!location.hash || location.hash === '#home') shell.renderRoute(); })).then(() => shell.renderRoute()).catch(err => {
   shell.setPage(pageHeader('Fehler beim Laden', String(err)));
 });
 

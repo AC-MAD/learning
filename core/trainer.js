@@ -9,6 +9,7 @@ import { SUBJECTS, daysLeft } from './subjects.js';
 import { GENS } from './gens.js';
 import { gradeTask, checkField, showAnswer, rubricOf } from './answer.js';
 import { loadData } from './vault.js';
+import { attachSync } from './sync.js';
 import { evidence, homeView, helpView, topicHead, lessonView, peek, progress, markStep } from './journey.js';
 
 const S = SUBJECTS.find((s) => s.id === document.body.dataset.subject);
@@ -303,6 +304,7 @@ async function start() {
     nav: [{ id: 'home', label: 'Start' }, { id: 'cards', label: 'Karteikarten', short: 'Karten' }, { id: 'mock', label: 'Probeklausur', short: 'Klausur' }, { id: 'sheet', label: S.sheet ? 'Spickzettel' : 'Merkblatt', short: S.sheet ? 'Zettel' : 'Merkblatt' }, { id: 'help', label: 'Hilfe' }],
     parents: { train: 'home', mixed: 'home' },
     routes: { home, help, train, mixed, cards, mock, sheet } });
+  await attachSync(store, () => { if (!location.hash || location.hash === '#home') app.renderRoute(); });
   app.renderRoute();
 }
 start().catch((e) => { document.getElementById('app').replaceChildren(h('div', { class: 'card fail' }, h('b', {}, 'Die Daten konnten nicht geladen werden.'), h('p', {}, e.message), btn('Neu laden', () => location.reload(), 'primary'))); });

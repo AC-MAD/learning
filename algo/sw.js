@@ -1,4 +1,4 @@
-const V = 'algo-v7';
+const V = 'algo-v8';
 const ASSETS = [
   './',
   'index.html',
@@ -28,6 +28,9 @@ const ASSETS = [
   '../core/mock.js',
   '../core/shell.js',
   '../core/vault.js',
+  '../core/sync.js',
+  '../core/sync-url.js',
+  '../core/merge.js',
 ];
 
 self.addEventListener('install', e => {

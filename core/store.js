@@ -20,6 +20,7 @@ const DEFAULT_DATA = () => ({
  */
 export function createStore(key) {
   let state = DEFAULT_DATA();
+  const listeners = [];
 
   function load() {
     try {
@@ -46,7 +47,7 @@ export function createStore(key) {
     return state;
   }
 
-  function save() {
+  function write() {
     try {
       localStorage.setItem(key, JSON.stringify(state));
     } catch {
@@ -54,7 +55,20 @@ export function createStore(key) {
     }
   }
 
+  function save() {
+    write();
+    listeners.forEach(fn => fn());
+  }
+
+  /** Take over a state merged by the sync. */
+  function replace(next) {
+    state = { ...DEFAULT_DATA(), ...next, settings: { theme: 'auto', ...(next.settings || {}) } };
+    write();
+  }
+
   load();
+  // Another tab saved: follow it, otherwise the next save here would undo it.
+  globalThis.addEventListener?.('storage', e => { if (e.key === key) load(); });
 
   function recordAttempt({ type, mode = 'solo', seed = null, got = 0, max = 1, ok = null, firstError = null, now = Date.now() }) {
     const passed = ok !== null ? Boolean(ok) : (max > 0 ? got >= max * 0.8 : false);
@@ -165,6 +179,8 @@ export function createStore(key) {
     get state() { return state; },
     load,
     save,
+    replace,
+    onSave: fn => listeners.push(fn),
     recordAttempt,
     setNextDue,
     recordMock,

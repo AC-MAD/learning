@@ -1,0 +1,1450 @@
+{
+ "exams": [
+  {
+   "id": "ws2526",
+   "label": "WS 2025/26 (Gedaechtnisprotokoll 2025 Melcher)",
+   "pts": 60,
+   "tasks": [
+    {
+     "id": "ws2526-1",
+     "no": 1,
+     "pts": 6,
+     "title": "SelectionSort",
+     "q": "Sortieren Sie das Array (2, 9, 5, 7, 8, 1, 3) mit dem Verfahren SelectionSort aufsteigend (handschriftlich korrigiert: absteigend). Geben Sie den Zustand des Arrays nach jeder Iteration an und unterstreichen Sie jeweils den bereits sortierten Teil.",
+     "fig": {
+      "type": "array",
+      "values": [
+       2,
+       9,
+       5,
+       7,
+       8,
+       1,
+       3
+      ]
+     },
+     "solution": [
+      "Hinweis: Im gedruckten Text stand 'aufsteigend', handschriftlich 'absteigend' - daher beide Varianten. Sortierter Teil jeweils in eckigen Klammern (= unterstrichen).",
+      "--- Variante A: aufsteigend (gedruckter Text) ---",
+      "Start: 2 9 5 7 8 1 3  (Sortierter Teil in eckigen Klammern; bei jeder Iteration wird das Minimum des unsortierten Teils an die naechste Position getauscht)",
+      "Iteration 1: [1] 9 5 7 8 2 3  (Tausch 2 <-> 1)",
+      "Iteration 2: [1 2] 5 7 8 9 3  (Tausch 9 <-> 2)",
+      "Iteration 3: [1 2 3] 7 8 9 5  (Tausch 5 <-> 3)",
+      "Iteration 4: [1 2 3 5] 8 9 7  (Tausch 7 <-> 5)",
+      "Iteration 5: [1 2 3 5 7] 9 8  (Tausch 8 <-> 7)",
+      "Iteration 6: [1 2 3 5 7 8] 9  (Tausch 9 <-> 8)",
+      "Ergebnis: [1 2 3 5 7 8 9]  (letztes Element ist automatisch am richtigen Platz)",
+      "--- Variante B: absteigend (handschriftlich) ---",
+      "Start: 2 9 5 7 8 1 3  (Sortierter Teil in eckigen Klammern; bei jeder Iteration wird das Maximum des unsortierten Teils an die naechste Position getauscht)",
+      "Iteration 1: [9] 2 5 7 8 1 3  (Tausch 2 <-> 9)",
+      "Iteration 2: [9 8] 5 7 2 1 3  (Tausch 2 <-> 8)",
+      "Iteration 3: [9 8 7] 5 2 1 3  (Tausch 5 <-> 7)",
+      "Iteration 4: [9 8 7 5] 2 1 3  (kein Tausch)",
+      "Iteration 5: [9 8 7 5 3] 1 2  (Tausch 2 <-> 3)",
+      "Iteration 6: [9 8 7 5 3 2] 1  (Tausch 1 <-> 2)",
+      "Ergebnis: [9 8 7 5 3 2 1]  (letztes Element ist automatisch am richtigen Platz)"
+     ],
+     "code": null,
+     "rule": "SelectionSort: pro Durchlauf Minimum (bzw. Maximum bei absteigend) im unsortierten Teil suchen und nach vorn tauschen; ein Zustand pro Iteration, sortierten Teil markieren.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2025 Melcher.pdf (annotierter Scan)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2526-2",
+     "no": 2,
+     "pts": 5,
+     "title": "O-Notation",
+     "q": "Zeigen Sie formal, dass f(n) = 5n^3 + 4n - 3 in O(n^3) liegt. Geben Sie dazu explizit die Konstanten c und n0 an.",
+     "fig": null,
+     "solution": [
+      "Behauptung: f(n) = 5n^3 + 4n - 3 liegt in O(n^3).",
+      "Definition: f in O(g) genau dann, wenn es c > 0 und n0 in N gibt, so dass f(n) <= c * g(n) fuer alle n >= n0. Hier g(n) = n^3.",
+      "Abschaetzung fuer n >= 1: n^k <= n^3 fuer alle k <= 3 (denn n >= 1); negative Summanden koennen weggelassen werden (sie machen f nur kleiner).",
+      "f(n) <= 5*n^3 + 4*n^1   (negative Terme weggelassen)",
+      "     <= 5*n^3 + 4*n^3   (n^k <= n^3 fuer n >= 1)",
+      "     = 9 * n^3",
+      "Waehle c = 9 und n0 = 1. Dann gilt f(n) <= 9 * n^3 fuer alle n >= 1.",
+      "Probe: n = 1: f(1) = 6 <= 9*1 = 9 ok; n = 2: f(2) = 45 <= 9*8 = 72 ok.",
+      "Damit ist f(n) in O(n^3). q.e.d.",
+      "Hinweis: Handschriftlich war der Exponent des ersten Terms vermutlich 3 (f(n) = 5n^3 + 4n - 3), daher O(n^3). Falls es 5n^2 war: gleicher Beweis mit g(n) = n^2, c = 9, n0 = 1."
+     ],
+     "code": null,
+     "rule": "O-Beweis: negative Terme weglassen, n^k <= n^d fuer n >= 1, c = Summe der positiven Koeffizienten, n0 = 1 - und beides explizit hinschreiben.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2025 Melcher.pdf (annotierter Scan)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2526-3",
+     "no": 3,
+     "pts": 9,
+     "title": "Doppelt verkettete Liste: getMax()",
+     "q": "Gegeben ist die folgende Klasse einer doppelt verketteten Liste:\n\npublic class DoubleLinkedList {\n    private Node head;\n    private Node tail;\n\n    private class Node {\n        int value;\n        Node next;\n        Node previous;\n    }\n\n    ...\n}\n\nEmptyListException ist eine Exception, die bei Zugriff auf eine leere Liste geworfen wird. Implementieren Sie die Methode public int getMax(), die den groessten in der Liste gespeicherten Wert zurueckgibt. Ist die Liste leer, soll eine EmptyListException geworfen werden.",
+     "fig": null,
+     "solution": [
+      "Idee: Liste einmal von head bis zum Ende durchlaufen und das bisher groesste Element merken.",
+      "Leere Liste (head == null): EmptyListException werfen.",
+      "Initialisierung mit head.value, Schleife ab head.next, bei groesserem Wert Maximum aktualisieren, am Ende zurueckgeben.",
+      "Laufzeit O(n), zusaetzlicher Speicher O(1). Hinweis: Ist EmptyListException eine unchecked Exception, entfaellt 'throws'. Der Typ von value wurde als int angenommen."
+     ],
+     "code": "public class DoubleLinkedList {\n    private Node head;\n    private Node tail;\n\n    private class Node {\n        int value;\n        Node next;\n        Node previous;\n    }\n\n    public int getMax() throws EmptyListException {\n        if (head == null) {\n            throw new EmptyListException();   // leere Liste: es gibt kein Maximum\n        }\n        int max = head.value;                 // erstes Element als vorlaeufiges Maximum\n        Node current = head.next;\n        while (current != null) {\n            if (current.value > max) {\n                max = current.value;\n            }\n            current = current.next;\n        }\n        return max;\n    }\n}",
+     "rule": "Liste durchlaufen: leere Liste zuerst abfangen (Exception), dann ab head bis null laufen und Kandidat mitfuehren.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2025 Melcher.pdf (annotierter Scan)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2526-4",
+     "no": 4,
+     "pts": 10,
+     "title": "Binaerer Baum: Begriffe und Traversierung",
+     "q": "Gegeben ist der folgende binaere Baum (Knoten: A bis I, Wurzel E; E hat die Kinder B und G; B hat die Kinder A und C; C hat das rechte Kind D; G hat die Kinder F und H; H hat das rechte Kind I).\na) Welcher Knoten ist die Wurzel? (0,5 P)\nb) Welche Knoten sind Blaetter? (2 P)\nc) Wer ist der Elternknoten von H? (0,5 P)\nd) Welche Kinder hat B? (1 P)\ne) Geben Sie die Knoten in Preorder-, Inorder- und Postorder-Reihenfolge an. (6 P)",
+     "fig": {
+      "type": "tree",
+      "root": {
+       "v": "E",
+       "l": {
+        "v": "B",
+        "l": {
+         "v": "A",
+         "l": null,
+         "r": null
+        },
+        "r": {
+         "v": "C",
+         "l": null,
+         "r": {
+          "v": "D",
+          "l": null,
+          "r": null
+         }
+        }
+       },
+       "r": {
+        "v": "G",
+        "l": {
+         "v": "F",
+         "l": null,
+         "r": null
+        },
+        "r": {
+         "v": "H",
+         "l": null,
+         "r": {
+          "v": "I",
+          "l": null,
+          "r": null
+         }
+        }
+       }
+      }
+     },
+     "solution": [
+      "a) Wurzel: E (Knoten ohne Elternknoten). [0,5 P]",
+      "b) Blaetter (Knoten ohne Kinder): A, D, F, I. [2 P]",
+      "c) Elternknoten von H: G. [0,5 P]",
+      "d) Kinder von B: A (links) und C (rechts). [1 P]",
+      "e) [6 P, je 2 P]",
+      "Preorder (Wurzel, links, rechts): E B A C D G F H I",
+      "Inorder (links, Wurzel, rechts): A B C D E F G H I  (bei Suchbaum: aufsteigend sortiert)",
+      "Postorder (links, rechts, Wurzel): A D C B F I H G E"
+     ],
+     "code": null,
+     "rule": "Preorder: Wurzel zuerst; Inorder: Wurzel in der Mitte; Postorder: Wurzel zuletzt - Teilbaeume immer rekursiv links vor rechts.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2025 Melcher.pdf (annotierter Scan)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2526-5",
+     "no": 5,
+     "pts": 10,
+     "title": "Graph: Bahnnetz (Zeichnen, Adjazenzmatrix)",
+     "q": "Gegeben sind fuenf Bahnhoefe A bis E mit den folgenden Direktverbindungen (Entfernung in km): A-D: 90, B-D: 30, C-D: 35, C-E: 50, D-E: 25.\na) Zeichnen Sie den zugehoerigen ungerichteten, gewichteten Graphen. (6 P)\nb) Geben Sie die Adjazenzmatrix an (Knoten alphabetisch sortiert). (4 P)",
+     "fig": {
+      "type": "graph",
+      "directed": false,
+      "weighted": true,
+      "nodes": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "edges": [
+       [
+        "A",
+        "D",
+        90
+       ],
+       [
+        "B",
+        "D",
+        30
+       ],
+       [
+        "C",
+        "D",
+        35
+       ],
+       [
+        "C",
+        "E",
+        50
+       ],
+       [
+        "D",
+        "E",
+        25
+       ]
+      ]
+     },
+     "solution": [
+      "a) Ungerichteter gewichteter Graph, Knoten A-E, Kanten: A-D (90), B-D (30), C-D (35), C-E (50), D-E (25). D ist der zentrale Knoten (Grad 4); A und B sind nur mit D verbunden; C-D-E bilden ein Dreieck. [6 P]",
+      "b) [4 P]",
+      "Adjazenzmatrix (Zeilen/Spalten alphabetisch, 0 = keine Kante, Eintrag = Gewicht; symmetrisch, da ungerichtet):",
+      "    |   A   B   C   D   E",
+      "----+---------------------",
+      "  A |   0   0   0  90   0",
+      "  B |   0   0   0  30   0",
+      "  C |   0   0   0  35  50",
+      "  D |  90  30  35   0  25",
+      "  E |   0   0  50  25   0"
+     ],
+     "code": null,
+     "rule": "Ungerichtet = jede Kante in beide Richtungen eintragen (Matrix symmetrisch); Reihenfolge der Knoten alphabetisch.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2025 Melcher.pdf (annotierter Scan)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2526-6",
+     "no": 6,
+     "pts": 20,
+     "title": "Dijkstra",
+     "q": "Gegeben ist der folgende gerichtete, gewichtete Graph mit den Knoten s, a, b, c, t und den Kanten (s->a: 2, s->b: 3, s->c: 9, a->b: 2, b->c: 5, b->t: 10, c->t: 4). Bestimmen Sie mit dem Algorithmus von Dijkstra den kuerzesten Weg von s nach t. Stellen Sie die einzelnen Schritte in einer Tabelle dar und geben Sie den Weg sowie dessen Laenge an.",
+     "fig": {
+      "type": "graph",
+      "directed": true,
+      "weighted": true,
+      "nodes": [
+       "s",
+       "a",
+       "b",
+       "c",
+       "t"
+      ],
+      "edges": [
+       [
+        "s",
+        "a",
+        2
+       ],
+       [
+        "s",
+        "b",
+        3
+       ],
+       [
+        "s",
+        "c",
+        9
+       ],
+       [
+        "a",
+        "b",
+        2
+       ],
+       [
+        "b",
+        "c",
+        5
+       ],
+       [
+        "b",
+        "t",
+        10
+       ],
+       [
+        "c",
+        "t",
+        4
+       ]
+      ]
+     },
+     "solution": [
+      "Schritt | besucht | d(s) d(a) d(b) d(c) d(t)",
+      "0 | - | 0 inf inf inf inf   (Initialisierung)",
+      "1 | s | 0* 2 3 9 inf",
+      "2 | a | 0* 2* 3 9 inf",
+      "3 | b | 0* 2* 3* 8 13",
+      "4 | c | 0* 2* 3* 8* 12",
+      "5 | t | 0* 2* 3* 8* 12*",
+      "(* = endgueltig, Knoten abgearbeitet; pro Schritt wird der unbesuchte Knoten mit kleinstem d gewaehlt und seine Nachbarn aktualisiert)",
+      "Vorgaenger: a<-s, b<-s, c<-b, t<-c",
+      "Kuerzester Weg: s,b,c,t mit Laenge 12"
+     ],
+     "code": null,
+     "rule": "Dijkstra: pro Schritt den unbesuchten Knoten mit kleinstem d waehlen, Nachbarn aktualisieren, Vorgaenger notieren; am Ende Weg ueber Vorgaenger rueckwaerts lesen.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2025 Melcher.pdf (annotierter Scan)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    }
+   ]
+  },
+  {
+   "id": "ws2425",
+   "label": "WS 2024/25 (Gedaechtnisprotokoll 2024 Melcher)",
+   "pts": 60,
+   "tasks": [
+    {
+     "id": "ws2425-1",
+     "no": 1,
+     "pts": 6,
+     "title": "InsertionSort",
+     "q": "Sortieren Sie das Array (8, 5, 1, 9, 7, 3, 2) mit dem Verfahren InsertionSort aufsteigend. Geben Sie den Zustand des Arrays nach jeder Iteration an und unterstreichen Sie jeweils den bereits sortierten Teil.",
+     "fig": {
+      "type": "array",
+      "values": [
+       8,
+       5,
+       1,
+       9,
+       7,
+       3,
+       2
+      ]
+     },
+     "solution": [
+      "Sortierter Teil in eckigen Klammern (= unterstrichen). Positionsangaben in Klammern sind 1-basiert (Position 1 = ganz links).",
+      "Start: [8] 5 1 9 7 3 2  (erstes Element gilt als sortiert)",
+      "Iteration 1: [5 8] 1 9 7 3 2  (5 wird an Position 1 einsortiert)",
+      "Iteration 2: [1 5 8] 9 7 3 2  (1 wird an Position 1 einsortiert)",
+      "Iteration 3: [1 5 8 9] 7 3 2  (9 wird an Position 4 einsortiert)",
+      "Iteration 4: [1 5 7 8 9] 3 2  (7 wird an Position 3 einsortiert)",
+      "Iteration 5: [1 3 5 7 8 9] 2  (3 wird an Position 2 einsortiert)",
+      "Iteration 6: [1 2 3 5 7 8 9]   (2 wird an Position 2 einsortiert)"
+     ],
+     "code": null,
+     "rule": "InsertionSort: naechstes Element nehmen, von rechts im sortierten Teil verschieben, bis es passt; ein Zustand pro Iteration.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2024.docx",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2425-2",
+     "no": 2,
+     "pts": 5,
+     "title": "O-Notation",
+     "q": "Zeigen Sie formal, dass f(n) = 4n^3 + 2n^2 - 5 in O(n^3) liegt. Geben Sie dazu explizit die Konstanten c und n0 an.",
+     "fig": null,
+     "solution": [
+      "Behauptung: f(n) = 4n^3 + 2n^2 - 5 liegt in O(n^3).",
+      "Definition: f in O(g) genau dann, wenn es c > 0 und n0 in N gibt, so dass f(n) <= c * g(n) fuer alle n >= n0. Hier g(n) = n^3.",
+      "Abschaetzung fuer n >= 1: n^k <= n^3 fuer alle k <= 3 (denn n >= 1); negative Summanden koennen weggelassen werden (sie machen f nur kleiner).",
+      "f(n) <= 4*n^3 + 2*n^2   (negative Terme weggelassen)",
+      "     <= 4*n^3 + 2*n^3   (n^k <= n^3 fuer n >= 1)",
+      "     = 6 * n^3",
+      "Waehle c = 6 und n0 = 1. Dann gilt f(n) <= 6 * n^3 fuer alle n >= 1.",
+      "Probe: n = 1: f(1) = 1 <= 6*1 = 6 ok; n = 2: f(2) = 35 <= 6*8 = 48 ok.",
+      "Damit ist f(n) in O(n^3). q.e.d."
+     ],
+     "code": null,
+     "rule": "O-Beweis: negative Terme weglassen, n^k <= n^d fuer n >= 1, c = Summe der positiven Koeffizienten, n0 = 1 - und beides explizit hinschreiben.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2024.docx",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2425-3",
+     "no": 3,
+     "pts": 7,
+     "title": "Abstrakte Datentypen: Ausgabe (Stack/Queue)",
+     "q": "Gegeben sind die Schnittstellen Stack und Queue sowie die Implementierungen ListStack und ListQueue (Methoden: push, pop, top, isEmpty bzw. enter, leave, front, isEmpty). Was gibt das folgende Programm aus?\n\nStack stack = new ListStack();\nstack.push(1);\nstack.push(2);\nSystem.out.println(stack.top());\nstack.pop();\nSystem.out.println(stack.top());\nSystem.out.println(stack.isEmpty());\n\nQueue queue = new ListQueue();\nqueue.enter(1);\nqueue.enter(2);\nSystem.out.println(queue.front());\nqueue.leave();\nSystem.out.println(queue.front());\nSystem.out.println(queue.isEmpty());\nqueue.enter(3);\nSystem.out.println(queue.front());",
+     "fig": null,
+     "solution": [
+      "Stack (LIFO, top liefert das zuletzt eingefuegte Element ohne es zu entfernen):",
+      "push(1): Stack = [1]; push(2): Stack = [1,2] (2 oben)",
+      "Ausgabe 1: top() -> 2",
+      "pop() entfernt die 2; Stack = [1]",
+      "Ausgabe 2: top() -> 1",
+      "Ausgabe 3: isEmpty() -> false (die 1 ist noch drin)",
+      "Queue (FIFO, front liefert das aelteste Element ohne es zu entfernen):",
+      "enter(1): Queue = [1]; enter(2): Queue = [1,2] (1 vorn)",
+      "Ausgabe 4: front() -> 1",
+      "leave() entfernt die 1; Queue = [2]",
+      "Ausgabe 5: front() -> 2",
+      "Ausgabe 6: isEmpty() -> false",
+      "enter(3): Queue = [2,3]",
+      "Ausgabe 7: front() -> 2",
+      "Gesamtausgabe (7 Zeilen): 2 / 1 / false / 1 / 2 / false / 2"
+     ],
+     "code": null,
+     "rule": "Stack = LIFO (top/pop vom zuletzt eingefuegten), Queue = FIFO (front/leave vom aeltesten); top/front entfernen nichts.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2024.docx",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2425-4",
+     "no": 4,
+     "pts": 12,
+     "title": "Binaerer Baum (Traversierung) und 2-3-Suchbaum (Punkte unsicher)",
+     "q": "a) Gegeben ist der Baum mit Wurzel E; E hat die Kinder C und H; C hat die Kinder B und D; H hat die Kinder F und I; B hat das linke Kind A; F hat das rechte Kind G. Geben Sie Preorder, Inorder und Postorder an.\nb) Fuegen Sie die Werte 3, 9, 4, 8, 1 (in dieser Reihenfolge) in einen anfangs leeren 2-3-Suchbaum ein. Zeichnen Sie den Baum nach jeder Einfuegung. (Punkte unsicher: 12 P fuer Aufgabe 4 angenommen)",
+     "fig": {
+      "type": "tree",
+      "root": {
+       "v": "E",
+       "l": {
+        "v": "C",
+        "l": {
+         "v": "B",
+         "l": {
+          "v": "A",
+          "l": null,
+          "r": null
+         },
+         "r": null
+        },
+        "r": {
+         "v": "D",
+         "l": null,
+         "r": null
+        }
+       },
+       "r": {
+        "v": "H",
+        "l": {
+         "v": "F",
+         "l": null,
+         "r": {
+          "v": "G",
+          "l": null,
+          "r": null
+         }
+        },
+        "r": {
+         "v": "I",
+         "l": null,
+         "r": null
+        }
+       }
+      }
+     },
+     "solution": [
+      "Baum: E ist Wurzel; Kinder C und H; C -> B (links), D (rechts); H -> F (links), I (rechts); B hat linkes Kind A; F hat rechtes Kind G.",
+      "a)",
+      "Preorder (Wurzel, links, rechts): E C B A D H F G I",
+      "Inorder (links, Wurzel, rechts): A B C D E F G H I  (bei Suchbaum: aufsteigend sortiert)",
+      "Postorder (links, rechts, Wurzel): A B D C G F I H E",
+      "b) 2-3-Suchbaum, Einfuegereihenfolge 3, 9, 4, 8, 1 (Knoten: [a] = 2-Knoten, [a | b] = 3-Knoten; ein 4-Knoten [a|b|c] wird sofort gespalten: mittlerer Wert wandert nach oben).",
+      "Einfuegen 3: [3]",
+      "Einfuegen 9: [3 | 9]  (3-Knoten, Wurzel)",
+      "Einfuegen 4: es entsteht temporaer [3 | 4 | 9] -> Split: 4 wird Wurzel, 3 und 9 werden Kinder.  Baum: [4] mit Kindern [3] und [9]",
+      "Einfuegen 8: 8 > 4 -> rechts zu [9] -> [8 | 9].  Baum: [4] mit Kindern [3] und [8 | 9]",
+      "Einfuegen 1: 1 < 4 -> links zu [3] -> [1 | 3].  Baum: [4] mit Kindern [1 | 3] und [8 | 9]  (kein weiterer Split noetig)",
+      "Endergebnis: Wurzel [4]; linkes Kind [1 | 3]; rechtes Kind [8 | 9]. Alle Blaetter auf gleicher Tiefe."
+     ],
+     "code": null,
+     "rule": "2-3-Baum: in Blatt einfuegen; 3 Werte im Knoten -> mittleren nach oben schieben (Split); bei innerem Knoten werden die 4 Kinder auf die zwei neuen Knoten verteilt; alle Blaetter bleiben auf gleicher Hoehe.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2024.docx",
+     "keyBy": "trainer (selbst berechnet, geprüft)",
+     "note": "Punkte unsicher"
+    },
+    {
+     "id": "ws2425-5",
+     "no": 5,
+     "pts": 10,
+     "title": "Doppelt verkettete Liste: getInt(int index) (Punkte unsicher)",
+     "q": "Gegeben ist die folgende Klasse einer doppelt verketteten Liste:\n\npublic class DoubleLinkedList {\n    private Node head;\n    private Node tail;\n\n    private class Node {\n        int value;\n        Node next;\n        Node previous;\n    }\n\n    ...\n}\n\nEmptyListException ist eine Exception, die bei Zugriff auf eine leere Liste geworfen wird. Implementieren Sie die Methode public int getInt(int index), die den Wert an der Position index (Zaehlung ab 0, vom Kopf der Liste aus) zurueckgibt. Gibt es keinen Wert (leere Liste) oder ist der Index ungueltig, soll eine Exception geworfen werden.",
+     "fig": null,
+     "solution": [
+      "Idee: ab head index-mal mit next weiterlaufen und den Wert des erreichten Knotens zurueckgeben.",
+      "Leere Liste -> EmptyListException; index < 0 oder index >= Laenge (current wird null) -> IndexOutOfBoundsException (alternativ eine eigene Exception; die genaue Exception-Klasse war im Protokoll nicht eindeutig).",
+      "Laufzeit O(index). Hinweis: Der Typ von value wurde als int angenommen."
+     ],
+     "code": "public class DoubleLinkedList {\n    private Node head;\n    private Node tail;\n\n    private class Node {\n        int value;\n        Node next;\n        Node previous;\n    }\n\n    public int getInt(int index) throws EmptyListException {\n        if (head == null) {\n            throw new EmptyListException();            // kein Wert vorhanden\n        }\n        if (index < 0) {\n            throw new IndexOutOfBoundsException(\"Ungueltiger Index: \" + index);\n        }\n        Node current = head;\n        for (int i = 0; i < index; i++) {\n            current = current.next;\n            if (current == null) {                     // Liste ist kuerzer als index+1\n                throw new IndexOutOfBoundsException(\"Ungueltiger Index: \" + index);\n            }\n        }\n        return current.value;\n    }\n}",
+     "rule": "Liste durchlaufen: leere Liste zuerst abfangen (Exception), Index auf < 0 pruefen, dann index-mal next folgen und bei null (Index zu gross) Exception werfen.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2024.docx",
+     "keyBy": "trainer (selbst berechnet, geprüft)",
+     "note": "Punkte unsicher"
+    },
+    {
+     "id": "ws2425-6",
+     "no": 6,
+     "pts": 20,
+     "title": "Dijkstra",
+     "q": "Gegeben ist der folgende gerichtete, gewichtete Graph mit den Knoten s, a, b, c, t und den Kanten (s->a: 2, s->b: 6, s->c: 10, a->b: 3, b->t: 11, b->c: 4, c->t: 5). Bestimmen Sie mit dem Algorithmus von Dijkstra den kuerzesten Weg von s nach t. Stellen Sie die einzelnen Schritte in einer Tabelle dar und geben Sie den Weg sowie dessen Laenge an.",
+     "fig": {
+      "type": "graph",
+      "directed": true,
+      "weighted": true,
+      "nodes": [
+       "s",
+       "a",
+       "b",
+       "c",
+       "t"
+      ],
+      "edges": [
+       [
+        "s",
+        "a",
+        2
+       ],
+       [
+        "s",
+        "b",
+        6
+       ],
+       [
+        "s",
+        "c",
+        10
+       ],
+       [
+        "a",
+        "b",
+        3
+       ],
+       [
+        "b",
+        "t",
+        11
+       ],
+       [
+        "b",
+        "c",
+        4
+       ],
+       [
+        "c",
+        "t",
+        5
+       ]
+      ]
+     },
+     "solution": [
+      "Schritt | besucht | d(s) d(a) d(b) d(c) d(t)",
+      "0 | - | 0 inf inf inf inf   (Initialisierung)",
+      "1 | s | 0* 2 6 10 inf",
+      "2 | a | 0* 2* 5 10 inf",
+      "3 | b | 0* 2* 5* 9 16",
+      "4 | c | 0* 2* 5* 9* 14",
+      "5 | t | 0* 2* 5* 9* 14*",
+      "(* = endgueltig, Knoten abgearbeitet; pro Schritt wird der unbesuchte Knoten mit kleinstem d gewaehlt und seine Nachbarn aktualisiert)",
+      "Vorgaenger: a<-s, b<-a, c<-b, t<-c",
+      "Kuerzester Weg: s,a,b,c,t mit Laenge 14"
+     ],
+     "code": null,
+     "rule": "Dijkstra: pro Schritt den unbesuchten Knoten mit kleinstem d waehlen, Nachbarn aktualisieren, Vorgaenger notieren; am Ende Weg ueber Vorgaenger rueckwaerts lesen.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2024.docx",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    }
+   ]
+  },
+  {
+   "id": "ws2324",
+   "label": "WS 2023/24 (rekonstruiert, Melcher)",
+   "pts": 60,
+   "tasks": [
+    {
+     "id": "ws2324-1",
+     "no": 1,
+     "pts": 6,
+     "title": "SelectionSort",
+     "q": "Sortieren Sie das Array (2, 9, 5, 7, 8, 1, 3) mit dem Verfahren SelectionSort absteigend. Geben Sie den Zustand des Arrays nach jeder Iteration an und unterstreichen Sie jeweils den bereits sortierten Teil.",
+     "fig": {
+      "type": "array",
+      "values": [
+       2,
+       9,
+       5,
+       7,
+       8,
+       1,
+       3
+      ]
+     },
+     "solution": [
+      "Hinweis: Handschriftlich 'absteigend' - groesstes Element kommt nach vorn. Sortierter Teil in eckigen Klammern (= unterstrichen).",
+      "Start: 2 9 5 7 8 1 3  (Sortierter Teil in eckigen Klammern; bei jeder Iteration wird das Maximum des unsortierten Teils an die naechste Position getauscht)",
+      "Iteration 1: [9] 2 5 7 8 1 3  (Tausch 2 <-> 9)",
+      "Iteration 2: [9 8] 5 7 2 1 3  (Tausch 2 <-> 8)",
+      "Iteration 3: [9 8 7] 5 2 1 3  (Tausch 5 <-> 7)",
+      "Iteration 4: [9 8 7 5] 2 1 3  (kein Tausch)",
+      "Iteration 5: [9 8 7 5 3] 1 2  (Tausch 2 <-> 3)",
+      "Iteration 6: [9 8 7 5 3 2] 1  (Tausch 1 <-> 2)",
+      "Ergebnis: [9 8 7 5 3 2 1]  (letztes Element ist automatisch am richtigen Platz)"
+     ],
+     "code": null,
+     "rule": "SelectionSort: pro Durchlauf Minimum (bzw. Maximum bei absteigend) im unsortierten Teil suchen und nach vorn tauschen; ein Zustand pro Iteration, sortierten Teil markieren.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2023 Melcher.pdf (annotiert)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2324-2",
+     "no": 2,
+     "pts": 5,
+     "title": "O-Notation",
+     "q": "Zeigen Sie formal, dass f(n) = 4n^2 + 3n - 1 in O(n^2) liegt. Geben Sie dazu explizit die Konstanten c und n0 an.",
+     "fig": null,
+     "solution": [
+      "Behauptung: f(n) = 4n^2 + 3n - 1 liegt in O(n^2).",
+      "Definition: f in O(g) genau dann, wenn es c > 0 und n0 in N gibt, so dass f(n) <= c * g(n) fuer alle n >= n0. Hier g(n) = n^2.",
+      "Abschaetzung fuer n >= 1: n^k <= n^2 fuer alle k <= 2 (denn n >= 1); negative Summanden koennen weggelassen werden (sie machen f nur kleiner).",
+      "f(n) <= 4*n^2 + 3*n^1   (negative Terme weggelassen)",
+      "     <= 4*n^2 + 3*n^2   (n^k <= n^2 fuer n >= 1)",
+      "     = 7 * n^2",
+      "Waehle c = 7 und n0 = 1. Dann gilt f(n) <= 7 * n^2 fuer alle n >= 1.",
+      "Probe: n = 1: f(1) = 6 <= 7*1 = 7 ok; n = 2: f(2) = 21 <= 7*4 = 28 ok.",
+      "Damit ist f(n) in O(n^2). q.e.d."
+     ],
+     "code": null,
+     "rule": "O-Beweis: negative Terme weglassen, n^k <= n^d fuer n >= 1, c = Summe der positiven Koeffizienten, n0 = 1 - und beides explizit hinschreiben.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2023 Melcher.pdf (annotiert)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2324-3",
+     "no": 3,
+     "pts": 9,
+     "title": "Doppelt verkettete Liste: getMin()",
+     "q": "Gegeben ist die folgende Klasse einer doppelt verketteten Liste:\n\npublic class DoubleLinkedList {\n    private Node head;\n    private Node tail;\n\n    private class Node {\n        int value;\n        Node next;\n        Node previous;\n    }\n\n    ...\n}\n\nEmptyListException ist eine Exception, die bei Zugriff auf eine leere Liste geworfen wird. Implementieren Sie die Methode public int getMin(), die den kleinsten in der Liste gespeicherten Wert zurueckgibt. Ist die Liste leer, soll eine EmptyListException geworfen werden.",
+     "fig": null,
+     "solution": [
+      "Idee: Liste einmal von head bis zum Ende durchlaufen und das bisher kleinste Element merken.",
+      "Leere Liste (head == null): EmptyListException werfen.",
+      "Initialisierung mit head.value, Schleife ab head.next, bei kleinerem Wert Minimum aktualisieren, am Ende zurueckgeben.",
+      "Laufzeit O(n), zusaetzlicher Speicher O(1). Hinweis: Ist EmptyListException eine unchecked Exception, entfaellt 'throws'. Der Typ von value wurde als int angenommen."
+     ],
+     "code": "public class DoubleLinkedList {\n    private Node head;\n    private Node tail;\n\n    private class Node {\n        int value;\n        Node next;\n        Node previous;\n    }\n\n    public int getMin() throws EmptyListException {\n        if (head == null) {\n            throw new EmptyListException();   // leere Liste: es gibt kein Minimum\n        }\n        int min = head.value;                 // erstes Element als vorlaeufiges Minimum\n        Node current = head.next;\n        while (current != null) {\n            if (current.value < min) {\n                min = current.value;\n            }\n            current = current.next;\n        }\n        return min;\n    }\n}",
+     "rule": "Liste durchlaufen: leere Liste zuerst abfangen (Exception), dann ab head bis null laufen und Kandidat mitfuehren.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2023 Melcher.pdf (annotiert)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2324-4",
+     "no": 4,
+     "pts": 10,
+     "title": "Binaerer Baum: Begriffe und Traversierung",
+     "q": "Gegeben ist der folgende binaere Baum (Knoten: A bis I, Wurzel E; E hat die Kinder B und G; B hat die Kinder A und C; C hat das rechte Kind D; G hat die Kinder F und H; H hat das rechte Kind I).\na) Welcher Knoten ist die Wurzel? (0,5 P)\nb) Welche Knoten sind Blaetter? (2 P)\nc) Wer ist der Elternknoten von H? (0,5 P)\nd) Welche Kinder hat B? (1 P)\ne) Geben Sie die Knoten in Preorder-, Inorder- und Postorder-Reihenfolge an. (6 P)",
+     "fig": {
+      "type": "tree",
+      "root": {
+       "v": "E",
+       "l": {
+        "v": "B",
+        "l": {
+         "v": "A",
+         "l": null,
+         "r": null
+        },
+        "r": {
+         "v": "C",
+         "l": null,
+         "r": {
+          "v": "D",
+          "l": null,
+          "r": null
+         }
+        }
+       },
+       "r": {
+        "v": "G",
+        "l": {
+         "v": "F",
+         "l": null,
+         "r": null
+        },
+        "r": {
+         "v": "H",
+         "l": null,
+         "r": {
+          "v": "I",
+          "l": null,
+          "r": null
+         }
+        }
+       }
+      }
+     },
+     "solution": [
+      "a) Wurzel: E (Knoten ohne Elternknoten). [0,5 P]",
+      "b) Blaetter (Knoten ohne Kinder): A, D, F, I. [2 P]",
+      "c) Elternknoten von H: G. [0,5 P]",
+      "d) Kinder von B: A (links) und C (rechts). [1 P]",
+      "e) [6 P, je 2 P]",
+      "Preorder (Wurzel, links, rechts): E B A C D G F H I",
+      "Inorder (links, Wurzel, rechts): A B C D E F G H I  (bei Suchbaum: aufsteigend sortiert)",
+      "Postorder (links, rechts, Wurzel): A D C B F I H G E"
+     ],
+     "code": null,
+     "rule": "Preorder: Wurzel zuerst; Inorder: Wurzel in der Mitte; Postorder: Wurzel zuletzt - Teilbaeume immer rekursiv links vor rechts.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2023 Melcher.pdf (annotiert)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2324-5",
+     "no": 5,
+     "pts": 10,
+     "title": "Graph: E-Mail-Verkehr (Zeichnen, Adjazenzliste)",
+     "q": "In einem E-Mail-System wird festgehalten, wie viele Mails (pro Woche) von einer Person an eine andere gesendet werden: Alexander->Beate 30, Alexander->Christian 15, Alexander->Daniela 27, Christian->Daniela 5, Christian->Elias 14, Daniela->Christian 4, Daniela->Elias 21, Elias->Christian 7, Elias->Daniela 11.\na) Zeichnen Sie den zugehoerigen gerichteten, gewichteten Graphen.\nb) Geben Sie die Adjazenzliste an (Knoten alphabetisch; Gewichte nicht noetig).",
+     "fig": {
+      "type": "graph",
+      "directed": true,
+      "weighted": true,
+      "nodes": [
+       "Alexander",
+       "Beate",
+       "Christian",
+       "Daniela",
+       "Elias"
+      ],
+      "edges": [
+       [
+        "Alexander",
+        "Beate",
+        30
+       ],
+       [
+        "Alexander",
+        "Christian",
+        15
+       ],
+       [
+        "Alexander",
+        "Daniela",
+        27
+       ],
+       [
+        "Christian",
+        "Daniela",
+        5
+       ],
+       [
+        "Christian",
+        "Elias",
+        14
+       ],
+       [
+        "Daniela",
+        "Christian",
+        4
+       ],
+       [
+        "Daniela",
+        "Elias",
+        21
+       ],
+       [
+        "Elias",
+        "Christian",
+        7
+       ],
+       [
+        "Elias",
+        "Daniela",
+        11
+       ]
+      ]
+     },
+     "solution": [
+      "a) Gerichteter gewichteter Graph mit den Knoten Alexander, Beate, Christian, Daniela, Elias und den neun Kanten (Pfeil von Absender zu Empfaenger, Gewicht an der Kante): Alexander->Beate (30); Alexander->Christian (15); Alexander->Daniela (27); Christian->Daniela (5); Christian->Elias (14); Daniela->Christian (4); Daniela->Elias (21); Elias->Christian (7); Elias->Daniela (11). Christian<->Daniela und Christian<->Elias bzw. Daniela<->Elias sind jeweils zwei getrennte Pfeile in Gegenrichtung (mit unterschiedlichen Gewichten). Beate hat nur eingehende Kanten.",
+      "Adjazenzliste (alphabetisch, Nachfolger pro Knoten; Gewichte nicht verlangt):",
+      "Alexander -> Beate, Christian, Daniela",
+      "Beate -> (keine ausgehenden Kanten)",
+      "Christian -> Daniela, Elias",
+      "Daniela -> Christian, Elias",
+      "Elias -> Christian, Daniela"
+     ],
+     "code": null,
+     "rule": "Gerichtet = Pfeile; Hin- und Rueckrichtung sind getrennte Kanten mit eigenem Gewicht. Adjazenzliste: pro Knoten nur Nachfolger.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2023 Melcher.pdf (annotiert)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2324-6",
+     "no": 6,
+     "pts": 20,
+     "title": "Dijkstra",
+     "q": "Gegeben ist der folgende gerichtete, gewichtete Graph mit den Knoten s, a, b, c, t und den Kanten (s->a: 2, s->b: 3, s->c: 9, a->b: 2, b->c: 5, b->t: 10, c->t: 4). Bestimmen Sie mit dem Algorithmus von Dijkstra den kuerzesten Weg von s nach t. Stellen Sie die einzelnen Schritte in einer Tabelle dar und geben Sie den Weg sowie dessen Laenge an.",
+     "fig": {
+      "type": "graph",
+      "directed": true,
+      "weighted": true,
+      "nodes": [
+       "s",
+       "a",
+       "b",
+       "c",
+       "t"
+      ],
+      "edges": [
+       [
+        "s",
+        "a",
+        2
+       ],
+       [
+        "s",
+        "b",
+        3
+       ],
+       [
+        "s",
+        "c",
+        9
+       ],
+       [
+        "a",
+        "b",
+        2
+       ],
+       [
+        "b",
+        "c",
+        5
+       ],
+       [
+        "b",
+        "t",
+        10
+       ],
+       [
+        "c",
+        "t",
+        4
+       ]
+      ]
+     },
+     "solution": [
+      "Schritt | besucht | d(s) d(a) d(b) d(c) d(t)",
+      "0 | - | 0 inf inf inf inf   (Initialisierung)",
+      "1 | s | 0* 2 3 9 inf",
+      "2 | a | 0* 2* 3 9 inf",
+      "3 | b | 0* 2* 3* 8 13",
+      "4 | c | 0* 2* 3* 8* 12",
+      "5 | t | 0* 2* 3* 8* 12*",
+      "(* = endgueltig, Knoten abgearbeitet; pro Schritt wird der unbesuchte Knoten mit kleinstem d gewaehlt und seine Nachbarn aktualisiert)",
+      "Vorgaenger: a<-s, b<-s, c<-b, t<-c",
+      "Kuerzester Weg: s,b,c,t mit Laenge 12"
+     ],
+     "code": null,
+     "rule": "Dijkstra: pro Schritt den unbesuchten Knoten mit kleinstem d waehlen, Nachbarn aktualisieren, Vorgaenger notieren; am Ende Weg ueber Vorgaenger rueckwaerts lesen.",
+     "origin": "protocol",
+     "src": "Gedächtnisprotokoll 2023 Melcher.pdf (annotiert)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    }
+   ]
+  },
+  {
+   "id": "ws2122",
+   "label": "WS 2021/22 (rekonstruiert, Melcher)",
+   "pts": 60,
+   "tasks": [
+    {
+     "id": "ws2122-1",
+     "no": 1,
+     "pts": 6,
+     "title": "SelectionSort",
+     "q": "Sortieren Sie das Array (2, 9, 5, 7, 8, 1, 3) mit dem Verfahren SelectionSort aufsteigend. Geben Sie den Zustand des Arrays nach jeder Iteration an und unterstreichen Sie jeweils den bereits sortierten Teil.",
+     "fig": {
+      "type": "array",
+      "values": [
+       2,
+       9,
+       5,
+       7,
+       8,
+       1,
+       3
+      ]
+     },
+     "solution": [
+      "Sortierter Teil in eckigen Klammern (= unterstrichen).",
+      "Start: 2 9 5 7 8 1 3  (Sortierter Teil in eckigen Klammern; bei jeder Iteration wird das Minimum des unsortierten Teils an die naechste Position getauscht)",
+      "Iteration 1: [1] 9 5 7 8 2 3  (Tausch 2 <-> 1)",
+      "Iteration 2: [1 2] 5 7 8 9 3  (Tausch 9 <-> 2)",
+      "Iteration 3: [1 2 3] 7 8 9 5  (Tausch 5 <-> 3)",
+      "Iteration 4: [1 2 3 5] 8 9 7  (Tausch 7 <-> 5)",
+      "Iteration 5: [1 2 3 5 7] 9 8  (Tausch 8 <-> 7)",
+      "Iteration 6: [1 2 3 5 7 8] 9  (Tausch 9 <-> 8)",
+      "Ergebnis: [1 2 3 5 7 8 9]  (letztes Element ist automatisch am richtigen Platz)"
+     ],
+     "code": null,
+     "rule": "SelectionSort: pro Durchlauf Minimum (bzw. Maximum bei absteigend) im unsortierten Teil suchen und nach vorn tauschen; ein Zustand pro Iteration, sortierten Teil markieren.",
+     "origin": "source",
+     "src": "Altklausur Klausur 2021-22.pdf (Originalaufgaben)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2122-2",
+     "no": 2,
+     "pts": 5,
+     "title": "O-Notation",
+     "q": "Zeigen Sie formal, dass f(n) = 2n^3 + 3n^2 - 4 in O(n^3) liegt. Geben Sie dazu explizit die Konstanten c und n0 an.",
+     "fig": null,
+     "solution": [
+      "Behauptung: f(n) = 2n^3 + 3n^2 - 4 liegt in O(n^3).",
+      "Definition: f in O(g) genau dann, wenn es c > 0 und n0 in N gibt, so dass f(n) <= c * g(n) fuer alle n >= n0. Hier g(n) = n^3.",
+      "Abschaetzung fuer n >= 1: n^k <= n^3 fuer alle k <= 3 (denn n >= 1); negative Summanden koennen weggelassen werden (sie machen f nur kleiner).",
+      "f(n) <= 2*n^3 + 3*n^2   (negative Terme weggelassen)",
+      "     <= 2*n^3 + 3*n^3   (n^k <= n^3 fuer n >= 1)",
+      "     = 5 * n^3",
+      "Waehle c = 5 und n0 = 1. Dann gilt f(n) <= 5 * n^3 fuer alle n >= 1.",
+      "Probe: n = 1: f(1) = 1 <= 5*1 = 5 ok; n = 2: f(2) = 24 <= 5*8 = 40 ok.",
+      "Damit ist f(n) in O(n^3). q.e.d."
+     ],
+     "code": null,
+     "rule": "O-Beweis: negative Terme weglassen, n^k <= n^d fuer n >= 1, c = Summe der positiven Koeffizienten, n0 = 1 - und beides explizit hinschreiben.",
+     "origin": "source",
+     "src": "Altklausur Klausur 2021-22.pdf (Originalaufgaben)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2122-3",
+     "no": 3,
+     "pts": 9,
+     "title": "Doppelt verkettete Liste: getMax()",
+     "q": "Gegeben ist die folgende Klasse einer doppelt verketteten Liste:\n\npublic class DoubleLinkedList {\n    private Node head;\n    private Node tail;\n\n    private class Node {\n        int value;\n        Node next;\n        Node previous;\n    }\n\n    ...\n}\n\nEmptyListException ist eine Exception, die bei Zugriff auf eine leere Liste geworfen wird. Implementieren Sie die Methode public int getMax(), die den groessten in der Liste gespeicherten Wert zurueckgibt. Ist die Liste leer, soll eine EmptyListException geworfen werden.",
+     "fig": null,
+     "solution": [
+      "Idee: Liste einmal von head bis zum Ende durchlaufen und das bisher groesste Element merken.",
+      "Leere Liste (head == null): EmptyListException werfen.",
+      "Initialisierung mit head.value, Schleife ab head.next, bei groesserem Wert Maximum aktualisieren, am Ende zurueckgeben.",
+      "Laufzeit O(n), zusaetzlicher Speicher O(1). Hinweis: Ist EmptyListException eine unchecked Exception, entfaellt 'throws'. Der Typ von value wurde als int angenommen."
+     ],
+     "code": "public class DoubleLinkedList {\n    private Node head;\n    private Node tail;\n\n    private class Node {\n        int value;\n        Node next;\n        Node previous;\n    }\n\n    public int getMax() throws EmptyListException {\n        if (head == null) {\n            throw new EmptyListException();   // leere Liste: es gibt kein Maximum\n        }\n        int max = head.value;                 // erstes Element als vorlaeufiges Maximum\n        Node current = head.next;\n        while (current != null) {\n            if (current.value > max) {\n                max = current.value;\n            }\n            current = current.next;\n        }\n        return max;\n    }\n}",
+     "rule": "Liste durchlaufen: leere Liste zuerst abfangen (Exception), dann ab head bis null laufen und Kandidat mitfuehren.",
+     "origin": "source",
+     "src": "Altklausur Klausur 2021-22.pdf (Originalaufgaben)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2122-4",
+     "no": 4,
+     "pts": 10,
+     "title": "Binaerer Baum: Begriffe und Traversierung",
+     "q": "Gegeben ist der folgende binaere Baum (Knoten: A bis I, Wurzel E; E hat die Kinder B und G; B hat die Kinder A und C; C hat das rechte Kind D; G hat die Kinder F und H; H hat das rechte Kind I).\na) Welcher Knoten ist die Wurzel? (0,5 P)\nb) Welche Knoten sind Blaetter? (2 P)\nc) Wer ist der Elternknoten von H? (0,5 P)\nd) Welche Kinder hat B? (1 P)\ne) Geben Sie die Knoten in Preorder-, Inorder- und Postorder-Reihenfolge an. (6 P)",
+     "fig": {
+      "type": "tree",
+      "root": {
+       "v": "E",
+       "l": {
+        "v": "B",
+        "l": {
+         "v": "A",
+         "l": null,
+         "r": null
+        },
+        "r": {
+         "v": "C",
+         "l": null,
+         "r": {
+          "v": "D",
+          "l": null,
+          "r": null
+         }
+        }
+       },
+       "r": {
+        "v": "G",
+        "l": {
+         "v": "F",
+         "l": null,
+         "r": null
+        },
+        "r": {
+         "v": "H",
+         "l": null,
+         "r": {
+          "v": "I",
+          "l": null,
+          "r": null
+         }
+        }
+       }
+      }
+     },
+     "solution": [
+      "a) Wurzel: E (Knoten ohne Elternknoten). [0,5 P]",
+      "b) Blaetter (Knoten ohne Kinder): A, D, F, I. [2 P]",
+      "c) Elternknoten von H: G. [0,5 P]",
+      "d) Kinder von B: A (links) und C (rechts). [1 P]",
+      "e) [6 P, je 2 P]",
+      "Preorder (Wurzel, links, rechts): E B A C D G F H I",
+      "Inorder (links, Wurzel, rechts): A B C D E F G H I  (bei Suchbaum: aufsteigend sortiert)",
+      "Postorder (links, rechts, Wurzel): A D C B F I H G E"
+     ],
+     "code": null,
+     "rule": "Preorder: Wurzel zuerst; Inorder: Wurzel in der Mitte; Postorder: Wurzel zuletzt - Teilbaeume immer rekursiv links vor rechts.",
+     "origin": "source",
+     "src": "Altklausur Klausur 2021-22.pdf (Originalaufgaben)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2122-5",
+     "no": 5,
+     "pts": 10,
+     "title": "Graph: Bahnnetz (Zeichnen, Adjazenzmatrix)",
+     "q": "Gegeben sind fuenf Bahnhoefe A bis E mit den folgenden Direktverbindungen (Entfernung in km): A-D: 90, B-D: 30, C-D: 35, C-E: 50, D-E: 25.\na) Zeichnen Sie den zugehoerigen ungerichteten, gewichteten Graphen. (6 P)\nb) Geben Sie die Adjazenzmatrix an (Knoten alphabetisch sortiert). (4 P)",
+     "fig": {
+      "type": "graph",
+      "directed": false,
+      "weighted": true,
+      "nodes": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "edges": [
+       [
+        "A",
+        "D",
+        90
+       ],
+       [
+        "B",
+        "D",
+        30
+       ],
+       [
+        "C",
+        "D",
+        35
+       ],
+       [
+        "C",
+        "E",
+        50
+       ],
+       [
+        "D",
+        "E",
+        25
+       ]
+      ]
+     },
+     "solution": [
+      "a) Ungerichteter gewichteter Graph, Knoten A-E, Kanten: A-D (90), B-D (30), C-D (35), C-E (50), D-E (25). D ist der zentrale Knoten (Grad 4); A und B sind nur mit D verbunden; C-D-E bilden ein Dreieck. [6 P]",
+      "b) [4 P]",
+      "Adjazenzmatrix (Zeilen/Spalten alphabetisch, 0 = keine Kante, Eintrag = Gewicht; symmetrisch, da ungerichtet):",
+      "    |   A   B   C   D   E",
+      "----+---------------------",
+      "  A |   0   0   0  90   0",
+      "  B |   0   0   0  30   0",
+      "  C |   0   0   0  35  50",
+      "  D |  90  30  35   0  25",
+      "  E |   0   0  50  25   0"
+     ],
+     "code": null,
+     "rule": "Ungerichtet = jede Kante in beide Richtungen eintragen (Matrix symmetrisch); Reihenfolge der Knoten alphabetisch.",
+     "origin": "source",
+     "src": "Altklausur Klausur 2021-22.pdf (Originalaufgaben)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2122-6",
+     "no": 6,
+     "pts": 20,
+     "title": "Dijkstra",
+     "q": "Gegeben ist der folgende gerichtete, gewichtete Graph mit den Knoten s, a, b, c, t und den Kanten (s->a: 2, s->b: 3, s->c: 9, a->b: 2, b->c: 5, b->t: 10, c->t: 4). Bestimmen Sie mit dem Algorithmus von Dijkstra den kuerzesten Weg von s nach t. Stellen Sie die einzelnen Schritte in einer Tabelle dar und geben Sie den Weg sowie dessen Laenge an.",
+     "fig": {
+      "type": "graph",
+      "directed": true,
+      "weighted": true,
+      "nodes": [
+       "s",
+       "a",
+       "b",
+       "c",
+       "t"
+      ],
+      "edges": [
+       [
+        "s",
+        "a",
+        2
+       ],
+       [
+        "s",
+        "b",
+        3
+       ],
+       [
+        "s",
+        "c",
+        9
+       ],
+       [
+        "a",
+        "b",
+        2
+       ],
+       [
+        "b",
+        "c",
+        5
+       ],
+       [
+        "b",
+        "t",
+        10
+       ],
+       [
+        "c",
+        "t",
+        4
+       ]
+      ]
+     },
+     "solution": [
+      "Schritt | besucht | d(s) d(a) d(b) d(c) d(t)",
+      "0 | - | 0 inf inf inf inf   (Initialisierung)",
+      "1 | s | 0* 2 3 9 inf",
+      "2 | a | 0* 2* 3 9 inf",
+      "3 | b | 0* 2* 3* 8 13",
+      "4 | c | 0* 2* 3* 8* 12",
+      "5 | t | 0* 2* 3* 8* 12*",
+      "(* = endgueltig, Knoten abgearbeitet; pro Schritt wird der unbesuchte Knoten mit kleinstem d gewaehlt und seine Nachbarn aktualisiert)",
+      "Vorgaenger: a<-s, b<-s, c<-b, t<-c",
+      "Kuerzester Weg: s,b,c,t mit Laenge 12"
+     ],
+     "code": null,
+     "rule": "Dijkstra: pro Schritt den unbesuchten Knoten mit kleinstem d waehlen, Nachbarn aktualisieren, Vorgaenger notieren; am Ende Weg ueber Vorgaenger rueckwaerts lesen.",
+     "origin": "source",
+     "src": "Altklausur Klausur 2021-22.pdf (Originalaufgaben)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    }
+   ]
+  },
+  {
+   "id": "ws2021",
+   "label": "WS 2020/21 (rekonstruiert, Melcher)",
+   "pts": 60,
+   "tasks": [
+    {
+     "id": "ws2021-1",
+     "no": 1,
+     "pts": 6,
+     "title": "SelectionSort",
+     "q": "Sortieren Sie das Array (2, 9, 4, 5, 7, 1, 3) mit dem Verfahren SelectionSort aufsteigend. Geben Sie den Zustand des Arrays nach jeder Iteration an und unterstreichen Sie jeweils den bereits sortierten Teil.",
+     "fig": {
+      "type": "array",
+      "values": [
+       2,
+       9,
+       4,
+       5,
+       7,
+       1,
+       3
+      ]
+     },
+     "solution": [
+      "Sortierter Teil in eckigen Klammern (= unterstrichen).",
+      "Start: 2 9 4 5 7 1 3  (Sortierter Teil in eckigen Klammern; bei jeder Iteration wird das Minimum des unsortierten Teils an die naechste Position getauscht)",
+      "Iteration 1: [1] 9 4 5 7 2 3  (Tausch 2 <-> 1)",
+      "Iteration 2: [1 2] 4 5 7 9 3  (Tausch 9 <-> 2)",
+      "Iteration 3: [1 2 3] 5 7 9 4  (Tausch 4 <-> 3)",
+      "Iteration 4: [1 2 3 4] 7 9 5  (Tausch 5 <-> 4)",
+      "Iteration 5: [1 2 3 4 5] 9 7  (Tausch 7 <-> 5)",
+      "Iteration 6: [1 2 3 4 5 7] 9  (Tausch 9 <-> 7)",
+      "Ergebnis: [1 2 3 4 5 7 9]  (letztes Element ist automatisch am richtigen Platz)"
+     ],
+     "code": null,
+     "rule": "SelectionSort: pro Durchlauf Minimum (bzw. Maximum bei absteigend) im unsortierten Teil suchen und nach vorn tauschen; ein Zustand pro Iteration, sortierten Teil markieren.",
+     "origin": "source",
+     "src": "Altklausur Klausur 2020.pdf (Originalaufgaben)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2021-2",
+     "no": 2,
+     "pts": 5,
+     "title": "O-Notation",
+     "q": "Zeigen Sie formal, dass f(n) = 3n^2 + 4n - 2 in O(n^2) liegt. Geben Sie dazu explizit die Konstanten c und n0 an.",
+     "fig": null,
+     "solution": [
+      "Behauptung: f(n) = 3n^2 + 4n - 2 liegt in O(n^2).",
+      "Definition: f in O(g) genau dann, wenn es c > 0 und n0 in N gibt, so dass f(n) <= c * g(n) fuer alle n >= n0. Hier g(n) = n^2.",
+      "Abschaetzung fuer n >= 1: n^k <= n^2 fuer alle k <= 2 (denn n >= 1); negative Summanden koennen weggelassen werden (sie machen f nur kleiner).",
+      "f(n) <= 3*n^2 + 4*n^1   (negative Terme weggelassen)",
+      "     <= 3*n^2 + 4*n^2   (n^k <= n^2 fuer n >= 1)",
+      "     = 7 * n^2",
+      "Waehle c = 7 und n0 = 1. Dann gilt f(n) <= 7 * n^2 fuer alle n >= 1.",
+      "Probe: n = 1: f(1) = 5 <= 7*1 = 7 ok; n = 2: f(2) = 18 <= 7*4 = 28 ok.",
+      "Damit ist f(n) in O(n^2). q.e.d."
+     ],
+     "code": null,
+     "rule": "O-Beweis: negative Terme weglassen, n^k <= n^d fuer n >= 1, c = Summe der positiven Koeffizienten, n0 = 1 - und beides explizit hinschreiben.",
+     "origin": "source",
+     "src": "Altklausur Klausur 2020.pdf (Originalaufgaben)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2021-3",
+     "no": 3,
+     "pts": 7,
+     "title": "Abstrakte Datentypen: Ausgabe (Stack/Queue)",
+     "q": "Gegeben sind die Schnittstellen Stack und Queue sowie die Implementierungen ListStack und ListQueue (Methoden: push, pop, top, isEmpty bzw. enter, leave, front, isEmpty). Was gibt das folgende Programm aus?\n\nStack stack = new ListStack();\nstack.push(1);\nstack.push(2);\nSystem.out.println(stack.top());\nstack.pop();\nSystem.out.println(stack.top());\nSystem.out.println(stack.isEmpty());\n\nQueue queue = new ListQueue();\nqueue.enter(1);\nqueue.enter(2);\nSystem.out.println(queue.front());\nqueue.leave();\nSystem.out.println(queue.front());\nSystem.out.println(queue.isEmpty());\nqueue.enter(3);\nSystem.out.println(queue.front());",
+     "fig": null,
+     "solution": [
+      "Stack (LIFO, top liefert das zuletzt eingefuegte Element ohne es zu entfernen):",
+      "push(1): Stack = [1]; push(2): Stack = [1,2] (2 oben)",
+      "Ausgabe 1: top() -> 2",
+      "pop() entfernt die 2; Stack = [1]",
+      "Ausgabe 2: top() -> 1",
+      "Ausgabe 3: isEmpty() -> false (die 1 ist noch drin)",
+      "Queue (FIFO, front liefert das aelteste Element ohne es zu entfernen):",
+      "enter(1): Queue = [1]; enter(2): Queue = [1,2] (1 vorn)",
+      "Ausgabe 4: front() -> 1",
+      "leave() entfernt die 1; Queue = [2]",
+      "Ausgabe 5: front() -> 2",
+      "Ausgabe 6: isEmpty() -> false",
+      "enter(3): Queue = [2,3]",
+      "Ausgabe 7: front() -> 2",
+      "Gesamtausgabe (7 Zeilen): 2 / 1 / false / 1 / 2 / false / 2"
+     ],
+     "code": null,
+     "rule": "Stack = LIFO (top/pop vom zuletzt eingefuegten), Queue = FIFO (front/leave vom aeltesten); top/front entfernen nichts.",
+     "origin": "source",
+     "src": "Altklausur Klausur 2020.pdf (Originalaufgaben)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2021-4",
+     "no": 4,
+     "pts": 12,
+     "title": "Binaerer Baum (Traversierung) und getMax() im Suchbaum",
+     "q": "a) Gegeben ist der Baum mit Wurzel E; E hat die Kinder C und H; C hat die Kinder B und D; H hat die Kinder F und I; B hat das linke Kind A; F hat das rechte Kind G. Geben Sie Preorder, Inorder und Postorder an.\nb) Gegeben ist die Klasse BinarySearchTree (Attribut root; TreeNode mit key, leftChild, rightChild; EmptySearchTreeException). Implementieren Sie public int getMax(), die den groessten Schluessel zurueckgibt; bei leerem Baum soll eine EmptySearchTreeException geworfen werden.\n\npublic class BinarySearchTree {\n    private TreeNode root;\n\n    private class TreeNode {\n        int key;\n        TreeNode leftChild;\n        TreeNode rightChild;\n    }\n\n    ...\n}",
+     "fig": {
+      "type": "tree",
+      "root": {
+       "v": "E",
+       "l": {
+        "v": "C",
+        "l": {
+         "v": "B",
+         "l": {
+          "v": "A",
+          "l": null,
+          "r": null
+         },
+         "r": null
+        },
+        "r": {
+         "v": "D",
+         "l": null,
+         "r": null
+        }
+       },
+       "r": {
+        "v": "H",
+        "l": {
+         "v": "F",
+         "l": null,
+         "r": {
+          "v": "G",
+          "l": null,
+          "r": null
+         }
+        },
+        "r": {
+         "v": "I",
+         "l": null,
+         "r": null
+        }
+       }
+      }
+     },
+     "solution": [
+      "Baum: E ist Wurzel; Kinder C und H; C -> B (links), D (rechts); H -> F (links), I (rechts); B hat linkes Kind A; F hat rechtes Kind G.",
+      "a)",
+      "Preorder (Wurzel, links, rechts): E C B A D H F G I",
+      "Inorder (links, Wurzel, rechts): A B C D E F G H I  (bei Suchbaum: aufsteigend sortiert)",
+      "Postorder (links, rechts, Wurzel): A B D C G F I H E",
+      "b) Im binaeren Suchbaum steht der groesste Schluessel im am weitesten rechts liegenden Knoten: ab root immer rightChild folgen, bis es keinen rechten Nachfolger mehr gibt.",
+      "Leerer Baum (root == null): EmptySearchTreeException. Laufzeit O(Hoehe). Typ von key als int angenommen; ist die Exception unchecked, entfaellt 'throws'."
+     ],
+     "code": "public class BinarySearchTree {\n    private TreeNode root;\n\n    private class TreeNode {\n        int key;\n        TreeNode leftChild;\n        TreeNode rightChild;\n    }\n\n    public int getMax() throws EmptySearchTreeException {\n        if (root == null) {\n            throw new EmptySearchTreeException();   // leerer Baum: kein Maximum\n        }\n        TreeNode current = root;\n        while (current.rightChild != null) {        // groesster Schluessel steht ganz rechts\n            current = current.rightChild;\n        }\n        return current.key;\n    }\n}",
+     "rule": "Suchbaum: Maximum = ganz rechts, Minimum = ganz links; leeren Baum zuerst abfangen.",
+     "origin": "source",
+     "src": "Altklausur Klausur 2020.pdf (Originalaufgaben)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2021-5",
+     "no": 5,
+     "pts": 10,
+     "title": "Graph: E-Mail-Verkehr (Zeichnen, Adjazenzliste)",
+     "q": "In einem E-Mail-System wird festgehalten, wie viele Mails (pro Woche) von einer Person an eine andere gesendet werden: Alexander->Beate 30, Alexander->Christian 15, Alexander->Daniela 27, Christian->Daniela 5, Christian->Elias 14, Daniela->Christian 4, Daniela->Elias 21, Elias->Christian 7, Elias->Daniela 11.\na) Zeichnen Sie den zugehoerigen gerichteten, gewichteten Graphen.\nb) Geben Sie die Adjazenzliste an (Knoten alphabetisch; Gewichte nicht noetig).",
+     "fig": {
+      "type": "graph",
+      "directed": true,
+      "weighted": true,
+      "nodes": [
+       "Alexander",
+       "Beate",
+       "Christian",
+       "Daniela",
+       "Elias"
+      ],
+      "edges": [
+       [
+        "Alexander",
+        "Beate",
+        30
+       ],
+       [
+        "Alexander",
+        "Christian",
+        15
+       ],
+       [
+        "Alexander",
+        "Daniela",
+        27
+       ],
+       [
+        "Christian",
+        "Daniela",
+        5
+       ],
+       [
+        "Christian",
+        "Elias",
+        14
+       ],
+       [
+        "Daniela",
+        "Christian",
+        4
+       ],
+       [
+        "Daniela",
+        "Elias",
+        21
+       ],
+       [
+        "Elias",
+        "Christian",
+        7
+       ],
+       [
+        "Elias",
+        "Daniela",
+        11
+       ]
+      ]
+     },
+     "solution": [
+      "a) Gerichteter gewichteter Graph mit den Knoten Alexander, Beate, Christian, Daniela, Elias und den neun Kanten (Pfeil von Absender zu Empfaenger, Gewicht an der Kante): Alexander->Beate (30); Alexander->Christian (15); Alexander->Daniela (27); Christian->Daniela (5); Christian->Elias (14); Daniela->Christian (4); Daniela->Elias (21); Elias->Christian (7); Elias->Daniela (11). Christian<->Daniela und Christian<->Elias bzw. Daniela<->Elias sind jeweils zwei getrennte Pfeile in Gegenrichtung (mit unterschiedlichen Gewichten). Beate hat nur eingehende Kanten.",
+      "Adjazenzliste (alphabetisch, Nachfolger pro Knoten; Gewichte nicht verlangt):",
+      "Alexander -> Beate, Christian, Daniela",
+      "Beate -> (keine ausgehenden Kanten)",
+      "Christian -> Daniela, Elias",
+      "Daniela -> Christian, Elias",
+      "Elias -> Christian, Daniela"
+     ],
+     "code": null,
+     "rule": "Gerichtet = Pfeile; Hin- und Rueckrichtung sind getrennte Kanten mit eigenem Gewicht. Adjazenzliste: pro Knoten nur Nachfolger.",
+     "origin": "source",
+     "src": "Altklausur Klausur 2020.pdf (Originalaufgaben)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    },
+    {
+     "id": "ws2021-6",
+     "no": 6,
+     "pts": 20,
+     "title": "Dijkstra",
+     "q": "Gegeben ist der folgende gerichtete, gewichtete Graph mit den Knoten s, a, b, c, t und den Kanten (s->a: 2, s->b: 3, s->c: 9, a->b: 2, b->c: 5, b->t: 10, c->t: 4). Bestimmen Sie mit dem Algorithmus von Dijkstra den kuerzesten Weg von s nach t. Stellen Sie die einzelnen Schritte in einer Tabelle dar und geben Sie den Weg sowie dessen Laenge an.",
+     "fig": {
+      "type": "graph",
+      "directed": true,
+      "weighted": true,
+      "nodes": [
+       "s",
+       "a",
+       "b",
+       "c",
+       "t"
+      ],
+      "edges": [
+       [
+        "s",
+        "a",
+        2
+       ],
+       [
+        "s",
+        "b",
+        3
+       ],
+       [
+        "s",
+        "c",
+        9
+       ],
+       [
+        "a",
+        "b",
+        2
+       ],
+       [
+        "b",
+        "c",
+        5
+       ],
+       [
+        "b",
+        "t",
+        10
+       ],
+       [
+        "c",
+        "t",
+        4
+       ]
+      ]
+     },
+     "solution": [
+      "Schritt | besucht | d(s) d(a) d(b) d(c) d(t)",
+      "0 | - | 0 inf inf inf inf   (Initialisierung)",
+      "1 | s | 0* 2 3 9 inf",
+      "2 | a | 0* 2* 3 9 inf",
+      "3 | b | 0* 2* 3* 8 13",
+      "4 | c | 0* 2* 3* 8* 12",
+      "5 | t | 0* 2* 3* 8* 12*",
+      "(* = endgueltig, Knoten abgearbeitet; pro Schritt wird der unbesuchte Knoten mit kleinstem d gewaehlt und seine Nachbarn aktualisiert)",
+      "Vorgaenger: a<-s, b<-s, c<-b, t<-c",
+      "Kuerzester Weg: s,b,c,t mit Laenge 12"
+     ],
+     "code": null,
+     "rule": "Dijkstra: pro Schritt den unbesuchten Knoten mit kleinstem d waehlen, Nachbarn aktualisieren, Vorgaenger notieren; am Ende Weg ueber Vorgaenger rueckwaerts lesen.",
+     "origin": "source",
+     "src": "Altklausur Klausur 2020.pdf (Originalaufgaben)",
+     "keyBy": "trainer (selbst berechnet, geprüft)"
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "protocol": 18,
+  "source": 12,
+  "total": 30
+ }
+}

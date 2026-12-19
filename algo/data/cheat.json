@@ -1,0 +1,678 @@
+{
+ "sections": [
+  {
+   "title": "1 Grundlagen (Vorlesung 1)",
+   "cards": [
+    {
+     "h": "Algorithmus vs. Datenstruktur",
+     "lines": [
+      "Algorithmus = systematisches Lösungsverfahren für ein (wiederkehrendes) Problem; beschreibt, 'was' man tut.",
+      "Eigenschaften: möglichst allgemein; endlich beschreibbar (Beschreibung endlich lang, Laufzeit darf unendlich sein); präzise Sprache (keine Doppeldeutigkeit); besteht aus elementaren, ausführbaren Teilschritten.",
+      "Datenstruktur = Verwaltung einzelner Daten; Operationen z.B. Einfügen, Suchen, Ausgeben, Löschen; beschreibt, 'wie' Daten verwaltet werden."
+     ],
+     "code": null
+    }
+   ]
+  },
+  {
+   "title": "2 Suchen (Vorlesung 2)",
+   "cards": [
+    {
+     "h": "Vorüberlegung / Felder",
+     "lines": [
+      "Lese-/Schreibzugriff auf jede Indexposition eines Felds dauert konstant, unabhängig von der Feldlänge.",
+      "Problem: Ist Wert im Feld? Falls ja: (erste) Indexposition ausgeben, sonst NO_KEY (= -1)."
+     ],
+     "code": null
+    },
+    {
+     "h": "Sequentielle Suche (SeqSearch)",
+     "lines": [
+      "Voraussetzung: keine (Feld darf unsortiert sein). Indexpositionen der Reihe nach mit Suchschlüssel vergleichen.",
+      "Anzahl Vergleiche: bester Fall 1; schlechtester Fall n; Durchschnitt erfolgreich (n+1)/2; erfolglos n."
+     ],
+     "code": "public class SeqSearch {\n  public static final int NO_KEY = -1;\n  public static int search(int[] array, int key) {\n    for (int i = 0; i < array.length; i++) {\n      if (array[i] == key) { return i; }\n    }\n    return NO_KEY;\n  }\n}"
+    },
+    {
+     "h": "Binäre Suche (BinarySearch)",
+     "lines": [
+      "Voraussetzung: Feld aufsteigend sortiert. u = untere, o = obere Grenze, m = Mitte.",
+      "Vergleiche mittleren Wert mit k; k < F[m] -> o := m-1, sonst u := m+1. Abbruch wenn u > o -> NO_KEY.",
+      "Anzahl Vergleiche: bester Fall 1; schlechtester Fall und Durchschnitt ca. log2 n.",
+      "Aufwandsvergleich n = 10/100/1000/10000: sequentiell (n/2) ca. 5/50/500/5000; binär (log2 n) ca. 3,3/6,6/10,0/13,3.",
+      "Lehrbeispiel: Suche 8 in (0,1,2,4,5,8,9,12,13,18): m=4 (5) -> u=5; m=7 (12) -> o=6; m=5 (8) gefunden, Position 5."
+     ],
+     "code": "public class BinarySearch {\n  public static final int NO_KEY = -1;\n  public static int search(int[] array, int key) {\n    int u = 0, o = array.length - 1;\n    while (u <= o) {\n      int m = (u + o) / 2;\n      if (array[m] == key) { return m; }\n      else if (key < array[m]) { o = m - 1; }\n      else { u = m + 1; }\n    }\n    return NO_KEY;\n  }\n}"
+    }
+   ]
+  },
+  {
+   "title": "3 Sortieren (Vorlesung 2)",
+   "cards": [
+    {
+     "h": "InsertionSort (Einfüge-Sortieren)",
+     "lines": [
+      "i läuft von 1 bis n-1; current := F[i] merken; j := i; solange j > 0 und F[j-1] > current: F[j] := F[j-1] (nach rechts schieben), j--; dann F[j] := current (Einfügeposition).",
+      "Linker Teil ist immer sortiert. Es entsteht eine 'Lücke' bei j.",
+      "Trace (5,1,8,3,9,2), Zustand nach jedem i: i=1: 1 5 8 3 9 2 | i=2: 1 5 8 3 9 2 | i=3: 1 3 5 8 9 2 | i=4: 1 3 5 8 9 2 | i=5: 1 2 3 5 8 9 (selbst berechnet)."
+     ],
+     "code": "public class InsertionSort {\n  public static void sort(int[] array) {\n    for (int i = 1; i < array.length; i++) {\n      int current = array[i];\n      int j = i;\n      while (j > 0 && array[j - 1] > current) {\n        array[j] = array[j - 1];\n        j--;\n      }\n      array[j] = current;\n    }\n  }\n}"
+    },
+    {
+     "h": "SelectionSort (Auswahl-Sortieren)",
+     "lines": [
+      "i von 0 bis n-2; min := i; j von i+1 bis n-1: wenn F[j] < F[min] dann min := j; danach Dreieckstausch von F[i] und F[min].",
+      "Es wird auch getauscht, wenn min == i (Selbsttausch, ändert nichts).",
+      "Trace (5,1,8,3,9,2), nach jedem i (min): i=0 (min=1): 1 5 8 3 9 2 | i=1 (min=5): 1 2 8 3 9 5 | i=2 (min=3): 1 2 3 8 9 5 | i=3 (min=5): 1 2 3 5 9 8 | i=4 (min=5): 1 2 3 5 8 9 (selbst berechnet)."
+     ],
+     "code": "public class SelectionSort {\n  public static void sort(int[] array) {\n    for (int i = 0; i < array.length - 1; i++) {\n      int min = i;\n      for (int j = i + 1; j < array.length; j++) {\n        if (array[j] < array[min]) { min = j; }\n      }\n      swap(array, i, min);\n    }\n  }\n  private static void swap(int[] array, int index1, int index2) {\n    int temp = array[index1];\n    array[index1] = array[index2];\n    array[index2] = temp;\n  }\n}"
+    },
+    {
+     "h": "BubbleSort",
+     "lines": [
+      "Wiederhole (do-while): i von 0 bis n-2; wenn F[i] > F[i+1] vertausche, swapped = true; bis ein Durchgang ohne Tausch.",
+      "Große Werte wandern nach rechts. sort2 (Datei): innere Schleife nur bis length - n - 1, n wird pro Durchgang erhöht (sortierter Rand wird ausgespart).",
+      "Trace (5,1,8,3,9,2), nach jedem Durchgang: 1 5 3 8 2 9 | 1 3 5 2 8 9 | 1 3 2 5 8 9 | 1 2 3 5 8 9 | 1 2 3 5 8 9 (letzter ohne Tausch; selbst berechnet)."
+     ],
+     "code": "public class BubbleSort {\n  public static void sort(int[] array) {\n    boolean swapped = false;\n    do {\n      swapped = false;\n      for (int i = 0; i < array.length - 1; i++) {\n        if (array[i] > array[i + 1]) {\n          int temp = array[i];\n          array[i] = array[i + 1];\n          array[i + 1] = temp;\n          swapped = true;\n        }\n      }\n    } while (swapped);\n  }\n}"
+    },
+    {
+     "h": "QuickSort",
+     "lines": [
+      "Rekursiv. Pivot = array[(l+r)/2]. i von links: while array[i] < pivot i++; j von rechts: while array[j] > pivot j--; wenn i < j tausche; wenn i <= j: i++, j--; wiederholen solange i <= j.",
+      "Danach rekursiv: if (l < j) quickSort(l, j); if (i < r) quickSort(i, r).",
+      "Aufwand laut Vorlesung: Insertion, Selection, Bubble ca. n^2; QuickSort ca. n log2 n."
+     ],
+     "code": "private static void quickSort(int[] array, int l, int r) {\n  int pivot = array[(l + r) / 2];\n  int i = l;\n  int j = r;\n  do {\n    while (array[i] < pivot) { i++; }\n    while (array[j] > pivot) { j--; }\n    if (i < j) { swap(array, i, j); }\n    if (i <= j) { i++; j--; }\n  } while (i <= j);\n  if (l < j) { quickSort(array, l, j); }\n  if (i < r) { quickSort(array, i, r); }\n}"
+    },
+    {
+     "h": "Sort-Trace-Tabelle: Format",
+     "lines": [
+      "Zeile pro Schritt: Schritt | i | (j / min) | Feldzustand. Immer Startzustand zuerst hinschreiben.",
+      "Insertion: Zustand nach jedem i (Wert current einsortiert). Selection: nach jedem Tausch, min-Index notieren. Bubble: nach jedem vollständigen Durchgang (Lehrnotiz zählt teils auch jeden einzelnen Tausch/Schritt; Aufgabenstellung beachten, unsicher).",
+      "Aufgabe genau lesen: 'nach jedem Iterationsschritt der äußeren Schleife' ist Standard (Vorlesungsnotiz: 'nach 1. Iterationsschritt ...')."
+     ],
+     "code": null
+    }
+   ]
+  },
+  {
+   "title": "4 Komplexität (Vorlesung 3)",
+   "cards": [
+    {
+     "h": "Begriffe",
+     "lines": [
+      "Aspekte: Laufzeitbedarf und Speicherbedarf.",
+      "Zeit messen (ms) ungeeignet: hängt vom Rechner ab, Technik wird schneller. Besser: Einzelschritte zählen; Laufzeitbedarf f(n) = Anzahl Einzelschritte in Abhängigkeit von der Problemgröße n; nur die Größenordnung zählt.",
+      "Beispiel Summe 1..n: Algorithmus 1 (Schleife) f(n) = 3n+4 (Zählweise rot: int summe=0 :1, int i=1 :1, n * (i<=n, summe=summe+i, i++ :je 1) , letztes i<=n :1, return :1) oder f(n) = 10n+9 (andere Gewichtung der Schritte: 2+2+n*(3+4+3)+3+2); Algorithmus 2 (return n*(n+1)/2) f(n) = 1 bzw. 5."
+     ],
+     "code": null
+    },
+    {
+     "h": "O-Notation (Definition)",
+     "lines": [
+      "f: N -> R+ fällt in Komplexitätsklasse O(g(n)), falls es c in R+ und n0 in N gibt, so dass f(n) <= c * g(n) für alle n >= n0.",
+      "Kurz: f in O(g) <=> es existieren c, n0 für alle n >= n0: f(n) <= c * g(n). 'f(n) in O(g(n))' = 'ist Element von' (Menge von Funktionen, die sich ungefähr wie g verhalten)."
+     ],
+     "code": null
+    },
+    {
+     "h": "Komplexitätsklassen",
+     "lines": [
+      "O(1) konstanter Aufwand | O(log n) logarithmisch | O(n) linear | O(n log n) linear-logarithmisch | O(n^2) quadratisch | O(n^k), k >= 1 polynomial | O(k^n), k > 1 exponentiell.",
+      "Wachstumsvergleich (Vorlesungsnotiz): konstante, lineare, quadratische Funktionen; Konstanten verändern die Aufwandsklasse nicht (logarithmisch-linearer -> quadratischer Aufwand ist Klassenwechsel)."
+     ],
+     "code": null
+    },
+    {
+     "h": "Beweismuster O-Notation (wie in der Vorlesung)",
+     "lines": [
+      "1) Vermutung: f(n) = 3n+4 in O(n).",
+      "2) Zu zeigen: Es gibt c > 0 und n0 in N, so dass für alle n >= n0 gilt: f(n) <= c * g(n), hier 3n+4 <= c * n.",
+      "3) Es gilt: f(n) = 3n + 4 <= 3n + n = 4n = 4 * g(n). Nebenbemerkung: 4 <= n für alle n >= 4 => n0 = 4. => c = 4, n0 = 4. q.e.d.",
+      "Zweites Beispiel: f(n) = 10n+9: Nebenbemerkung 9 <= n für n >= 9 (n0 = 9); 10n+9 <= 10n+n = 11n => c = 11.",
+      "Konstante: f(n) = 1 in O(1): 1 <= c * 1 mit c = 1, n0 = 1 (für alle n); f(n) = 5: c = 5.",
+      "Polynom allgemein (Muster, nicht wörtlich Vorlesung, unsicher): f(n) = a*n^2 + b*n + c: Abschätzen b*n <= b*n^2 (n>=1), c <= c*n^2 (n>=1) => f(n) <= (a+b+c) n^2 mit n0 = 1."
+     ],
+     "code": null
+    },
+    {
+     "h": "Regeln zur Laufzeitanalyse",
+     "lines": [
+      "(1) FOR-Schleife: Laufzeit = max. Laufzeit der inneren Anweisung * Anzahl der Iterationen.",
+      "(2) Geschachtelte FOR-Schleifen: Laufzeit der inneren Anweisung * Produkt der Größen aller Schleifen.",
+      "(3) Nacheinanderausführung: Einzelne Laufzeiten addieren; konstante Faktoren weglassen, nur höchster Exponent -> max. Laufzeitkomponente.",
+      "(4) IF-ELSE: Aufwand für Test + max(Aufwand A1, Aufwand A2)."
+     ],
+     "code": null
+    }
+   ]
+  },
+  {
+   "title": "5 Abstrakte Datentypen (Vorlesung 4)",
+   "cards": [
+    {
+     "h": "ADT: Idee",
+     "lines": [
+      "'Eigentlich Datenstruktur' genannt. Java-Interfaces legen nur Namen/Parameter fest, nicht das Verhalten -> mathematisch-formale Definition aus 1) Operatoren (Syntax: Name, Eingabetyp -> Ergebnistyp) und 2) Axiome (Semantik: wie sich Operatoren verhalten).",
+      "Kein Konstruktor, weil Interfaces keine Konstruktoren haben; empty : -> Stack erzeugt leeren Stapel."
+     ],
+     "code": null
+    },
+    {
+     "h": "ADT Stapel (Stack), LIFO",
+     "lines": [
+      "type Stack(T); Operatoren: empty : -> Stack | push : Stack x T -> Stack | pop : Stack -> Stack | top : Stack -> T | is_empty : Stack -> Boolean.",
+      "Axiome: pop(push(s,x)) = s | top(push(s,x)) = x | is_empty(empty) = true | is_empty(push(s,x)) = false.",
+      "Java-Methoden: push(T), pop() (entfernt oberstes, kein Rückgabewert, void), top() (liefert oberstes ohne Entfernen), isEmpty(). Exceptions: StackException.",
+      "Ausgabe-Aufgabe: push legt oben ab, top liest nur, pop löscht nur. Ausgabe der Reihenfolge top() -> zuletzt gepushtes Element."
+     ],
+     "code": "public interface Stack<T> {\n  void push(T object) throws StackException;\n  void pop() throws StackException;\n  T top() throws StackException;\n  boolean isEmpty();\n}"
+    },
+    {
+     "h": "ADT Warteschlange (Queue), FIFO",
+     "lines": [
+      "type Queue(T); Operatoren: empty : -> Queue | enter : Queue x T -> Queue | leave : Queue -> Queue | front : Queue -> T | is_empty : Queue -> Boolean.",
+      "Axiome: leave(enter(empty,x)) = empty | leave(enter(enter(q,x),y)) = enter(leave(enter(q,x)),y) | front(enter(empty,x)) = x | front(enter(enter(q,x),y)) = front(enter(q,x)) | is_empty(empty) = true | is_empty(enter(q,x)) = false.",
+      "Hinzufügen hinten (enter), Entfernen/Lesen vorne (leave/front). leave entfernt nur (void), front liest nur.",
+      "Implementierung laut Vorlesung: mit Feldern (Übungsblatt 3, Aufgaben 10 und 11). Probleme von Feldern: feste Länge; Hinzufügen/Entfernen an verschiedenen Enden passt schlecht -> verkettete Liste."
+     ],
+     "code": "public interface Queue<T> {\n  void enter(T object) throws QueueException;\n  void leave() throws QueueException;\n  T front() throws QueueException;\n  boolean isEmpty();\n}"
+    }
+   ]
+  },
+  {
+   "title": "6 Verkettete Listen",
+   "cards": [
+    {
+     "h": "Einfach / doppelt verkettet (Lernzettel)",
+     "lines": [
+      "Liste = dynamische Datenstruktur mit Zeigern; Elemente können an beliebigen Stellen hinzugefügt/entfernt werden.",
+      "Einfach verkettet: jedes Element kennt Nachfolger (next); head = Zeiger auf erstes Element.",
+      "Doppelt verkettet: jedes Element kennt next und previous; head = erstes, tail = letztes Element. Operationen: addFirst, addLast.",
+      "Hinweis: Java-Quellcode zu Listen liegt NICHT in den Dateien; Knotenklasse unten ist Standardmuster (unsicher bzgl. Namen)."
+     ],
+     "code": "class Node { int value; Node next; Node previous; }\n// addFirst (doppelt verkettet)\nvoid addFirst(int v) {\n  Node n = new Node(); n.value = v;\n  n.next = head;\n  if (head != null) head.previous = n; else tail = n;\n  head = n;\n}\nvoid addLast(int v) {\n  Node n = new Node(); n.value = v;\n  n.previous = tail;\n  if (tail != null) tail.next = n; else head = n;\n  tail = n;\n}\n// getMax: Liste durchlaufen, leere Liste zuerst abfangen\nint getMax() throws EmptyListException {\n  if (head == null) throw new EmptyListException();\n  int max = head.value;\n  for (Node p = head.next; p != null; p = p.next)\n    if (p.value > max) max = p.value;\n  return max;\n}\n// getInt(i): i-tes Element (Zaehlung ab 0)\nint getInt(int i) throws EmptyListException {\n  if (head == null) throw new EmptyListException();\n  if (i < 0) throw new IndexOutOfBoundsException();\n  Node p = head;\n  while (i > 0 && p != null) { p = p.next; i--; }\n  if (p == null) throw new IndexOutOfBoundsException();\n  return p.value;\n}"
+    }
+   ]
+  },
+  {
+   "title": "7 Bäume",
+   "cards": [
+    {
+     "h": "Vokabular (Lernzettel)",
+     "lines": [
+      "Bestehen aus Knoten und Kanten; maximal ein Elternknoten, beliebig viele Kindknoten pro Knoten; keine Zyklen, zusammenhängend.",
+      "Wurzel = Knoten ohne Elternknoten. Blatt = Knoten ohne Kindknoten. Beispiele: Stammbäume, Vererbungshierarchie (OOP), Auswahlmöglichkeiten.",
+      "Binärbaum: pro Knoten maximal zwei Kindknoten (linker und rechter Kindknoten). Anwendung: arithmetische Ausdrücke.",
+      "Weitere Begriffe aus Standardwissen, nicht im Lernzettel (unsicher): Höhe/Tiefe, Teilbaum, Grad, Pfad, Ebene."
+     ],
+     "code": null
+    },
+    {
+     "h": "Traversierung",
+     "lines": [
+      "Preorder: W - L - R (Wurzel, linker Teilbaum, rechter Teilbaum).",
+      "Inorder: L - W - R. Postorder: L - R - W.",
+      "Merkregel: Name sagt, wann die Wurzel kommt (vor/in/nach den Teilbäumen). Bei Suchbaum liefert Inorder aufsteigend sortierte Schlüssel."
+     ],
+     "code": "void inorder(Node n) {\n  if (n == null) return;\n  inorder(n.left);\n  System.out.print(n.value + \" \");\n  inorder(n.right);\n}"
+    },
+    {
+     "h": "Binärer Suchbaum (Lernzettel)",
+     "lines": [
+      "Im Teilbaum des linken Kindes sind alle Schlüssel kleiner, im Teilbaum des rechten Kindes alle größer als der Schlüssel im Knoten.",
+      "Problem: Baum kann entarten (unterschiedlich tief, nicht ausbalanciert) -> Suche wird langsam; Alternative: ausbalancierter 2-3-Baum.",
+      "Java (Muster, nicht in den Dateien; unsicher bzgl. Klassennamen): getMin = ganz links, getMax = ganz rechts; getInt/Suche: vergleichen und links oder rechts weiter."
+     ],
+     "code": "int getMax(Node n) throws EmptySearchTreeException {\n  if (n == null) throw new EmptySearchTreeException();   // leerer Baum\n  while (n.right != null) n = n.right;\n  return n.value;\n}\nint getMin(Node n) throws EmptySearchTreeException {\n  if (n == null) throw new EmptySearchTreeException();\n  while (n.left != null) n = n.left;\n  return n.value;\n}\nboolean contains(Node n, int k) {\n  if (n == null) return false;\n  if (k == n.value) return true;\n  return k < n.value ? contains(n.left, k) : contains(n.right, k);\n}"
+    },
+    {
+     "h": "2-3-Suchbaum",
+     "lines": [
+      "Ausbalanciert: alle Blätter gleich weit von der Wurzel entfernt. Besteht aus 2-Knoten (1 Schlüssel, 2 Kinder) und 3-Knoten (2 Schlüssel, 3 Kinder). Suche wie im Suchbaum.",
+      "Einfügen (Lernzettel nennt nur die Fälle; Regeln sind Standardwissen, unsicher): immer im Blatt einfügen, wo die Suche endet.",
+      "Fall 1: Blatt ist 2-Knoten -> wird zu 3-Knoten (Schlüssel sortiert einfügen).",
+      "Fall 2: Blatt ist 3-Knoten -> temporär 3 Schlüssel; mittlerer Schlüssel wandert zum Elternknoten, kleinster und größter werden zwei neue 2-Knoten (Split).",
+      "Fall 2a: Elternknoten ist 2-Knoten -> wird 3-Knoten, fertig. Fall 2b: Elternknoten ist 3-Knoten -> Split wiederholt sich nach oben (beim Split eines inneren Knotens werden die 4 Kinder auf die zwei neuen 2-Knoten verteilt, je 2); ist die Wurzel betroffen, entsteht neue Wurzel (Baum wird um 1 höher)."
+     ],
+     "code": null
+    }
+   ]
+  },
+  {
+   "title": "8 Graphen und Dijkstra",
+   "cards": [
+    {
+     "h": "Graphen (Lernzettel)",
+     "lines": [
+      "G = (V, E): Menge V der Knoten, Menge E der Kanten. Ungerichtet: Kanten ohne Richtung, E enthält {1,2} = {2,1}. Gerichtet: Kanten mit Richtung (Pfeil), Kanten als Paare (1,2) != (2,1).",
+      "Kanten können gewichtet sein (Kosten, Entfernung, Stärke).",
+      "Adjazenzmatrix: n x n, Zeile n = Kante 'von Knoten n', Spalte m = 'zu Knoten m'; Eintrag 1 (oder Gewicht) wenn Kante vorhanden, sonst 0. Ungerichtet -> symmetrisch zur Hauptdiagonale.",
+      "Adjazenzliste: zu jedem Knoten die Liste seiner Nachfolger (Nachbarn). Bei ungerichtet taucht jede Kante in beiden Listen auf.",
+      "Der Lernzettel enthält ein Beispiel mit V = {1..6}; die genauen Kanten sind in der OCR-Fassung nicht sicher lesbar (unsicher)."
+     ],
+     "code": null
+    },
+    {
+     "h": "Dijkstra (Lernzettel, kürzeste Wege von Startknoten s)",
+     "lines": [
+      "Pfad P = ((v1,v2),(v2,v3),...); Gewicht/Länge w(P) = Summe der Kantengewichte.",
+      "Pro Knoten: D(v) = bisher kürzeste Entfernung von s (Start: D(s)=0, sonst unendlich), pred(v) = Vorgänger (Start: null). Q = Prioritätswarteschlange der noch nicht fertigen Knoten, als Liste von (Knoten : D-Wert).",
+      "Ablauf: Initialisierung; dann pro While-Durchlauf: Knoten u mit kleinstem D aus Q nehmen; für jeden Nachbarn v: wenn D(u)+w(u,v) < D(v) dann D(v) := D(u)+w(u,v), pred(v) := u. Ende wenn Q leer.",
+      "Tabellenformat 'nach k. While-Durchlauf (Knoten x)': D-Werte und pred-Werte aller Knoten + Q.",
+      "Beispiel im Lernzettel (Knoten s,a,b,c,t): Init Q=<(s:0),(a:inf),(b:inf),(c:inf),(t:inf)>; 1. (s): D(a)=2, D(b)=3, D(c)=9, pred je s; 2. (a): keine Änderung; 3. (b): D(c)=8 pred b, D(t)=13 pred b; 4. (c): D(t)=12 pred c; 5. (t) Ende. Pfad (s,b),(b,c),(c,t) mit w = 3+5+4 = 12. Kantengewichte im Bild (unsicher): s-a 2, s-b 3, s-c 9, b-c 5, b-t 10, c-t 4."
+     ],
+     "code": "// Tabellenkopf (selbst vorgeschlagen)\nSchritt | gewählt | D(s) D(a) D(b) D(c) D(t) | pred(a) pred(b) pred(c) pred(t) | Q\ninit    | -       | 0    inf  inf  inf  inf  | null    null    null    null    | <(s:0),(a:inf),...>\n1 (s)   | s       | 0    2    3    9    inf  | s       s       s       null    | <(a:2),(b:3),(c:9),(t:inf)>\n2 (a)   | a       | 0    2    3    9    inf  | s       s       s       null    | <(b:3),(c:9),(t:inf)>\n3 (b)   | b       | 0    2    3    8    13   | s       s       b       b       | <(c:8),(t:13)>\n4 (c)   | c       | 0    2    3    8    12   | s       s       b       c       | <(t:12)>\n5 (t)   | t       | Ende, Q leer"
+    }
+   ]
+  },
+  {
+   "title": "9 Zeitplan 60 Minuten / 60 Punkte",
+   "cards": [
+    {
+     "h": "Aufgaben und Minuten (1 Punkt = 1 Minute)",
+     "lines": [
+      "A1 (6 P): 6 min | A2 (5 P): 5 min | A3 (9 P): 9 min | A4 (10 P): 10 min | A5 (10 P): 10 min | A6 (20 P): 20 min. Summe 60 min, keine Reserve.",
+      "Empfehlung: Je 1 Minute unter Soll bleiben bei A1 bis A5, damit ca. 5 Minuten Puffer für A6 und Kontrolle bleiben.",
+      "Reihenfolge nach Sicherheit statt nach Nummer; Mehrteiliges (Bäume, Graph, Dijkstra) zügig abarbeiten, Tabellen sauber aufbauen.",
+      "Typische Zuordnung laut den 5 rekonstruierten Klausuren (protocol.json): A1 Sortieren (Selection/Insertion), A2 O-Notation-Beweis, A3 Liste (getMax/getMin) bzw. Stack/Queue-Ausgabe, A4 Baum-Traversierung (+ 2-3-Baum bzw. Suchbaum-getMax), A5 Graph (Matrix/Liste) bzw. Liste getInt, A6 Dijkstra. Teils Gedaechtnisprotokoll, Zuordnung nicht garantiert (unsicher)."
+     ],
+     "code": null
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "q": "Was macht InsertionSort grundsätzlich?",
+   "a": "Nimmt F[i] als current, verschiebt größere Werte links davon nach rechts und setzt current an die Lücke; linker Teil bleibt sortiert.",
+   "topic": "sort"
+  },
+  {
+   "q": "Welchen Bereich durchläuft die äußere Schleife von InsertionSort?",
+   "a": "i von 1 bis n-1 (array.length - 1).",
+   "topic": "sort"
+  },
+  {
+   "q": "Wann bricht die while-Schleife in InsertionSort ab?",
+   "a": "Wenn j = 0 oder F[j-1] <= current.",
+   "topic": "sort"
+  },
+  {
+   "q": "Wie funktioniert SelectionSort?",
+   "a": "Sucht im unsortierten Bereich ab i den Index min des kleinsten Werts und tauscht F[i] mit F[min].",
+   "topic": "sort"
+  },
+  {
+   "q": "Von wo bis wo läuft i bei SelectionSort?",
+   "a": "0 bis n-2; j läuft von i+1 bis n-1.",
+   "topic": "sort"
+  },
+  {
+   "q": "Wie funktioniert BubbleSort?",
+   "a": "Vergleicht benachbarte Elemente, tauscht wenn F[i] > F[i+1]; wiederholt bis ein Durchgang ohne Tausch.",
+   "topic": "sort"
+  },
+  {
+   "q": "Wozu dient die Variable swapped bei BubbleSort?",
+   "a": "Merkt, ob im Durchgang getauscht wurde; ohne Tausch ist das Feld sortiert -> Abbruch.",
+   "topic": "sort"
+  },
+  {
+   "q": "Wie wählt QuickSort das Pivot-Element?",
+   "a": "array[(l+r)/2], das mittlere Element des Bereichs.",
+   "topic": "sort"
+  },
+  {
+   "q": "Welche Rekursionsaufrufe macht QuickSort?",
+   "a": "quickSort(array,l,j) falls l<j und quickSort(array,i,r) falls i<r.",
+   "topic": "sort"
+  },
+  {
+   "q": "Aufwand der Sortierverfahren laut Vorlesung?",
+   "a": "Insertion, Selection, Bubble ca. n^2; QuickSort ca. n log2 n.",
+   "topic": "sort"
+  },
+  {
+   "q": "Welche Voraussetzung hat die sequentielle Suche?",
+   "a": "Keine, das Feld darf unsortiert sein.",
+   "topic": "sort"
+  },
+  {
+   "q": "Welche Voraussetzung hat die binäre Suche?",
+   "a": "Feld muss aufsteigend sortiert sein.",
+   "topic": "sort"
+  },
+  {
+   "q": "Was liefert die Suche, wenn der Wert nicht gefunden wird?",
+   "a": "NO_KEY = -1.",
+   "topic": "sort"
+  },
+  {
+   "q": "Anzahl Vergleiche sequentielle Suche (best/worst/Durchschnitt erfolgreich)?",
+   "a": "1 / n / (n+1)/2; erfolglos n.",
+   "topic": "sort"
+  },
+  {
+   "q": "Anzahl Vergleiche binäre Suche?",
+   "a": "Bester Fall 1, sonst ca. log2 n.",
+   "topic": "sort"
+  },
+  {
+   "q": "Wie berechnet die binäre Suche die Mitte?",
+   "a": "m = (u + o) / 2 (ganzzahlig).",
+   "topic": "sort"
+  },
+  {
+   "q": "Was passiert bei BinarySearch wenn key < array[m]?",
+   "a": "o = m - 1 (links weitersuchen).",
+   "topic": "sort"
+  },
+  {
+   "q": "Sortiere (5,1,8,3,9,2) mit SelectionSort: Zustand nach dem ersten Schritt?",
+   "a": "1 5 8 3 9 2 (min = Index 1, Tausch mit Index 0).",
+   "topic": "sort"
+  },
+  {
+   "q": "InsertionSort (5,1,8,3,9,2): Zustand nach i=3?",
+   "a": "1 3 5 8 9 2.",
+   "topic": "sort"
+  },
+  {
+   "q": "Wie wird der Laufzeitbedarf in der Vorlesung gemessen?",
+   "a": "Als f(n) = Anzahl der Einzelschritte in Abhängigkeit von der Problemgröße n, nur Größenordnung.",
+   "topic": "complexity"
+  },
+  {
+   "q": "Warum nicht Millisekunden messen?",
+   "a": "Abhängig vom Rechner, Technik wird immer schneller.",
+   "topic": "complexity"
+  },
+  {
+   "q": "Definition f in O(g(n))?",
+   "a": "Es gibt c > 0 und n0 in N mit f(n) <= c * g(n) für alle n >= n0.",
+   "topic": "complexity"
+  },
+  {
+   "q": "Zeige 3n+4 in O(n).",
+   "a": "3n+4 <= 3n+n = 4n für n >= 4 (4 <= n); c = 4, n0 = 4.",
+   "topic": "complexity"
+  },
+  {
+   "q": "Zeige 10n+9 in O(n).",
+   "a": "9 <= n für n >= 9; 10n+9 <= 11n; c = 11, n0 = 9.",
+   "topic": "complexity"
+  },
+  {
+   "q": "Zeige f(n)=5 in O(1).",
+   "a": "5 <= 5 * 1 für alle n; c = 5, n0 = 1.",
+   "topic": "complexity"
+  },
+  {
+   "q": "Nenne die Komplexitätsklassen.",
+   "a": "O(1) konstant, O(log n) logarithmisch, O(n) linear, O(n log n) linear-logarithmisch, O(n^2) quadratisch, O(n^k) polynomial, O(k^n) exponentiell.",
+   "topic": "complexity"
+  },
+  {
+   "q": "Laufzeit einer geschachtelten FOR-Schleife?",
+   "a": "Laufzeit der inneren Anweisung mal Produkt der Schleifengrößen.",
+   "topic": "complexity"
+  },
+  {
+   "q": "Laufzeit bei Nacheinanderausführung?",
+   "a": "Addieren; es zählt die maximale Komponente (höchster Exponent, ohne Konstanten).",
+   "topic": "complexity"
+  },
+  {
+   "q": "Laufzeit einer IF-ELSE-Anweisung?",
+   "a": "Aufwand Test + max(Aufwand A1, Aufwand A2).",
+   "topic": "complexity"
+  },
+  {
+   "q": "Welche beiden Aspekte der Komplexität gibt es?",
+   "a": "Laufzeitbedarf und Speicherbedarf.",
+   "topic": "complexity"
+  },
+  {
+   "q": "Wie lautet der Beweisaufbau 'zu zeigen'?",
+   "a": "Es gibt c > 0 und n0 in N, sodass für alle n >= n0 gilt: f(n) <= c * g(n).",
+   "topic": "complexity"
+  },
+  {
+   "q": "Welche Klasse hat f(n) = n(n+1)/2?",
+   "a": "O(n^2), z.B. n(n+1)/2 <= n^2 für n >= 1 (c = 1, n0 = 1; selbst hergeleitet).",
+   "topic": "complexity"
+  },
+  {
+   "q": "Was bedeutet LIFO?",
+   "a": "Last-in-first-out: Stapel, zuletzt eingefügtes Element kommt zuerst heraus.",
+   "topic": "adt"
+  },
+  {
+   "q": "Was bedeutet FIFO?",
+   "a": "First-in-first-out: Warteschlange, zuerst eingefügtes Element kommt zuerst heraus.",
+   "topic": "adt"
+  },
+  {
+   "q": "Operatoren des ADT Stapel?",
+   "a": "empty, push, pop, top, is_empty (Java: push, pop, top, isEmpty).",
+   "topic": "adt"
+  },
+  {
+   "q": "Operatoren des ADT Warteschlange?",
+   "a": "empty, enter, leave, front, is_empty (Java: enter, leave, front, isEmpty).",
+   "topic": "adt"
+  },
+  {
+   "q": "Was macht top beim Stapel?",
+   "a": "Liefert das oberste Element, entfernt es nicht.",
+   "topic": "adt"
+  },
+  {
+   "q": "Was macht pop beim Stapel?",
+   "a": "Entfernt das oberste Element (Rückgabe void im Interface).",
+   "topic": "adt"
+  },
+  {
+   "q": "Axiom: top(push(s,x)) = ?",
+   "a": "x.",
+   "topic": "adt"
+  },
+  {
+   "q": "Axiom: pop(push(s,x)) = ?",
+   "a": "s.",
+   "topic": "adt"
+  },
+  {
+   "q": "Was macht front bei der Warteschlange?",
+   "a": "Liefert das vorderste (älteste) Element ohne Entfernen.",
+   "topic": "adt"
+  },
+  {
+   "q": "Stack: push(1), push(2), push(3), pop(), top() - Ausgabe?",
+   "a": "2.",
+   "topic": "adt"
+  },
+  {
+   "q": "Queue: enter(1), enter(2), enter(3), leave(), front() - Ausgabe?",
+   "a": "2.",
+   "topic": "adt"
+  },
+  {
+   "q": "Woraus besteht eine ADT-Spezifikation?",
+   "a": "Operatoren (Syntax) und Axiome (Semantik).",
+   "topic": "adt"
+  },
+  {
+   "q": "Warum haben ADT-Interfaces keinen Konstruktor?",
+   "a": "Java-Interfaces haben keine Konstruktoren; stattdessen Operator empty.",
+   "topic": "adt"
+  },
+  {
+   "q": "Unterschied einfach/doppelt verkettete Liste?",
+   "a": "Einfach: nur next; doppelt: next und prev, zusätzlich tail.",
+   "topic": "list"
+  },
+  {
+   "q": "Wofür steht head, tail?",
+   "a": "head = Zeiger auf erstes, tail = Zeiger auf letztes Element.",
+   "topic": "list"
+  },
+  {
+   "q": "Wie durchläuft man eine Liste für getMax?",
+   "a": "Leere Liste (head == null) -> EmptyListException; sonst max = head.value, p = head.next; solange p != null: Wert vergleichen, max aktualisieren, p = p.next.",
+   "topic": "list"
+  },
+  {
+   "q": "Was ist bei addFirst in doppelt verketteter Liste zu beachten?",
+   "a": "new.next = head, head.previous = new (falls head != null, sonst tail = new), head = new.",
+   "topic": "list"
+  },
+  {
+   "q": "Was ist die Wurzel?",
+   "a": "Knoten ohne Elternknoten.",
+   "topic": "tree"
+  },
+  {
+   "q": "Was ist ein Blatt?",
+   "a": "Knoten ohne Kindknoten.",
+   "topic": "tree"
+  },
+  {
+   "q": "Preorder-Reihenfolge?",
+   "a": "Wurzel, linker Teilbaum, rechter Teilbaum (W-L-R).",
+   "topic": "tree"
+  },
+  {
+   "q": "Inorder-Reihenfolge?",
+   "a": "L-W-R.",
+   "topic": "tree"
+  },
+  {
+   "q": "Postorder-Reihenfolge?",
+   "a": "L-R-W.",
+   "topic": "tree"
+  },
+  {
+   "q": "Eigenschaft Binärbaum?",
+   "a": "Jeder Knoten hat höchstens zwei Kinder (links/rechts).",
+   "topic": "tree"
+  },
+  {
+   "q": "Suchbaum-Eigenschaft?",
+   "a": "Links kleinere, rechts größere Schlüssel.",
+   "topic": "tree"
+  },
+  {
+   "q": "Wo liegt das Maximum im binären Suchbaum?",
+   "a": "Ganz rechts (am rechtesten Knoten).",
+   "topic": "tree"
+  },
+  {
+   "q": "Wo liegt das Minimum im binären Suchbaum?",
+   "a": "Ganz links.",
+   "topic": "tree"
+  },
+  {
+   "q": "Wie sieht die Inorder-Ausgabe eines Suchbaums aus?",
+   "a": "Aufsteigend sortiert.",
+   "topic": "tree"
+  },
+  {
+   "q": "Problem normaler Suchbäume?",
+   "a": "Können entarten (nicht ausbalanciert), Suche wird langsam.",
+   "topic": "tree"
+  },
+  {
+   "q": "Was ist ein 2-3-Baum?",
+   "a": "Ausbalancierter Suchbaum aus 2-Knoten (1 Schlüssel, 2 Kinder) und 3-Knoten (2 Schlüssel, 3 Kinder); alle Blätter gleiche Tiefe.",
+   "topic": "tree"
+  },
+  {
+   "q": "2-3-Baum: Einfügen in 2-Knoten?",
+   "a": "Wird zum 3-Knoten (unsicher: Standardregel).",
+   "topic": "tree"
+  },
+  {
+   "q": "2-3-Baum: Einfügen in vollen 3-Knoten?",
+   "a": "Split: mittlerer Schlüssel nach oben, Rest in zwei 2-Knoten; ggf. nach oben fortsetzen (unsicher: Standardregel).",
+   "topic": "tree"
+  },
+  {
+   "q": "Ungerichteter vs. gerichteter Graph?",
+   "a": "Ungerichtet: Kanten ohne Richtung; gerichtet: Kanten mit Pfeil.",
+   "topic": "graph"
+  },
+  {
+   "q": "Wie liest man die Adjazenzmatrix?",
+   "a": "Zeile = Startknoten, Spalte = Zielknoten; 1 = Kante.",
+   "topic": "graph"
+  },
+  {
+   "q": "Adjazenzmatrix bei ungerichtetem Graph?",
+   "a": "Symmetrisch zur Hauptdiagonale.",
+   "topic": "graph"
+  },
+  {
+   "q": "Was ist eine Adjazenzliste?",
+   "a": "Für jeden Knoten die Liste der Nachbarn/Nachfolger.",
+   "topic": "graph"
+  },
+  {
+   "q": "Wie nennt man Kantenwerte wie Kosten oder Entfernung?",
+   "a": "Gewichte (gewichteter Graph).",
+   "topic": "graph"
+  },
+  {
+   "q": "Länge/Gewicht eines Pfades?",
+   "a": "Summe der Kantengewichte, w(P).",
+   "topic": "graph"
+  },
+  {
+   "q": "Wofür dient Dijkstra?",
+   "a": "Kürzeste Wege von einem Startknoten s zu allen Knoten (nicht negative Gewichte, Standardwissen).",
+   "topic": "dijkstra"
+  },
+  {
+   "q": "Initialisierung Dijkstra?",
+   "a": "D(s) = 0, alle anderen D = unendlich, pred = null; Q enthält alle Knoten.",
+   "topic": "dijkstra"
+  },
+  {
+   "q": "Update-Regel Dijkstra?",
+   "a": "Wenn D(u) + w(u,v) < D(v): D(v) neu, pred(v) = u.",
+   "topic": "dijkstra"
+  },
+  {
+   "q": "Welchen Knoten nimmt Dijkstra als nächstes?",
+   "a": "Den mit kleinstem D-Wert in Q.",
+   "topic": "dijkstra"
+  },
+  {
+   "q": "Wie liest man den kürzesten Weg ab?",
+   "a": "Rückwärts über pred vom Ziel zum Start.",
+   "topic": "dijkstra"
+  }
+ ],
+ "coverage": {
+  "in_drive": [
+   "Einführung: Algorithmus, Datenstruktur, Eigenschaften (V1)",
+   "Sequentielle und binäre Suche inkl. Pseudocode, Java, Laufzeit (V2)",
+   "InsertionSort, SelectionSort, BubbleSort, QuickSort inkl. Pseudocode/Java (V2, Java-Dateien)",
+   "Komplexität: f(n), O-Notation-Definition, Klassen, Analyseregeln, Beweisbeispiele (V3 + OneNote)",
+   "ADT Stapel/Warteschlange: Operatoren, Axiome, Java-Interfaces (V4)",
+   "Lernzettel (handschriftlich, nur als OCR-Text gelesen; 12 MB Datei nicht downloadbar): verkettete Listen, Bäume (Vokabular, Pre/In/Postorder), 2-3-Baum (nur Fallüberschriften), Graphen (gerichtet/ungerichtet, Matrix/Liste), Dijkstra-Beispiel mit D/pred/Q-Tabelle, Sort-Beispiele",
+   "Beispiel-Traces zu Insertion/Selection/Bubble/QuickSort im Lernzettel (Feld 8 2 6 4 9 7 3 1; OCR unleserlich)"
+  ],
+  "missing_in_drive": [
+   "Folien/Vorlesungsmaterial zu verketteten Listen (nur Lernzettel-Skizze, kein Java-Code)",
+   "Folien/Vorlesungsmaterial zu Bäumen, Suchbaum-Methoden getMax/getMin/getInt (kein Java-Code vorhanden)",
+   "Folien zu 2-3-Suchbaum: nur Fallüberschriften im Lernzettel, Einfügeregeln nicht lesbar (Regeln im Cheat-Sheet = Standardwissen)",
+   "Folien zu Graphen/Adjazenz (nur Lernzettel)",
+   "Folien zu Dijkstra (nur Lernzettel-Beispiel, Pseudocode nicht lesbar)",
+   "Altklausuren / Punktezuordnung der 6 Aufgaben",
+   "Vorlesungen 5 ff. (Listen, Bäume, Graphen als Folien)"
+  ]
+ }
+}

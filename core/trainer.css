@@ -1,0 +1,11 @@
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
+.field label { display: block; font-size: 14px; color: var(--mut); margin-bottom: 4px; }
+.steps { padding-left: 22px; }
+.steps > li { margin: 10px 0; }
+.steps .q, .sol .q { overflow-wrap: anywhere; }
+.sol ol { padding-left: 22px; }
+[hidden] { display: none !important; }
+.tabs a { scroll-margin: 0; }
+#app a { color: var(--bl); }
+main section { scroll-margin-top: 90px; }
+@media (max-width: 480px) { .tabs a { font-size: 10px; } }

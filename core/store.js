@@ -1,0 +1,179 @@
+/**
+ * Per-subject localStorage store with safe legacy migration,
+ * mastery tracking, attempt logs, mock history, and JSON file export/import.
+ */
+
+const DEFAULT_DATA = () => ({
+  version: 2,
+  known: {},       // protocol item id -> boolean
+  miss: {},        // typeId -> open error count (compatible with legacy algo)
+  runs: {},        // typeId -> { n, ok } (compatible with legacy algo)
+  mocks: [],       // [{ t, label, got, max, byType, durationSec }]
+  attempts: [],    // [{ t, type, mode, seed, got, max, ok, firstError }]
+  mastery: {},     // typeId -> { soloWins: [{ t, seed }], lastReview, intervalIdx, nextDue }
+  settings: { theme: 'auto' },
+});
+
+/**
+ * Open a namespaced store. Preserves any existing legacy keys (e.g. `algodat_v1`).
+ * @param {string} key localStorage key
+ */
+export function createStore(key) {
+  let state = DEFAULT_DATA();
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = {
+            ...DEFAULT_DATA(),
+            ...parsed,
+            known: { ...(parsed.known || {}) },
+            miss: { ...(parsed.miss || {}) },
+            runs: { ...(parsed.runs || {}) },
+            mocks: Array.isArray(parsed.mocks) ? parsed.mocks : [],
+            attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
+            mastery: { ...(parsed.mastery || {}) },
+            settings: { theme: 'auto', ...(parsed.settings || {}) },
+          };
+        }
+      }
+    } catch {
+      // Keep default state if storage is unavailable or corrupted
+    }
+    return state;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(state));
+    } catch {
+      // Ignore quota / privacy errors
+    }
+  }
+
+  load();
+
+  function recordAttempt({ type, mode = 'solo', seed = null, got = 0, max = 1, ok = null, firstError = null, now = Date.now() }) {
+    const passed = ok !== null ? Boolean(ok) : (max > 0 ? got >= max * 0.8 : false);
+    const r = state.runs[type] || { n: 0, ok: 0 };
+    r.n += 1;
+    if (passed) r.ok += 1;
+    state.runs[type] = r;
+
+    state.miss[type] = passed
+      ? Math.max(0, (state.miss[type] || 0) - 1)
+      : (state.miss[type] || 0) + 1;
+
+    state.attempts.push({ t: now, type, mode, seed, got, max, ok: passed, firstError: passed ? null : firstError });
+    if (state.attempts.length > 600) state.attempts = state.attempts.slice(-600);
+
+    const m = state.mastery[type] || { soloWins: [], lastReview: 0, intervalIdx: 0, nextDue: 0 };
+    m.lastReview = now;
+    if (passed) {
+      m.intervalIdx = Math.min(4, (m.intervalIdx || 0) + 1);
+      if (mode === 'solo' || mode === 'mixed' || mode === 'mock') {
+        const seedKey = seed != null ? String(seed) : `t:${now}`;
+        if (!m.soloWins.some(w => String(w.seed) === seedKey)) {
+          m.soloWins.push({ t: now, seed: seedKey });
+        }
+      }
+    } else {
+      m.intervalIdx = 0;
+    }
+    state.mastery[type] = m;
+    save();
+    return passed;
+  }
+
+  function setNextDue(type, ts) {
+    const m = state.mastery[type] || { soloWins: [], lastReview: 0, intervalIdx: 0, nextDue: 0 };
+    m.nextDue = ts;
+    state.mastery[type] = m;
+    save();
+  }
+
+  function recordMock(entry) {
+    state.mocks.push({ t: Date.now(), ...entry });
+    save();
+  }
+
+  function toggleKnown(itemId) {
+    state.known[itemId] = !state.known[itemId];
+    save();
+    return state.known[itemId];
+  }
+
+  function setSetting(name, value) {
+    state.settings[name] = value;
+    save();
+  }
+
+  function getTheme() {
+    return state.settings?.theme || 'auto';
+  }
+
+  function exportJson() {
+    return JSON.stringify({ key, exportedAt: new Date().toISOString(), data: state }, null, 2);
+  }
+
+  function exportToFile(filename) {
+    const blob = new Blob([exportJson()], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename || `${key}-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function importFromFile(file) {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    const payload = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+    if (!payload || typeof payload !== 'object' || (!payload.runs && !payload.known && !payload.mastery)) {
+      throw new Error('Ungültige Backup-Datei.');
+    }
+    state = {
+      ...DEFAULT_DATA(),
+      ...payload,
+      known: { ...(payload.known || {}) },
+      miss: { ...(payload.miss || {}) },
+      runs: { ...(payload.runs || {}) },
+      mocks: Array.isArray(payload.mocks) ? payload.mocks : [],
+      attempts: Array.isArray(payload.attempts) ? payload.attempts : [],
+      mastery: { ...(payload.mastery || {}) },
+      settings: { theme: 'auto', ...(state.settings || {}), ...(payload.settings || {}) },
+    };
+    save();
+    return state;
+  }
+
+  function resetProgress() {
+    const settings = { ...state.settings };
+    state = DEFAULT_DATA();
+    state.settings = settings;
+    save();
+  }
+
+  return {
+    key,
+    get state() { return state; },
+    load,
+    save,
+    recordAttempt,
+    setNextDue,
+    recordMock,
+    toggleKnown,
+    setSetting,
+    getTheme,
+    exportJson,
+    exportToFile,
+    importFromFile,
+    resetProgress,
+  };
+}

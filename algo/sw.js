@@ -1,4 +1,4 @@
-const V = 'algo-v5';
+const V = 'algo-v6';
 const ASSETS = [
   './',
   'index.html',
@@ -46,7 +46,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' })
       .then(r => {
         if (r.ok) {
           const clone = r.clone();

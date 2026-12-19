@@ -67,7 +67,7 @@ export function insertionTrace(arr, desc = false) {
     }
     a[j] = current;
     const why = shifts === 0
-      ? `Der Wert ${current} (Index ${i}) ist schon größer${desc ? ' bzw. kleiner' : ''}/gleich seinem linken Nachbarn und bleibt an Index ${j}.`
+      ? `Der Wert ${current} (Index ${i}) ist schon ${desc ? 'kleiner oder gleich' : 'größer oder gleich'} seinem linken Nachbarn und bleibt an Index ${j}.`
       : `Der Wert ${current} wird links an Index ${j} eingefügt; ${shifts} Element${shifts === 1 ? '' : 'e'} im sortierten Teil werden nach rechts verschoben.`;
     steps.push({
       iter: i,

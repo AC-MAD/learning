@@ -87,7 +87,7 @@ export function createShell(config) {
 
     if (navEl) {
       navEl.querySelectorAll('a[data-r]').forEach(a => {
-        a.classList.toggle('on', a.dataset.r === routeId);
+        a.classList.toggle('on', a.dataset.r === (config.parents?.[routeId] || routeId));
       });
     }
 

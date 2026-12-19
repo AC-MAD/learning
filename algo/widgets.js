@@ -2,7 +2,8 @@
  * AlgoDat v2 interactive task widgets (Solo/Mock, Verstehen stepper, Geführt step-by-step).
  * Uses shared /core/ UI components and pure logic from ./generators.js.
  */
-import { protocolRows, stepForm, lectureTable } from './dijkstra-steps.js';
+import { protocolRows, stepForm } from './dijkstra-steps.js';
+import { rounds, paper } from './dijkstra-lesson.js';
 import { h, formula, arrayView, stepTable, treeView, tree23View, graphView, codeView } from '../core/ui.js';
 import { createPad } from '../core/pad.js';
 import { round1 } from '../core/grade.js';
@@ -453,7 +454,7 @@ export function createTaskWidget(inst) {
     return {
       el,
       dispose,
-      solution: () => h('div', {}, lectureTable(rows), renderSolution(inst)),
+      solution: () => { const R = rounds(inst.graph); return h('div', { class: 'sol' }, graphView(inst.graph, POS_DIJKSTRA, { W: 420, H: 240, highlightEdges: sol.pathEdges, doneNodes: sol.path }), paper(R, R.list.length, -1), h('p', {}, h('b', {}, `Kürzester Weg: ${sol.path.join(' → ')}, Länge ${sol.distance}`))); },
       grade() {
         const res = check(inst, { ...form.result(), path: iPath.value, distance: iLen.value });
         iPath.classList.toggle('ok', res.parts[1].ok); iPath.classList.toggle('no', !res.parts[1].ok);
@@ -644,7 +645,7 @@ export function createGuidedWidget(inst) {
   if (inst.type === 'sort') {
     const draw = () => {
       if (stepIdx >= sol.steps.length) {
-        wrap.replaceChildren(h('div', { class: 'ok-t mono' }, '✓ Alle Iterationen geschafft! Du bist bereit für den Solo-Modus.'));
+        wrap.replaceChildren(h('div', { class: 'ok-t mono' }, '✓ Alle Iterationen geschafft. Jetzt kannst du es allein versuchen.'));
         return;
       }
       const s = sol.steps[stepIdx];
@@ -727,15 +728,16 @@ export function createGuidedWidget(inst) {
 
   // Generic guided wrapper for other types: shows immediate step-by-step hints around Solo input
   const inner = createTaskWidget(inst);
-  const hintBox = h('div', { class: 'step-why' }, 'Tipp 1: Arbeite dich Schritt für Schritt vor. Du kannst jederzeit einen Hinweis aufdecken.');
+  const hintBox = h('div', { class: 'step-why' }, 'Löse die Aufgabe Schritt für Schritt. Wenn du hängst, hol dir unten einen Hinweis.');
   let hintIdx = 0;
   const hints = sol.steps
     ? sol.steps.map(s => (s.label ? s.label + ': ' : '') + (s.why || ''))
     : [
-        inst.type === 'tree' ? 'a) Wurzel oben · b) Blätter = 0 Kinder · e) Pre=Wurzel zuerst, In=Mitte, Post=zuletzt.' :
-        inst.type === 'graph' ? 'E-Mail = gerichtet (Adjazenzliste). Bahnnetz = ungerichtet (symmetrische Matrix!).' :
+        ...(inst.type === 'tree' ? ['Die Wurzel ist der oberste Knoten. Blätter sind alle Knoten, unter denen nichts mehr hängt.', 'Preorder: Knoten aufschreiben, dann den ganzen linken Teil, dann den ganzen rechten Teil.', 'Inorder: ganz nach links unten gehen und dort anfangen. Links, Knoten, rechts.', 'Postorder: Ein Knoten kommt erst, wenn links und rechts von ihm alles aufgeschrieben ist. Die Wurzel steht ganz am Ende.'] : [
+        inst.type === 'graph' ? 'Bahnstrecken gelten in beide Richtungen: ungerichtet, jede Zahl steht zweimal in der Matrix. E-Mails haben eine Richtung: gerichtet, in der Liste stehen nur die Ziele.' :
         inst.type === 'growth' ? `Setze f(n) ≤ ${inst.budget?.toExponential?.(1) ?? ''} und löse nach n auf.` :
         'Nutze die Struktur aus der Vorlesung.',
+        ]),
       ];
   const fb = h('div');
   wrap.replaceChildren(

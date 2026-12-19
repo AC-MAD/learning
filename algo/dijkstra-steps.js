@@ -38,11 +38,12 @@ export const lectureTable = (rows) => h('div', { class: 'tbl-scroll' }, h('table
 
 /** Input form; result() returns { errs, picks, firstErr, complete }. */
 export function stepForm(rows) {
-  const inputs = rows.map((r, i) => i ? { k: inp('k', 'z. B. a'), pred: inp('pred', 'a=s, b=s'), q: inp('Q', 'b:4, c:9, t:∞') } : null);
+  const inputs = rows.map((r, i) => i ? { k: inp('k', i === 1 ? 'a' : ''), pred: inp('pred', i === 1 ? 'a=s, b=s' : ''), q: inp('Q', i === 1 ? 'b:4, c:9, t:∞' : '') } : null);
   function inp(l, ph) { return h('input', { class: 't', placeholder: ph, 'aria-label': l, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' }); }
   const marks = rows.map(() => h('div', { class: 'small-line' }));
-  const el = h('div', {}, h('p', { class: 'hint' }, `Start: Q = ${fmtQ(rows[0].q)}. Notiere nach jedem Schleifendurchlauf den entnommenen Knoten k, alle Vorgänger bis jetzt und die sortierte Queue. Für ∞ kannst du „inf“ tippen, eine leere Queue heißt „leer“.`),
-    rows.map((r, i) => i ? h('div', { style: 'margin:14px 0' }, h('b', { class: 'mono' }, `nach ${i}. Durchlauf`), h('div', { style: 'display:grid;grid-template-columns:72px 1fr;gap:8px;margin-top:4px' }, inputs[i].k, inputs[i].pred, h('span', { class: 'hint', style: 'align-self:center' }, 'Q ='), inputs[i].q), marks[i]) : null));
+  const el = h('div', {}, h('div', { class: 'inexam' }, h('div', {}, h('b', {}, 'k: '), 'der Ort, der in diesem Durchlauf dran ist.'), h('div', {}, h('b', {}, 'pred: '), 'alle Vorgänger, die du bis jetzt kennst. a=s heißt: nach a kommst du aus s.'), h('div', {}, h('b', {}, 'Q: '), 'alle offenen Orte mit ihrer Zahl, die kleinste zuerst. Statt ∞ geht auch „inf“. Ist nichts mehr offen, schreib „leer“.')),
+    h('p', {}, h('b', {}, 'Start: '), `Q = ${fmtQ(rows[0].q)}`),
+    rows.map((r, i) => i ? h('div', { style: 'margin:14px 0' }, h('b', {}, `Nach dem ${i}. Durchlauf`), h('div', { class: 'dj' }, h('label', {}, 'k', inputs[i].k), h('label', {}, 'pred, alle bisher', inputs[i].pred), h('label', { class: 'wide' }, 'Q, kleinste Zahl zuerst', inputs[i].q)), marks[i]) : null));
   return { el, result() {
     let errs = 0, firstErr = null;
     rows.forEach((r, i) => {

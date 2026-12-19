@@ -1,0 +1,41 @@
+/* Learning path, topic pages, lessons */
+.btn.big { min-height: 52px; padding: 12px 24px; font-size: 16px; }
+.next h2 { margin: 2px 0 6px; font-size: 22px; color: var(--tx); }
+.eyebrow { font: 600 13px var(--sans); color: var(--mut); }
+.note { border-left: 3px solid var(--or); padding: 6px 12px; margin: 10px 0; }
+.howto { border: 1px solid var(--line); border-radius: 10px; padding: 4px 16px; margin: 12px 0; background: var(--panel); }
+.howto summary, .peek summary, .lesson summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 650; }
+.howto summary::before, .peek summary::before, .lesson summary::before { content: '▸'; margin-right: 8px; color: var(--mut); }
+.howto[open] summary::before, .peek[open] summary::before, .lesson details[open] summary::before { content: '▾'; }
+.how { padding-left: 22px; margin: 8px 0; } .how li { margin: 8px 0; line-height: 1.5; }
+.path { margin: 22px 0; } .path h3 { margin: 0; font: 650 17px var(--sans); } .path > .hint { margin: 2px 0 8px; }
+.topic { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; width: 100%; min-height: 60px; padding: 10px 12px; text-align: left; font: inherit; color: var(--tx); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; cursor: pointer; }
+.topic:hover { border-color: var(--bl); } .topic.now { border-color: var(--ac); box-shadow: inset 0 0 0 1px var(--ac); }
+.topic .no { font: 700 15px var(--mono); color: var(--mut); text-align: center; } .topic .tt b { display: block; line-height: 1.35; overflow-wrap: anywhere; } .topic .st { text-align: right; } .topic .st .hint { display: block; }
+.dots { display: inline-flex; gap: 4px; } .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--mut); } .dots i.on { background: var(--ac); border-color: var(--ac); }
+.back { margin: 0 0 4px; } .back a { color: var(--bl); display: inline-flex; align-items: center; min-height: 44px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 8px 0 14px; } .facts .tag, .legend .tag { text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 13px; }
+.steps3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 16px; }
+.steps3 button { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px; font: 600 14px var(--sans); text-align: left; color: var(--tx); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.steps3 i { flex: 0 0 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--mono); font-style: normal; background: var(--panel3); } .steps3 .ok i { background: var(--ac); color: var(--ac-ink); }
+.steps3 .on { border-color: var(--bl); box-shadow: inset 0 0 0 1px var(--bl); }
+@media (max-width: 640px) { .steps3 { grid-template-columns: 1fr 1fr; } }
+.lesson { line-height: 1.6; } .lesson h2 { margin: 24px 0 8px; font: 650 19px/1.3 var(--sans); color: var(--tx); } .lesson > h2:first-child, .lesson .bar + h2 { margin-top: 10px; } .lesson svg.fig { display: block; margin: 12px auto; }
+.lesson code { font-family: var(--mono); background: var(--panel2); padding: 2px 6px; border-radius: 5px; }
+.inexam { background: var(--panel2); border-radius: 8px; padding: 10px 14px; margin: 12px 0; display: grid; gap: 6px; }
+.words { display: grid; grid-template-columns: minmax(70px, max-content) 1fr; gap: 10px 16px; margin: 12px 0; } .words dt { font: 700 15px/1.6 var(--mono); color: var(--bl); } .words dd { margin: 0; }
+.legend { display: grid; grid-template-columns: max-content 1fr; gap: 10px 14px; align-items: center; } .legend dd { margin: 0; }
+@media (max-width: 520px) { .words, .legend { grid-template-columns: 1fr; gap: 2px; } .words dd, .legend dd { margin-bottom: 10px; } }
+.paper { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 14px 0; } .paper.q { white-space: pre-wrap; font: 14.5px/1.6 var(--mono); }
+.pl { font: 14.5px/1.55 var(--mono); padding: 6px 8px; margin: 4px -8px; border-radius: 6px; overflow-wrap: anywhere; } .pl > b { font-family: var(--sans); } .pl.new { background: var(--panel); box-shadow: inset 0 0 0 1px var(--ac); }
+.calc { list-style: none; padding: 0; margin: 10px 0; } .calc li { padding: 8px 0; border-top: 1px solid var(--line); } .calc li:first-child { border-top: 0; }
+.chapters { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; } .chapters button { min-height: 44px; padding: 6px 10px; font: 600 14px var(--sans); color: var(--mut); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; } .chapters .on { color: var(--tx); border-color: var(--ac); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; } .chips span { font: 600 15px var(--mono); padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; } .chips .fin { color: var(--mut); background: var(--panel2); }
+.foot { margin-top: 18px; } .lesson .row .btn { min-width: 52px; }
+.place { display: grid; grid-template-columns: 150px 1fr; gap: 4px 14px; padding: 12px 0; border-top: 1px solid var(--line); text-decoration: none; } .place b { color: var(--bl); } @media (max-width: 480px) { .place { grid-template-columns: 1fr; } }
+.peek { margin: 4px 0 10px; }
+main p a, main .place { color: var(--bl); }
+.asked { border: 1px solid var(--line); border-left: 3px solid var(--ac); border-radius: 8px; padding: 10px 14px; margin: 0 0 14px; background: var(--panel); } .asked > b { display: block; margin-bottom: 4px; }
+.more { border: 1px solid var(--line); border-radius: 10px; padding: 0 16px; margin: 10px 0; background: var(--panel); } .more > summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; font-weight: 650; } .more > summary::before { content: '▸'; margin-right: 8px; color: var(--mut); } .more[open] > summary::before { content: '▾'; } .more > .card { border: 0; padding: 0 0 12px; margin: 0; box-shadow: none; } .more > .card > h3 { display: none; }
+.dj { display: grid; grid-template-columns: 84px 1fr; gap: 8px 10px; margin-top: 6px; } .dj label { font-size: 13px; color: var(--mut); display: block; } .dj label input { display: block; width: 100%; margin-top: 3px; } .dj .wide { grid-column: 1 / -1; }
+.field .short { display: block; }

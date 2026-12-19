@@ -9,23 +9,19 @@ import { loadData } from '../core/vault.js';
 import { createStore } from '../core/store.js';
 import { createShell } from '../core/shell.js';
 import { newSeed } from '../core/rng.js';
-import {
-  masteryProgress,
-  expectedPoints,
-  computePriorities,
-  buildCountdownPlan,
-  nextDueAfter,
-} from '../core/schedule.js';
+import { masteryProgress } from '../core/schedule.js';
 import { runMockExam } from '../core/mock.js';
 import { h, formula, originBadge, treeView, graphView } from '../core/ui.js';
-import { EXAM_DATE, STORAGE_KEY, DURATION_MIN, TOTAL_PTS, NAV, MODE_LABELS, REAL_EXAMS } from './config.js';
+import { EXAM_DATE, STORAGE_KEY, DURATION_MIN, TOTAL_PTS, NAV, REAL_EXAMS } from './config.js';
+import { createTopicViews, NAMES } from './topics.js';
 import { generate, POS_DIJKSTRA, POS_RAIL } from './generators.js';
-import { createTaskWidget, createWorkedExample, createGuidedWidget, renderFeedback } from './widgets.js';
+import { createTaskWidget } from './widgets.js';
 
 const store = createStore(STORAGE_KEY);
 let BLUEPRINT = null;
 let PROTO = null;
 let CHEAT = null;
+let LESSONS = null;
 let activeDispose = null;
 
 const clearActive = () => {
@@ -40,6 +36,7 @@ async function ensureData() {
   if (!BLUEPRINT) BLUEPRINT = await loadJson('data/blueprint.json');
   if (!PROTO) PROTO = await loadJson('data/protocol.json');
   if (!CHEAT) CHEAT = await loadJson('data/cheat.json');
+  if (!LESSONS) LESSONS = await loadJson('data/lessons.json');
 }
 
 function getType(id) {
@@ -52,319 +49,10 @@ function pageHeader(title, subtitle) {
       h('h1', {}, title),
       subtitle ? h('p', { class: 'lead' }, subtitle) : null
     ),
-    h('button', {
-      class: 'btn sm ghost mobile-theme',
-      type: 'button',
-      onclick: () => shell.cycleTheme(),
-    }, 'Theme')
   );
 }
 
-/* ==================== VIEW 1: START & TUESDAY PLAN ==================== */
-
-function viewHome() {
-  if (!BLUEPRINT) {
-    shell.setPage(pageHeader('Algorithmen und Datenstrukturen', 'Lädt Prüfungsdaten …'));
-    ensureData().then(() => viewHome()).catch(err => shell.setPage(pageHeader('Fehler', err.message)));
-    return;
-  }
-
-  const now = Date.now();
-  const daysLeft = Math.max(0, Math.ceil((new Date(EXAM_DATE).getTime() - now) / 864e5));
-  const exp = expectedPoints(BLUEPRINT, store.state, EXAM_DATE, now);
-  const examTypes = BLUEPRINT.types.filter(t => t.inExam !== false && t.examPts > 0);
-  const masteredCount = examTypes.filter(t => masteryProgress(store.state, t.id, EXAM_DATE, now).mastered).length;
-  const bestMock = store.state.mocks.length ? Math.max(...store.state.mocks.map(m => m.got)) : null;
-  const plan = buildCountdownPlan(BLUEPRINT, store.state, EXAM_DATE, now);
-
-  const openBlock = b => {
-    if (b.type === '__mock__' || b.type === '__mock_rand__') {
-      shell.navigate('mock');
-    } else if (b.type === '__mixed__') {
-      shell.navigate('loop/mixed/gemischt');
-    } else if (b.type === '__cheat__') {
-      shell.navigate('cheat');
-    } else {
-      const mode = b.mode === 'learn' ? 'verstehen' : (b.mode === 'diagnose' ? 'diagnose' : (b.mode === 'mixed' ? 'gemischt' : 'solo'));
-      shell.navigate(`loop/${b.type}/${mode}`);
-    }
-  };
-
-  shell.setPage(
-    pageHeader('Algorithmen und Datenstrukturen', `Prof. Melcher · 60 Min · 60 P. · Klausur Di 22.12.2026 (noch ${daysLeft} Tage)`),
-    h('div', { class: 'kpi-grid' },
-      h('div', { class: 'kpi' },
-        h('div', { class: 'kpi-lbl' }, 'Erwartete Punkte'),
-        h('div', { class: 'kpi-val' }, `${exp.expected} / ${exp.max}`),
-        h('div', { class: 'kpi-sub' }, exp.hasData ? 'Ehrliche Schätzung aus Versuchen' : 'Noch keine Solo-Daten')
-      ),
-      h('div', { class: 'kpi' },
-        h('div', { class: 'kpi-lbl' }, 'Mastery (Typen)'),
-        h('div', { class: 'kpi-val' }, `${masteredCount} / ${examTypes.length}`),
-        h('div', { class: 'kpi-sub' }, '3× Solo, ≥ 4 h Abstand (<3 T.)')
-      ),
-      h('div', { class: 'kpi' },
-        h('div', { class: 'kpi-lbl' }, 'Beste Probeklausur'),
-        h('div', { class: 'kpi-val' }, bestMock != null ? `${bestMock} / 60` : '—'),
-        h('div', { class: 'kpi-sub' }, `${store.state.mocks.length} absolviert`)
-      ),
-      h('div', { class: 'kpi' },
-        h('div', { class: 'kpi-lbl' }, 'Countdown'),
-        h('div', { class: 'kpi-val' }, `${daysLeft} d`),
-        h('div', { class: 'kpi-sub' }, 'Uhrzeit unbestätigt')
-      )
-    ),
-    h('div', { class: 'card hero' },
-      h('h2', { style: 'margin-top:0' }, 'Schnellstart'),
-      h('p', { class: 'hint' }, 'Jeder Aufgabentyp folgt der Lern-Schleife: Diagnose → Verstehen → Geführt → Solo → Gemischt.'),
-      h('div', { class: 'row' },
-        h('button', { class: 'btn primary', type: 'button', onclick: () => shell.navigate(`loop/${plan.priorities[0]?.id || 'dijkstra'}/diagnose`) }, 'Heute starten (Top-Priorität)'),
-        h('button', { class: 'btn', type: 'button', onclick: () => shell.navigate('mock') }, 'Probeklausur (60 Min)'),
-        h('button', { class: 'btn', type: 'button', onclick: () => shell.navigate('cheat') }, 'Spickzettel drucken')
-      )
-    ),
-    h('h2', {}, 'Dienstags-Plan (25-Minuten-Blöcke: Punkte × Häufigkeit × Schwäche)'),
-    ...plan.days.map(day => h('div', { class: 'card' },
-      h('h3', {}, day.label),
-      h('p', { class: 'hint', style: 'margin-top:0' }, day.target),
-      ...day.blocks.map(b => h('div', { class: 'plan-row' + (b.done ? ' is-done' : '') },
-        h('span', { class: 'plan-time' }, `${b.min} min`),
-        h('div', { class: 'plan-info' },
-          h('b', {}, (b.done ? '✓ ' : '') + b.title),
-          h('div', { class: 'hint' }, b.action)
-        ),
-        h('button', { class: 'btn sm', type: 'button', onclick: () => openBlock(b) }, 'Start')
-      ))
-    )),
-    h('h2', {}, 'Klausur-Blueprint (alle 5 Klausuren/Protokolle 2020–2025)'),
-    h('div', { class: 'card' },
-      h('div', { class: 'tbl-scroll' },
-        h('table', { class: 'wide' },
-          h('thead', {}, h('tr', {},
-            h('th', {}, 'Slot'),
-            h('th', {}, 'Aufgabentyp'),
-            h('th', { class: 'num' }, 'P.'),
-            h('th', { class: 'num' }, 'Häuf.'),
-            h('th', { class: 'num' }, 'Solo'),
-            h('th', { class: 'num' }, 'Erw. P.'),
-            h('th', {}, '')
-          )),
-          h('tbody', {}, exp.byType.map(t => h('tr', {},
-            h('td', { class: 'mono' }, t.slot),
-            h('td', {}, h('b', {}, t.shortTitle), h('div', { class: 'hint' }, t.desc)),
-            h('td', { class: 'num mono' }, String(t.examPts)),
-            h('td', { class: 'num mono' }, `${t.freq}/${BLUEPRINT.examCount}`),
-            h('td', { class: 'num mono' }, t.mastered ? '✓ 3/3' : `${t.soloCount}/3`),
-            h('td', { class: 'num mono' }, `${t.expected}`),
-            h('td', {}, h('button', { class: 'btn sm', type: 'button', onclick: () => shell.navigate(`loop/${t.id}/diagnose`) }, 'Üben'))
-          )))
-        )
-      ),
-      h('p', { class: 'hint', style: 'margin-top:8px' }, 'Quellen-Korrektur (Bildprüfung): WS 2025/26 A2 ist 5n²+4n−3 (nicht 5n³); WS 2024/25 A6 hat s→c = 100 (im DOCX wörtlich).')
-    ),
-    h('div', { class: 'card' },
-      h('h3', {}, 'Fortschritt sichern (Export / Import)'),
-      h('p', { class: 'hint' }, `Speicherschlüssel: ${STORAGE_KEY} (kompatibel mit der bisherigen Live-Version).`),
-      h('div', { class: 'row' },
-        h('button', { class: 'btn sm', type: 'button', onclick: () => store.exportToFile('algodat-backup.json') }, 'Als Datei exportieren'),
-        h('label', { class: 'btn sm', style: 'cursor:pointer' },
-          'Backup importieren',
-          h('input', {
-            type: 'file', accept: '.json,application/json', style: 'display:none',
-            onchange: async e => {
-              const file = e.target.files?.[0];
-              if (!file) return;
-              try {
-                await store.importFromFile(file);
-                viewHome();
-              } catch (err) {
-                alert('Import fehlgeschlagen: ' + err.message);
-              }
-            },
-          })
-        ),
-        h('button', {
-          class: 'btn sm ghost', type: 'button',
-          onclick: () => {
-            if (confirm('Gesamten Fortschritt wirklich zurücksetzen? (Einstellungen bleiben erhalten.)')) {
-              store.resetProgress();
-              viewHome();
-            }
-          },
-        }, 'Zurücksetzen')
-      )
-    )
-  );
-}
-
-/* ==================== VIEW 2: LEARNING LOOP ==================== */
-
-function pickMixedType() {
-  const prios = computePriorities(BLUEPRINT, store.state, EXAM_DATE, Date.now());
-  const due = prios.filter(p => p.due);
-  const pool = due.length ? due.slice(0, 4) : prios.slice(0, 5);
-  return pool[Math.floor(Math.random() * pool.length)]?.id || 'dijkstra';
-}
-
-function viewLoop(param) {
-  if (!BLUEPRINT) {
-    ensureData().then(() => viewLoop(param));
-    return;
-  }
-  const parts = (param || '').split('/');
-  const requestedType = parts[0] || '';
-  const requestedMode = parts[1] || 'diagnose';
-
-  if (!requestedType) {
-    const now = Date.now();
-    shell.setPage(
-      pageHeader('Lern-Schleife', 'Wähle einen Aufgabentyp. Jede Schleife: Diagnose → Verstehen → Geführt → Solo → Gemischt.'),
-      h('h2', {}, 'Klausurrelevante Aufgabentypen (2020–2025)'),
-      h('div', { class: 'grid' },
-        BLUEPRINT.types.filter(t => t.inExam !== false).map(t => {
-          const mp = masteryProgress(store.state, t.id, EXAM_DATE, now);
-          return h('button', { class: 'tile', type: 'button', onclick: () => shell.navigate(`loop/${t.id}/diagnose`) },
-            h('b', {}, `${t.slot} · ${t.shortTitle}`),
-            h('span', {}, t.desc),
-            h('div', { class: 'tile-meta' },
-              h('span', {}, `${t.examPts} P.`),
-              h('span', {}, `${t.freq}/${BLUEPRINT.examCount}×`),
-              h('span', { class: mp.mastered ? 'ok-t' : '' }, mp.mastered ? '✓ Mastered' : `Solo ${mp.soloCount}/3`)
-            )
-          );
-        })
-      ),
-      h('h2', {}, 'Weitere Übungs-Generatoren (Übungsblätter 1–2)'),
-      h('div', { class: 'grid' },
-        BLUEPRINT.types.filter(t => t.inExam === false).map(t =>
-          h('button', { class: 'tile', type: 'button', onclick: () => shell.navigate(`loop/${t.id}/verstehen`) },
-            h('b', {}, `${t.slot} · ${t.shortTitle}`),
-            h('span', {}, t.desc),
-            h('div', { class: 'tile-meta' }, originBadge(t.origin, t.src))
-          )
-        )
-      ),
-      h('div', { class: 'row', style: 'margin-top:16px' },
-        h('button', { class: 'btn primary', type: 'button', onclick: () => shell.navigate('loop/mixed/gemischt') }, 'Gemischtes Training starten')
-      )
-    );
-    return;
-  }
-
-  const isMixed = requestedType === 'mixed' || requestedMode === 'gemischt';
-  const typeId = isMixed && requestedType === 'mixed' ? pickMixedType() : requestedType;
-  const meta = getType(typeId);
-  const mode = ['diagnose', 'verstehen', 'gefuehrt', 'solo', 'gemischt'].includes(requestedMode) ? requestedMode : 'solo';
-
-  const seed = newSeed();
-  let spec = {};
-  if (mode === 'diagnose') {
-    // Use real WS 2025/26 exam task cold when available!
-    const real = REAL_EXAMS.ws2526.tasks.find(t => t.typeId === typeId) || REAL_EXAMS.ws2425.tasks.find(t => t.typeId === typeId);
-    if (real) spec = { ...real.spec, pts: real.pts };
-  }
-  const inst = generate(typeId, seed, spec);
-
-  const tabs = h('div', { class: 'loop-tabs' },
-    Object.entries(MODE_LABELS).map(([m, lbl]) =>
-      h('button', {
-        class: 'loop-step' + (m === mode ? ' on' : ''),
-        type: 'button',
-        onclick: () => shell.navigate(m === 'gemischt' ? `loop/mixed/gemischt` : `loop/${typeId}/${m}`),
-      }, lbl)
-    )
-  );
-
-  const mp = masteryProgress(store.state, typeId, EXAM_DATE, Date.now());
-  const masteryCard = h('div', { class: 'card' },
-    h('div', { class: 'row', style: 'justify-content:space-between;margin:0' },
-      h('div', {},
-        h('b', {}, meta.title),
-        h('div', { class: 'hint' },
-          mode === 'diagnose' ? 'Kaltstart an einer echten Klausuraufgabe (ohne Hilfe).' :
-          mode === 'verstehen' ? 'Schritt-für-Schritt animiertes Musterbeispiel mit „Warum“ je Schritt.' :
-          mode === 'gefuehrt' ? 'Du füllst jeweils den nächsten Schritt aus — sofortiges Feedback.' :
-          mode === 'solo' ? 'Neue Instanz unter Klausurbedingungen (zählt für Mastery!).' :
-          'Gemischte Aufgaben aus deinen fälligen & schwächsten Typen.'
-        )
-      ),
-      h('span', { class: `tag ${mp.mastered ? 'p' : 'a'}` }, mp.mastered ? 'Mastered ✓' : `Solo ${mp.soloCount}/3 · ${mp.spanHours}h/${mp.requiredSpanHours}h`)
-    ),
-    h('div', { class: 'row', style: 'margin:6px 0 0' },
-      originBadge(mode === 'diagnose' ? 'protocol' : (meta.origin || 'derived'), mode === 'diagnose' ? meta.src : `Seed #${inst.seed}`)
-    )
-  );
-
-  clearActive();
-  let stage;
-  let actions = [];
-  const fbWrap = h('div');
-  const solWrap = h('div');
-
-  if (mode === 'verstehen') {
-    const w = createWorkedExample(inst);
-    activeDispose = w.dispose;
-    stage = w.el;
-    actions = [
-      h('button', { class: 'btn primary', type: 'button', onclick: () => shell.navigate(`loop/${typeId}/gefuehrt`) }, 'Weiter: Geführt →'),
-      h('button', { class: 'btn', type: 'button', onclick: () => viewLoop(`${typeId}/verstehen`) }, 'Anderes Beispiel'),
-    ];
-  } else if (mode === 'gefuehrt') {
-    const w = createGuidedWidget(inst);
-    activeDispose = w.dispose;
-    stage = w.el;
-    actions = [
-      h('button', { class: 'btn primary', type: 'button', onclick: () => shell.navigate(`loop/${typeId}/solo`) }, 'Weiter: Solo →'),
-      h('button', { class: 'btn', type: 'button', onclick: () => viewLoop(`${typeId}/gefuehrt`) }, 'Neue Instanz'),
-    ];
-  } else {
-    const w = createTaskWidget(inst);
-    activeDispose = w.dispose;
-    stage = h('div', { class: 'card' }, w.el);
-    let graded = false;
-    const checkBtn = h('button', {
-      class: 'btn primary', type: 'button',
-      onclick: () => {
-        const res = w.grade();
-        fbWrap.replaceChildren(renderFeedback(res));
-        if (!graded) {
-          graded = true;
-          const passed = store.recordAttempt({
-            type: typeId,
-            mode: mode === 'gemischt' ? 'mixed' : mode,
-            seed: inst.seed,
-            got: res.got,
-            max: res.max,
-            ok: res.max > 0 ? res.got >= res.max * 0.8 : res.ok,
-            firstError: res.firstError,
-          });
-          const mNow = store.state.mastery[typeId];
-          store.setNextDue(typeId, nextDueAfter(mNow?.intervalIdx || 0, passed, EXAM_DATE));
-        }
-      },
-    }, 'Prüfen & bewerten');
-    const showSolBtn = h('button', { class: 'btn', type: 'button', onclick: () => solWrap.replaceChildren(w.solution()) }, 'Lösung zeigen');
-    const nextBtn = h('button', {
-      class: 'btn', type: 'button',
-      onclick: () => viewLoop(isMixed ? 'mixed/gemischt' : `${typeId}/${mode}`),
-    }, isMixed ? 'Nächste gemischte Aufgabe' : 'Neue Instanz (neuer Seed)');
-    actions = [checkBtn, showSolBtn, nextBtn];
-    if (mode === 'diagnose') {
-      actions.push(h('button', { class: 'btn ghost', type: 'button', onclick: () => shell.navigate(`loop/${typeId}/verstehen`) }, 'Erst verstehen →'));
-    }
-  }
-
-  shell.setPage(
-    pageHeader(meta.shortTitle, `${meta.title} · Seed #${inst.seed}`),
-    tabs,
-    masteryCard,
-    stage,
-    h('div', { class: 'row' }, ...actions, h('button', { class: 'btn ghost', type: 'button', onclick: () => shell.navigate('loop') }, 'Alle Typen')),
-    fbWrap,
-    solWrap
-  );
-  return clearActive;
-}
+const topicViews = createTopicViews({ store, shell: () => shell, data: () => ({ BLUEPRINT, LESSONS }), ensure: ensureData, head: pageHeader, setDispose: f => { activeDispose = f; }, clear: clearActive });
 
 /* ==================== VIEW 3: MOCK EXAM ==================== */
 
@@ -411,7 +99,7 @@ function viewMock() {
   };
 
   shell.setPage(
-    pageHeader('Probeklausur', 'Exakte Klausurstruktur: 60 Minuten, 60 Punkte, Zeitplan & direkte Auswertung nach Aufgabentyp.'),
+    pageHeader('Probeklausur', 'Wie in echt: 60 Minuten, 60 Punkte. Leg Papier bereit. Danach siehst du, wo Punkte fehlen.'),
     h('div', { class: 'card' },
       h('div', { class: 'tbl-scroll' },
         h('table', { class: 'wide' },
@@ -474,7 +162,7 @@ function viewProto(sel) {
   const knownCount = all.filter(t => store.state.known[t.id]).length;
 
   shell.setPage(
-    pageHeader('Protokolle & Altklausuren', `${all.length} echte Aufgaben aus ${exams.length} Klausuren · Gemerkt: ${knownCount}/${all.length}`),
+    pageHeader('Alte Klausuren', `${all.length} echte Aufgaben aus ${exams.length} Klausuren · Gemerkt: ${knownCount}/${all.length}`),
     h('div', { class: 'bar' }, h('i', { style: `width:${(knownCount / all.length) * 100}%` })),
     h('div', { class: 'row' },
       exams.map(e => h('button', {
@@ -535,17 +223,17 @@ function viewWeak() {
     .sort((a, b) => (b.misses * 10 + b.examPts) - (a.misses * 10 + a.examPts));
 
   shell.setPage(
-    pageHeader('Schwächen & Wiederholung', 'Fällige und fehleranfällige Aufgabentypen (Spaced Repetition, verdichtet unter 3 Tagen vor der Klausur).'),
+    pageHeader('Meine Fehler', 'Themen, bei denen du Punkte verloren hast oder die zur Wiederholung dran sind.'),
     list.length
       ? h('div', { class: 'grid' }, list.map(t => h('button', {
           class: 'tile', type: 'button',
           onclick: () => shell.navigate(`loop/${t.id}/${t.misses > 0 ? 'verstehen' : 'solo'}`),
         },
-        h('b', {}, `${t.slot} · ${t.shortTitle}`),
-        h('span', {}, t.misses > 0 ? `${t.misses} offene Fehler · erst Verstehen!` : (t.attempts === 0 ? 'Noch nicht getestet (Diagnose)' : `Solo ${t.soloCount}/3 (${t.spanHours}h/${t.requiredSpanHours}h)`)),
+        h('b', {}, NAMES[t.id] || t.shortTitle),
+        h('span', {}, t.misses > 0 ? 'Hier fehlten Punkte. Lies zuerst die Erklärung.' : 'Zur Wiederholung dran.'),
         h('div', { class: 'tile-meta' }, h('span', {}, `${t.examPts} P.`), h('span', {}, `${t.freq}/5×`))
       )))
-      : h('div', { class: 'card pass' }, h('b', {}, 'Keine offenen Schwächen — starte eine Probeklausur!'))
+      : h('div', { class: 'card pass' }, h('b', {}, 'Gerade gibt es nichts zu wiederholen.'))
   );
 }
 
@@ -558,7 +246,7 @@ function viewCheat() {
   }
   shell.setPage(
     h('div', { class: 'page-head no-print' },
-      h('div', {}, h('h1', {}, 'Spickzettel (A4-druckbar)'), h('p', { class: 'lead' }, 'Alle 6 Klausuraufgaben, Zeitplan, Java-Gerüste & Rezepte auf einer Seite.')),
+      h('div', {}, h('h1', {}, 'Merkblatt'), h('p', { class: 'lead' }, 'Alle 6 Klausuraufgaben, Zeitplan, Java-Gerüste & Rezepte auf einer Seite.')),
       h('button', { class: 'btn primary', type: 'button', onclick: () => window.print() }, 'Drucken / PDF')
     ),
     h('h1', { style: 'display:none', class: 'print-only' }, 'AlgoDat Spickzettel — Prof. Melcher · 60 Min · 60 P.'),
@@ -661,13 +349,15 @@ const shell = createShell({
   store,
   swPath: 'sw.js',
   routes: {
-    home: viewHome,
-    loop: viewLoop,
+    home: () => topicViews.home(),
+    loop: p => topicViews.topic(p),
+    help: () => topicViews.help(),
     mock: viewMock,
     proto: viewProto,
     weak: viewWeak,
     cheat: viewCheat,
   },
+  parents: { loop: 'home', weak: 'home' },
 });
 
 ensureData().then(() => shell.renderRoute()).catch(err => {

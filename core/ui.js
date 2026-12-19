@@ -83,7 +83,7 @@ export function originBadge(origin, src = '') {
     protocol: ['p', 'Protokoll'],
     altklausur: ['a', 'Altklausur'],
     source: ['s', 'Quelle'],
-    derived: ['d', 'Generiert'],
+    derived: ['d', 'Übung'],
   };
   const [cls, label] = map[origin] || ['d', origin || 'unbekannt'];
   return h('span', { class: `origin-wrap` },

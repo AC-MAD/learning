@@ -8,21 +8,12 @@ export const DURATION_MIN = 60;
 export const TOTAL_PTS = 60;
 
 export const NAV = [
-  { id: 'home', label: 'Start & Plan', short: 'Start' },
-  { id: 'loop', label: 'Lern-Schleife', short: 'Lernen' },
+  { id: 'home', label: 'Start' },
   { id: 'mock', label: 'Probeklausur', short: 'Klausur' },
-  { id: 'proto', label: 'Protokolle', short: 'Protok.' },
-  { id: 'weak', label: 'Schwächen', short: 'Schwach' },
-  { id: 'cheat', label: 'Spickzettel', short: 'Spickz.' },
+  { id: 'proto', label: 'Alte Klausuren', short: 'Alte' },
+  { id: 'cheat', label: 'Merkblatt' },
+  { id: 'help', label: 'Hilfe' },
 ];
-
-export const MODE_LABELS = {
-  diagnose: 'Diagnose',
-  verstehen: 'Verstehen',
-  gefuehrt: 'Geführt',
-  solo: 'Solo',
-  gemischt: 'Gemischt',
-};
 
 export const REAL_EXAMS = {
   ws2526: {

@@ -33,6 +33,6 @@ export function plan(subjects, states, perDay = 4, now = Date.now()) {
 /** What to do in the blocks of one subject today. */
 export function advice(daysLeft, done, n) {
   if (daysLeft <= 2) return n > 1 ? 'Eine Probeklausur unter Zeit, danach nur die Aufgaben mit verlorenen Punkten.' : 'Eine alte Klausur auf Papier lösen und ehrlich korrigieren.';
-  if (done < 45) return 'Das oberste Thema unter „Jetzt üben“: verstehen, geführt lösen, dann allein.';
-  return n > 1 ? 'Erst die fälligen Karten, dann zwei Themen von oben. Zum Schluss eine alte Aufgabe auf Papier.' : 'Erst die fälligen Karten, dann das oberste Thema allein lösen.';
+  if (done < 45) return 'Öffne das Fach und drück auf „Los geht’s“. Es führt dich durch das wichtigste Thema.';
+  return n > 1 ? 'Im Fach immer „Dein nächster Schritt“ machen, zwei Themen weit. Zum Schluss 10 Minuten Karteikarten.' : 'Im Fach „Dein nächster Schritt“ machen, dann 10 Minuten Karteikarten.';
 }

@@ -1,4 +1,4 @@
-const V = 'algo-v6';
+const V = 'algo-v7';
 const ASSETS = [
   './',
   'index.html',
@@ -6,6 +6,11 @@ const ASSETS = [
   'generators.js',
   'widgets.js',
   'dijkstra-steps.js',
+  'dijkstra-lesson.js',
+  'topics.js',
+  'data/lessons.json',
+  '../core/journey.js',
+  '../core/journey.css',
   'app.js',
   'manifest.webmanifest',
   'data/blueprint.json',

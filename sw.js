@@ -1,5 +1,5 @@
 // Network first, cache as offline fallback. Raise V with every release.
-const V = 'lern-v2';
+const V = 'lern-v3';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('lern-') && k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

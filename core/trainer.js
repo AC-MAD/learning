@@ -209,13 +209,19 @@ function cards() {
 }
 
 /* ---------- exam simulation with honest marking afterwards ---------- */
-const groups = () => { const m = new Map(); for (const p of D.protocol) { const k = `${p.year}|${p.task}`; m.set(k, [...(m.get(k) || []), p]); } return [...m.values()]; };
+const groups = () => { const m = new Map(); for (const p of D.protocol) { const k = p.origin === 'derived' ? p.id : `${p.year}|${p.task}`; m.set(k, [...(m.get(k) || []), p]); } return [...m.values()]; };
+/** Best of many draws, so length and points match the real exam. */
 function randomExam() {
+  let best = null, gap = Infinity;
+  for (let i = 0; i < 80 && gap > 0.5; i++) { const x = drawExam(), g = Math.abs(x.reduce((s, p) => s + ptsOf(p), 0) - S.points); if (g < gap) { best = x; gap = g; } }
+  return best;
+}
+function drawExam() {
   const order = BP.types.filter((t) => t.inExam).sort((a, b) => (b.freq * (0.5 + Math.random())) - (a.freq * (0.5 + Math.random()))), all = groups(), tasks = [], covered = new Set(); let sum = 0;
   for (const t of order) {
     if (covered.has(t.id) || sum >= S.points * 0.95) continue;
     const gs = all.filter((g) => g.some((p) => p.type === t.id) && !g.some((p) => covered.has(p.type)));
-    const g = gs.length ? pick(gs) : gens[t.id] ? [{ type: t.id, points: t.examPts, gen: true }] : null; if (!g) continue;
+    const now = gs.filter((g) => !/Menon/.test(g[0].year)), g = gs.length ? pick(now.length ? now : gs) : gens[t.id] ? [{ type: t.id, points: t.examPts, gen: true }] : null; if (!g) continue;
     g.forEach((p) => { covered.add(p.type); sum += ptsOf(p); tasks.push(p); });
   }
   return tasks;

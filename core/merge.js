@@ -51,6 +51,7 @@ export function merge(base, l, r) {
     known[k] = b ? (L !== Boolean(obj(b.known)[k]) ? L : R) : L || R;
   }
   for (const t of keys(l.mastery, r.mastery)) mast[t] = mastery(obj(l.mastery)[t], obj(r.mastery)[t]);
+  const q = {}; for (const k of keys(l.q, r.q)) { const L = obj(l.q)[k], R = obj(r.q)[k]; q[k] = !L || !R ? L || R : num(L.t) > num(R.t) || (num(L.t) === num(R.t) && stable(L) >= stable(R)) ? L : R; }
   const ls = obj(l.settings), rs = obj(r.settings), settings = threeWay(b?.settings, ls, rs);
   if (ls.steps || rs.steps) settings.steps = steps(ls.steps, rs.steps);
   if (ls.sheet || rs.sheet) {
@@ -58,5 +59,5 @@ export function merge(base, l, r) {
     for (const k of keys(rs.sheet)) if (!bs[k] && obj(ls.sheet)[k] && !ls.sheet[k].on) settings.sheet[k] = rs.sheet[k]; // untouched default never replaces a choice
   }
   if (ls.theme) settings.theme = ls.theme; else delete settings.theme; // light/dark stays a choice per device
-  return { ...r, ...l, known, miss, runs, mastery: mast, settings, attempts: attempts.slice(-600), mocks: union(l.mocks, r.mocks, (m) => `${m.t}|${m.label}|${m.got}`) };
+  return { ...r, ...l, known, miss, runs, q, mastery: mast, settings, attempts: attempts.slice(-600), mocks: union(l.mocks, r.mocks, (m) => `${m.t}|${m.label}|${m.got}`) };
 }

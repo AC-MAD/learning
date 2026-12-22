@@ -10,6 +10,7 @@ const DEFAULT_DATA = () => ({
   runs: {},        // typeId -> { n, ok } (compatible with legacy algo)
   mocks: [],       // [{ t, label, got, max, byType, durationSec }]
   attempts: [],    // [{ t, type, mode, seed, got, max, ok, firstError }]
+  q: {},           // quick question -> { t, ok, sure, days: different days answered right, day }
   mastery: {},     // typeId -> { soloWins: [{ t, seed }], lastReview, intervalIdx, nextDue }
   settings: { theme: 'auto' },
 });
@@ -36,6 +37,7 @@ export function createStore(key) {
             runs: { ...(parsed.runs || {}) },
             mocks: Array.isArray(parsed.mocks) ? parsed.mocks : [],
             attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
+            q: { ...(parsed.q || {}) },
             mastery: { ...(parsed.mastery || {}) },
             settings: { theme: 'auto', ...(parsed.settings || {}) },
           };
@@ -85,9 +87,10 @@ export function createStore(key) {
     if (state.attempts.length > 600) state.attempts = state.attempts.slice(-600);
 
     const m = state.mastery[type] || { soloWins: [], lastReview: 0, intervalIdx: 0, nextDue: 0 };
+    const sameDay = m.lastReview && new Date(m.lastReview).toDateString() === new Date(now).toDateString();
     m.lastReview = now;
     if (passed) {
-      m.intervalIdx = Math.min(4, (m.intervalIdx || 0) + 1);
+      m.intervalIdx = sameDay && m.intervalIdx > 0 ? m.intervalIdx : Math.min(4, (m.intervalIdx || 0) + 1);
       if (mode === 'solo' || mode === 'mixed' || mode === 'mock') {
         const seedKey = seed != null ? String(seed) : `t:${now}`;
         if (!m.soloWins.some(w => String(w.seed) === seedKey)) {
@@ -118,6 +121,13 @@ export function createStore(key) {
     state.known[itemId] = !state.known[itemId];
     save();
     return state.known[itemId];
+  }
+
+  /** Answer to a quick question. Only a right answer that was not a guess counts for its day; a wrong one starts over. */
+  function setQuick(id, ok, sure = true, now = Date.now()) {
+    const o = state.q[id] || { days: 0, day: '' }, d = new Date(now), day = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    state.q[id] = { t: now, ok: Boolean(ok), sure: Boolean(sure), days: !ok ? 0 : sure && o.day !== day ? (o.days || 0) + 1 : o.days || 0, day: ok && sure ? day : o.day || '' };
+    save();
   }
 
   function setSetting(name, value) {
@@ -160,6 +170,7 @@ export function createStore(key) {
       runs: { ...(payload.runs || {}) },
       mocks: Array.isArray(payload.mocks) ? payload.mocks : [],
       attempts: Array.isArray(payload.attempts) ? payload.attempts : [],
+      q: { ...(payload.q || {}) },
       mastery: { ...(payload.mastery || {}) },
       settings: { theme: 'auto', ...(state.settings || {}), ...(payload.settings || {}) },
     };
@@ -185,6 +196,7 @@ export function createStore(key) {
     setNextDue,
     recordMock,
     toggleKnown,
+    setQuick,
     setSetting,
     getTheme,
     exportJson,

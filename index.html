@@ -49,8 +49,9 @@ function drawPlan() {
     ...t.exams.map((id) => h('p', {}, h('b', {}, `Heute Klausur: ${name(id)}. Viel Erfolg!`))),
     ...t.blocks.map((b) => { const s = SUBJECTS.find((x) => x.id === b.id), done = minutesDone(states[b.id]), today = done - minutesDone(states[b.id], midnight);
       return h('a', { class: 'todo', href: s.id + '/' }, h('span', { class: 'm' }, hours(b.n)), h('span', {}, h('b', {}, s.name), h('div', { class: 'hint' }, advice(daysLeft(s.date), done, b.n))), h('span', { class: 'hint' }, today ? `etwa ${today} min geschafft` : '')); }),
-    total ? h('p', { class: 'hint' }, 'Nach jeder Dreiviertelstunde fünf Minuten Pause.') : null,
-    h('details', {}, h('summary', {}, 'Plan bis zur letzten Klausur'), h('div', { class: 'tbl-scroll' }, h('table', {}, days.slice(1).map((d) => h('tr', {}, h('td', {}, d.date.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })), h('td', {}, [...d.exams.map((id) => `Klausur ${name(id)}`), ...d.blocks.map((b) => `${name(b.id)} ${hours(b.n)}`)].join(' · ') || 'frei')))))));
+    t.note ? h('p', {}, t.note) : null,
+    total ? h('p', { class: 'hint' }, 'Ein Block sind 45 Minuten: 5 Minuten Schnellrunde, 30 Minuten ein Thema, 10 Minuten aus dem Kopf. Dann 10 Minuten Pause. Leg das Handy vorher in ein anderes Zimmer. An einem schweren Tag reicht eine Schnellrunde.') : null,
+    h('details', {}, h('summary', {}, 'Plan bis zur letzten Klausur'), h('div', { class: 'tbl-scroll' }, h('table', {}, days.slice(1).map((d) => h('tr', {}, h('td', {}, d.date.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })), h('td', {}, [...d.exams.map((id) => `Klausur ${name(id)}`), ...d.blocks.map((b) => `${name(b.id)} ${hours(b.n)}`)].join(' · ') || 'frei', d.note ? h('div', { class: 'hint' }, d.note) : null)))))));
 }
 function backup() {
   const data = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) data[k] = localStorage.getItem(k); }

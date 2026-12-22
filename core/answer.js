@@ -7,6 +7,7 @@ export function numbers(raw) {
   const out = [];
   if (s.includes(',') && s.includes('.')) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
   else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) out.push(Number(s.replace(/\./g, '')));
+  else if (/^-?[1-9]\d{0,2}(,\d{3})+$/.test(s)) out.push(Number(s.replace(/,/g, ''))); // 12,000 in English
   s = s.replace(',', '.');
   if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) out.unshift(Number(s));
   return out;

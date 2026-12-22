@@ -7,27 +7,26 @@ const MIN = 60 * 1000;
 const HOUR = 60 * MIN;
 const DAY = 24 * HOUR;
 
-/**
- * Interval ladder in milliseconds.
- * Normal: 10 min, 1 d, 3 d, 7 d.
- * Exam < 3 days away (cram compression): 10 min, 1 h, 4 h, 12 h.
- */
-export function getIntervals(examDate, now = Date.now()) {
-  const daysLeft = (new Date(examDate).getTime() - now) / DAY;
-  if (daysLeft < 3) {
-    return [10 * MIN, 1 * HOUR, 4 * HOUR, 12 * HOUR];
-  }
-  return [10 * MIN, 1 * DAY, 3 * DAY, 7 * DAY];
-}
+const dayStart = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+const addDays = (t, n) => { const d = new Date(dayStart(t)); d.setDate(d.getDate() + n); return d.getTime(); };
+/** Days with an exam: nothing falls due there. The three exams on 4 January get their last review on the 2nd. */
+export const EXAM_DAYS = ['2027-01-04', '2027-01-06', '2027-01-08'];
+const LAST = { '2027-01-04': '2027-01-02' };
+export const lastReviewDay = (examDate) => (LAST[examDate] ? dayStart(LAST[examDate] + 'T00:00') : addDays(examDate + 'T00:00', -1));
+/** Days until the next review after the 1st, 2nd, 3rd day answered right. */
+export const GAPS = [1, 3, 7];
 
 /**
- * Compute next review timestamp after an attempt.
+ * Next review: wrong comes back in 10 minutes, right after 1, 3, 7 days, never later than the last review day.
+ * level = number of different days answered right in a row (1, 2, ...).
  */
-export function nextDueAfter(intervalIdx, ok, examDate, now = Date.now()) {
-  const ladder = getIntervals(examDate, now);
-  if (!ok) return now + ladder[0];
-  const idx = Math.min(ladder.length - 1, Math.max(0, intervalIdx));
-  return now + ladder[idx];
+export function nextDueAfter(level, ok, examDate, now = Date.now()) {
+  if (!ok) return now + 10 * MIN;
+  const last = lastReviewDay(examDate), done = addDays(examDate + 'T00:00', 1);
+  if (dayStart(now) >= last) return Math.max(done, addDays(now, 1)); // right on the last day: finished
+  let due = addDays(now, GAPS[Math.min(GAPS.length, Math.max(1, level)) - 1]);
+  if (EXAM_DAYS.some((d) => dayStart(d + 'T00:00') === due)) due = addDays(due, 1);
+  return Math.min(due, last);
 }
 
 /**

@@ -35,7 +35,7 @@ export const GROUPS = [
 
 /** Steps of one topic: read, solved together, solved alone (how often). */
 export function progress(store, id, examDate) {
-  const s = store.state.settings.steps?.[id] || {}, m = masteryProgress(store.state, id, examDate), solo = store.state.attempts.some((a) => a.type === id && a.mode !== 'diagnose' && a.ok);
+  const s = store.state.settings.steps?.[id] || {}, m = masteryProgress(store.state, id, examDate), solo = store.state.attempts.some((a) => a.type === id && a.mode !== 'diagnose' && a.mode !== 'help' && a.ok);
   const read = !!s.v || solo, guided = !!s.g || solo;
   return { read, guided, solo, safe: m.mastered, due: solo && !m.mastered && (store.state.mastery[id]?.nextDue || 0) <= Date.now(), done: read + guided + solo, next: !read ? 0 : !guided ? 1 : 2 };
 }
@@ -67,30 +67,35 @@ export const dots = (p) => h('span', { class: 'dots', role: 'img', 'aria-label':
 export const evTag = (ev) => h('span', { class: 'tag ' + ev.cls }, ev.text);
 
 /** Home page body shared by all subjects. cfg: {types, store, examDate, totalPts, minutes, open(id, step), go(route), extra} */
-export function homeView({ types, store, examDate, totalPts, open, go, note, extra, pathNote, warm, groups = GROUPS }) {
+export function homeView({ types, store, examDate, totalPts, open, go, note, extra, pathNote, warm, groups = GROUPS, intro, chapters, order, setOrder, knownOf }) {
   const n = nextStep(types, store, examDate), done = types.filter((t) => progress(store, t.id, examDate).solo).length, isNew = !done && n.kind === 'learn' && !n.p.done;
   const big = (label, fn) => h('button', { class: 'btn primary big', type: 'button', onclick: fn }, label);
-  const hero = n.kind === 'mock'
+  const fresh = intro && !store.state.settings.steps?._intro?.v && isNew;
+  const hero = fresh
+    ? [h('h2', {}, intro), h('p', {}, 'Vier Minuten Überblick: worum es im Fach geht, wie die Klausur aussieht und wofür es Punkte gibt.'), h('div', { class: 'row' }, big('Einführung starten', () => go('intro')), h('button', { class: 'btn', type: 'button', onclick: () => open(n.t.id, n.p.next) }, 'Direkt zum ersten Thema'))]
+    : n.kind === 'mock'
     ? [h('h2', {}, 'Probeklausur unter Zeit'), h('p', {}, 'Du hast alle häufigen Themen einmal allein gelöst. Jetzt zeigt eine Probeklausur, wo noch Punkte fehlen.'), big('Zur Probeklausur', () => go('mock'))]
     : n.kind === 'review'
       ? [h('h2', {}, n.t.title), h('p', {}, 'Wiederholen: Du hast das schon einmal allein geschafft. Mit einer neuen Aufgabe bleibt es hängen.'), big('Aufgabe lösen', () => open(n.t.id, 2))]
       : [h('h2', {}, n.t.title), h('p', {}, h('b', {}, `Schritt ${n.p.next + 1} von 3: ${STEPS[n.p.next]}. `), n.t.base ? 'Ohne sicheres Ableiten verlierst du bei fast jeder Aufgabe Punkte.' : n.t.deck ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und steht in den Folien von Dr. Khan.` : n.t.now && n.t.ev.level === 2 ? `Steht ${n.t.now} und kann deshalb drankommen.` : n.t.ev.level < 3 ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und kam ${n.t.ev.text}.` : 'Gehört zum Stoff, wurde in den alten Klausuren aber noch nie gefragt.'), big(n.p.done ? 'Weitermachen' : 'Los geht’s', () => open(n.t.id, n.p.next))];
-  let no = 0; const path = pathOrder(types), top = Math.min(...path.map((t) => t.ev.level));
+  let no = 0; const path = pathOrder(types), top = Math.min(...path.map((t) => t.ev.level)), byCh = chapters && order === 'kapitel';
+  const row = (t) => { const p = progress(store, t.id, examDate); no++;
+    return h('button', { class: 'topic' + (n.t?.id === t.id ? ' now' : ''), type: 'button', onclick: () => open(t.id, p.next) },
+      h('span', { class: 'no' }, p.solo ? '✓' : no), h('span', { class: 'tt' }, h('b', {}, t.title), h('span', { class: 'hint' }, t.ev.text + (t.examPts ? ` · etwa ${de(t.examPts)} P.` : ''))),
+      h('span', { class: 'st' }, dots(p), h('span', { class: 'hint' }, p.safe ? 'sitzt' : p.due ? 'wiederholen' : p.done ? STEPS[p.next] : 'neu'))); };
+  const chapterList = () => chapters.map(([name, ids], i) => { const k = knownOf(ids);
+    return h('section', { class: 'path' }, h('div', { class: 'chap' }, h('h3', {}, name), k.n ? h('span', { class: 'hint' }, `${k.ok} von ${k.n} Fragen sitzen`) : null, k.n ? h('button', { class: 'btn', type: 'button', onclick: () => go('quiz/k' + i) }, 'Schnellrunde') : null), k.n ? h('div', { class: 'bar' }, h('i', { style: `width:${(k.ok / k.n) * 100}%` })) : null, ids.map((id) => types.find((t) => t.id === id)).filter(Boolean).map(row)); });
   return [
     note ? h('p', { class: 'note' }, note) : null,
     h('section', { class: 'card hero next' }, h('div', { class: 'eyebrow' }, 'Dein nächster Schritt'), hero), warm,
     h('details', { class: 'howto', open: isNew }, h('summary', {}, 'So lernst du hier'), howSteps(), h('p', {}, h('a', { href: '#help' }, 'Ausführliche Hilfe: Wo finde ich was?'))),
     h('h2', { id: 'themen' }, 'Alle Themen'),
-    h('p', { class: 'hint' }, pathNote || 'Von oben nach unten lernen. Die Reihenfolge kommt aus den alten Klausuren.', ` Geschafft: ${done} von ${types.length}.`),
+    chapters ? h('div', { class: 'seg', role: 'group', 'aria-label': 'Sortierung' }, [['wichtig', 'Nach Klausur'], ['kapitel', 'Nach Kapitel']].map(([id, l]) => h('button', { type: 'button', class: (order === id ? 'on' : ''), 'aria-pressed': String(order === id), onclick: () => setOrder(id) }, l))) : null,
+    h('p', { class: 'hint' }, byCh ? 'In der Reihenfolge der Vorlesung. So bleibt kein Kapitel liegen.' : pathNote || 'Von oben nach unten lernen. Die Reihenfolge kommt aus den alten Klausuren.', ` Geschafft: ${done} von ${types.length}.`),
     h('div', { class: 'bar' }, h('i', { style: `width:${(done / types.length) * 100}%` })),
-    groups.map(([g, why], l) => {
+    byCh ? chapterList() : groups.map(([g, why], l) => {
       const list = path.filter((t) => t.ev.level === l); if (!list.length) return null;
-      return h('section', { class: 'path' }, h('h3', {}, l === top ? groups[0][0] : g), h('p', { class: 'hint' }, why), list.map((t) => {
-        const p = progress(store, t.id, examDate); no++;
-        return h('button', { class: 'topic' + (n.t?.id === t.id ? ' now' : ''), type: 'button', onclick: () => open(t.id, p.next) },
-          h('span', { class: 'no' }, p.solo ? '✓' : no), h('span', { class: 'tt' }, h('b', {}, t.title), h('span', { class: 'hint' }, t.ev.text + (t.examPts ? ` · etwa ${de(t.examPts)} P.` : ''))),
-          h('span', { class: 'st' }, dots(p), h('span', { class: 'hint' }, p.safe ? 'sitzt' : p.due ? 'wiederholen' : p.done ? STEPS[p.next] : 'neu')));
-      }));
+      return h('section', { class: 'path' }, h('h3', {}, l === top ? groups[0][0] : g), h('p', { class: 'hint' }, why), list.map(row));
     }), extra];
 }
 const howSteps = () => h('ol', { class: 'how' },
@@ -138,4 +143,4 @@ export function lessonView(l) {
     l.mistakes ? [h('h2', {}, 'Hier gehen Punkte verloren'), h('ul', { class: 'how' }, l.mistakes.map((x) => h('li', {}, bold(x))))] : null);
 }
 /** Short reminder next to a task. */
-export const peek = (steps) => steps?.length ? h('details', { class: 'peek' }, h('summary', {}, 'Kurz nachsehen: So gehst du vor'), h('ol', { class: 'how' }, steps.map((x) => h('li', {}, bold(x))))) : null;
+export const peek = (steps, onOpen) => steps?.length ? h('details', { class: 'peek', ontoggle: (e) => e.target.open && onOpen?.() }, h('summary', {}, 'Kurz nachsehen: So gehst du vor'), h('ol', { class: 'how' }, steps.map((x) => h('li', {}, bold(x))))) : null;

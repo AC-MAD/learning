@@ -8,12 +8,14 @@ import { masteryProgress } from './schedule.js';
 export const STEPS = ['Erklärung', 'Zusammen lösen', 'Allein lösen'];
 const de = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
 
-/** Flags from the lecture material of this year beat the count: base = needed everywhere, now = on this year's sheets, old = no longer taught. */
+/** Flags from the lecture material of this year beat the count: base = needed everywhere, now = where this year's material has it, deck = new lecturer has slides on it, old = no longer taught. */
 export function flagged(t, count) {
   if (t.base) return { level: 0, text: 'Grundlage für fast jede Aufgabe', cls: 'p' };
   if (t.old) return { level: 3, text: `${t.years[0] || 'früher'}, nicht mehr im Skript`, cls: '' };
-  const ev = evidence(t.years, count);
-  return t.now && ev.level > 1 ? { level: 2, text: t.years.length ? `1 von ${count} Klausuren und Übungsblatt dieses Jahr` : 'auf den Übungsblättern dieses Jahres', cls: 'a' } : ev;
+  const ev = evidence(t.years, count), n = t.years.length;
+  if (t.deck === false) return { level: 3, text: 'noch keine Folien von Dr. Khan', cls: '' };
+  if (t.deck) return n > 1 ? { level: 0, text: `Folien von Dr. Khan, früher in ${n} von ${count} Klausuren`, cls: 'p' } : { level: 1, text: 'Folien von Dr. Khan', cls: 'a' };
+  return t.now && ev.level > 1 ? { level: 2, text: n ? `in 1 von ${count} Klausuren und ${t.now}` : t.now, cls: 'a' } : ev;
 }
 /** How sure is it that a topic comes up? Only from old exams, never a promise. */
 export function evidence(years, examCount, unconfirmed) {
@@ -27,7 +29,7 @@ export function evidence(years, examCount, unconfirmed) {
 export const GROUPS = [
   ['Zuerst lernen', 'Kam fast in jeder alten Klausur.'],
   ['Danach', 'Kam in mehreren alten Klausuren.'],
-  ['Wenn noch Zeit ist', 'Kam bisher nur einmal.'],
+  ['Auch lernen', 'Kam einmal dran oder steht im Stoff dieses Jahres. Bei AlgoDat kamen genau solche Themen dran.'],
   ['Zum Schluss', 'Gehört zum Stoff, kam in den alten Klausuren aber nicht vor.'],
 ];
 
@@ -72,7 +74,7 @@ export function homeView({ types, store, examDate, totalPts, open, go, note, ext
     ? [h('h2', {}, 'Probeklausur unter Zeit'), h('p', {}, 'Du hast alle häufigen Themen einmal allein gelöst. Jetzt zeigt eine Probeklausur, wo noch Punkte fehlen.'), big('Zur Probeklausur', () => go('mock'))]
     : n.kind === 'review'
       ? [h('h2', {}, n.t.title), h('p', {}, 'Wiederholen: Du hast das schon einmal allein geschafft. Mit einer neuen Aufgabe bleibt es hängen.'), big('Aufgabe lösen', () => open(n.t.id, 2))]
-      : [h('h2', {}, n.t.title), h('p', {}, h('b', {}, `Schritt ${n.p.next + 1} von 3: ${STEPS[n.p.next]}. `), n.t.base ? 'Ohne sicheres Ableiten verlierst du bei fast jeder Aufgabe Punkte.' : n.t.now && n.t.ev.level === 2 ? 'Steht auf den Übungsblättern dieses Jahres und kann deshalb drankommen.' : n.t.ev.level < 3 ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und kam ${n.t.ev.text}.` : 'Gehört zum Stoff, wurde in den alten Klausuren aber noch nie gefragt.'), big(n.p.done ? 'Weitermachen' : 'Los geht’s', () => open(n.t.id, n.p.next))];
+      : [h('h2', {}, n.t.title), h('p', {}, h('b', {}, `Schritt ${n.p.next + 1} von 3: ${STEPS[n.p.next]}. `), n.t.base ? 'Ohne sicheres Ableiten verlierst du bei fast jeder Aufgabe Punkte.' : n.t.deck ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und steht in den Folien von Dr. Khan.` : n.t.now && n.t.ev.level === 2 ? `Steht ${n.t.now} und kann deshalb drankommen.` : n.t.ev.level < 3 ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und kam ${n.t.ev.text}.` : 'Gehört zum Stoff, wurde in den alten Klausuren aber noch nie gefragt.'), big(n.p.done ? 'Weitermachen' : 'Los geht’s', () => open(n.t.id, n.p.next))];
   let no = 0; const path = pathOrder(types), top = Math.min(...path.map((t) => t.ev.level));
   return [
     note ? h('p', { class: 'note' }, note) : null,

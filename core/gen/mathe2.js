@@ -34,6 +34,9 @@ const frac = (a, b) => { const g = gcd(a, b) * Math.sign(b), n = a / g, d = b / 
 const fac = (a, b = 1) => { const s = frac(a, b); return s === '1' ? '' : s === '−1' ? '−' : s + '·'; };
 const shuffle = (r, list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = r.int(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+/** shared text helpers for mathe3.js and drills.js */
+export { rd, num, int, choice, br, poly, lin, frac, fac, shuffle, gcd };
+
 /** Shutdown point: minimum of the variable unit costs (2022, 2020, 2021) */
 export function betriebsminimum(seed) {
   const r = rng(seed);

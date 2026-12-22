@@ -8,6 +8,13 @@ import { masteryProgress } from './schedule.js';
 export const STEPS = ['Erklärung', 'Zusammen lösen', 'Allein lösen'];
 const de = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
 
+/** Flags from the lecture material of this year beat the count: base = needed everywhere, now = on this year's sheets, old = no longer taught. */
+export function flagged(t, count) {
+  if (t.base) return { level: 0, text: 'Grundlage für fast jede Aufgabe', cls: 'p' };
+  if (t.old) return { level: 3, text: `${t.years[0] || 'früher'}, nicht mehr im Skript`, cls: '' };
+  const ev = evidence(t.years, count);
+  return t.now && ev.level > 1 ? { level: 2, text: t.years.length ? `1 von ${count} Klausuren und Übungsblatt dieses Jahr` : 'auf den Übungsblättern dieses Jahres', cls: 'a' } : ev;
+}
 /** How sure is it that a topic comes up? Only from old exams, never a promise. */
 export function evidence(years, examCount, unconfirmed) {
   const n = years.length;
@@ -36,7 +43,7 @@ export function markStep(store, id, key) {
 }
 
 /** Path order: how often asked, then points. */
-export const pathOrder = (types) => types.slice().sort((a, b) => a.ev.level - b.ev.level || b.examPts * Math.max(1, b.years.length) - a.examPts * Math.max(1, a.years.length));
+export const pathOrder = (types) => types.slice().sort((a, b) => a.ev.level - b.ev.level || Boolean(b.base) - Boolean(a.base) || b.examPts * Math.max(1, b.years.length) - a.examPts * Math.max(1, a.years.length));
 
 /** The one thing to do now. kind: learn | review | mock */
 export function nextStep(types, store, examDate) {
@@ -58,25 +65,25 @@ export const dots = (p) => h('span', { class: 'dots', role: 'img', 'aria-label':
 export const evTag = (ev) => h('span', { class: 'tag ' + ev.cls }, ev.text);
 
 /** Home page body shared by all subjects. cfg: {types, store, examDate, totalPts, minutes, open(id, step), go(route), extra} */
-export function homeView({ types, store, examDate, totalPts, open, go, note, extra, pathNote }) {
+export function homeView({ types, store, examDate, totalPts, open, go, note, extra, pathNote, warm, groups = GROUPS }) {
   const n = nextStep(types, store, examDate), done = types.filter((t) => progress(store, t.id, examDate).solo).length, isNew = !done && n.kind === 'learn' && !n.p.done;
   const big = (label, fn) => h('button', { class: 'btn primary big', type: 'button', onclick: fn }, label);
   const hero = n.kind === 'mock'
     ? [h('h2', {}, 'Probeklausur unter Zeit'), h('p', {}, 'Du hast alle häufigen Themen einmal allein gelöst. Jetzt zeigt eine Probeklausur, wo noch Punkte fehlen.'), big('Zur Probeklausur', () => go('mock'))]
     : n.kind === 'review'
       ? [h('h2', {}, n.t.title), h('p', {}, 'Wiederholen: Du hast das schon einmal allein geschafft. Mit einer neuen Aufgabe bleibt es hängen.'), big('Aufgabe lösen', () => open(n.t.id, 2))]
-      : [h('h2', {}, n.t.title), h('p', {}, h('b', {}, `Schritt ${n.p.next + 1} von 3: ${STEPS[n.p.next]}. `), n.t.ev.level < 3 ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und kam ${n.t.ev.text}.` : 'Gehört zum Stoff, wurde in den alten Klausuren aber noch nie gefragt.'), big(n.p.done ? 'Weitermachen' : 'Los geht’s', () => open(n.t.id, n.p.next))];
+      : [h('h2', {}, n.t.title), h('p', {}, h('b', {}, `Schritt ${n.p.next + 1} von 3: ${STEPS[n.p.next]}. `), n.t.base ? 'Ohne sicheres Ableiten verlierst du bei fast jeder Aufgabe Punkte.' : n.t.now && n.t.ev.level === 2 ? 'Steht auf den Übungsblättern dieses Jahres und kann deshalb drankommen.' : n.t.ev.level < 3 ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und kam ${n.t.ev.text}.` : 'Gehört zum Stoff, wurde in den alten Klausuren aber noch nie gefragt.'), big(n.p.done ? 'Weitermachen' : 'Los geht’s', () => open(n.t.id, n.p.next))];
   let no = 0; const path = pathOrder(types), top = Math.min(...path.map((t) => t.ev.level));
   return [
     note ? h('p', { class: 'note' }, note) : null,
-    h('section', { class: 'card hero next' }, h('div', { class: 'eyebrow' }, 'Dein nächster Schritt'), hero),
+    h('section', { class: 'card hero next' }, h('div', { class: 'eyebrow' }, 'Dein nächster Schritt'), hero), warm,
     h('details', { class: 'howto', open: isNew }, h('summary', {}, 'So lernst du hier'), howSteps(), h('p', {}, h('a', { href: '#help' }, 'Ausführliche Hilfe: Wo finde ich was?'))),
     h('h2', { id: 'themen' }, 'Alle Themen'),
     h('p', { class: 'hint' }, pathNote || 'Von oben nach unten lernen. Die Reihenfolge kommt aus den alten Klausuren.', ` Geschafft: ${done} von ${types.length}.`),
     h('div', { class: 'bar' }, h('i', { style: `width:${(done / types.length) * 100}%` })),
-    GROUPS.map(([g, why], l) => {
+    groups.map(([g, why], l) => {
       const list = path.filter((t) => t.ev.level === l); if (!list.length) return null;
-      return h('section', { class: 'path' }, h('h3', {}, l === top ? GROUPS[0][0] : g), h('p', { class: 'hint' }, why), list.map((t) => {
+      return h('section', { class: 'path' }, h('h3', {}, l === top ? groups[0][0] : g), h('p', { class: 'hint' }, why), list.map((t) => {
         const p = progress(store, t.id, examDate); no++;
         return h('button', { class: 'topic' + (n.t?.id === t.id ? ' now' : ''), type: 'button', onclick: () => open(t.id, p.next) },
           h('span', { class: 'no' }, p.solo ? '✓' : no), h('span', { class: 'tt' }, h('b', {}, t.title), h('span', { class: 'hint' }, t.ev.text + (t.examPts ? ` · etwa ${de(t.examPts)} P.` : ''))),
@@ -108,6 +115,14 @@ export const helpView = ({ places, sure, start, theme }) => [
   start ? h('section', { class: 'card' }, h('h2', {}, 'Wenn wenig Zeit ist'), h('p', {}, start)) : null,
   theme ? h('p', {}, h('button', { class: 'btn', type: 'button', onclick: theme }, 'Hell oder dunkel umschalten')) : null];
 
+/** Text with | a | b | rows becomes text and small tables. */
+function example(s) {
+  const out = []; let rows = [];
+  const flush = () => { if (rows.length) out.push(h('table', { class: 'tableau' }, rows.map((r, i) => h('tr', { class: i && i === rows.length - 1 ? 'zrow' : '' }, r.map((c) => h(i ? 'td' : 'th', { class: c.startsWith('**') ? 'pivot' : '' }, c.replace(/\*\*/g, ''))))))); rows = []; };
+  for (const l of s.split('\n')) if (/^\|.*\|$/.test(l)) rows.push(l.slice(1, -1).split('|').map((c) => c.trim())); else { flush(); if (l || out.length) out.push(h('div', {}, l ? bold(l) : ' ')); }
+  flush(); return out;
+}
+
 /* ---------- a lesson in plain words ---------- */
 export const bold = (s) => String(s).split(/(\*\*[^*]+\*\*)/).map((t) => t.startsWith('**') && t.length > 4 ? h('b', {}, t.slice(2, -2)) : t);
 export function lessonView(l) {
@@ -116,7 +131,7 @@ export function lessonView(l) {
     h('div', { class: 'inexam' }, h('div', {}, h('b', {}, 'Du bekommst: '), bold(l.get)), h('div', {}, h('b', {}, 'Du gibst ab: '), bold(l.give))),
     l.words ? [h('h2', {}, 'Diese Wörter musst du kennen'), h('dl', { class: 'words' }, l.words.map(([a, b]) => [h('dt', {}, a), h('dd', {}, bold(b))]))] : null,
     h('h2', {}, 'So gehst du vor'), h('ol', { class: 'how' }, l.steps.map((x) => h('li', {}, bold(x)))),
-    l.example ? [h('h2', {}, 'Mini-Beispiel'), h('div', { class: 'paper q' }, bold(l.example))] : null,
+    l.example ? [h('h2', {}, 'Mini-Beispiel'), h('div', { class: 'paper q' }, example(l.example))] : null,
     l.trick ? h('p', { class: 'step-why' }, h('b', {}, 'Merksatz: '), bold(l.trick)) : null,
     l.mistakes ? [h('h2', {}, 'Hier gehen Punkte verloren'), h('ul', { class: 'how' }, l.mistakes.map((x) => h('li', {}, bold(x))))] : null);
 }

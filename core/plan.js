@@ -10,7 +10,7 @@ const left = (date, t) => Math.round((new Date(date + 'T00:00') - day0(t)) / DAY
 
 /** Rough minutes already spent, from saved attempts and mock exams. */
 export function minutesDone(st, before = Infinity) {
-  const a = (st?.attempts || []).filter((x) => (x.t || 0) < before), cards = a.filter((x) => String(x.type).startsWith('card:')).length;
+  const a = (st?.attempts || []).filter((x) => (x.t || 0) < before), cards = a.filter((x) => /^(card|drill):/.test(String(x.type))).length;
   return (a.length - cards) * 6 + cards + (st?.mocks || []).filter((m) => (m.t || 0) < before).reduce((s, m) => s + Math.round((m.durationSec || 0) / 60), 0);
 }
 /** @returns {{date:Date, blocks:{id:string,n:number}[], exams:string[]}[]} one entry per day until the last exam */

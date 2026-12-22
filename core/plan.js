@@ -3,7 +3,7 @@
  * Every day each 45-minute block goes to the subject with the most open work per remaining day.
  * Up to 2 days before an exam that exam comes first.
  */
-export const NEED = { algo: 420, mathe: 560, bwl: 420, marketing: 420, logistik: 450, rechner: 400, winfo: 320 }; // minutes, weak subjects more
+export const NEED = { algo: 420, mathe: 560, bwl: 420, marketing: 420, logistik: 450, rechner: 400, winfo: 400 }; // minutes, weak subjects more
 export const BLOCK = 45;
 /** Day table for this exam season: subjects in order, optional advice. More hours than listed are filled by need. */
 const L = 'logistik', M = 'marketing', B = 'bwl', A = 'mathe', R = 'rechner', W = 'winfo';

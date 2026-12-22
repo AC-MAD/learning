@@ -471,4 +471,14 @@ export function epkCheck(seed, prm) {
     trap: ['Den Anfang nicht geprüft, weil der Ablauf inhaltlich logisch klingt.', 'Das Ende nicht geprüft. Nach der letzten Funktion fehlt noch der erreichte Zustand.', 'Nur auf den Text geschaut und nicht auf die Klammern. Über Konnektoren hinweg wird der Wechsel leicht übersehen.', 'Übersehen, dass die prüfende Funktion vor dem XOR fehlt, weil der Wechsel sonst stimmt.', 'Split und Join nicht miteinander verglichen.', 'Einen Fehler erfunden, weil einer erwartet wird. Prüfen Sie alle Regeln der Reihe nach.'][k], seenIn: [] };
 }
 
-export const GENERATORS = { productivity, serviceLevel, orderTimePct, relativeShare, progress, location, payback, balance, sizeClass, roi, octal, fraction, addBase, signedForms, ieeeDecode, utf8Encode, schedule, teff, erTables, epkCheck };
+/** IPv4: 32 bits to dotted decimal, and spot the impossible address */
+export function ipv4(seed, prm) {
+  const r = rng(seed), quad = () => [r.int(1, 223), r.int(1, 254), r.int(1, 254), r.int(1, 254)], A = prm?.a || quad(), bits = A.map((n) => base(n, 2).padStart(8, '0'));
+  const wrong = quad(), at = r.int(0, 3); wrong[at] = r.int(256, 299); const bad = wrong.join('.'), options = shuffle(r, [bad, quad().join('.'), quad().join('.')]);
+  return { type: 'ipv4', seed, points: 5, prompt: `Eine IPv4-Adresse lautet binär:\n${bits.join(' ')}\nGeben Sie die vier Blöcke der Dezimalpunktschreibweise an. Welche der drei Adressen in der Auswahl kann es außerdem nicht geben?`,
+    fields: [...A.map((n, i) => int('b' + (i + 1), `${i + 1}. Block`, n)), choice('bad', 'Diese Adresse ist ungültig', options, bad)],
+    steps: [...A.map((n, i) => ({ do: `${bits[i]}: ${[...bits[i]].map((c, j) => (c === '1' ? 2 ** (7 - j) : 0)).filter(Boolean).join(' + ')} = ${n}`, why: i ? 'Wieder die Werte addieren, bei denen eine 1 steht.' : 'Über die 8 Bit gehören die Werte 128, 64, 32, 16, 8, 4, 2, 1.' })), { do: `Adresse: ${A.join('.')}`, why: 'Die vier Blöcke mit Punkten trennen.' }, { do: `Ungültig: ${bad}, weil ${wrong[at]} größer als 255 ist`, why: 'Acht Bit reichen nur für die Werte 0 bis 255.' }],
+    trap: 'Von links mit 1, 2, 4 gezählt. Ganz links steht aber die 128.', seenIn: [] };
+}
+
+export const GENERATORS = { ipv4, productivity, serviceLevel, orderTimePct, relativeShare, progress, location, payback, balance, sizeClass, roi, octal, fraction, addBase, signedForms, ieeeDecode, utf8Encode, schedule, teff, erTables, epkCheck };

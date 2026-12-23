@@ -47,7 +47,7 @@ export function markStep(store, id, key) {
 }
 
 /** Path order: how often asked, then points. */
-export const pathOrder = (types) => types.slice().sort((a, b) => a.ev.level - b.ev.level || Boolean(b.base) - Boolean(a.base) || b.examPts * Math.max(1, b.years.length) - a.examPts * Math.max(1, a.years.length));
+export const pathOrder = (types) => types.slice().sort((a, b) => a.ev.level - b.ev.level || Boolean(b.base) - Boolean(a.base) || (a.deck === undefined ? Boolean(b.years.length) - Boolean(a.years.length) || (a.priority === 3) - (b.priority === 3) : 0) || b.examPts * Math.max(1, b.years.length) - a.examPts * Math.max(1, a.years.length));
 
 /** The one thing to do now. kind: learn | review | mock */
 export function nextStep(types, store, examDate) {

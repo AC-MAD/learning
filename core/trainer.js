@@ -382,14 +382,15 @@ function sheet() {
   const LIMIT = 1700, st = store.state.settings.sheet || {}, count = h('b', {}), bar = h('i', {});
   const note = (t) => { const w = D.learn?.walk?.[t.id]; return w ? [{ id: 'w:' + t.id, title: t.title, mnemonic: [w.m, ...w.r].join('\n') }] : []; };
   const rows = BP.types.slice().sort((a, b) => b.examPts * b.freq - a.examPts * a.freq).flatMap((t) => (notesOf(t).length ? notesOf(t) : note(t)).map((k) => ({ t, k }))).filter((x, i, a) => a.findIndex((y) => y.k.id === x.k.id) === i);
+  const tips = S.sheet && D.learn?.spick ? D.learn.spick.map(([title, tx, on], i) => ({ t: { id: 'v' + i }, k: { id: 'v:' + i, title, mnemonic: tx, pre: Boolean(on) } })) : [], fresh = !Object.values(st).some((x) => x.on); rows.unshift(...tips);
   const upd = () => { const n = rows.reduce((s, r) => s + (st[r.k.id]?.on ? st[r.k.id].tx.length : 0), 0); count.textContent = `etwa ${n} von ${LIMIT} Zeichen`; count.className = n > LIMIT ? 'no-t' : 'ok-t'; bar.style.width = Math.min(100, (n / LIMIT) * 100) + '%'; store.setSetting('sheet', st); };
-  app.setPage(head(S.sheet ? 'Spickzettel planen' : 'Merkblatt', S.sheet ? 'Wähle aus, kürze, und schreib dann alles von Hand auf dein A5-Blatt. Ausdrucken ist nicht erlaubt.' : 'Die Kernsätze je Aufgabentyp, zum Durchlesen und Drucken.'),
+  app.setPage(head(S.sheet ? 'Spickzettel planen' : 'Merkblatt', S.sheet ? tips.length ? 'Der Vorschlag passt auf eine A5-Seite. Oben steht, was am öftesten drankam. Ändere, was du willst, und schreib dann alles von Hand ab. Ausdrucken ist nicht erlaubt.' : 'Wähle aus, kürze, und schreib dann alles von Hand auf dein A5-Blatt. Ausdrucken ist nicht erlaubt.' : 'Die Kernsätze je Aufgabentyp, zum Durchlesen und Drucken.'),
     S.sheet ? h('div', { class: 'mock-bar' }, h('div', { class: 'grow' }, count, h('div', { class: 'bar' }, bar), h('span', { class: 'hint' }, 'Richtwert für eine A5-Seite, Schrift ein Kästchen hoch. Deine Handschrift entscheidet.'))) : h('div', { class: 'row no-print' }, ibtn('print', 'Drucken', () => print())),
     h('div', { class: S.sheet ? 'picks' : 'cheat-sheet flow' }, rows.map(({ t, k }) => {
-      const s = (st[k.id] ||= { on: false, tx: (k.mnemonic || k.title).replace(/\*\*/g, '') });
+      const s = (st[k.id] ||= { on: Boolean(fresh && k.pre), tx: (k.mnemonic || k.title).replace(/\*\*/g, '') });
       if (!S.sheet) return h('div', { class: 'cheat-box' }, h('h3', {}, k.title), text(k.mnemonic || k.explain));
       const ta = h('textarea', { class: 'low', 'aria-label': k.title, oninput: () => { s.tx = ta.value; upd(); } }, s.tx), cb = h('input', { type: 'checkbox', checked: s.on, onchange: () => { s.on = cb.checked; upd(); } });
-      return h('section', { class: 'card' }, h('label', { class: 'rubric-item' }, cb, h('span', { class: 'rubric-tx' }, h('b', {}, k.title), h('div', { class: 'hint' }, `${t.title} · ${de(t.examPts)} P.`))), ta);
+      return h('section', { class: 'card' }, h('label', { class: 'rubric-item' }, cb, h('span', { class: 'rubric-tx' }, h('b', {}, k.title), h('div', { class: 'hint' }, 'pre' in k ? (k.pre ? 'Teil des Vorschlags' : 'Nur wenn noch Platz ist') : `${t.title} · ${de(t.examPts)} P.`))), ta);
     })));
   if (S.sheet) upd();
 }

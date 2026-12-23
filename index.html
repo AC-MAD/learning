@@ -5,103 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Semester 1 · Klausurtraining</title>
-<meta name="theme-color" content="#0c1016">
+<meta name="theme-color" content="#141518">
 <link rel="icon" href="algo/icons/icon-192.png">
 <link rel="apple-touch-icon" href="algo/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="core/core.css">
-<link rel="stylesheet" href="core/trainer.css">
 <link rel="stylesheet" href="core/journey.css">
-<style>
-main { margin: 0 auto !important; max-width: 820px !important; }
-.exam { display: grid; grid-template-columns: 92px 1fr auto; gap: 4px 16px; align-items: center; padding: 16px 4px; border-top: 1px solid var(--line); color: var(--tx) !important; text-decoration: none; min-height: 44px; }
-.exam:hover { background: var(--panel); }
-.exam .d { font: 700 22px var(--mono); color: var(--ac); }
-.exam .d small { display: block; font: 12px var(--sans); color: var(--mut); }
-.exam .n { font-weight: 650; font-size: 17px; }
-.exam.past { opacity: .5; }
-.plan-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.plan-top h2 { margin: 0; }
-.plan-top select { min-height: 44px; font: inherit; color: var(--tx); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; }
-.todo { display: grid; grid-template-columns: 92px 1fr auto; gap: 4px 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); color: var(--tx) !important; text-decoration: none; }
-.todo .m { font: 700 15px var(--mono); color: var(--ac); }
-details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
-@media (max-width: 480px) { .todo { grid-template-columns: 74px 1fr; } .todo > :last-child { grid-column: 2; } .exam { grid-template-columns: 74px 1fr; } .exam .s { grid-column: 2; } }
-</style>
+<link rel="stylesheet" href="core/hub.css">
 </head>
 <body>
-<main id="app"></main>
-<script type="module">
-import { SUBJECTS, daysLeft } from './core/subjects.js';
-import { h } from './core/ui.js';
-import { plan, advice, minutesDone, BLOCK } from './core/plan.js';
-import { merge } from './core/merge.js';
-import { syncAll } from './core/sync.js';
-const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
-const mine = (k) => k !== 'learning_vault' && !k.startsWith('sync_'); // key and sync notes belong to this device
-let week, rows, next, states, midnight;
-const box = h('section', { class: 'card', 'aria-label': 'Plan für heute' });
-const name = (id) => SUBJECTS.find((s) => s.id === id).short, hours = (n) => `${Math.floor((n * BLOCK) / 60)} h${(n * BLOCK) % 60 ? ` ${(n * BLOCK) % 60} min` : ''}`.replace(/^0 h /, '');
-function drawPlan() {
-  let per = 4; try { per = Number(localStorage.getItem('lern_blocks')) || 4; } catch { /* private mode */ }
-  const days = plan(SUBJECTS, states, per), t = days[0]; if (!t) return;
-  const total = t.blocks.reduce((s, b) => s + b.n, 0);
-  box.replaceChildren(h('div', { class: 'plan-top' }, h('h2', {}, 'Heute'), h('label', {}, 'Lernzeit ', h('select', { onchange: (e) => { try { localStorage.setItem('lern_blocks', e.target.value); } catch { /* private mode */ } drawPlan(); } }, [2, 3, 4, 5, 6, 8].map((n) => h('option', { value: n, selected: n === per }, hours(n)))))),
-    ...t.exams.map((id) => h('p', {}, h('b', {}, `Heute Klausur: ${name(id)}. Viel Erfolg!`))),
-    ...t.blocks.map((b) => { const s = SUBJECTS.find((x) => x.id === b.id), done = minutesDone(states[b.id]), today = done - minutesDone(states[b.id], midnight);
-      return h('a', { class: 'todo', href: s.id + '/' }, h('span', { class: 'm' }, hours(b.n)), h('span', {}, h('b', {}, s.name), h('div', { class: 'hint' }, advice(daysLeft(s.date), done, b.n))), h('span', { class: 'hint' }, today ? `etwa ${today} min geschafft` : '')); }),
-    t.note ? h('p', {}, t.note) : null,
-    total ? h('p', { class: 'hint' }, 'Ein Block sind 45 Minuten: 5 Minuten Schnellrunde, 30 Minuten ein Thema, 10 Minuten aus dem Kopf. Dann 10 Minuten Pause. Leg das Handy vorher in ein anderes Zimmer. An einem schweren Tag reicht eine Schnellrunde.') : null,
-    h('details', {}, h('summary', {}, 'Plan bis zur letzten Klausur'), h('div', { class: 'tbl-scroll' }, h('table', {}, days.slice(1).map((d) => h('tr', {}, h('td', {}, d.date.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })), h('td', {}, [...d.exams.map((id) => `Klausur ${name(id)}`), ...d.blocks.map((b) => `${name(b.id)} ${hours(b.n)}`)].join(' · ') || 'frei', d.note ? h('div', { class: 'hint' }, d.note) : null)))))));
-}
-function backup() {
-  const data = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) data[k] = localStorage.getItem(k); }
-  const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ app: 'learning', t: Date.now(), data })], { type: 'application/json' })), download: `lernstand-${new Date().toISOString().slice(0, 10)}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-}
-const msg = h('p', { class: 'hint', role: 'status' }), file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async () => {
-  try { const j = JSON.parse(await file.files[0].text()); if (j.app !== 'learning') throw 0;
-    for (const [k, v] of Object.entries(j.data)) if (mine(k) && typeof v === 'string') localStorage.setItem(k, SUBJECTS.some((s) => s.key === k) ? JSON.stringify(merge(null, read(k), JSON.parse(v))) : v); location.reload();
-  } catch { msg.textContent = 'Diese Datei ist kein gesicherter Lernstand.'; } } });
-const cloud = h('p', { class: 'hint', role: 'status', id: 'cloud' });
-const CLOUD = {
-  off: 'Dein Fortschritt liegt nur auf diesem Gerät. Für ein anderes Gerät hier sichern und dort laden.',
-  locked: 'Auf diesem Gerät noch nicht verbunden. Öffne ein Fach und gib einmal dein Passwort ein. Danach ist dein Fortschritt auf allen Geräten gleich.',
-  busy: 'Wird mit deinen anderen Geräten abgeglichen …',
-  ok: 'Auf allen Geräten gleich. Dein Fortschritt wird verschlüsselt gespeichert.',
-  fail: 'Der Abgleich geht gerade nicht, zum Beispiel ohne Internet. Hier ist alles gespeichert und wird später abgeglichen.',
-};
-function draw() {
-week = Date.now() - 7 * 864e5; midnight = new Date().setHours(0, 0, 0, 0);
-rows = SUBJECTS.map((s) => ({ s, n: daysLeft(s.date), st: read(s.key) })).sort((a, b) => (a.n < 0) - (b.n < 0) || a.n - b.n);
-next = rows.find((r) => r.n >= 0); states = Object.fromEntries(SUBJECTS.map((s) => [s.id, read(s.key)]));
-drawPlan();
-document.getElementById('app').replaceChildren(...[
-  h('h1', {}, 'Semester 1'),
-  h('p', { class: 'lead' }, next ? `Nächste Klausur: ${next.s.name}, ${next.n === 0 ? 'heute' : next.n === 1 ? 'morgen' : `in ${next.n} Tagen`}.` : 'Alle Klausuren sind geschrieben.'),
-  h('details', { class: 'howto', open: !Object.values(states).some((s) => s.attempts?.length || s.settings?.steps) }, h('summary', {}, 'So funktioniert’s'), h('ol', { class: 'how' },
-    h('li', {}, 'Unter „Heute“ steht, welche Fächer heute dran sind. Tippe auf das oberste.'), h('li', {}, 'Im Fach drückst du auf den grünen Knopf. Er bringt dich immer zum nächsten Schritt: Erklärung, zusammen lösen, allein lösen.'), h('li', {}, 'Bei jedem Thema steht, wie oft es in alten Klausuren kam. Häufiges kommt zuerst.'), h('li', {}, 'Wenn du etwas suchst: In jedem Fach gibt es unten „Hilfe“.'))),
-  next ? box : null, h('h2', {}, 'Fächer'),
-  ...rows.map(({ s, n, st }) => {
-    const a = (st.attempts || []).filter((x) => x.t > week && !String(x.type).startsWith('card:')), m = (st.mocks || []).at(-1);
-    return h('a', { class: 'exam' + (n < 0 ? ' past' : ''), href: s.id + '/' },
-      h('span', { class: 'd' }, n < 0 ? '–' : n, h('small', {}, n === 1 ? 'Tag' : 'Tage')),
-      h('span', {}, h('span', { class: 'n' }, s.name), h('div', { class: 'hint' }, `${new Date(s.date).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })} · ${s.minutes} min · ${s.who}`)),
-      h('span', { class: 's hint' }, a.length ? `${a.length} ${a.length === 1 ? 'Aufgabe' : 'Aufgaben'} diese Woche` : 'diese Woche noch nichts', m ? h('div', {}, `letzte Probeklausur ${Math.round((m.got / m.max) * 100)} %`) : null));
-  }),
-  h('a', { class: 'exam', href: 'english/' }, h('span', { class: 'd' }, '✓'), h('span', { class: 'n' }, 'Englisch'), h('span', { class: 's hint' }, 'Teil 1 geschrieben')),
-  h('h2', {}, 'Lernstand'), cloud, h('p', { class: 'hint' }, 'Zusätzlich kannst du deinen Stand als Datei sichern. Beim Laden kommt er zum Stand auf diesem Gerät dazu, es geht nichts verloren.'),
-  h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: backup }, 'Sichern'), h('button', { class: 'btn', type: 'button', onclick: () => file.click() }, 'Laden'), file), msg].filter(Boolean));
-}
-let running = false;
-async function refresh() {
-  if (running) return; running = true; cloud.textContent = CLOUD.busy;
-  const r = await syncAll(SUBJECTS.map((s) => s.key)); running = false;
-  if (r.changed) draw(); cloud.textContent = CLOUD[r.state]; cloud.dataset.state = r.state;
-}
-draw(); refresh();
-addEventListener('pageshow', (e) => { if (e.persisted) { draw(); refresh(); } });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
-addEventListener('online', refresh);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-</script>
+<main id="app"><div class="loading" role="status" aria-label="Lädt"><i></i><i></i><i></i><i></i></div></main>
+<script type="module" src="core/hub.js"></script>
 </body>
 </html>

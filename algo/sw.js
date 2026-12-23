@@ -1,4 +1,4 @@
-const V = 'algo-v13';
+const V = 'algo-v14';
 const ASSETS = [
   './',
   'index.html',
@@ -31,6 +31,8 @@ const ASSETS = [
   '../core/sync.js',
   '../core/sync-url.js',
   '../core/merge.js',
+  '../core/icons.js',
+  '../core/focus.js',
 ];
 
 self.addEventListener('install', e => {

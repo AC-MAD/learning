@@ -4,13 +4,16 @@
  * offline service worker registration with update banner, and persistent storage request.
  */
 import { h } from './ui.js';
+import { icon } from './icons.js';
+
+const NAV_ICON = { home: 'home', errors: 'target', quiz: 'bolt', cards: 'cards', mock: 'exam', proto: 'archive', sheet: 'sheet', cheat: 'sheet', help: 'help' };
 
 /**
  * Mount the app shell.
  * @param {{
  *   brand: string,
  *   subtitle: string,
- *   nav: Array<{ id: string, label: string, short?: string }>,
+ *   nav: Array<{ id: string, label: string, short?: string, icon?: string }>,
  *   routes: Record<string, (param?: string) => (void | (() => void))>,
  *   store?: { getTheme: () => string, setSetting: (k: string, v: any) => void },
  *   swPath?: string,
@@ -28,9 +31,12 @@ export function createShell(config) {
       delete document.documentElement.dataset.theme;
     }
     if (themeBtn) {
-      themeBtn.textContent = theme === 'light' ? 'Hell' : (theme === 'dark' ? 'Dunkel' : 'Auto');
-      themeBtn.setAttribute('aria-label', `Farbschema wechseln (aktuell: ${themeBtn.textContent})`);
+      const [name, pic] = theme === 'light' ? ['Hell', 'sun'] : theme === 'dark' ? ['Dunkel', 'moon'] : ['Auto', 'auto'];
+      themeBtn.replaceChildren(icon(pic, 22), name);
+      themeBtn.setAttribute('aria-label', `Farbschema wechseln (aktuell: ${name})`);
     }
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
   }
 
   function cycleTheme() {
@@ -46,11 +52,11 @@ export function createShell(config) {
   if (navEl) {
     navEl.replaceChildren(
       h('div', { class: 'brand' },
-        h('div', { class: 'brand-title' }, config.brand),
-        h('small', {}, config.subtitle)
+        h('a', { href: '../', title: 'Alle Fächer' }, h('span', { class: 'mark all' }, icon('grid', 25)), 'Alle Fächer')
       ),
       ...config.nav.map(item =>
         h('a', { href: `#${item.id}`, dataset: { r: item.id }, title: item.label },
+          h('span', { class: 'nav-ic' }, icon(item.icon || NAV_ICON[item.id] || 'info', 23)),
           h('span', { class: 'nav-full' }, item.label),
           h('span', { class: 'nav-short' }, item.short || item.label)
         )
@@ -61,9 +67,19 @@ export function createShell(config) {
 
   applyTheme(config.store?.getTheme?.() || 'auto');
 
+  /** Height of the top bar, so a focus screen fills exactly the rest of the page. */
+  function measure() {
+    const top = mainEl.querySelector('.fx-top');
+    if (top) document.body.style.setProperty('--fx', `${top.offsetHeight + parseFloat(getComputedStyle(top).marginBottom)}px`);
+  }
+  window.addEventListener('resize', measure);
+
   function setPage(...kids) {
     mainEl.replaceChildren(...kids.flat(Infinity).filter(x => x != null && x !== false));
+    document.body.classList.toggle('focus', Boolean(mainEl.querySelector('.fx-top')));
+    measure();
     window.scrollTo(0, 0);
+    if (mainEl.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) for (const el of mainEl.children) if (!el.classList.contains('fx-top')) el.animate([{ opacity: 0.25, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 170, easing: 'ease-out' });
   }
 
   function registerCleanup(fn) {
@@ -87,7 +103,9 @@ export function createShell(config) {
 
     if (navEl) {
       navEl.querySelectorAll('a[data-r]').forEach(a => {
-        a.classList.toggle('on', a.dataset.r === (config.parents?.[routeId] || routeId));
+        const on = a.dataset.r === (config.parents?.[routeId] || routeId);
+        a.classList.toggle('on', on);
+        if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       });
     }
 
@@ -119,7 +137,7 @@ export function createShell(config) {
           class: 'btn primary update-banner',
           type: 'button',
           onclick: () => location.reload(),
-        }, 'Neue Version verfügbar — tippen zum Neuladen');
+        }, 'Neue Version ist da. Tippen zum Laden');
         document.body.append(banner);
       }
     });

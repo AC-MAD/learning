@@ -3,7 +3,9 @@
  * material, the introduction of a subject and the chapter list. Data comes from data.json -> learn.
  */
 import { h } from './ui.js';
-import { figure } from './figs.js';
+import { figure, isWide } from './figs.js';
+import { icon, ring } from './icons.js';
+import { foot as footBar, ibtn, keys, glide } from './focus.js';
 
 const btn = (label, fn, cls = '') => h('button', { class: 'btn ' + cls, type: 'button', onclick: fn }, label);
 const bold = (s) => String(s).split(/(\*\*[^*]+\*\*)/).map((t) => (t.startsWith('**') && t.length > 4 ? h('b', {}, t.slice(2, -2)) : t));
@@ -27,38 +29,47 @@ export const questionsOf = (learn, id) => { const w = learn?.walk?.[id]; return 
 const mix = (a) => a.map((x) => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
 /** A question "sits" after right answers on two different days. */
 export function known(learn, store, ids) { const q = ids.flatMap((id) => questionsOf(learn, id)).map((x) => store.state.q[qid(x)]); return { n: q.length, ok: q.filter((x) => x?.days >= 2).length, once: q.filter((x) => x?.days === 1).length }; }
-const DE = { right: 'Richtig.', wrong: 'Nicht ganz.', answer: 'Richtig: ', sure: 'Sicher', guess: 'Geraten', lucky: 'Richtig, aber geraten. Kommt morgen nochmal.', trap: 'Hier warst du dir sicher. Lies den Grund genau.' };
+const DE = { right: 'Richtig.', wrong: 'Nicht ganz.', answer: 'Richtig ist: ', sure: 'Sicher', guess: 'Geraten', lucky: 'Richtig, aber geraten. Kommt morgen nochmal.', trap: 'Hier warst du dir sicher. Lies den Grund genau.' };
 export const EN = { right: 'Right.', wrong: 'Not quite.', answer: 'Right answer: ', sure: 'Sure', guess: 'Guessed', lucky: 'Right, but guessed. It comes back tomorrow.', trap: 'You were sure here. Read the reason carefully.' };
 
-/** ask = true: after choosing, say whether you were sure. */
-export function choice(q, store, onDone, L = DE, ask = false) {
+/** ask: node for the two buttons "sure" and "guessed", which come after choosing. Without it the choice counts at once. */
+export function choice(q, store, onDone, L = DE, ask = null) {
   const out = h('div', { class: 'qz-why', 'aria-live': 'polite' }), opts = mix(q[1].map((t, i) => ({ t, ok: !i }))); let sel = null;
-  const finish = (sure) => { const o = opts[sel]; bs.forEach((b, i) => { b.disabled = true; b.classList.remove('sel'); if (opts[i].ok) b.classList.add('ok'); }); if (!o.ok) bs[sel].classList.add('no'); store.setQuick(qid(q), o.ok, sure);
-    out.replaceChildren(h('span', {}, h('b', { class: o.ok ? 'ok-t' : 'no-t' }, o.ok ? L.right : L.wrong), ' ', o.ok ? null : [L.answer, h('b', {}, bold(q[1][0])), '. '], bold(q[2] || '')), ask && o.ok && !sure ? h('p', { class: 'hint' }, L.lucky) : ask && !o.ok && sure ? h('p', { class: 'hint' }, L.trap) : ''); onDone?.(o.ok, sure); };
-  const bs = opts.map((o, i) => h('button', { type: 'button', class: 'qz-o', onclick: () => { sel = i; if (!ask) return finish(true); bs.forEach((b, k) => b.classList.toggle('sel', k === i)); if (!out.firstChild) out.append(h('div', { class: 'row' }, btn(L.sure, () => finish(true), 'primary'), btn(L.guess, () => finish(false)))); } }, h('i', { 'aria-hidden': 'true' }), h('span', {}, bold(o.t))));
+  const finish = (sure) => {
+    const o = opts[sel]; ask?.remove();
+    bs.forEach((b, i) => { b.disabled = true; b.classList.remove('sel'); if (!opts[i].ok && i !== sel) return void b.classList.add('off'); b.classList.add(opts[i].ok ? 'ok' : 'no'); b.firstChild.replaceChildren(icon(opts[i].ok ? 'check' : 'cross', 18, 3)); });
+    store.setQuick(qid(q), o.ok, sure);
+    out.className = 'qz-why fb-box ' + (o.ok ? 'ok' : 'bad');
+    out.replaceChildren(h('b', {}, o.ok ? L.right : L.wrong), o.ok ? '' : h('p', { class: 'fb-first' }, L.answer, bold(q[1][0])), q[2] ? h('p', {}, bold(q[2])) : '', ask && o.ok && !sure ? h('p', { class: 'hint' }, L.lucky) : ask && !o.ok && sure ? h('p', { class: 'hint' }, L.trap) : '');
+    onDone?.(o.ok, sure); out.scrollIntoView({ block: 'nearest', behavior: glide() });
+  };
+  const bs = opts.map((o, i) => h('button', { type: 'button', class: 'qz-o', onclick: () => { sel = i; if (!ask) return finish(true); bs.forEach((b, k) => b.classList.toggle('sel', k === i)); ask.querySelectorAll('button').forEach((b) => { b.disabled = false; }); } }, h('i', { 'aria-hidden': 'true' }, 'ABCDEFGHI'[i]), h('span', {}, bold(o.t))));
+  if (ask) { ask.append(btn(L.sure, () => finish(true), 'half'), btn(L.guess, () => finish(false), 'half')); ask.querySelectorAll('button').forEach((b) => { b.disabled = true; }); }
   return h('div', { class: 'qz' }, h('p', { class: 'qz-q' }, bold(q[0])), h('div', { class: 'qz-os' }, bs), out);
 }
 
 /* ---------- player: screens with progress, back and next ---------- */
 const place = new Map();
-export function player({ screens, key, store, last, onFinish, skip, L }) {
-  let i = Math.min(place.get(key) || 0, screens.length - 1), max = i;
-  const bar = h('div', { class: 'pl-bar', 'aria-hidden': 'true' }), body = h('div', { class: 'pl-body' }), foot = h('div', { class: 'pl-foot' }), root = h('section', { class: 'card play', tabindex: '-1' }, bar, body, foot);
+/** top: bar from focusTop, shows how far; skip: { label, go } on the first screen */
+export function player({ screens, key, store, last, onFinish, skip, top, L }) {
+  let i = Math.min(place.get(key) || 0, screens.length - 1), next;
+  const body = h('div', { class: 'pl-body' }), foot = h('div', { class: 'pl-foot' }), root = h('section', { class: 'play', tabindex: '-1' }, body, foot);
   const show = (jump) => {
-    const s = screens[i]; max = Math.max(max, i); place.set(key, i);
-    bar.replaceChildren(...screens.map((_, k) => h('i', { class: k < i ? 'on' : k === i ? 'now' : '' })));
-    const next = btn(i === screens.length - 1 ? last : 'Weiter', () => { if (i === screens.length - 1) { place.delete(key); onFinish(); } else { i++; show(true); } }, 'primary');
-    let ready = !s.q; const gate = () => { next.classList.toggle('soft', !ready); };
-    body.replaceChildren(...[s.h ? h('h2', {}, s.h) : null, s.x ? rich(s.x) : null, [].concat(s.fig || []).map(figure), s.el ? s.el() : null, s.q ? choice(s.q, store, () => { ready = true; gate(); foot.scrollIntoView({ block: 'nearest' }); }, L) : null].flat(3).filter(Boolean));
-    gate(); foot.replaceChildren(...[i ? btn('Zurück', () => { i--; show(true); }) : null, h('span', { class: 'hint' }, `${i + 1} von ${screens.length}`), next].filter(Boolean));
-    if (jump) { const y = root.getBoundingClientRect().top; if (y < 0 || y > innerHeight * 0.5) root.scrollIntoView({ block: 'start' }); root.focus({ preventScroll: true }); }
+    const s = screens[i]; place.set(key, i); top?.set(i + 1, screens.length);
+    const go = () => { if (i === screens.length - 1) { place.delete(key); onFinish(); } else { i++; show(true); } };
+    next = i === screens.length - 1 ? btn(last, go, 'primary') : ibtn('>right', 'Weiter', go, 'primary');
+    let ready = !s.q; const gate = () => { next.classList.toggle('soft', !ready); }, figs = [].concat(s.fig || []);
+    const parts = [h('div', { class: 'pl-text' }, s.h ? h('h2', {}, s.h) : null, s.x ? rich(s.x) : null, s.el ? s.el() : null), figs.length ? h('div', { class: 'pl-fig' }, figs.map(figure)) : null, s.q ? choice(s.q, store, () => { ready = true; gate(); }, L) : null].filter(Boolean);
+    body.className = 'pl-body' + (figs.length ? (figs.some(isWide) ? ' wide' : ' fig') : '') + (s.q ? ' ask' : ''); body.replaceChildren(...parts);
+    gate(); foot.replaceChildren(...[i ? ibtn('left', h('span', { class: 'l-full' }, 'Zurück'), () => { i--; show(true); }, 'ghost back-b') : skip ? btn(skip.label, skip.go, 'ghost') : null, next].filter(Boolean)); foot.firstChild.classList.contains('back-b') && foot.firstChild.setAttribute('aria-label', 'Zurück');
+    if (jump) { scrollTo(0, 0); root.focus({ preventScroll: true }); if (body.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) body.animate([{ opacity: 0.2, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 160, easing: 'ease-out' }); }
   };
-  show(); return h('div', {}, root, skip || null);
+  show(); keys(root, { options: () => [...body.querySelectorAll('.qz-o')], next: () => next }); return root;
 }
 
 /** Lessons written before the player existed become screens too. */
 export const fromLesson = (l) => [
-  { h: 'Worum geht es?', x: l.about, el: () => h('div', { class: 'inexam' }, h('div', {}, h('b', {}, 'Du bekommst: '), bold(l.get)), h('div', {}, h('b', {}, 'Du gibst ab: '), bold(l.give))) },
+  { h: 'Worum geht es?', x: l.about, el: () => h('div', { class: 'inexam' }, h('div', {}, h('b', {}, 'Du bekommst'), h('span', {}, bold(l.get))), h('div', {}, h('b', {}, 'Du gibst ab'), h('span', {}, bold(l.give)))) },
   l.words ? { h: 'Diese Wörter brauchst du', el: () => h('dl', { class: 'words' }, l.words.map(([a, b]) => [h('dt', {}, a), h('dd', {}, bold(b))])) } : null,
   { h: 'So gehst du vor', el: () => h('ol', { class: 'how' }, l.steps.map((x) => h('li', {}, bold(x)))) },
   l.mistakes ? { h: 'Hier gehen Punkte verloren', el: () => h('ul', { class: 'how' }, l.mistakes.map((x) => h('li', {}, bold(x)))) } : null].filter(Boolean);
@@ -67,7 +78,7 @@ export const toScreens = (w) => w.s.map(([hd, x, fig, q]) => ({ h: hd, x, fig, q
 /** Last screen of a topic: say it yourself, then compare. */
 export const recall = (title, w, lesson) => ({ h: 'Jetzt du, aus dem Kopf', el: () => {
   const steps = w?.r || lesson?.steps || [], tip = w?.m || lesson?.trick, ta = h('textarea', { style: 'min-height:110px', placeholder: 'In zwei, drei Sätzen oder laut sprechen …', 'aria-label': 'Deine Erklärung' }), out = h('div', {});
-  const b = btn('Mit dem Merkzettel vergleichen', () => { b.remove(); out.append(h('div', { class: 'sol' }, steps.length ? h('ol', { class: 'how' }, steps.map((x) => h('li', {}, bold(x)))) : null, tip ? h('p', { class: 'step-why' }, h('b', {}, 'Merksatz: '), bold(tip)) : null)); });
+  const b = ibtn('eye', 'Mit dem Merkzettel vergleichen', () => { b.remove(); out.append(h('div', { class: 'sol' }, steps.length ? h('ol', { class: 'how' }, steps.map((x) => h('li', {}, bold(x)))) : null, tip ? h('p', { class: 'step-why trick' }, icon('bulb', 22), h('span', {}, h('b', {}, 'Merksatz: '), bold(tip))) : null)); });
   return h('div', {}, h('p', {}, `Erkläre „${title}“ so, als hätte dein Gegenüber noch nie davon gehört. Das kostet eine Minute und bringt mehr als nochmal lesen.`), ta, h('div', { class: 'row' }, b), out);
 } });
 
@@ -81,31 +92,33 @@ export function choose(all, n, fresh = 3, per = 2) {
   const g = [0, 1, 2, 3].map((r) => mix(all.filter((x) => x.r === r)));
   take(g[0], n, per); take(g[1], n - out.length, per); take(g[2], fresh, per); take(g[3], n, per); take([...g[0], ...g[1], ...g[2], ...g[3]], n, 99); return mix(out);
 }
-export function roundView({ learn, store, ids, name, cards = () => [], size = 10, title, toTopic, home, again, L = DE, rateCard }) {
+export function roundView({ learn, store, ids, cards = () => [], size = 10, title, toTopic, home, again, top, L = DE, rateCard }) {
   const mc = ids.flatMap((id) => questionsOf(learn, id).map((q) => ({ id, q, r: rank(store.state.q[qid(q)]) }))), learned = new Set(mc.filter((x) => x.r !== 2).map((x) => x.id));
   const open = ids.flatMap((id) => cards(id).map((c) => ({ id, card: c, r: c.miss ? 0 : c.due ? (c.seen ? 1 : 2) : 3 }))).filter((c) => c.r < 3), known1 = open.filter((c) => learned.has(c.id));
   const free = choose(known1.length >= 3 ? known1 : open, ids.length > 1 ? 3 : 2, 3, 1), list = mix([...choose(mc, size - free.length), ...free]);
-  const body = h('div', {}), miss = [], conf = { n: 0, ok: 0 }; let i = 0, ok = 0;
+  const body = h('div', { class: 'round' }), miss = [], conf = { n: 0, ok: 0 }; let i = 0, ok = 0, main = null;
   const step = () => {
+    scrollTo(0, 0); top?.set(Math.min(i + 1, list.length), list.length); main = null;
     if (i >= list.length) {
-      const w = [...new Map(miss.map((m) => [m.id, m])).values()];
-      return body.replaceChildren(h('section', { class: 'card hero' }, h('h2', { style: 'margin-top:0' }, `${ok} von ${list.length} richtig`), conf.n ? h('p', {}, `Bei „${L.sure}“ lagst du ${conf.ok} von ${conf.n} Mal richtig.`) : null, h('p', {}, w.length ? 'Diese Themen haben noch Lücken. Lies dort kurz nach, die Fragen kommen in der nächsten Runde zuerst.' : 'Keine Lücke in dieser Runde. Morgen fragt die Seite nach, ob es noch da ist.'), w.map((m) => h('div', { class: 'plan-row' }, h('span', { class: 'plan-info' }, title(m.id)), btn('Nachlesen', () => toTopic(m.id), 'sm'))), h('div', { class: 'row' }, btn('Noch eine Runde', again, 'primary'), btn('Zur Übersicht', home))));
+      const w = [...new Map(miss.map((m) => [m.id, m])).values()], part = ok / Math.max(1, list.length);
+      return body.replaceChildren(h('section', { class: 'card result' }, h('div', { class: 'res-top' }, h('div', { class: 'ring-w big' }, ring(part, 132, 10), h('span', {}, `${ok} / ${list.length}`)), h('div', {}, h('h2', {}, `${ok} von ${list.length} richtig`), h('p', {}, w.length ? 'Diese Themen haben noch Lücken. Lies dort kurz nach, die Fragen kommen in der nächsten Runde zuerst.' : 'Keine Lücke in dieser Runde. Morgen fragt die Seite nach, ob es noch da ist.'), conf.n ? h('p', { class: 'hint' }, `Bei „${L.sure}“ lagst du ${conf.ok} von ${conf.n} Mal richtig.`) : null)),
+        w.length ? h('div', { class: 'gaps' }, w.map((m) => h('button', { class: 'gap', type: 'button', onclick: () => toTopic(m.id) }, icon('book', 22), h('b', {}, title(m.id)), h('span', {}, 'Nachlesen'), icon('next', 20, 2.2)))) : null, footBar(btn('Zur Übersicht', home, 'ghost'), ibtn('again', 'Noch eine Runde', again, 'primary'))));
     }
-    const { id, q, card } = list[i], nx = h('div', { class: 'row' }), go = (r) => { if (r) ok++; else miss.push({ id }); i++; };
-    const top = [h('div', { class: 'pl-bar' }, list.map((_, k) => h('i', { class: k < i ? 'on' : k === i ? 'now' : '' }))), h('div', { class: 'hint' }, title(id))];
+    const { id, q, card } = list[i], go = (r) => { if (r) ok++; else miss.push({ id }); i++; }, name = h('p', { class: 'eyebrow' }, title(id));
     if (card) {
-      const ta = h('textarea', { style: 'min-height:96px', placeholder: 'Aus dem Kopf, in Stichworten …', 'aria-label': 'Antwort' }), out = h('div', {}), rate = (v) => { rateCard(card, v); go(v === 1); step(); };
-      const show = btn('Vergleichen', () => { show.remove(); ta.readOnly = true; out.append(h('div', { class: 'sol' }, rich(card.a)), h('p', { class: 'hint' }, 'Steht es wirklich da? Im Zweifel nicht.'), h('div', { class: 'row' }, btn('Fehlte', () => rate(0), 'bad'), btn('Teilweise', () => rate(0.5)), btn('Stand da', () => rate(1), 'good'))); }, 'primary');
-      return body.replaceChildren(h('section', { class: 'card' }, top, h('p', { class: 'qz-q' }, bold(card.q)), ta, h('div', { class: 'row' }, show), out));
+      const ta = h('textarea', { placeholder: 'Aus dem Kopf, in Stichworten …', 'aria-label': 'Antwort' }), out = h('div', {}), rate = (v) => { rateCard(card, v); go(v === 1); step(); };
+      const show = ibtn('eye', 'Vergleichen', () => { ta.readOnly = true; bar.replaceChildren(ibtn('cross', 'Fehlte', () => rate(0), 'bad third'), btn('Teilweise', () => rate(0.5), 'third'), ibtn('check', 'Stand da', () => rate(1), 'good third')); out.append(h('div', { class: 'sol' }, h('div', { class: 'eyebrow' }, 'So steht es in der Lösung'), rich(card.a)), h('p', { class: 'hint' }, 'Steht es wirklich da? Im Zweifel nicht.')); out.scrollIntoView({ block: 'nearest', behavior: glide() }); }, 'primary'), bar = footBar(show);
+      return body.replaceChildren(h('section', { class: 'card ask-card' }, h('div', { class: 'qz free' }, h('div', { class: 'qz-l' }, name, h('p', { class: 'qz-q' }, bold(card.q))), h('div', { class: 'qz-r' }, ta, out)), bar));
     }
-    body.replaceChildren(h('section', { class: 'card' }, top, choice(q, store, (r, sure) => { if (sure) { conf.n++; if (r) conf.ok++; } go(r); nx.append(btn(i === list.length ? 'Ergebnis' : 'Weiter', step, 'primary')); nx.firstChild.focus({ preventScroll: true }); }, L, true), nx));
+    const sure = h('div', { class: 'qz-why sure' }), bar = footBar(sure), el = choice(q, store, (r, s) => { if (s) { conf.n++; if (r) conf.ok++; } go(r); main = i === list.length ? btn('Ergebnis', step, 'primary') : ibtn('>right', 'Weiter', step, 'primary'); bar.append(main); main.focus({ preventScroll: true }); }, L, sure);
+    el.prepend(name); body.replaceChildren(h('section', { class: 'card ask-card' }, el, bar));
   };
-  step(); return [h('p', { class: 'lead' }, name), body];
+  step(); keys(body, { options: () => [...body.querySelectorAll('.qz-o')], next: () => main }); return body;
 }
 
 /* ---------- introduction of a subject ---------- */
 export function introScreens(I) {
-  const good = (s) => h('div', { class: 'ab' }, h('p', {}, h('b', {}, `Frage (${s.pts} Punkte): `), bold(s.q)), h('div', { class: 'ab-n' }, h('b', { class: 'no-t' }, 'So gibt es wenig Punkte'), rich(s.bad)), h('div', { class: 'ab-y' }, h('b', { class: 'ok-t' }, 'So gibt es alle Punkte'), rich(s.good)), h('p', { class: 'step-why' }, h('b', {}, 'Der Unterschied: '), bold(s.why)));
+  const good = (s) => h('div', { class: 'ab' }, h('p', {}, h('b', {}, `Frage (${s.pts} Punkte): `), bold(s.q)), h('div', { class: 'ab-n' }, h('b', { class: 'no-t' }, 'So gibt es wenig Punkte'), rich(s.bad)), h('div', { class: 'ab-y' }, h('b', { class: 'ok-t' }, 'So gibt es alle Punkte'), rich(s.good)), h('p', { class: 'step-why trick' }, icon('bulb', 22), h('span', {}, h('b', {}, 'Der Unterschied: '), bold(s.why))));
   return [...I.story.map(([hd, x, fig, q]) => ({ h: hd, x, fig, q })),
     { h: 'So sieht die Klausur aus', el: () => h('div', {}, h('dl', { class: 'words' }, I.exam.map(([a, b]) => [h('dt', {}, a), h('dd', {}, bold(b))])), I.ask ? [h('h3', {}, 'Was die Aufgaben von dir wollen'), h('dl', { class: 'words' }, I.ask.map(([a, b]) => [h('dt', {}, a), h('dd', {}, bold(b))]))] : null) },
     I.sample ? { h: 'Gleiches Wissen, andere Punkte', el: () => good(I.sample) } : null, { h: 'Dein Weg bis zur Klausur', x: I.plan }].filter(Boolean);

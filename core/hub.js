@@ -2,7 +2,7 @@
  * Start page over all subjects: what to do now, the rest of today, the exams, every subject with its progress.
  * Everything else (how it works, long plan, backup) waits behind closed lines at the end.
  */
-import { SUBJECTS, daysLeft } from './subjects.js';
+import { SUBJECTS, daysLeft, percent } from './subjects.js';
 import { h } from './ui.js';
 import { plan, minutesDone, BLOCK } from './plan.js';
 import { merge } from './merge.js';
@@ -65,9 +65,10 @@ function today(t, list, per) {
 /* ---------- exams in order of their day ---------- */
 function exams() {
   const days = [...new Set(SUBJECTS.filter((s) => !s.ext).map((s) => s.date))].sort(), first = days.find((d) => daysLeft(d) >= 0);
-  return h('section', { class: 'exams', 'aria-label': 'Deine Klausuren' }, h('h2', {}, 'Klausuren'), h('ol', { class: 'line-t' }, days.map((d) => { const n = daysLeft(d);
+  return h('section', { class: 'exams', 'aria-label': 'Deine Klausuren' }, h('h2', {}, 'Klausuren'), h('ol', { class: 'line-t' }, days.map((d) => { const n = daysLeft(d), of = SUBJECTS.filter((s) => s.date === d && !s.ext);
     return h('li', { class: n < 0 ? 'past' : d === first ? 'next' : '' }, h('span', { class: 'when' }, day(d, { weekday: 'short', ...DM })), n < 0 ? h('b', { class: 'n' }, icon('check', 34, 2.8), h('small', {}, 'geschrieben')) : n < 2 ? h('b', { class: 'n word' }, n ? 'Morgen' : 'Heute') : h('b', { class: 'n' }, n, h('small', {}, 'Tage')),
-      h('span', { class: 'who' }, SUBJECTS.filter((s) => s.date === d && !s.ext).map((s) => h('span', { 'data-s': s.id, title: `${s.name}, ${s.minutes} Minuten, ${s.who}` }, subjectIcon(s.id, 21, 3.2), s.short)))); })));
+      h('span', { class: 'who' }, of.map((s) => h('span', { 'data-s': s.id, title: `${s.name}, ${s.minutes} Minuten, ${s.who}` }, subjectIcon(s.id, 21, 3.2), s.short))),
+      h('span', { class: 'worth' }, h('span', {}, `${of.length > 1 ? of.length + ' × ' : ''}${of[0].minutes} min`), h('span', {}, `${percent(of.reduce((x, s) => x + s.share, 0))} % der Endnote`))); })));
 }
 function tile({ s, st }) {
   const k = solved(s, st), week = (st.attempts || []).filter((x) => x.t > Date.now() - 7 * 864e5 && !String(x.type).startsWith('card:')).length, m = (st.mocks || []).at(-1), n = daysLeft(s.date);

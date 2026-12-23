@@ -5,7 +5,7 @@ import { createShell } from './shell.js';
 import { createPad } from './pad.js';
 import { newSeed } from './rng.js';
 import { expectedPoints, computePriorities, masteryProgress, nextDueAfter } from './schedule.js';
-import { SUBJECTS, daysLeft } from './subjects.js';
+import { SUBJECTS, daysLeft, percent } from './subjects.js';
 import { GENS } from './gens.js';
 import { gradeTask, checkField, showAnswer, rubricOf } from './answer.js';
 import { loadData } from './vault.js';
@@ -167,7 +167,7 @@ const realItems = (id) => itemsOf(id).filter((i) => i.origin !== 'derived');
 
 /** Head of the start page: way back to all subjects, sign, name and exam facts. */
 const subHead = (n) => h('header', { class: 'sub-head' }, h('div', { class: 'bar-top' }, h('a', { class: 'quiet', href: '../' }, icon('grid', 21), 'Alle Fächer'), h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Hell oder dunkel umschalten', onclick: () => app.cycleTheme() }, icon('auto', 22))),
-  h('span', { class: 'mark' }, subjectIcon(S.id, 38)), h('div', {}, h('h1', {}, S.name), h('p', { class: 'lead' }, h('b', {}, n > 1 ? `Noch ${n} Tage` : n === 1 ? 'Morgen' : n === 0 ? 'Heute' : 'Geschrieben'), h('span', {}, new Date(S.date).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })), h('span', {}, `${S.minutes} Minuten, ${S.points} Punkte`))));
+  h('span', { class: 'mark' }, subjectIcon(S.id, 38)), h('div', {}, h('h1', {}, S.name), h('p', { class: 'lead' }, h('b', {}, n > 1 ? `Noch ${n} Tage` : n === 1 ? 'Morgen' : n === 0 ? 'Heute' : 'Geschrieben'), h('span', {}, new Date(S.date).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })), h('span', {}, `${S.minutes} Minuten, ${S.points} Punkte`), h('span', { title: S.weight }, `${percent(S.share)} % der Endnote`))));
 /** Straight to the next step, used by the big button of the hub. */
 function jump() {
   const n = nextStep(topics(), store, S.date), fresh = D.learn?.intro && !store.state.settings.steps?._intro?.v && n.kind === 'learn' && !n.p.done && !topics().some((t) => progress(store, t.id, S.date).solo);

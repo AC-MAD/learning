@@ -3,15 +3,16 @@
  * Every day each 45-minute block goes to the subject with the most open work per remaining day.
  * Up to 2 days before an exam that exam comes first.
  */
-export const NEED = { algo: 420, mathe: 560, bwl: 420, marketing: 420, logistik: 450, rechner: 400, winfo: 400 }; // minutes, weak subjects more
+// Minutes until the exam. Follows the share of the final grade (Mathe 6, IT 3.5 + 3.5, BWL 1 2 + 2 + 2 of 180), BWL 1 a little more: three separate subjects on one day.
+export const NEED = { algo: 420, mathe: 765, bwl: 315, marketing: 315, logistik: 360, rechner: 405, winfo: 360 };
 export const BLOCK = 45;
 /** Day table for this exam season: subjects in order, optional advice. More hours than listed are filled by need. */
 const L = 'logistik', M = 'marketing', B = 'bwl', A = 'mathe', R = 'rechner', W = 'winfo';
 export const TABLE = {
-  '12-23': [[L, M, A, B]], '12-24': [[A, L], 'Bis 15 Uhr, dann ist Weihnachten.'], '12-25': [[M, B], 'Nur zwei Blöcke. Mehr muss heute nicht.'], '12-26': [[L, B, A, R]], '12-27': [[M, L, W, A]],
-  '12-28': [[L, L, B, R, A], 'Logistik: eine Probeklausur mit Uhr und danach die Korrektur.'], '12-29': [[M, B, R, W, A]], '12-30': [[M, M, L, W, R], 'Marketing: eine Probeklausur mit Uhr und danach die Korrektur.'], '12-31': [[B, B, A], 'BWL: eine Probeklausur mit Korrektur. Ab 16 Uhr frei.'],
-  '01-01': [[L, M, W], 'Ab mittags. Danach für den 4. Januar nichts Neues mehr anfangen.'], '01-02': [[B, M, L, L, M], 'Generalprobe: drei Probeklausuren zu je 60 Minuten mit Pausen, danach nur korrigieren.'], '01-03': [[B, L, M, B], 'Nur verlorene Punkte und wacklige Karten. A5-Blatt fertig schreiben, Tasche packen, um 18 Uhr Schluss.'],
-  '01-04': [[]], '01-05': [[R, R, W, W], 'Je eine Probeklausur für Rechnerarchitektur und Wirtschaftsinformatik, dann die Fehler.'], '01-06': [[A, A], 'Nach den Klausuren erst eine lange Pause, dann Mathe.'], '01-07': [[A, A, A, A], 'Eine Probeklausur mit 90 Minuten, danach nur die eigenen Fehler. Um 18 Uhr Schluss.'], '01-08': [[]],
+  '12-23': [[L, M, A, B]], '12-24': [[A, L], 'Bis 15 Uhr, dann ist Weihnachten.'], '12-25': [[W, A], 'Nur zwei Blöcke. Mehr muss heute nicht.'], '12-26': [[R, B, A, W]], '12-27': [[M, A, R, W]],
+  '12-28': [[L, L, A, R, W], 'Logistik: eine Probeklausur mit Uhr und danach die Korrektur.'], '12-29': [[A, A, R, R, W], 'Mathe: eine Probeklausur mit 90 Minuten.'], '12-30': [[M, M, A, W, R], 'Marketing: eine Probeklausur mit Uhr und danach die Korrektur.'], '12-31': [[B, B, A], 'BWL: eine Probeklausur mit Korrektur. Ab 16 Uhr frei.'],
+  '01-01': [[L, A, R], 'Ab mittags. Danach für den 4. Januar nichts Neues mehr anfangen.'], '01-02': [[B, M, L, L, M], 'Generalprobe: drei Probeklausuren zu je 60 Minuten mit Pausen, danach nur korrigieren.'], '01-03': [[B, L, M, B], 'Nur verlorene Punkte und wacklige Karten. A5-Blatt fertig schreiben, Tasche packen, um 18 Uhr Schluss.'],
+  '01-04': [[]], '01-05': [[R, R, W, W], 'Beide Probeklausuren direkt hintereinander, zusammen 2 Stunden wie in der echten Klausur. Dann die Fehler.'], '01-06': [[A, A], 'Nach den Klausuren erst eine lange Pause, dann Mathe.'], '01-07': [[A, A, A, A], 'Eine Probeklausur mit 90 Minuten, danach nur die eigenen Fehler. Um 18 Uhr Schluss.'], '01-08': [[]],
 };
 const DAY = 864e5, day0 = (t) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
 const left = (date, t) => Math.round((new Date(date + 'T00:00') - day0(t)) / DAY);

@@ -34,6 +34,21 @@ function mastery(l, r) {
   return { ...later, soloWins: [...wins.values()] };
 }
 
+const TALK = 12, ROOM = 200000;
+/** Talks with the tutor: both sides together, the last 12 messages of a topic, nothing from before it was cleared. The newest talks win if all of them get too large to store. */
+export function talks(l, r) {
+  const chatAt = {}, all = [], chat = {}; let room = ROOM;
+  for (const id of keys(l?.chatAt, r?.chatAt)) chatAt[id] = Math.max(num(obj(l?.chatAt)[id]), num(obj(r?.chatAt)[id]));
+  for (const id of keys(l?.chat, r?.chat)) {
+    const m = new Map();
+    for (const x of [...arr(obj(l?.chat)[id]), ...arr(obj(r?.chat)[id])]) { if (!x || num(x.t) <= num(chatAt[id])) continue; const k = `${x.t}|${x.role}`, o = m.get(k); if (!o || String(x.text) > String(o.text)) m.set(k, x); }
+    all.push(...[...m.values()].sort((a, b) => a.t - b.t || (a.role < b.role ? 1 : -1)).slice(-TALK).map((x) => ({ id, x })));
+  }
+  all.sort((a, b) => b.x.t - a.x.t || (a.id < b.id ? -1 : a.id > b.id ? 1 : a.x.role < b.x.role ? -1 : 1));
+  for (const { id, x } of all) if ((room -= String(x.text).length + 60) > 0) (chat[id] ||= []).unshift(x);
+  return { chat, chatAt };
+}
+
 export function merge(base, l, r) {
   const b = base ? obj(base) : null, attempts = union(l.attempts, r.attempts, (a) => `${a.t}|${a.type}|${a.seed}|${a.mode}`);
   const runs = {}, miss = {}, known = {}, mast = {};
@@ -59,5 +74,5 @@ export function merge(base, l, r) {
     for (const k of keys(rs.sheet)) if (!bs[k] && obj(ls.sheet)[k] && !ls.sheet[k].on) settings.sheet[k] = rs.sheet[k]; // untouched default never replaces a choice
   }
   if (ls.theme) settings.theme = ls.theme; else delete settings.theme; // light/dark stays a choice per device
-  return { ...r, ...l, known, miss, runs, q, mastery: mast, settings, attempts: attempts.slice(-600), mocks: union(l.mocks, r.mocks, (m) => `${m.t}|${m.label}|${m.got}`) };
+  return { ...r, ...l, known, miss, runs, q, mastery: mast, settings, ...talks(l, r), attempts: attempts.slice(-600), mocks: union(l.mocks, r.mocks, (m) => `${m.t}|${m.label}|${m.got}`) };
 }

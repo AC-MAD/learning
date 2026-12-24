@@ -2,6 +2,7 @@
  * Per-subject localStorage store with safe legacy migration,
  * mastery tracking, attempt logs, mock history, and JSON file export/import.
  */
+import { talks } from './merge.js';
 
 const DEFAULT_DATA = () => ({
   version: 2,
@@ -12,6 +13,8 @@ const DEFAULT_DATA = () => ({
   attempts: [],    // [{ t, type, mode, seed, got, max, ok, firstError }]
   q: {},           // quick question -> { t, ok, sure, days: different days answered right, day }
   mastery: {},     // typeId -> { soloWins: [{ t, seed }], lastReview, intervalIdx, nextDue }
+  chat: {},        // typeId -> last messages with the tutor [{ t, role, text }]
+  chatAt: {},      // typeId -> when that talk was last cleared
   settings: { theme: 'auto' },
 });
 
@@ -39,6 +42,8 @@ export function createStore(key) {
             attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
             q: { ...(parsed.q || {}) },
             mastery: { ...(parsed.mastery || {}) },
+            chat: { ...(parsed.chat || {}) },
+            chatAt: { ...(parsed.chatAt || {}) },
             settings: { theme: 'auto', ...(parsed.settings || {}) },
           };
         }
@@ -130,6 +135,20 @@ export function createStore(key) {
     save();
   }
 
+  /** Question and answer of the tutor belong together and are saved at once. */
+  function addChat(id, question, answer, asked = Date.now()) {
+    const t = Math.max(asked, (state.chatAt[id] || 0) + 1, (state.chat[id]?.at(-1)?.t || 0) + 1);
+    const list = [...(state.chat[id] || []), { t, role: 'user', text: question }, { t: Math.max(Date.now(), t + 1), role: 'assistant', text: answer }];
+    Object.assign(state, talks({ chat: { ...state.chat, [id]: list }, chatAt: state.chatAt }));
+    save();
+  }
+
+  function clearChat(id) {
+    state.chatAt[id] = Math.max(Date.now(), state.chat[id]?.at(-1)?.t || 0);
+    delete state.chat[id];
+    save();
+  }
+
   function setSetting(name, value) {
     state.settings[name] = value;
     save();
@@ -172,6 +191,8 @@ export function createStore(key) {
       attempts: Array.isArray(payload.attempts) ? payload.attempts : [],
       q: { ...(payload.q || {}) },
       mastery: { ...(payload.mastery || {}) },
+      chat: { ...(payload.chat || {}) },
+      chatAt: { ...(payload.chatAt || {}) },
       settings: { theme: 'auto', ...(state.settings || {}), ...(payload.settings || {}) },
     };
     save();
@@ -197,6 +218,8 @@ export function createStore(key) {
     recordMock,
     toggleKnown,
     setQuick,
+    addChat,
+    clearChat,
     setSetting,
     getTheme,
     exportJson,

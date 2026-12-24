@@ -1,0 +1,50 @@
+/* Tutor of a topic: button in the top bar, panel at the right from 1000px, sheet from below on narrower screens. Loaded by tutor.js. */
+
+.tut-open { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none; min-width: 44px; min-height: 44px; padding: 0 15px 0 11px; font: 640 15.5px/1 var(--sans); color: var(--st); background: var(--sf); border: 0; border-radius: 22px; cursor: pointer; touch-action: manipulation; transition: background var(--fast), color var(--fast); }
+.tut-open[aria-expanded="true"] { background: var(--s); color: var(--si); }
+.tut-one, .card .tut-one { color: var(--st); background: var(--sf); border-radius: 22px; gap: 7px; }
+
+/* ---------- panel ---------- */
+.tut { position: fixed; z-index: 30; display: flex; flex-direction: column; color: var(--tx); background: var(--panel); outline: 0; --pad: 20px; }
+.tut-h { display: flex; align-items: flex-start; gap: 8px; padding: 12px 8px 8px var(--pad); }
+.tut-h h2 { flex: 1; min-width: 0; margin: 9px 0 0; font: 680 18px/1.3 var(--display); letter-spacing: -.005em; overflow-wrap: break-word; hyphens: auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.tut-b { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 2px var(--pad) 14px; font-size: 16.5px; line-height: 1.55; }
+.tut-note { margin: 0 0 16px; font-size: 14px; line-height: 1.45; color: var(--mut); }
+.tut-q { margin: 0 0 6px; font-weight: 640; color: var(--st); white-space: pre-wrap; overflow-wrap: anywhere; }
+.tut-a { overflow-wrap: break-word; } .tut-a + .tut-q { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.tut-a p, .tut-log > .hint { margin: 6px 0; } .tut-a > :first-child { margin-top: 0; } .tut-a > :last-child { margin-bottom: 0; } .tut-a .how { margin: 8px 0; } .tut-a .how > li { margin: 6px 0; padding-left: 32px; } .tut-a ul.how > li { padding-left: 20px; } .tut-a ul.how > li::before { left: 3px; width: 7px; height: 7px; } .tut-a ol.how > li::before { width: 23px; height: 23px; font-size: 13px; }
+.tut-taps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .tut-taps:empty { display: none; } .tut-log:empty + .tut-taps { margin-top: 0; }
+.tut-taps button { min-height: 44px; min-width: 44px; padding: 8px 15px; font: 600 15.5px/1.3 var(--sans); text-align: left; color: var(--tx); background: var(--panel2); border: 0; border-radius: 14px; box-shadow: inset 0 0 0 1.5px var(--line); cursor: pointer; touch-action: manipulation; }
+.tut-new { display: block; min-height: 44px; margin: 10px 0 -8px; padding: 0; font: 600 14.5px/1.3 var(--sans); color: var(--mut); background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .tut-new.sure { color: var(--rd); }
+@media (hover: hover) { .tut-taps button:hover { box-shadow: inset 0 0 0 1.5px var(--st); } .tut-new:not(.sure):hover { color: var(--tx); } }
+
+/* ---------- input ---------- */
+.tut-low { flex: none; padding: 10px var(--pad) calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.tut-err, .tut-rule { margin: 0 0 9px; font-size: 14.5px; line-height: 1.4; color: var(--mut); } .tut-err { color: var(--rd); font-weight: 600; } .tut-err:empty, .tut-rule:empty { display: none; }
+.tut-f { display: grid; grid-template-columns: minmax(0, 1fr) 50px; gap: 8px; align-items: end; }
+.tut-f textarea { min-height: 50px; height: 50px; max-height: 150px; padding: 12px 14px; resize: none; overflow-y: auto; line-height: 1.45; border-radius: 16px; background: var(--panel2); }
+.tut-go { display: grid; place-items: center; width: 50px; height: 50px; color: var(--si); background: var(--s); border: 0; border-radius: 16px; cursor: pointer; touch-action: manipulation; } .tut-go:disabled { opacity: .45; cursor: default; }
+
+/* ---------- narrow: a sheet that leaves the page in sight ---------- */
+@media (max-width: 999px) {
+  .tut { left: 0; right: 0; bottom: var(--tut-low, 0px); height: min(54vh, calc(var(--tut-vh, 100vh) - 52px)); height: min(54dvh, calc(var(--tut-vh, 100dvh) - 52px)); border-radius: var(--r4) var(--r4) 0 0; box-shadow: 0 0 0 1px var(--line), 0 -14px 40px -14px rgba(20, 18, 12, .32); }
+  .tut:not([hidden]) { animation: tut-up .2s var(--ease); } @keyframes tut-up { from { transform: translateY(36px); opacity: 0; } }
+  body.focus.tut-on main { padding-bottom: 54vh; padding-bottom: 54dvh; }
+}
+@media (min-width: 600px) and (max-width: 999px) { .tut { --pad: 32px; } .tut-h { padding-right: 20px; } .tut-b > * { max-width: 700px; } .tut { height: min(47vh, calc(var(--tut-vh, 100vh) - 52px)); height: min(47dvh, calc(var(--tut-vh, 100dvh) - 52px)); } body.focus.tut-on main { padding-bottom: 47vh; padding-bottom: 47dvh; } body.tut-on .pl-foot { bottom: 47vh; bottom: 47dvh; } }
+@media (max-width: 599px) { .tut-open { padding: 0 12px 0 9px; gap: 5px; font-size: 15px; } .fx-topic .fx-n { display: none; } }
+
+/* ---------- wide: beside the page, which moves together like on the iPad upright ---------- */
+@media (min-width: 1000px) {
+  body { --tut-w: 390px; } @media (min-width: 1400px) { body { --tut-w: 430px; } }
+  .tut { top: var(--tut-top, 0px); right: 0; width: calc(var(--tut-w) + env(safe-area-inset-right)); height: var(--tut-vh, 100vh); padding-top: env(safe-area-inset-top); padding-right: env(safe-area-inset-right); box-shadow: -1px 0 0 var(--line); }
+  .tut:not([hidden]) { animation: tut-in .2s var(--ease); } @keyframes tut-in { from { transform: translateX(28px); opacity: 0; } }
+  body.tut-on .shell { padding-right: calc(var(--tut-w) + env(safe-area-inset-right)); }
+}
+@media (min-width: 1000px) and (max-width: 1399px) {
+  .tut-on .fx-topic .fx-in { grid-template-columns: 44px minmax(0, 1fr) auto; min-height: 50px; } .tut-on .fx-topic .fx-in > .steps3 { grid-column: 1 / -1; grid-row: auto; } .tut-on .fx-topic .fx-e { grid-column: 3; }
+  .tut-on .task, .tut-on .kern-g { grid-template-columns: minmax(0, 1fr); gap: 22px; } .tut-on .task-card .task-q { position: static; max-height: none; padding: 24px; }
+  .tut-on .pl-body.fig, .tut-on .pl-body.ask:not(.fig):not(.wide) { grid-template-columns: minmax(0, 1fr); max-width: 740px; } .tut-on .pl-body.fig .pl-fig { grid-column: 1; grid-row: auto; } .tut-on .pl-body.fig .pl-fig > .fig-w:only-child { position: static; } .tut-on .pl-body.ask.fig { grid-template-rows: none; }
+  .tut-on .pl-body.ask:not(.fig):not(.wide) .qz { border-top: 2px solid var(--line); padding-top: 22px; }
+}
+@media print { .tut, .tut-open, .tut-one { display: none !important; } body.tut-on .shell { padding: 0 !important; } }

@@ -136,7 +136,7 @@ export function topicHead({ t, p, totalPts, mode, tabs, go, extra }) {
   return focusTop({ closeLabel: 'Schließen, zurück zu allen Themen', title: t.title, sub: [t.examPts ? `etwa ${de(t.examPts)} von ${totalPts} Punkten` : '', t.ev.text].filter(Boolean).join(' · '), row: nav, extra, cls: 'fx-topic' });
 }
 
-const PLACE = { home: 'home', intro: 'book', quiz: 'bolt', cards: 'cards', mock: 'exam', errors: 'target', sheet: 'sheet', cheat: 'sheet', mixed: 'mix', proto: 'archive', weak: 'target' };
+const PLACE = { home: 'home', intro: 'book', quiz: 'bolt', cards: 'cards', mock: 'exam', errors: 'target', sheet: 'sheet', cheat: 'sheet', mixed: 'mix', weiter: 'ask', proto: 'archive', weak: 'target' };
 /** Help page. places: [[route, name, text]] */
 export const helpView = ({ places, sure, start, theme }) => [
   h('h1', {}, 'Hilfe'), h('p', { class: 'lead' }, 'Wie du hier lernst und wo du was findest.'),

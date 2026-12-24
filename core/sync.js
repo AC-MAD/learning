@@ -23,6 +23,8 @@ async function keyring() {
   const aes = await crypto.subtle.importKey('raw', await part('learning-sync-data'), 'AES-GCM', false, ['encrypt', 'decrypt']);
   return (cached = { salt: v.salt, aes, token: hex(await part('learning-sync-login')) });
 }
+/** Login of this device for the other small servers of the site; null as long as the password was not entered. */
+export const loginToken = () => keyring().then((k) => k?.token || null, () => null);
 async function seal(k, id, data) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   return to64(iv) + '.' + to64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(id) }, k.aes, enc.encode(JSON.stringify(data))));

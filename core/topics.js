@@ -47,3 +47,49 @@ export const coreIndex = (subject, id) => (CORE[subject] || []).indexOf(id);
 export const readOnly = (subject, id) => Boolean(CORE[subject]) && !SOLVE_REST.includes(subject) && coreIndex(subject, id) < 0;
 /** Core topics solved, for the start page. */
 export function coreDone(subject, state) { const c = CORE[subject] || []; return { n: c.filter((id) => solved(state, id)).length, all: c.length }; }
+
+/* ---------- Endspurt: only what an okay grade needs ---------- */
+/** The hard cut. Chosen by how often and for how many points a topic was asked in the latest real exams, best first. */
+export const SPRINT = {
+  bwl: ['BWL-T01', 'BWL-T03', 'BWL-T02', 'BWL-T07', 'BWL-T05', 'BWL-T04', 'BWL-T06'],
+  marketing: ['swot', 'growth', 'communication', 'pricestrategy', 'innovation', 'exchange', 'advertising', 'breakeven'],
+  logistik: ['LOG-T01', 'LOG-T03', 'LOG-T02', 'LOG-T04', 'LOG-T05', 'LOG-T07'],
+  rechner: ['num-conv', 'twos-comp', 'ieee754', 'ascii-decode', 'iso8859-encode', 'proc-states', 'mem-hier', 'proc-thread', 'addr-len'],
+  winfo: ['er-model', 'rel-schema', 'epk', 'caesar', 'olap', 'etl-dwh', 'ecommerce', 'auth-2fa'],
+  mathe: ['ableitungen', 'gewinnmax_multivar', 'produktions_gewinnmax', 'input_output', 'elastizitaet', 'integral_unbestimmt', 'kurvendiskussion_lücken'],
+};
+export function sprintDone(subject, state) { const c = SPRINT[subject] || []; return { n: c.filter((id) => solved(state, id)).length, all: c.length }; }
+/** Points the short list would have brought in each real exam whose points are known: [year, points, all points]. */
+export function sprintCover(subject, protocol, total) {
+  const by = new Map();
+  for (const p of protocol) if (p.origin !== 'derived') { const x = by.get(p.year) || [0, 0], v = Number(p.points) || 0; by.set(p.year, [x[0] + (SPRINT[subject].includes(p.type) ? v : 0), x[1] + v]); }
+  return [...by].filter(([, x]) => x[1] >= total * 0.9).map(([y, x]) => [String(y), ...x]);
+}
+
+/* ---------- the hard task that proves a topic: used to skip it and at the end of every Endspurt topic ---------- */
+/** Share of the points that proves a topic. */
+export const PASS = 0.8;
+const parts = (i) => (Array.isArray(i.rubric) ? i.rubric.length : 1), size = (i) => parts(i) * 2 + (Number(i.points) || 0), year = (i) => Number(String(i.year).match(/\d{4}/)?.[0]) || 0;
+/** Topics where the biggest task is not the one the exam asks: these make the test, in this order. */
+const TEST = {
+  'BWL-T04': ['x26-u-13', 'x26-u-12', 'x26-u-14'], 'BWL-T06': ['BWL-U08', 'x26-u-18', 'x26-u-20'], 'BWL-T07': ['BWL-U09', 'BWL-2020-Q2c', 'x26-u-21'],
+  pricestrategy: ['kh-pricestrategy-0', 'kh-pricestrategy-3'], innovation: ['kh-innovation-0', 'kh-innovation-1'], exchange: ['kh-exchange-1', 'kh-exchange-0'],
+  'proc-states': ['r-2021-4', 'r-2020-4'], 'proc-thread': ['r-2025-5a', 'rx-ulkl'], caesar: ['x26-u-13', 'gp2024-4b', 'gp2024-4c'],
+  'er-model': ['gp2024-1a', 'x26-u-4', 'wx-kfz-er', 'x26-u-42'], 'rel-schema': ['x26-u-5', 'x26-u-39', 'x26-u-41', 'x26-u-43'],
+};
+/** Solved example before the test: the newest real task of full size, never one kept for the test. */
+export function sampleTask(id, items) {
+  const kept = TEST[id] || [FORM[id]?.first?.[0]], fair = items.filter((i) => !isMockTask(i) && !kept.includes(i.id)), old = fair.filter((i) => i.origin !== 'derived'), top = Math.max(0, ...old.map(size));
+  return old.sort((a, b) => (size(b) >= top * 0.6) - (size(a) >= top * 0.6) || year(b) - year(a))[0] || fair.sort((a, b) => size(b) - size(a))[1] || null;
+}
+/** The biggest tasks of a topic, hardest first: many separate points, no part of a longer task, not the example. */
+export function hardTasks(id, items) {
+  if (TEST[id]) return TEST[id].map((x) => items.find((i) => i.id === x)).filter(Boolean);
+  const own = FORM[id] ? formTasks(id, items) : items.filter((i) => !isMockTask(i)), whole = own.filter((i) => !i.needs), ex = sampleTask(id, items)?.id, rest = (whole.length ? whole : own).filter((i) => i.id !== ex), list = rest.length ? rest : own;
+  const top = Math.max(0, ...list.map(size)); return list.filter((i) => size(i) >= top * 0.6).sort((a, b) => size(b) - size(a));
+}
+/** Which generators make the test: hardest first, until at least four results are asked. At most four tasks, the same kind at most twice. */
+export function hardGens(gs) {
+  const list = gs.map((g) => ({ g, n: g(1).fields.length })).sort((a, b) => b.n - a.n), out = []; let n = 0;
+  while (n < 4 && out.length < Math.min(4, list.length * 2)) { const x = list[out.length % list.length]; out.push(x.g); n += x.n; } return out;
+}

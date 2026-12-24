@@ -16,7 +16,8 @@ import { figure as picture } from './figs.js';
 import { player, toScreens, fromLesson, recall, roundView, introScreens, known, EN } from './walk.js';
 import { flagged, homeView, helpView, topicHead, lessonView, peek, progress, markStep, nextStep, tool, trick } from './journey.js';
 import { icon, subjectIcon, ring } from './icons.js';
-import { FORM, DRAW, formTasks, isMockTask, inForm, coreIndex, readOnly } from './topics.js';
+import { FORM, DRAW, formTasks, isMockTask, inForm, coreIndex, readOnly, PASS, hardTasks, hardGens, sampleTask, sprintCover } from './topics.js';
+import { sprintView, waySwitch, nextSprint } from './sprint.js';
 import { SHEET } from './sheets.js';
 import { mockToday } from './plan.js';
 import { focusTop, openSheet, foot, ibtn, glide } from './focus.js';
@@ -188,16 +189,23 @@ const realItems = (id) => itemsOf(id).filter((i) => i.origin !== 'derived');
 /** Head of the start page: way back to all subjects, sign, name and exam facts. */
 const subHead = (n) => h('header', { class: 'sub-head' }, h('div', { class: 'bar-top' }, h('a', { class: 'quiet', href: '../' }, icon('grid', 21), 'Alle Fächer'), h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Hell oder dunkel umschalten', onclick: () => app.cycleTheme() }, icon('auto', 22))),
   h('span', { class: 'mark' }, subjectIcon(S.id, 38)), h('div', {}, h('h1', {}, S.name), h('p', { class: 'lead' }, h('b', {}, n > 1 ? `Noch ${n} Tage` : n === 1 ? 'Morgen' : n === 0 ? 'Heute' : 'Geschrieben'), h('span', {}, new Date(S.date).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })), h('span', {}, `${S.minutes} Minuten, ${S.points} Punkte`), h('span', { title: S.weight }, `${percent(S.share)} % der Endnote`))));
+/** Full path or Endspurt: the choice stays until it is changed. */
+const inSprint = () => store.state.settings.way === 'endspurt';
+const setWay = (v) => { store.setSetting('way', v ? 'endspurt' : 'ganz'); app.navigate('home'); };
+const toTest = (id) => app.navigate(`train/${encodeURIComponent(id)}/test`);
 /** Straight to the next step, used by the big button of the hub. */
 function jump() {
+  if (inSprint()) { const { n } = nextSprint(topics(), store, S.date, S.id); return void location.replace('#' + (n ? `train/${encodeURIComponent(n.t.id)}/${n.p.solo ? 'test' : 'kern'}` : 'mock/next')); }
   const n = nextStep(topics(), store, S.date, mockDue()), fresh = D.learn?.intro && !store.state.settings.steps?._intro?.v && n.kind === 'learn' && !n.p.done && !topics().some((t) => progress(store, t.id, S.date).solo);
   location.replace('#' + (fresh ? 'intro' : n.kind === 'mock' ? 'mock/next' : `train/${encodeURIComponent(n.t.id)}/${MODES[n.kind === 'review' ? 2 : n.p.next][0]}`));
 }
 function home() {
   if (pending()) return;
   const n = daysLeft(S.date), ep = expectedPoints(BP, store.state, S.date), est = Math.min(S.points, ep.byType.reduce((s, t) => s + t.examPts * Math.min(1, t.freq / BP.examCount) * t.confidence / 100, 0) * S.points / BP.rawSum), due = dueCards().length, go = (r) => () => app.navigate(r), last = store.state.mocks.at(-1);
-  app.setPage(subHead(n),
-    homeView({ types: topics(), store, examDate: S.date, totalPts: S.points, mockDay: mockDue(), open: toTopic, go: (r) => app.navigate(r), note: D.learn?.intro ? null : S.note, intro: D.learn?.intro?.title, chapters: D.learn?.chapters, order: store.state.settings.order || 'wichtig', setOrder: (o) => { const y = scrollY; store.setSetting('order', o); home(); scrollTo(0, y); }, knownOf: (ids) => known(D.learn, store, ids), warm: MA ? warmCard(store, (id) => app.navigate(id ? 'errors/' + id : 'errors')) : null, core: ['Kernliste', S.id === 'marketing' ? 'Diese Themen ganz: alle drei Schritte, die Antworten auf Englisch mit der Hand.' : 'Diese Themen ganz: alle drei Schritte. Sie bringen die meisten Punkte.', ...(MA ? ['Danach', 'Übungsblätter dieses Jahres und ältere Aufgaben. Je Thema eine Aufgabe reicht.'] : ['Nur Erklärung lesen', S.id === 'marketing' ? 'Gehört auch zum Stoff. Dr. Khans Klausur kennt noch niemand, deshalb einmal lesen.' : 'Gehört auch zum Stoff. Einmal lesen reicht, mehr nur, wenn Zeit bleibt.'])],
+  if (inSprint()) return void app.setPage(subHead(n), waySwitch(true, setWay), sprintView({ types: topics(), store, examDate: S.date, subject: S.id, totalPts: S.points, cover: S.id === 'marketing' ? [] : sprintCover(S.id, D.protocol, S.points), go: (r) => app.navigate(r), open: (id, test) => (test ? toTest(id) : app.navigate(`train/${encodeURIComponent(id)}/kern`)),
+    tools: [tool('sheet', S.sheet ? 'Spickzettel' : 'Merkblatt', S.sheet ? 'Dein A5-Blatt für den Rest' : 'Das Wichtigste, zum Drucken', go('sheet')), tool('exam', 'Probeklausur', `${S.minutes} Minuten mit Uhr`, go('mock'))] }));
+  app.setPage(subHead(n), waySwitch(false, setWay),
+    homeView({ skip: toTest, types: topics(), store, examDate: S.date, totalPts: S.points, mockDay: mockDue(), open: toTopic, go: (r) => app.navigate(r), note: D.learn?.intro ? null : S.note, intro: D.learn?.intro?.title, chapters: D.learn?.chapters, order: store.state.settings.order || 'wichtig', setOrder: (o) => { const y = scrollY; store.setSetting('order', o); home(); scrollTo(0, y); }, knownOf: (ids) => known(D.learn, store, ids), warm: MA ? warmCard(store, (id) => app.navigate(id ? 'errors/' + id : 'errors')) : null, core: ['Kernliste', S.id === 'marketing' ? 'Diese Themen ganz: alle drei Schritte, die Antworten auf Englisch mit der Hand.' : 'Diese Themen ganz: alle drei Schritte. Sie bringen die meisten Punkte.', ...(MA ? ['Danach', 'Übungsblätter dieses Jahres und ältere Aufgaben. Je Thema eine Aufgabe reicht.'] : ['Nur Erklärung lesen', S.id === 'marketing' ? 'Gehört auch zum Stoff. Dr. Khans Klausur kennt noch niemand, deshalb einmal lesen.' : 'Gehört auch zum Stoff. Einmal lesen reicht, mehr nur, wenn Zeit bleibt.'])],
       pathNote: S.id === 'marketing' ? 'Zuerst die Kernliste. Alte Klausuren sind nur ein Hinweis, sie stammen vom früheren Dozenten.' : 'Zuerst die Kernliste. Sie folgt den alten Klausuren und den Punkten.',
       estimate: (ep.hasData ? `Geschätzt schaffst du gerade etwa ${Math.round(est)} von ${S.points} Punkten.` : 'Nach den ersten Aufgaben steht hier eine Schätzung deiner Punkte.') + (last ? ` Letzte Probeklausur: ${de(last.got)} von ${de(last.max)}.` : ''),
       tools: [D.learn ? tool('bolt', 'Schnellrunde', '10 Fragen, 3 Minuten', go('quiz')) : null, tool('cards', 'Karteikarten', due ? `${due} aus deinen Themen` : Object.keys(store.state.settings.steps || {}).some((k) => k !== '_intro') ? 'Heute alles erledigt' : 'Kommen nach dem ersten Thema', go('cards')), tool('exam', 'Probeklausur', `${S.minutes} Minuten mit Uhr`, go('mock')), tool('mix', 'Gemischt', 'Thema selbst erkennen', go('mixed')), tool('sheet', S.sheet ? 'Spickzettel' : 'Merkblatt', S.sheet ? 'Dein A5-Blatt planen' : 'Das Wichtigste, zum Drucken', go('sheet')), PAPER ? tool('photo', 'Blatt-Prüfer', 'Foto vom Lösungsweg', PAPER) : null].filter(Boolean) }));
@@ -205,8 +213,8 @@ function home() {
 function help() {
   app.setPage(helpView({ theme: () => app.cycleTheme(),
     sure: S.id === 'marketing' ? 'Das weiß vorher niemand. Dr. Khan ist neu, seine Klausur kennt noch keiner. Die alten Klausuren sind vom früheren Dozenten und zeigen nur, welche Themen wichtig sind. Lerne deshalb auch die Themen weiter unten.' : `Das weiß vorher niemand. Grundlage sind ${BP.examCount} alte Klausuren und Gedächtnisprotokolle. Bei jedem Thema steht, in wie vielen davon es vorkam.`,
-    places: [['#home', 'Start', 'Dein nächster Schritt und alle Themen.'], ['#home', 'Thema antippen', 'Erklärung, gemeinsames Lösen, eigene Aufgaben und echte Klausuraufgaben dazu.'], ...(D.learn ? [['#intro', 'Einführung', 'Worum es im Fach geht, wie die Klausur aussieht und wofür es Punkte gibt.'], ['#quiz', 'Schnellrunde', 'Zehn Fragen quer durch alle Kapitel, etwa drei Minuten. Falsche Fragen kommen zuerst wieder.']] : []), ['#cards', 'Karteikarten', 'Kurze Fragen zum Auswendiglernen. Was du nicht wusstest, kommt wieder.'], ['#mock', 'Probeklausur', `${S.minutes} Minuten mit Uhr: eine alte Klausur oder eine neu gemischte.`], ...(MA ? [['#errors', 'Fehlertraining', 'Zehn kurze Übungen zu den Fehlern aus deinen eigenen Rechnungen.']] : []), ...(PAPER ? [[PAPER, 'Blatt-Prüfer', 'Auf Papier lösen, Foto hochladen, Claude zeigt die erste falsche Zeile.']] : []), ['#sheet', S.sheet ? 'Spickzettel' : 'Merkblatt', S.sheet ? 'Hilft dir, dein erlaubtes A5-Blatt zu planen.' : 'Das Wichtigste auf einer Seite, zum Drucken.'], ['#mixed', 'Gemischte Aufgaben', 'Das Thema steht nicht dabei, wie in der Klausur.'], ['../', 'Alle Fächer', 'Tagesplan für alle Klausuren und Sicherung deines Lernstands.']],
-    start: 'Nimm nur die Kernliste, jeweils alle drei Schritte. Danach eine Probeklausur und die Themen, bei denen Punkte fehlten. Von allen anderen Themen reicht die Erklärung.' }));
+    places: [['#home', 'Start', 'Dein nächster Schritt und alle Themen.'], ['#endspurt', 'Endspurt', 'Nur die Themen, die für eine 2,5 nötig sind. Eine Seite lesen, eine Klausuraufgabe, fertig.'], ['#home', 'Thema antippen', 'Erklärung, gemeinsames Lösen, eigene Aufgaben und echte Klausuraufgaben dazu.'], ...(D.learn ? [['#intro', 'Einführung', 'Worum es im Fach geht, wie die Klausur aussieht und wofür es Punkte gibt.'], ['#quiz', 'Schnellrunde', 'Zehn Fragen quer durch alle Kapitel, etwa drei Minuten. Falsche Fragen kommen zuerst wieder.']] : []), ['#cards', 'Karteikarten', 'Kurze Fragen zum Auswendiglernen. Was du nicht wusstest, kommt wieder.'], ['#mock', 'Probeklausur', `${S.minutes} Minuten mit Uhr: eine alte Klausur oder eine neu gemischte.`], ...(MA ? [['#errors', 'Fehlertraining', 'Zehn kurze Übungen zu den Fehlern aus deinen eigenen Rechnungen.']] : []), ...(PAPER ? [[PAPER, 'Blatt-Prüfer', 'Auf Papier lösen, Foto hochladen, Claude zeigt die erste falsche Zeile.']] : []), ['#sheet', S.sheet ? 'Spickzettel' : 'Merkblatt', S.sheet ? 'Hilft dir, dein erlaubtes A5-Blatt zu planen.' : 'Das Wichtigste auf einer Seite, zum Drucken.'], ['#mixed', 'Gemischte Aufgaben', 'Das Thema steht nicht dabei, wie in der Klausur.'], ['../', 'Alle Fächer', 'Tagesplan für alle Klausuren und Sicherung deines Lernstands.']],
+    start: 'Schalte auf der Startseite auf „Endspurt“. Dort stehen nur die Themen, die am häufigsten drankamen. Danach eine Probeklausur und die Themen, bei denen Punkte fehlten.' }));
 }
 /** Long paragraphs become one point per line, so nobody has to read a wall of text. */
 const points = (s) => s.replace(/\s+\((\d)\)\s+/g, '\u0000').split(/\u0000|(?<=[a-zäöüß)“"*%]{2}[.!?])(?<!\b(?:bzw|usw|etc|vgl|sog|evtl|inkl|ggf|Abb|Nr|Mio|Mrd|Std|Min|ca|Art|Dr)\.)\s+(?=[A-ZÄÖÜ„*])/).map((x) => x.trim()).filter(Boolean);
@@ -218,6 +226,7 @@ function train(param) {
   if (!param) return void app.navigate('home');
   const [rawId, m] = param.split('/'), t = topics().find((x) => x.id === decodeURIComponent(rawId)), mode = m || 'verstehen';
   if (!t) return app.navigate('home');
+  if (mode === 'test') return void testPage(t); if (mode === 'kern') return void kern(t);
   const body = h('div', {}), real = realItems(t.id), go = (x) => app.navigate(`train/${rawId}/${x}`), lite = t.lite && !store.state.mastery[t.id];
   const next = (avoid) => { const c = taskCard(t.id, mode, avoid, () => next()); body.replaceChildren(c); window.scrollTo(0, 0); };
   const W = D.learn?.walk?.[t.id];
@@ -227,7 +236,7 @@ function train(param) {
     const screens = [...(W ? toScreens(W) : fromLesson(L)), ask ? { h: 'So wurde das gefragt', el: () => h('div', {}, h('p', { class: 'hint' }, srcText(ask) + (ask.points ? ` · ${de(ask.points)} Punkte` : '')), h('div', { class: 'paper' }, text(ask.prompt)), h('p', {}, 'Lies nur die Aufgabe. Weißt du, womit du anfängst?')) } : null, recall(t.title, W, L)].filter(Boolean);
     const read = () => openSheet('Zum Nachlesen', h('h3', {}, t.title), h('p', { class: 'hint' }, [t.topic && t.topic !== t.id ? 'Stoff: ' + t.topic : '', t.years.length ? 'Kam in: ' + t.years.join(', ') : ''].filter(Boolean).join(' · ')), L ? lessonView(L) : W ? h('section', { class: 'lesson' }, h('ol', { class: 'how' }, W.r.map((x) => h('li', {}, inline(x)))), trick(W.m)) : null, ...ks.map((k) => h('details', { class: 'more' }, h('summary', {}, 'Mehr dazu: ' + k.title), knowledgeCard(k))));
     extra = h('button', { class: 'btn sm ghost read-b', type: 'button', 'aria-label': 'Zum Nachlesen: alles auf einer Seite', onclick: read }, icon('book', 22), h('span', {}, 'Nachlesen'));
-    const top = hd(); body.append(player({ screens, key: `${S.id}/${t.id}`, store, last: lite ? 'Gelesen, nächstes Thema' : 'Verstanden, zusammen lösen', onFinish: done, top, skip: { label: 'Kann ich schon', go: () => go('solo') }, L: S.lang === 'en' ? EN : undefined }));
+    const top = hd(); body.append(player({ screens, key: `${S.id}/${t.id}`, store, last: lite ? 'Gelesen, nächstes Thema' : 'Verstanden, zusammen lösen', onFinish: done, top, skip: { label: 'Überspringen', go: () => go('test') }, L: S.lang === 'en' ? EN : undefined }));
     return app.setPage(top, body);
   } else if (mode === 'verstehen') {
     const ks = notesOf(t), ask = real.slice().sort((a, b) => (parseInt(String(b.year).match(/\d{4}/)?.[0]) || 0) - (parseInt(String(a.year).match(/\d{4}/)?.[0]) || 0))[0];
@@ -235,10 +244,49 @@ function train(param) {
     const lesson = D.lessons?.[t.id], first = lesson ? 0 : 2; if (lesson) body.append(lessonView(lesson));
     body.append(...ks.slice(0, first).map(knowledgeCard), ...ks.slice(first).map((k) => h('details', { class: 'more' }, h('summary', {}, 'Mehr dazu: ' + k.title), knowledgeCard(k))), ...(ks.length ? [] : [h('div', { class: 'card' }, h('p', {}, 'Für dieses Thema gibt es noch keine Erklärung. Geh direkt zu „Zusammen lösen“.'))]),
       foot(btn('Verstanden, zusammen lösen', () => { markStep(store, t.id, 'v'); go('gefuehrt'); }, 'primary')));
-  } else if (mode === 'gefuehrt') body.append(guided(t, rawId)); else next();
+  } else if (mode === 'gefuehrt') { if (!progress(store, t.id, S.date).solo) extra = h('button', { class: 'btn sm ghost read-b', type: 'button', 'aria-label': 'Thema überspringen', onclick: () => go('test') }, icon('skip', 22), h('span', {}, 'Überspringen')); body.append(guided(t, rawId)); } else next();
   app.setPage(hd(), body);
 }
 const knowledgeCard = (k) => h('section', { class: 'card lesson' }, h('h3', {}, k.title), explain(k.explain), k.example ? h('div', { class: 'step-why' }, h('b', {}, 'Beispiel: '), text(k.example)) : null, k.mnemonic ? trick(k.mnemonic) : null, (k.pitfalls || []).map((p) => warn('Achtung: ' + p)), k.unconfirmed ? h('p', { class: 'hint' }, 'Noch nicht mit den aktuellen Folien abgeglichen.') : null);
+
+/* ---------- the hard task: skips a topic, or ends an Endspurt topic ---------- */
+/** Numbers are checked by the page where the exam asks for numbers; everywhere else it is a whole written task. */
+const byNumbers = (id) => Boolean(gens[id]) && !FORM[id] && ['rechner', 'mathe', 'logistik'].includes(S.id);
+const lastTest = {};
+function testTasks(id) {
+  if (byNumbers(id)) return hardGens(gens[id]).map((g) => { const seed = newSeed(), t = g(seed), w = genWidget(t), sh = sheetOf(id); if (sh) w.q.append(sh); return { w, seed: `${t.type}:${seed}`, badge: originBadge('derived', 'Neue Zahlen') }; });
+  const seen = (i) => store.state.attempts.filter((a) => a.seed === i.id).length, hard = hardTasks(id, itemsOf(id)), pool = hard.length > 1 ? hard : [...hard, ...itemsOf(id).filter((i) => !isMockTask(i) && !hard.includes(i) && !(FORM[id]?.not || []).includes(i.id))];
+  const it = pool.filter((i) => i.id !== lastTest[id] || pool.length < 2).sort((a, b) => seen(a) - seen(b))[0]; if (!it) return [];
+  lastTest[id] = it.id; return [{ w: openWidget(it), seed: it.id, badge: originBadge(it.origin, srcText(it)), it }];
+}
+function testPage(t) {
+  const list = testTasks(t.id), sprint = inSprint(), id = encodeURIComponent(t.id), started = Date.now(), res = []; if (!list.length) return void app.navigate(`train/${id}/solo`);
+  const max = list.reduce((s, x) => s + x.w.pts, 0), out = h('div', {}), learn = () => app.navigate(`train/${id}/${sprint ? 'kern' : 'verstehen'}`), F = FORM[t.id];
+  const finish = () => {
+    const got = r1(list.reduce((s, x, i) => s + (x.w.auto ? res[i].got : x.w.score()), 0)), ok = got >= max * PASS, first = res.find((g) => g?.firstError)?.firstError || null;
+    attempt(t.id, 'solo', list[0].seed, got, max, first, (Date.now() - started) / 6e4); bar.remove();
+    out.replaceChildren(h('section', { class: 'card result' }, h('div', { class: 'res-top' }, h('div', { class: 'ring-w big' }, ring(got / max, 132, 10), h('span', {}, `${Math.floor((got / max) * 100)} %`)), h('div', { 'aria-live': 'polite' }, h('h2', {}, ok ? (sprint ? 'Geschafft.' : 'Thema übersprungen.') : 'Noch nicht.'), h('p', {}, ok ? `${de(got)} von ${de(max)} Punkten ohne Hilfe. Das Thema zählt jetzt überall als gelöst.` : `${de(got)} von ${de(max)} Punkten. Du brauchst ${de(max * PASS)}. ${sprint ? 'Lies die eine Seite nochmal und nimm dann eine neue Aufgabe.' : 'Mach die drei Schritte, dann sitzt es.'}`))),
+      h('div', { class: 'row' }, ...(ok ? [btn('Zur Übersicht', () => app.navigate('home'), 'ghost'), ibtn('>right', 'Nächstes Thema', jump, 'primary')] : [btn('Neue Aufgabe', () => testPage(t), 'ghost'), ibtn('>right', sprint ? 'Seite nochmal lesen' : 'Zur Erklärung', learn, 'primary')]))));
+    out.scrollIntoView({ behavior: glide(), block: 'center' });
+  };
+  const check = btn('Prüfen', () => {
+    list.forEach((x, i) => { if (x.w.auto) { const g = (res[i] = x.w.grade()); x.w.a.append(h('div', { class: 'fb-box ' + (g.got === g.max ? 'ok' : 'bad') }, h('b', {}, `${de(g.got)} / ${de(g.max)} Punkte`)), x.w.solution()); } else x.w.a.append(x.w.solution(), h('p', { class: 'hint' }, 'Steht der Punkt wirklich da? Im Zweifel nicht abhaken.'), x.w.rubric()); });
+    if (list.every((x) => x.w.auto)) finish(); else { bar.replaceChildren(btn('Punkte zählen', finish, 'primary')); list[0].w.a.querySelector('.sol')?.scrollIntoView({ behavior: glide(), block: 'start' }); }
+  }, 'primary'), bar = foot(btn('Lieber erst lernen', learn, 'ghost'), check);
+  list.forEach((x, i) => { x.w.q.prepend(h('div', { class: 'mock-card-head' }, list.length > 1 ? h('b', {}, `Aufgabe ${i + 1} von ${list.length}`) : x.badge, h('span', { class: 'hint' }, `${de(x.w.pts)} P. · Zielzeit ${minutesFor(x.w.pts)} min`))); if (F) x.w.q.append(h('p', { class: 'note onpaper' }, icon('pen', 21), h('span', {}, h('b', {}, 'Auf Papier, wie in der Klausur. '), F.say))); });
+  app.setPage(focusTop({ closeLabel: 'Schließen, zurück zu allen Themen', title: sprint ? 'Klausuraufgabe' : 'Thema überspringen', sub: `${t.title} · ohne Hilfe, ab 80 % geschafft`, bar: false }), h('div', { class: 'test' }, list.map((x) => h('section', { class: 'card task-card' }, x.w.el)), bar, out));
+}
+/** Endspurt: everything a topic needs on one page, how it is asked, what to know, one solved task. */
+function kern(t) {
+  const W = D.learn?.walk?.[t.id], L = D.lessons?.[t.id], id = encodeURIComponent(t.id), num = byNumbers(t.id), it = num ? null : sampleTask(t.id, itemsOf(t.id)); let q = null, sol = null, hint = '';
+  if (num) { const x = hardGens(gens[t.id])[0](newSeed()); q = genWidget(x).q; const sh = sheetOf(t.id); if (sh) q.append(sh); sol = [stepList(x.steps), x.trap ? warn('Typischer Fehler: ' + x.trap) : null]; hint = 'Aufgabentyp der alten Klausuren, neue Zahlen'; }
+  else if (it) { q = h('div', {}, basisOf(it), text(it.prompt), it.given ? picture(it.given) : null, sheetOf(it.type)); sol = [text(it.solution), solPic(it), keyNote(it)]; hint = it.origin === 'derived' ? 'Selbst erstellte Aufgabe' : srcText(it); }
+  const know = W?.r || L?.steps || [], tip = W?.m || L?.trick;
+  app.setPage(focusTop({ closeLabel: 'Schließen, zurück zum Endspurt', title: t.title, sub: `Endspurt · etwa ${de(t.examPts)} von ${S.points} Punkten · ${t.ev.text}`, bar: false }),
+    h('section', { class: 'card lesson kern' }, h('div', { class: 'kern-g' }, h('div', {}, h('h2', {}, 'Das musst du können'), h('ol', { class: 'how' }, know.map((x) => h('li', {}, inline(x)))), tip ? trick(tip) : null),
+      q ? h('div', {}, h('h2', {}, 'So wird gefragt'), h('p', { class: 'hint' }, hint), h('div', { class: 'paper' }, q), h('details', { class: 'more' }, h('summary', {}, icon('eye', 21), 'Lösung dazu ansehen'), h('div', { class: 'sol' }, sol))) : null),
+      foot(btn('Ganze Erklärung', () => app.navigate(`train/${id}/verstehen`), 'ghost'), ibtn('>right', 'Klausuraufgabe lösen', () => toTest(t.id), 'primary'))));
+}
 
 /** Worked example: predict each step before it is shown. */
 function guided(t, rawId, half = false) {
@@ -457,7 +505,7 @@ async function start() {
   app = createShell({ brand: S.short, subtitle: 'Klausurtrainer', store, swPath: '../sw.js',
     nav: [{ id: 'home', label: 'Start' }, ...(MA ? [{ id: 'errors', label: 'Fehlertraining', short: 'Fehler' }] : []), D.learn ? { id: 'quiz', label: 'Schnellrunde', short: 'Runde' } : { id: 'cards', label: 'Karteikarten', short: 'Karten' }, { id: 'mock', label: 'Probeklausur', short: 'Klausur' }, { id: 'sheet', label: S.sheet ? 'Spickzettel' : 'Merkblatt', short: S.sheet ? 'Zettel' : 'Merkblatt' }, { id: 'help', label: 'Hilfe' }],
     parents: { train: 'home', intro: 'home', cards: D.learn ? 'home' : 'cards', mixed: 'home', papier: 'home', eingetragen: 'home' },
-    routes: { home, weiter: jump, help, intro, quiz, train, mixed, cards, mock, sheet, errors, papier: paperBack, eingetragen: () => app.navigate('home') } });
+    routes: { home, endspurt: () => { store.setSetting('way', 'endspurt'); location.replace('#home'); }, weiter: jump, help, intro, quiz, train, mixed, cards, mock, sheet, errors, papier: paperBack, eingetragen: () => app.navigate('home') } });
   await attachSync(store, () => { if (!location.hash || location.hash === '#home') app.renderRoute(); });
   app.renderRoute();
 }

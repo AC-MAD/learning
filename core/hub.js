@@ -9,7 +9,7 @@ import { merge } from './merge.js';
 import { syncAll } from './sync.js';
 import { createStore } from './store.js';
 import { icon, subjectIcon, ring } from './icons.js';
-import { coreDone, solved as isSolved } from './topics.js';
+import { coreDone, sprintDone, solved as isSolved } from './topics.js';
 
 const app = document.getElementById('app');
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
@@ -76,6 +76,10 @@ function tile({ s, st }) {
     h('span', { class: 'hint' }, `${k.n} von ${k.all} Kernthemen`), week || k.due || m ? h('span', { class: 'hint more-i' }, [k.due ? `${k.due} zum Wiederholen` : '', week ? `${week} ${week === 1 ? 'Aufgabe' : 'Aufgaben'} diese Woche` : '', m ? `letzte Probeklausur ${Math.round((m.got / m.max) * 100)} %` : ''].filter(Boolean).map((x) => h('span', {}, x))) : null);
 }
 
+/** The short way: one tap into the cut-down list of a subject. */
+const sprint = (live) => h('section', { class: 'sprint-h', 'aria-label': 'Endspurt' }, h('h2', {}, icon('flag', 24), 'Endspurt'), h('p', {}, 'Wenig Zeit? Hier steht nur, was für eine 2,5 nötig ist.'),
+  h('div', { class: 'sprint-g' }, live.filter((s) => daysLeft(s.date) >= 0).sort((a, b) => a.date.localeCompare(b.date)).map((s) => { const k = sprintDone(s.id, states[s.id]); return h('a', { 'data-s': s.id, href: s.id + '/#endspurt' }, mark(s.id, 24, 'soft'), h('b', {}, s.short), h('span', { class: 'hint' }, `${k.n} von ${k.all}`)); })));
+
 /* ---------- backup and sync ---------- */
 function backup() {
   const data = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) data[k] = localStorage.getItem(k); }
@@ -103,10 +107,10 @@ function draw() {
   const top = h('header', { class: 'hub-h' }, h('p', {}, day(Date.now(), { weekday: 'long', day: 'numeric', month: 'long' })), themeButton());
   app.replaceChildren(...[top,
     left && t ? h('div', { class: 'hub-now' }, now(t, list, days[1]?.blocks[0]?.id), list.length ? today(t, list, per) : null) : h('section', { class: 'card hero now' }, h('p', { class: 'eyebrow' }, 'Semester 1'), h('h1', {}, 'Alle Klausuren sind geschrieben.')),
-    exams(), h('section', { 'aria-label': 'Fächer' }, h('h2', {}, 'Fächer'), h('div', { class: 'subjs' }, live.map((s) => ({ s, st: states[s.id] })).sort((a, b) => (daysLeft(a.s.date) < 0) - (daysLeft(b.s.date) < 0) || a.s.date.localeCompare(b.s.date)).map(tile)),
+    exams(), left ? sprint(live) : null, h('section', { 'aria-label': 'Fächer' }, h('h2', {}, 'Fächer'), h('div', { class: 'subjs' }, live.map((s) => ({ s, st: states[s.id] })).sort((a, b) => (daysLeft(a.s.date) < 0) - (daysLeft(b.s.date) < 0) || a.s.date.localeCompare(b.s.date)).map(tile)),
       h('p', { class: 'old' }, 'Schon geschrieben: ', h('a', { href: 'algo/', 'data-s': 'algo' }, subjectIcon('algo', 22, 3), 'AlgoDat'), h('a', { href: 'english/', 'data-s': 'english' }, subjectIcon('english', 22, 3), 'Englisch, Teil 1'))),
     h('section', { class: 'folds', 'aria-label': 'Mehr' },
-      fold('hilfe', 'help', 'So funktioniert’s', h('ol', { class: 'how' }, h('li', {}, 'Oben steht, was jetzt dran ist. Der große Knopf bringt dich direkt zum nächsten Schritt.'), h('li', {}, 'Jedes Thema hat drei Schritte: Erklärung, zusammen lösen, allein lösen.'), h('li', {}, 'Ein Block dauert 45 Minuten: 5 Minuten Schnellrunde, 30 Minuten ein Thema, 10 Minuten aus dem Kopf. Dann 10 Minuten Pause.'), h('li', {}, 'Leg das Handy vorher in ein anderes Zimmer. An einem schweren Tag reicht eine Schnellrunde.'))),
+      fold('hilfe', 'help', 'So funktioniert’s', h('ol', { class: 'how' }, h('li', {}, 'Oben steht, was jetzt dran ist. Der große Knopf bringt dich direkt zum nächsten Schritt.'), h('li', {}, 'Jedes Thema hat drei Schritte: Erklärung, zusammen lösen, allein lösen. Kannst du es schon, überspringst du es mit einer schweren Aufgabe.'), h('li', {}, 'Im Endspurt stehen nur die Themen, die für eine 2,5 nötig sind.'), h('li', {}, 'Ein Block dauert 45 Minuten: 5 Minuten Schnellrunde, 30 Minuten ein Thema, 10 Minuten aus dem Kopf. Dann 10 Minuten Pause.'), h('li', {}, 'Leg das Handy vorher in ein anderes Zimmer. An einem schweren Tag reicht eine Schnellrunde.'))),
       left ? fold('plan', 'calendar', 'Plan bis zur letzten Klausur', h('table', { class: 'plan-t' }, days.slice(1).map((d) => h('tr', { class: d.exams.length ? 'ex' : '' }, h('td', {}, day(d.date, { weekday: 'short', ...DM })), h('td', {}, h('div', { class: 'plan-b' }, d.exams.map((id) => h('span', { 'data-s': id, class: 'full' }, subjectIcon(id, 19, 3.4), `Klausur ${name(id)}`)), d.blocks.map((b) => h('span', { 'data-s': b.id }, subjectIcon(b.id, 19, 3.4), `${name(b.id)} ${hours(b.n)}`)), d.exams.length || d.blocks.length ? null : 'frei'), d.note ? h('div', { class: 'hint' }, d.note) : null))))) : null,
       fold('lernstand', 'save', 'Lernstand sichern oder laden', h('p', { class: 'hint' }, 'Zusätzlich zum Abgleich kannst du deinen Stand als Datei sichern. Beim Laden kommt er zum Stand auf diesem Gerät dazu, es geht nichts verloren.'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: backup }, icon('save', 20), 'Sichern'), h('button', { class: 'btn', type: 'button', onclick: () => file.click() }, icon('load', 20), 'Laden')), msg)),
     h('p', { class: 'cloud' }, icon('cloud', 21), cloud), file].filter(Boolean));

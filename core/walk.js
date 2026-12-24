@@ -119,7 +119,7 @@ export function roundView({ learn, store, ids, cards = () => [], size = 10, titl
 /* ---------- introduction of a subject ---------- */
 export function introScreens(I) {
   const good = (s) => h('div', { class: 'ab' }, h('p', {}, h('b', {}, `Frage (${s.pts} Punkte): `), bold(s.q)), h('div', { class: 'ab-n' }, h('b', { class: 'no-t' }, 'So gibt es wenig Punkte'), rich(s.bad)), h('div', { class: 'ab-y' }, h('b', { class: 'ok-t' }, 'So gibt es alle Punkte'), rich(s.good)), h('p', { class: 'step-why trick' }, icon('bulb', 22), h('span', {}, h('b', {}, 'Der Unterschied: '), bold(s.why))));
-  return [...I.story.map(([hd, x, fig, q]) => ({ h: hd, x, fig, q })),
+  return [...I.story.map(([hd, x, fig]) => ({ h: hd, x, fig })), // only to read: nobody can answer questions about topics that come later
     { h: 'So sieht die Klausur aus', el: () => h('div', {}, h('dl', { class: 'words' }, I.exam.map(([a, b]) => [h('dt', {}, a), h('dd', {}, bold(b))])), I.ask ? [h('h3', {}, 'Was die Aufgaben von dir wollen'), h('dl', { class: 'words' }, I.ask.map(([a, b]) => [h('dt', {}, a), h('dd', {}, bold(b))]))] : null) },
     I.sample ? { h: 'Gleiches Wissen, andere Punkte', el: () => good(I.sample) } : null, { h: 'Dein Weg bis zur Klausur', x: I.plan }].filter(Boolean);
 }

@@ -12,7 +12,7 @@ const r1 = (v) => Math.round(v * 10) / 10;
 export const de = (v, d = 2) => Number(v).toLocaleString('de-DE', { maximumFractionDigits: d });
 
 const bold = (s) => String(s).split(/(\*\*[^*]+\*\*)/).map((t) => (t.startsWith('**') && t.length > 4 ? h('b', {}, t.slice(2, -2)) : t));
-const box = (x, cls = '') => { const [a, b, t] = Array.isArray(x) ? x : [x]; return h('div', { class: 'f-box ' + cls, style: t ? `--t:${tone(t)}` : null }, h('b', {}, a), b ? h('span', {}, bold(b)) : null); };
+const box = (x, cls = '') => { const [a, b] = Array.isArray(x) ? x : [x]; return h('div', { class: 'f-box ' + cls }, h('b', {}, a), b ? h('span', {}, bold(b)) : null); };
 
 /* ---------- SVG helpers ---------- */
 const T = (x, y, s, o = {}) => sv('text', { x: r1(x), y: r1(y), 'text-anchor': o.a || 'middle', class: o.c || null, style: o.t ? `fill:${tone(o.t)}` : null }, s);
@@ -133,7 +133,7 @@ const KINDS = {
   bars: (f) => { const m = f.max || Math.max(...f.n.map((x) => x[1])); return h('div', { class: 'f-bars' + (f.n.some((x) => x[0].length > 18) ? ' long' : '') }, f.n.map(([a, v, t, c]) => h('div', {}, h('span', {}, a), h('i', { style: `width:${r1(Math.max(1, (v / m) * 100))}%;background:${tone(c) || 'var(--bl)'}` }), h('b', {}, t ?? de(v))))); },
   /** rows [name, [[from, to], ...]] */
   gantt: (f) => { const L = Math.max(34, 16 + Math.max(...f.r.map((x) => textW(x[0], 14.5)))), W = 380, u = (W - L - 10) / f.t, H = f.r.length * 32 + 30; return svg(W, H, 'Zeitplan', () => [Array.from({ length: Math.floor(f.t / (f.st || 1)) + 1 }, (_, i) => i * (f.st || 1)).map((v) => [line(L + v * u, 4, L + v * u, H - 22, 'gl'), T(L + v * u, H - 6, v, { c: 'sm' })]), f.r.map(([n, b, c], i) => [T(2, i * 32 + 24, n, { c: 'lb', a: 'start' }), b.map(([a, z]) => rect(L + a * u, i * 32 + 8, (z - a) * u, 22, { rx: 4, c: 'gb', t: c || ['g', 'b', 'o', 'p'][i % 4] }))])]); },
-  bits: (f) => h('div', { class: 'f-bits' }, f.g.map(([b, l, c]) => h('div', { style: `--t:${tone(c)}` }, h('code', {}, b), h('span', {}, l)))),
+  bits: (f) => h('div', { class: 'f-bits' }, f.g.map(([b, l, c]) => h('div', { style: c ? `--t:${tone(c)}` : null }, h('code', {}, b), h('span', {}, l)))),
   sim: (f) => SIMS[f.id](),
 };
 

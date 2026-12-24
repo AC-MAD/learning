@@ -232,11 +232,11 @@ function train(param) {
   const W = D.learn?.walk?.[t.id];
   let extra = null; const hd = () => topicHead({ t, p: progress(store, t.id, S.date), totalPts: S.points, mode: mode === 'kurz' ? 'solo' : mode, tabs: MODES.filter(([id]) => id !== 'original' || real.length), go, extra });
   if (mode === 'verstehen' && (W || D.lessons?.[t.id])) {
-    const L = D.lessons?.[t.id], ks = notesOf(t), year = (p) => parseInt(String(p.year).match(/\d{4}/)?.[0]) || 0, ask = real.slice().sort((a, b) => year(b) - year(a))[0], done = () => { markStep(store, t.id, 'v'); if (lite) jump(); else go('gefuehrt'); };
+    const L = D.lessons?.[t.id], ks = notesOf(t), year = (p) => parseInt(String(p.year).match(/\d{4}/)?.[0]) || 0, ask = real.slice().sort((a, b) => year(b) - year(a))[0], done = () => { markStep(store, t.id, 'v'); if (inSprint()) go('kern'); else if (lite) jump(); else go('gefuehrt'); };
     const screens = [...(W ? toScreens(W) : fromLesson(L)), ask ? { h: 'So wurde das gefragt', el: () => h('div', {}, h('p', { class: 'hint' }, srcText(ask) + (ask.points ? ` · ${de(ask.points)} Punkte` : '')), h('div', { class: 'paper' }, text(ask.prompt)), h('p', {}, 'Lies nur die Aufgabe. Weißt du, womit du anfängst?')) } : null, recall(t.title, W, L)].filter(Boolean);
     const read = () => openSheet('Zum Nachlesen', h('h3', {}, t.title), h('p', { class: 'hint' }, [t.topic && t.topic !== t.id ? 'Stoff: ' + t.topic : '', t.years.length ? 'Kam in: ' + t.years.join(', ') : ''].filter(Boolean).join(' · ')), L ? lessonView(L) : W ? h('section', { class: 'lesson' }, h('ol', { class: 'how' }, W.r.map((x) => h('li', {}, inline(x)))), trick(W.m)) : null, ...ks.map((k) => h('details', { class: 'more' }, h('summary', {}, 'Mehr dazu: ' + k.title), knowledgeCard(k))));
     extra = h('button', { class: 'btn sm ghost read-b', type: 'button', 'aria-label': 'Zum Nachlesen: alles auf einer Seite', onclick: read }, icon('book', 22), h('span', {}, 'Nachlesen'));
-    const top = hd(); body.append(player({ screens, key: `${S.id}/${t.id}`, store, last: lite ? 'Gelesen, nächstes Thema' : 'Verstanden, zusammen lösen', onFinish: done, top, skip: { label: 'Überspringen', go: () => go('test') }, L: S.lang === 'en' ? EN : undefined }));
+    const top = hd(); body.append(player({ screens, key: `${S.id}/${t.id}`, store, last: inSprint() ? 'Verstanden, zurück zum Endspurt' : lite ? 'Gelesen, nächstes Thema' : 'Verstanden, zusammen lösen', onFinish: done, top, skip: { label: 'Überspringen', go: () => go('test') }, L: S.lang === 'en' ? EN : undefined }));
     return app.setPage(top, body);
   } else if (mode === 'verstehen') {
     const ks = notesOf(t), ask = real.slice().sort((a, b) => (parseInt(String(b.year).match(/\d{4}/)?.[0]) || 0) - (parseInt(String(a.year).match(/\d{4}/)?.[0]) || 0))[0];
@@ -281,11 +281,11 @@ function kern(t) {
   const W = D.learn?.walk?.[t.id], L = D.lessons?.[t.id], id = encodeURIComponent(t.id), num = byNumbers(t.id), it = num ? null : sampleTask(t.id, itemsOf(t.id)); let q = null, sol = null, hint = '';
   if (num) { const x = hardGens(gens[t.id])[0](newSeed()); q = genWidget(x).q; const sh = sheetOf(t.id); if (sh) q.append(sh); sol = [stepList(x.steps), x.trap ? warn('Typischer Fehler: ' + x.trap) : null]; hint = 'Aufgabentyp der alten Klausuren, neue Zahlen'; }
   else if (it) { q = h('div', {}, basisOf(it), text(it.prompt), it.given ? picture(it.given) : null, sheetOf(it.type)); sol = [text(it.solution), solPic(it), keyNote(it)]; hint = it.origin === 'derived' ? 'Selbst erstellte Aufgabe' : srcText(it); }
-  const know = W?.r || L?.steps || [], tip = W?.m || L?.trick;
+  const know = W?.r || L?.steps || [], tip = W?.m || L?.trick, isNew = !progress(store, t.id, S.date).read, learn = () => app.navigate(`train/${id}/verstehen`);
   app.setPage(focusTop({ closeLabel: 'Schließen, zurück zum Endspurt', title: t.title, sub: `Endspurt · etwa ${de(t.examPts)} von ${S.points} Punkten · ${t.ev.text}`, bar: false }),
-    h('section', { class: 'card lesson kern' }, h('div', { class: 'kern-g' }, h('div', {}, h('h2', {}, 'Das musst du können'), h('ol', { class: 'how' }, know.map((x) => h('li', {}, inline(x)))), tip ? trick(tip) : null),
+    h('section', { class: 'card lesson kern' }, isNew ? h('p', { class: 'note' }, 'Das Thema ist neu für dich? Lass es dir zuerst Schritt für Schritt erklären. Danach kommst du hierher zurück.') : null, h('div', { class: 'kern-g' }, h('div', {}, h('h2', {}, 'Das musst du können'), h('ol', { class: 'how' }, know.map((x) => h('li', {}, inline(x)))), tip ? trick(tip) : null),
       q ? h('div', {}, h('h2', {}, 'So wird gefragt'), h('p', { class: 'hint' }, hint), h('div', { class: 'paper' }, q), h('details', { class: 'more' }, h('summary', {}, icon('eye', 21), 'Lösung dazu ansehen'), h('div', { class: 'sol' }, sol))) : null),
-      foot(btn('Ganze Erklärung', () => app.navigate(`train/${id}/verstehen`), 'ghost'), ibtn('>right', 'Klausuraufgabe lösen', () => toTest(t.id), 'primary'))));
+      foot(...(isNew ? [btn('Klausuraufgabe lösen', () => toTest(t.id), 'ghost'), ibtn('>right', 'Erst erklären lassen', learn, 'primary')] : [btn('Ganze Erklärung', learn, 'ghost'), ibtn('>right', 'Klausuraufgabe lösen', () => toTest(t.id), 'primary')]))));
 }
 
 /** Worked example: predict each step before it is shown. */

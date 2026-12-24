@@ -81,5 +81,5 @@ textarea.low { min-height: 104px; field-sizing: content; margin-top: 8px; } .aft
 .code-t { font: 500 14px/1.3 var(--mono); border-collapse: collapse; width: auto; } .code-t th, .code-t td { padding: 5px 8px; text-align: center; border: 1px solid var(--line); min-width: 30px; } .code-t th { color: var(--mut); background: var(--panel2); font-weight: 600; } .code-t .ctl { font-size: 11px; color: var(--mut); } .code-t:not(.codes) { font-size: 15px; } .code-t:not(.codes) td, .code-t:not(.codes) th { padding: 7px 14px; }
 .task-q .code-t.codes { font-size: 13px; } .task-q .code-t.codes th, .task-q .code-t.codes td { padding: 4px 3px; min-width: 22px; } .code-t.codes .ctl { font-size: 9px; letter-spacing: -.03em; }
 .note.onpaper { display: flex; gap: 12px; align-items: start; background: var(--sf); font-size: 16px; line-height: 1.5; } .onpaper .ic { color: var(--st); flex: 0 0 auto; margin-top: 2px; }
-.basis { border-left: 3px solid var(--line); padding-left: 16px; margin: 6px 0 18px; } .basis .q { font-size: 16px; } .basis .eyebrow { margin: 0; }
+.basis { background: var(--panel2); border-radius: var(--r2); padding: 14px 16px; margin: 6px 0 18px; } .basis .q { font-size: 16px; } .basis .eyebrow { margin: 0; }
 .dia .ln.money { stroke-dasharray: 6 5; }

@@ -99,7 +99,7 @@ function reader(s, bold) {
     for (;;) {
       if (i < wordEnd) return n; const c = s[i];
       if (c === "'" && (name || n.t === 'grp')) { let k = 0; while (s[i] === "'") { k++; i++; } n = { t: 'prime', b: n, k, p }; continue; }
-      if (SUP[c]) { let e = ''; while (SUP[s[i]]) e += SUP[s[i++]]; if (e === '-' || !/^[-+]?(\d+|[a-z])?([-+]\d+)?$/.test(e)) return back(p); n = { t: 'pow', b: n, e: { t: 'raw', s: e }, p }; name = name && e === '-1'; continue; }
+      if (SUP[c]) { let e = ''; while (SUP[s[i]]) e += SUP[s[i++]]; if (e === '-' || !/^[-+]?(\d+|[a-z])?([-+](\d+|[a-z]))?$/.test(e)) return back(p); n = { t: 'pow', b: n, e: { t: 'raw', s: e }, p }; name = name && e === '-1'; continue; }
       if (c === '^') { i++; let e; if (s[i] === '(') { e = group(); if (e?.t !== 'grp') return back(p); e = e.e; } else { e = num() || (s[i] === '…' ? base() : LETTER.test(s[i] || '') && !LETTER.test(s[i + 1] || '') ? id() : null); if (!e) return back(p); } n = { t: 'pow', b: n, e, p }; name = false; continue; }
       if (c === '(' && name) { const a = args(n); if (a) { n = { t: 'call', f: n, ...a, p }; name = false; continue; } }
       const u = (n.t === 'num' || n.t === 'grp') && at(UNIT); if (u) { i += u[0].length; return { t: 'unit', a: n, u: u[1], p }; }

@@ -6,7 +6,7 @@
 import { h } from './ui.js';
 import { icon } from './icons.js';
 
-const NAV_ICON = { home: 'home', errors: 'target', quiz: 'bolt', cards: 'cards', mock: 'exam', proto: 'archive', sheet: 'sheet', cheat: 'sheet', help: 'help' };
+const NAV_ICON = { home: 'home', errors: 'target', basics: 'basics', quiz: 'bolt', cards: 'cards', mock: 'exam', proto: 'archive', sheet: 'sheet', cheat: 'sheet', help: 'help' };
 
 /**
  * Mount the app shell.

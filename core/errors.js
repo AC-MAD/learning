@@ -38,7 +38,7 @@ export function whyChips(store, typeId, go) {
 export function errorsPage({ store, app, head, param, toTopic, topics }) {
   if (param) return round(param);
   const list = order(store), safe = list.filter((x) => x.st.safe).length;
-  app.setPage(head('Fehlertraining', 'Diese zehn Fehler stehen in deinen eigenen Rechnungen und Notizen. Wer sie abstellt, holt mehr Punkte als mit jedem neuen Thema.'),
+  app.setPage(document.querySelector('#nav [data-r=basics]') ? h('a', { class: 'quiet back', href: '#basics' }, icon('left', 20), 'Grundlagen') : null, head('Fehlertraining', 'Diese zehn Fehler stehen in deinen eigenen Rechnungen und Notizen. Wer sie abstellt, holt mehr Punkte als mit jedem neuen Thema.'),
     h('section', { class: 'card hero next' }, h('h2', {}, '8 kurze Fragen, gemischt'), h('p', {}, `Was dir schwerfällt, kommt öfter. ${safe} von ${SKILLS.length} sitzen schon.`), h('div', { class: 'row' }, ibtn('>right', 'Los geht’s', () => app.navigate('errors/mix'), 'primary big'))),
     h('section', { class: 'path plain' }, h('div', { class: 'path-h' }, h('h3', {}, 'Einzeln üben')), h('ol', {}, list.map(({ s, st }) => h('li', {}, h('button', { class: 'topic is-' + (st.safe ? 'safe' : st.n && !st.row ? 'due' : st.n ? 'once' : 'new'), type: 'button', onclick: () => app.navigate('errors/' + s.id) }, h('span', { class: 'mark soft' }, icon(st.safe ? 'check' : st.n && !st.row ? 'again' : 'target', 22)), h('span', { class: 'tt' }, h('b', {}, fat(s.title)), h('span', { class: 'hint' }, bold(s.rule))), h('span', { class: 'st' }, st.text), icon('next', 20, 2.2)))))));
 

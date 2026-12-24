@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Unterwegs</title>
+<meta name="theme-color" content="#141518">
+<meta name="apple-mobile-web-app-title" content="Unterwegs">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../algo/icons/icon-192.png">
+<link rel="apple-touch-icon" href="../algo/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../core/core.css">
+<link rel="stylesheet" href="../core/journey.css">
+<link rel="stylesheet" href="../core/weg.css">
+<link rel="modulepreload" href="../core/walk.js">
+<link rel="modulepreload" href="../core/figs.js">
+<link rel="modulepreload" href="../core/sheets.js">
+<link rel="modulepreload" href="../core/math.js">
+<link rel="modulepreload" href="../core/merge.js">
+<link rel="modulepreload" href="../core/sync-url.js">
+</head>
+<body data-subject="unterwegs">
+<main id="app"><div class="loading" role="status" aria-label="Lädt"><i></i><i></i></div></main>
+<script>
+// Files of two releases can meet once on a bad line: say it and offer the way out instead of a dead page.
+function wegBroken() { document.getElementById('app').innerHTML = '<section class="card lock wg-off"><h1>Gerade geht es nicht.</h1><p>Meistens ist nur kurz das Internet weg. Dein Fortschritt ist gespeichert.</p><button class="btn primary big" onclick="location.reload()">Neu laden</button><a class="quiet" href="../">Zur Startseite</a></section>'; }
+addEventListener('error', function () { if (!window.wegOk) wegBroken(); });
+</script>
+<script type="module" src="../core/weg.js" onerror="wegBroken()"></script>
+</body>
+</html>

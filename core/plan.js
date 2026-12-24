@@ -28,7 +28,7 @@ const left = (date, t) => Math.round((new Date(date + 'T00:00') - day0(t)) / DAY
 export function minutesDone(st, before = Infinity) {
   const a = (st?.attempts || []).filter((x) => (x.t || 0) < before), cards = a.filter((x) => /^(card|drill):/.test(String(x.type))).length;
   const tasks = a.filter((x) => x.mode !== 'mock' && !/^(card|drill):/.test(String(x.type))).reduce((s, x) => s + (x.min || 6), 0); // the time of a mock exam is counted below
-  const read = Object.values(st?.settings?.steps || {}).reduce((s, x) => s + (x.v < before ? 5 : 0) + (x.g < before ? 5 : 0), 0), quick = Object.values(st?.q || {}).filter((x) => (x.t || 0) < before).length / 3;
+  const read = Object.values(st?.settings?.steps || {}).reduce((s, x) => s + (x.v < before ? 5 : 0) + (x.g < before ? 5 : 0), 0), quick = Object.entries(st?.q || {}).filter(([k, x]) => !k.startsWith('weg:') && (x.t || 0) < before).length / 3; // weg: is the fact behind questions that count already
   return Math.round(tasks + cards + read + quick) + (st?.mocks || []).filter((m) => (m.t || 0) < before).reduce((s, m) => s + Math.round((m.durationSec || 0) / 60), 0);
 }
 /** @returns {{date:Date, blocks:{id:string,n:number}[], exams:string[]}[]} one entry per day until the last exam */

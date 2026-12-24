@@ -76,6 +76,9 @@ function tile({ s, st }) {
     h('span', { class: 'hint' }, `${k.n} von ${k.all} Kernthemen`), week || k.due || m ? h('span', { class: 'hint more-i' }, [k.due ? `${k.due} zum Wiederholen` : '', week ? `${week} ${week === 1 ? 'Aufgabe' : 'Aufgaben'} diese Woche` : '', m ? `letzte Probeklausur ${Math.round((m.got / m.max) * 100)} %` : ''].filter(Boolean).map((x) => h('span', {}, x))) : null);
 }
 
+/** Quick learning on the phone: one tap, first card. */
+const way = () => h('a', { class: 'way', href: 'unterwegs/' }, h('span', { class: 'mark all' }, icon('way', 25)), h('span', {}, h('b', {}, 'Unterwegs'), h('small', {}, '10 kurze Karten, etwa 2 Minuten')), icon('next', 22, 2.2));
+
 /** The short way: one tap into the cut-down list of a subject. */
 const sprint = (live) => h('section', { class: 'sprint-h', 'aria-label': 'Endspurt' }, h('h2', {}, icon('flag', 24), 'Endspurt'), h('p', {}, 'Wenig Zeit? Hier steht nur, was für eine 2,5 nötig ist.'),
   h('div', { class: 'sprint-g' }, live.filter((s) => daysLeft(s.date) >= 0).sort((a, b) => a.date.localeCompare(b.date)).map((s) => { const k = sprintDone(s.id, states[s.id]); return h('a', { 'data-s': s.id, href: s.id + '/#endspurt' }, mark(s.id, 24, 'soft'), h('b', {}, s.short), h('span', { class: 'hint' }, `${k.n} von ${k.all}`)); })));
@@ -106,7 +109,7 @@ function draw() {
   const list = left && t ? t.blocks.map((b) => { const st = states[b.id], m = Math.max(0, minutesDone(st) - minutesDone(st, midnight)); return { b, s: sub(b.id), st, today: m, done: m >= b.n * BLOCK * 0.85 }; }) : [];
   const top = h('header', { class: 'hub-h' }, h('p', {}, day(Date.now(), { weekday: 'long', day: 'numeric', month: 'long' })), themeButton());
   app.replaceChildren(...[top,
-    left && t ? h('div', { class: 'hub-now' }, now(t, list, days[1]?.blocks[0]?.id), list.length ? today(t, list, per) : null) : h('section', { class: 'card hero now' }, h('p', { class: 'eyebrow' }, 'Semester 1'), h('h1', {}, 'Alle Klausuren sind geschrieben.')),
+    left && t ? h('div', { class: 'hub-now' }, h('div', { class: 'hub-l' }, now(t, list, days[1]?.blocks[0]?.id), way()), list.length ? today(t, list, per) : null) : h('section', { class: 'card hero now' }, h('p', { class: 'eyebrow' }, 'Semester 1'), h('h1', {}, 'Alle Klausuren sind geschrieben.')),
     exams(), left ? sprint(live) : null, h('section', { 'aria-label': 'Fächer' }, h('h2', {}, 'Fächer'), h('div', { class: 'subjs' }, live.map((s) => ({ s, st: states[s.id] })).sort((a, b) => (daysLeft(a.s.date) < 0) - (daysLeft(b.s.date) < 0) || a.s.date.localeCompare(b.s.date)).map(tile)),
       h('p', { class: 'old' }, 'Schon geschrieben: ', h('a', { href: 'algo/', 'data-s': 'algo' }, subjectIcon('algo', 22, 3), 'AlgoDat'), h('a', { href: 'english/', 'data-s': 'english' }, subjectIcon('english', 22, 3), 'Englisch, Teil 1'))),
     h('section', { class: 'folds', 'aria-label': 'Mehr' },

@@ -1,0 +1,55 @@
+/* Unterwegs: one card fills the screen. Coloured card = something to know, white card = something to answer. */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+main { max-width: none; padding: 0; } main > .loading { max-width: 560px; margin: 0 auto; padding: 24px 16px; } main > .loading i:nth-child(2) { height: 60vh; }
+main > .lock, main > .wg-off { width: min(100% - 32px, 440px); }
+
+.wg { --u: 1; position: fixed; inset: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+.wg-top { position: relative; z-index: 2; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; max-width: 620px; margin: 0 auto; padding: 6px 10px; background: var(--bg); }
+.wg-top a { color: var(--mut); touch-action: manipulation; }
+.wg-m { display: flex; gap: 5px; } .wg-m i { flex: 1; height: 6px; border-radius: 3px; background: var(--panel3); transition: background var(--slow); } .wg-m .on { background: var(--mut); } .wg-m .now { background: var(--tx); }
+.wg-p { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px 0 12px; font: 640 15.5px/1 var(--sans); color: var(--tx); background: none; border: 0; border-radius: 14px; cursor: pointer; touch-action: manipulation; } .wg-p .sic { color: var(--st); } .wg-p .ic:last-child { color: var(--mut); }
+
+/* the card */
+.wg-stage { position: relative; min-height: 0; }
+.wg-c { position: absolute; inset: 2px 0 max(12px, env(safe-area-inset-bottom)); width: calc(100% - 20px); max-width: 600px; margin: 0 auto; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; padding: 18px; color: var(--tx); background: var(--panel); border-radius: var(--r4); box-shadow: var(--shadow); --k: 1; --f: calc(var(--k) * var(--u)); }
+.wg-c:focus { outline: none; }
+.wg-s { display: flex; align-items: center; gap: 9px; min-height: 28px; margin: 0; font: 660 16px/1.2 var(--sans); color: var(--st); } .wg-s em { margin-left: auto; font: 600 14.5px/1.2 var(--sans); color: var(--mut); }
+.wg-x { min-height: 0; overflow: hidden; display: flex; flex-direction: column; margin: 0 -4px; padding: 12px 4px; } .wg-x > div { margin: auto 0; min-width: 0; } .wg-x.long { overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.wg-c h1 { font-size: calc(33px * var(--f)); line-height: 1.12; color: inherit; hyphens: auto; overflow-wrap: break-word; } .wg-c .wg-q { font-size: calc(26px * var(--f)); line-height: 1.26; letter-spacing: -.012em; font-weight: 680; hyphens: manual; }
+.wg-t { margin: calc(16px * var(--k)) 0 0; font-size: calc(21.5px * var(--f)); line-height: 1.45; } .wg-t b { font-weight: 700; }
+
+/* something to know: the subject's own colour */
+.fact, .flip.back { color: var(--hi); background: var(--h); } :is(.fact, .flip.back) .wg-s, :is(.fact, .flip.back) .wg-s em { color: inherit; } .flip.back .wg-s em { visibility: hidden; }
+.wg-pic { position: absolute; top: -34px; right: -44px; opacity: .13; pointer-events: none; } .fact > :not(.wg-pic) { position: relative; } .fact .wg-s em { margin-left: 0; padding-left: 9px; opacity: .96; }
+.flip.back .wg-q { font-size: calc(20px * var(--f)); font-weight: 600; opacity: .9; } .flip.back .wg-t { font-size: calc(26px * var(--f)); line-height: 1.32; font-weight: 640; }
+
+/* everything to tap is down here */
+.wg-b { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 62px; padding: 10px 16px; font: 680 18px/1.2 var(--sans); text-align: center; text-decoration: none; color: var(--si); background: var(--s); border: 0; border-radius: 20px; cursor: pointer; touch-action: manipulation; transition: transform var(--fast), filter var(--fast); } #app a.wg-b { color: var(--si); }
+.wg-b.pale, #app a.wg-b.pale { color: var(--tx); background: var(--panel3); } :is(.fact, .flip.back) .wg-b { color: var(--hbi); background: var(--hb); } :is(.fact, .flip.back) .wg-b.pale { color: var(--hi); background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+.wg-b:active, .wg-o:active:enabled { transform: scale(.98); } @media (hover: hover) { .wg-b:hover { filter: brightness(1.07); } .wg-o:hover:enabled { background: var(--panel3); } .wg-p:hover { background: var(--panel3); } }
+.wg-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fact .wg-b:focus-visible, .flip.back .wg-b:focus-visible { outline-color: currentColor; }
+.wg-os { display: grid; gap: 10px; }
+.wg-o { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 64px; padding: 10px 18px; font: 620 17.5px/1.28 var(--sans); text-align: left; color: var(--tx); background: var(--panel2); border: 0; border-radius: 20px; box-shadow: inset 0 0 0 1.5px var(--line); cursor: pointer; touch-action: manipulation; transition: transform var(--fast), background var(--fast), opacity var(--fast); } .wg-o span { min-width: 0; overflow-wrap: break-word; }
+.wg-o:disabled { pointer-events: none; opacity: 1; } .wg-o.off { opacity: .45; } .wg-o.ok { color: var(--ac); background: var(--ac-soft); box-shadow: inset 0 0 0 2.5px var(--ac); } .wg-o.no { color: var(--rd); background: var(--rd-soft); box-shadow: inset 0 0 0 2.5px var(--rd); }
+
+/* after a wrong answer: the question steps back, the reason and the fact come forward */
+.wrong .wg-q { font-size: max(16px, calc(20px * var(--f))); line-height: 1.32; } .wrong .wg-os { gap: 8px; margin-top: calc(14px * var(--k)); } .wrong .wg-o { min-height: calc(52px * var(--k)); padding: 6px 14px; font-size: max(15px, calc(16.5px * var(--f))); border-radius: 15px; } .wrong .wg-o.ok { order: -1; }
+.wg-why { margin-top: calc(16px * var(--k)); font-size: max(15px, calc(17.5px * var(--f))); line-height: 1.42; animation: come .3s var(--ease) backwards; } .wg-why p { margin: 0; } .wg-f { margin-top: calc(14px * var(--k)); padding-top: calc(14px * var(--k)); border-top: 1px solid var(--line); } .wg-f > b { display: block; margin-bottom: 3px; color: var(--st); font-weight: 680; }
+@keyframes come { from { opacity: 0; transform: translateY(14px); } }
+
+/* the end of a wave */
+.end { grid-template-rows: minmax(0, 1fr) auto; } .end .wg-2 { grid-template-columns: 2fr 3fr; } .end .wg-x > div { margin: auto 0; } .end h1 { font-size: calc(34px * var(--u)); } .wg-n { margin: 8px 0 0; font: 620 21px/1.3 var(--sans); } .wg-l { margin: 18px 0 0; font-size: 17px; line-height: 1.45; color: var(--mut); }
+.wg-g { list-style: none; margin: 14px 0 0; padding: 0; } .wg-g li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.42; } .wg-g .sic { color: var(--st); margin-top: 1px; } .wg-g b { font-size: 17px; } .wg-g p { margin: 3px 0 0; color: var(--mut); }
+
+/* choosing the subject */
+.wg-rs { display: grid; gap: 4px; margin: 0 -10px; } .wg-r { display: grid; grid-template-columns: 44px minmax(0, 1fr) 24px; gap: 14px; align-items: center; min-height: 58px; padding: 6px 12px 6px 10px; font: 620 17.5px/1.25 var(--sans); text-align: left; color: var(--tx); background: none; border: 0; border-radius: 17px; cursor: pointer; touch-action: manipulation; } .wg-r .mark { width: 44px; height: 44px; border-radius: 14px; } .wg-r[aria-pressed="true"] { background: var(--panel2); } .wg-r > .ic { color: var(--st); } @media (hover: hover) { .wg-r:hover { background: var(--panel2); } }
+
+/* formulas (maths), as in trainer.css */
+.mx { white-space: normal; overflow-wrap: normal; hyphens: none; } .mx .katex { font-size: 1.13em; } .mx.one { white-space: nowrap; } .mx.tall .katex-base { margin: .16em 0; } .mx-p { font: inherit; font-family: var(--sans); font-size: calc(1em / 1.13); } .mx-p.fat { font-weight: 700; } .mx .katex .text { font-family: var(--sans); font-size: .9em; }
+
+@media (max-width: 379px) { .wg-c { padding: 16px; } .wg-c h1 { font-size: calc(30px * var(--f)); } .wg-c .wg-q { font-size: calc(23.5px * var(--f)); } .wrong .wg-q { font-size: max(16px, calc(20px * var(--f))); } .wg-t { font-size: calc(20px * var(--f)); } .wg-o { font-size: 17px; min-height: 60px; padding: 8px 16px; } }
+@media (min-width: 700px) and (min-height: 700px) { .wg { --u: 1.16; } .wg-top { padding: 14px 10px 10px; } .wg-c { inset: 2px 0 24px; max-height: 860px; padding: 28px; margin: auto; } .wg-b, .wg-o { min-height: 70px; font-size: 19px; } .wg-c, .wg-top { max-width: 640px; } }
+@media (min-width: 700px) and (min-height: 1000px) { .wg { --u: 1.36; } .wg-c, .wg-top { max-width: 720px; } .wg-c { max-height: 980px; padding: 34px; } .wg-b, .wg-o { min-height: 76px; font-size: 21px; } .wg-s { font-size: 18px; } .wg-s em { font-size: 16px; } }
+@media (max-height: 520px) { .wg { --u: .82; } .wg-top { padding-top: 2px; padding-bottom: 2px; } .wg-c { max-width: 760px; padding: 12px 18px; } .wg-b, .wg-o { min-height: 56px; } .wg-os { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .wg-why { animation: none; } .wg-m i { transition: none; } }

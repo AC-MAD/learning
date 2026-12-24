@@ -3,12 +3,12 @@
  * material, the introduction of a subject and the chapter list. Data comes from data.json -> learn.
  */
 import { h } from './ui.js';
+import { bold, tx, head, alike } from './math.js';
 import { figure, isWide } from './figs.js';
 import { icon, ring } from './icons.js';
 import { foot as footBar, ibtn, keys, glide } from './focus.js';
 
 const btn = (label, fn, cls = '') => h('button', { class: 'btn ' + cls, type: 'button', onclick: fn }, label);
-const bold = (s) => String(s).split(/(\*\*[^*]+\*\*)/).map((t) => (t.startsWith('**') && t.length > 4 ? h('b', {}, t.slice(2, -2)) : t));
 
 /** Text with "- " lists, "1. " steps and | tables |. */
 export function rich(s) {
@@ -34,16 +34,16 @@ export const EN = { right: 'Right.', wrong: 'Not quite.', answer: 'Right answer:
 
 /** ask: node for the two buttons "sure" and "guessed", which come after choosing. Without it the choice counts at once. */
 export function choice(q, store, onDone, L = DE, ask = null) {
-  const out = h('div', { class: 'qz-why', 'aria-live': 'polite' }), opts = mix(q[1].map((t, i) => ({ t, ok: !i }))); let sel = null;
+  const out = h('div', { class: 'qz-why', 'aria-live': 'polite' }), opts = mix(q[1].map((t, i) => ({ t, ok: !i }))), say = alike(q[1]); let sel = null;
   const finish = (sure) => {
     const o = opts[sel]; ask?.remove();
     bs.forEach((b, i) => { b.disabled = true; b.classList.remove('sel'); if (!opts[i].ok && i !== sel) return void b.classList.add('off'); b.classList.add(opts[i].ok ? 'ok' : 'no'); b.firstChild.replaceChildren(icon(opts[i].ok ? 'check' : 'cross', 18, 3)); });
     store.setQuick(qid(q), o.ok, sure);
     out.className = 'qz-why fb-box ' + (o.ok ? 'ok' : 'bad');
-    out.replaceChildren(h('b', {}, o.ok ? L.right : L.wrong), o.ok ? '' : h('p', { class: 'fb-first' }, L.answer, bold(q[1][0])), q[2] ? h('p', {}, bold(q[2])) : '', ask && o.ok && !sure ? h('p', { class: 'hint' }, L.lucky) : ask && !o.ok && sure ? h('p', { class: 'hint' }, L.trap) : '');
+    out.replaceChildren(h('b', {}, o.ok ? L.right : L.wrong), o.ok ? '' : h('p', { class: 'fb-first' }, L.answer, say(q[1][0])), q[2] ? h('p', {}, bold(q[2])) : '', ask && o.ok && !sure ? h('p', { class: 'hint' }, L.lucky) : ask && !o.ok && sure ? h('p', { class: 'hint' }, L.trap) : '');
     onDone?.(o.ok, sure); out.scrollIntoView({ block: 'nearest', behavior: glide() });
   };
-  const bs = opts.map((o, i) => h('button', { type: 'button', class: 'qz-o', onclick: () => { sel = i; if (!ask) return finish(true); bs.forEach((b, k) => b.classList.toggle('sel', k === i)); ask.querySelectorAll('button').forEach((b) => { b.disabled = false; }); } }, h('i', { 'aria-hidden': 'true' }, 'ABCDEFGHI'[i]), h('span', {}, bold(o.t))));
+  const bs = opts.map((o, i) => h('button', { type: 'button', class: 'qz-o', onclick: () => { sel = i; if (!ask) return finish(true); bs.forEach((b, k) => b.classList.toggle('sel', k === i)); ask.querySelectorAll('button').forEach((b) => { b.disabled = false; }); } }, h('i', { 'aria-hidden': 'true' }, 'ABCDEFGHI'[i]), h('span', {}, say(o.t))));
   if (ask) { ask.append(btn(L.sure, () => finish(true), 'half'), btn(L.guess, () => finish(false), 'half')); ask.querySelectorAll('button').forEach((b) => { b.disabled = true; }); }
   return h('div', { class: 'qz' }, h('p', { class: 'qz-q' }, bold(q[0])), h('div', { class: 'qz-os' }, bs), out);
 }
@@ -59,7 +59,7 @@ export function player({ screens, key, store, last, onFinish, skip, top, L }) {
     const go = () => { if (i === screens.length - 1) { place.delete(key); onFinish(); } else { i++; show(true); } };
     next = i === screens.length - 1 ? btn(last, go, 'primary') : ibtn('>right', 'Weiter', go, 'primary');
     let ready = !s.q; const gate = () => { next.classList.toggle('soft', !ready); }, figs = [].concat(s.fig || []);
-    const parts = [h('div', { class: 'pl-text' }, s.h ? h('h2', {}, s.h) : null, s.x ? rich(s.x) : null, s.el ? s.el() : null), figs.length ? h('div', { class: 'pl-fig' }, figs.map(figure)) : null, s.q ? choice(s.q, store, () => { ready = true; gate(); }, L) : null].filter(Boolean);
+    const parts = [h('div', { class: 'pl-text' }, s.h ? h('h2', {}, head(s.h)) : null, s.x ? rich(s.x) : null, s.el ? s.el() : null), figs.length ? h('div', { class: 'pl-fig' }, figs.map(figure)) : null, s.q ? choice(s.q, store, () => { ready = true; gate(); }, L) : null].filter(Boolean);
     body.className = 'pl-body' + (figs.length ? (figs.some(isWide) ? ' wide' : ' fig') : '') + (s.q ? ' ask' : ''); body.replaceChildren(...parts);
     gate(); foot.replaceChildren(...[i ? ibtn('left', h('span', { class: 'l-full' }, 'Zurück'), () => { i--; show(true); }, 'ghost back-b') : skip ? btn(skip.label, skip.go, 'ghost') : null, next].filter(Boolean)); foot.firstChild.classList.contains('back-b') && foot.firstChild.setAttribute('aria-label', 'Zurück');
     if (jump) { scrollTo(0, 0); root.focus({ preventScroll: true }); if (body.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) body.animate([{ opacity: 0.2, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 160, easing: 'ease-out' }); }
@@ -70,7 +70,7 @@ export function player({ screens, key, store, last, onFinish, skip, top, L }) {
 /** Lessons written before the player existed become screens too. */
 export const fromLesson = (l) => [
   { h: 'Worum geht es?', x: l.about, el: () => h('div', { class: 'inexam' }, h('div', {}, h('b', {}, 'Du bekommst'), h('span', {}, bold(l.get))), h('div', {}, h('b', {}, 'Du gibst ab'), h('span', {}, bold(l.give)))) },
-  l.words ? { h: 'Diese Wörter brauchst du', el: () => h('dl', { class: 'words' }, l.words.map(([a, b]) => [h('dt', {}, a), h('dd', {}, bold(b))])) } : null,
+  l.words ? { h: 'Diese Wörter brauchst du', el: () => h('dl', { class: 'words' }, l.words.map(([a, b]) => [h('dt', {}, tx(a)), h('dd', {}, bold(b))])) } : null,
   { h: 'So gehst du vor', el: () => h('ol', { class: 'how' }, l.steps.map((x) => h('li', {}, bold(x)))) },
   l.mistakes ? { h: 'Hier gehen Punkte verloren', el: () => h('ul', { class: 'how' }, l.mistakes.map((x) => h('li', {}, bold(x)))) } : null].filter(Boolean);
 export const toScreens = (w) => w.s.map(([hd, x, fig, q]) => ({ h: hd, x, fig, q }));
@@ -120,6 +120,6 @@ export function roundView({ learn, store, ids, cards = () => [], size = 10, titl
 export function introScreens(I) {
   const good = (s) => h('div', { class: 'ab' }, h('p', {}, h('b', {}, `Frage (${s.pts} Punkte): `), bold(s.q)), h('div', { class: 'ab-n' }, h('b', { class: 'no-t' }, 'So gibt es wenig Punkte'), rich(s.bad)), h('div', { class: 'ab-y' }, h('b', { class: 'ok-t' }, 'So gibt es alle Punkte'), rich(s.good)), h('p', { class: 'step-why trick' }, icon('bulb', 22), h('span', {}, h('b', {}, 'Der Unterschied: '), bold(s.why))));
   return [...I.story.map(([hd, x, fig]) => ({ h: hd, x, fig })), // only to read: nobody can answer questions about topics that come later
-    { h: 'So sieht die Klausur aus', el: () => h('div', {}, h('dl', { class: 'words' }, I.exam.map(([a, b]) => [h('dt', {}, a), h('dd', {}, bold(b))])), I.ask ? [h('h3', {}, 'Was die Aufgaben von dir wollen'), h('dl', { class: 'words' }, I.ask.map(([a, b]) => [h('dt', {}, a), h('dd', {}, bold(b))]))] : null) },
+    { h: 'So sieht die Klausur aus', el: () => h('div', {}, h('dl', { class: 'words' }, I.exam.map(([a, b]) => [h('dt', {}, tx(a)), h('dd', {}, bold(b))])), I.ask ? [h('h3', {}, 'Was die Aufgaben von dir wollen'), h('dl', { class: 'words' }, I.ask.map(([a, b]) => [h('dt', {}, tx(a)), h('dd', {}, bold(b))]))] : null) },
     I.sample ? { h: 'Gleiches Wissen, andere Punkte', el: () => good(I.sample) } : null, { h: 'Dein Weg bis zur Klausur', x: I.plan }].filter(Boolean);
 }

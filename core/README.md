@@ -15,6 +15,7 @@ Vanilla ES modules, no build step, no CDN, offline-capable PWA shell shared by a
 | `shell.js` | `createShell(config)` — hash router with cleanup hooks, dark/light/auto theme switcher, `Alt+1..N` keyboard navigation, Service Worker registration + update banner, `navigator.storage.persist()`. |
 | `sync.js`, `merge.js`, `sync-url.js` | Progress sync: local save first, then encrypted to a small worker. `merge(base, local, remote)` joins two devices without loss. Tests: `tools/mergetest.mjs`, `tools/synctest.py`. |
 | `icons.js` | `icon(name)`, `subjectIcon(id)`, `ring(part)`: the only icon set, inline SVG in the text colour. |
+| `math.js`, `tex.js`, `katex/` | Text to page content: `bold()`, `tx()`, `head()`. Only maths calls `loadMath()`; then the typed formulas (`f'(x) = 10x·(x² + 3)⁴`) are drawn by KaTeX. `tex.js` finds and reads them (no DOM); what it cannot read for certain stays typed. Check: `tools/mathtex.mjs` (all content, meaning compared), `tools/mathtextest.py` (browser). |
 | `focus.js` | `focusTop()` (slim bar of the focus mode; the shell hides the navigation while a page contains `.fx-top`), `openSheet()` (panel for reading up), `keys()` (1 to 9, a to i, Enter), `foot()`, `ibtn()`. |
 | `hub.js`, `hub.css` | Start page over all subjects: one next action, today, exams, subjects. `counts.js` (topics per subject) is written by `tools/build.mjs`. |
 | `core.css` | Design tokens (light, dark), subject colours, navigation (bottom bar, slim rail from 1000 px), buttons, inputs, feedback, print. |

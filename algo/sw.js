@@ -1,4 +1,4 @@
-const V = 'algo-v19';
+const V = 'algo-v20';
 const ASSETS = [
   './',
   'index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   'topics.js',
   'data/lessons.json',
   '../core/journey.js',
+  '../core/math.js',
   '../core/topics.js',
   '../core/journey.css',
   'app.js',

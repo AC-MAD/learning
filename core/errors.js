@@ -3,7 +3,7 @@
  * Progress lives in the normal store as attempts of type "drill:<id>", so it syncs like everything else.
  */
 import { h } from './ui.js';
-import { bold } from './journey.js';
+import { bold, tx, head as fat, alike } from './math.js';
 import { icon, ring } from './icons.js';
 import { focusTop, foot, ibtn, keys, glide } from './focus.js';
 import { newSeed } from './rng.js';
@@ -40,7 +40,7 @@ export function errorsPage({ store, app, head, param, toTopic, topics }) {
   const list = order(store), safe = list.filter((x) => x.st.safe).length;
   app.setPage(head('Fehlertraining', 'Diese zehn Fehler stehen in deinen eigenen Rechnungen und Notizen. Wer sie abstellt, holt mehr Punkte als mit jedem neuen Thema.'),
     h('section', { class: 'card hero next' }, h('h2', {}, '8 kurze Fragen, gemischt'), h('p', {}, `Was dir schwerfällt, kommt öfter. ${safe} von ${SKILLS.length} sitzen schon.`), h('div', { class: 'row' }, ibtn('>right', 'Los geht’s', () => app.navigate('errors/mix'), 'primary big'))),
-    h('section', { class: 'path plain' }, h('div', { class: 'path-h' }, h('h3', {}, 'Einzeln üben')), h('ol', {}, list.map(({ s, st }) => h('li', {}, h('button', { class: 'topic is-' + (st.safe ? 'safe' : st.n && !st.row ? 'due' : st.n ? 'once' : 'new'), type: 'button', onclick: () => app.navigate('errors/' + s.id) }, h('span', { class: 'mark soft' }, icon(st.safe ? 'check' : st.n && !st.row ? 'again' : 'target', 22)), h('span', { class: 'tt' }, h('b', {}, s.title), h('span', { class: 'hint' }, bold(s.rule))), h('span', { class: 'st' }, st.text), icon('next', 20, 2.2)))))));
+    h('section', { class: 'path plain' }, h('div', { class: 'path-h' }, h('h3', {}, 'Einzeln üben')), h('ol', {}, list.map(({ s, st }) => h('li', {}, h('button', { class: 'topic is-' + (st.safe ? 'safe' : st.n && !st.row ? 'due' : st.n ? 'once' : 'new'), type: 'button', onclick: () => app.navigate('errors/' + s.id) }, h('span', { class: 'mark soft' }, icon(st.safe ? 'check' : st.n && !st.row ? 'again' : 'target', 22)), h('span', { class: 'tt' }, h('b', {}, fat(s.title)), h('span', { class: 'hint' }, bold(s.rule))), h('span', { class: 'st' }, st.text), icon('next', 20, 2.2)))))));
 
   function round(which) {
     const one = SKILLS.find((s) => s.id === which); if (!one && which !== 'mix') return app.navigate('errors');
@@ -53,11 +53,11 @@ export function errorsPage({ store, app, head, param, toTopic, topics }) {
       const id = ids[i], s = SKILLS.find((x) => x.id === id), seed = newSeed(), isFind = i % 3 === 2, no = one ? h('p', { class: 'step-why trick' }, icon('bulb', 22), h('span', {}, bold(one.rule))) : h('p', { class: 'eyebrow' }, s.title), out = h('div', { 'aria-live': 'polite' }), bar = foot(), pick = h('span', { class: 'hint wait' }, 'Tippe eine Antwort an.'); bar.append(pick); i++;
       const finish = (ok, text) => { done(ok, id, seed); main = i < ids.length ? ibtn('>right', 'Weiter', next, 'primary') : btn('Fertig', next, 'primary'); bar.replaceChildren(main); out.append(h('div', { class: 'fb-box ' + (ok ? 'ok' : 'bad') }, h('b', {}, ok ? 'Richtig.' : 'Noch nicht.'), h('div', {}, text)), ok || one ? '' : h('p', { class: 'step-why trick' }, icon('bulb', 22), h('span', {}, bold(s.rule)))); main.focus({ preventScroll: true }); out.scrollIntoView({ behavior: glide(), block: 'nearest' }); };
       if (isFind) {
-        const t = find(id, seed), bs = t.lines.map((l, k) => h('button', { class: 'line', type: 'button', onclick: () => { bs.forEach((b, x) => { b.disabled = true; if (x === t.bad) b.classList.add('wrongline'); else if (x === k) b.classList.add('pick'); }); finish(k === t.bad, [k === t.bad ? '' : `Der Fehler passiert in Zeile ${t.bad + 1}. `, h('div', { class: 'q mono' }, 'Richtig: ' + t.fix), t.why]); } }, h('i', {}, k + 1), h('span', { class: 'mono' }, l)));
-        body.replaceChildren(h('section', { class: 'card ask-card' }, h('div', { class: 'qz' }, no, h('h2', {}, 'In welcher Zeile passiert der Fehler?'), h('p', { class: 'q' }, t.q), h('div', { class: 'lines' }, bs), out), bar));
+        const t = find(id, seed), bs = t.lines.map((l, k) => h('button', { class: 'line', type: 'button', onclick: () => { bs.forEach((b, x) => { b.disabled = true; if (x === t.bad) b.classList.add('wrongline'); else if (x === k) b.classList.add('pick'); }); finish(k === t.bad, [k === t.bad ? '' : `Der Fehler passiert in Zeile ${t.bad + 1}. `, h('div', { class: 'q mono' }, tx('Richtig: ' + t.fix)), tx(t.why)]); } }, h('i', {}, k + 1), h('span', { class: 'mono' }, tx(l))));
+        body.replaceChildren(h('section', { class: 'card ask-card' }, h('div', { class: 'qz' }, no, h('h2', {}, 'In welcher Zeile passiert der Fehler?'), h('p', { class: 'q' }, tx(t.q)), h('div', { class: 'lines' }, bs), out), bar));
       } else {
-        const t = quick(id, seed), bs = t.options.map((o) => h('button', { class: 'line', type: 'button', onclick: () => { bs.forEach((b, x) => { b.disabled = true; const right = t.options[x] === t.answer; if (!right && t.options[x] !== o) return void b.classList.add('off'); b.classList.add(right ? 'rightline' : 'wrongline'); b.firstChild.replaceChildren(icon(right ? 'check' : 'cross', 18, 3)); }); finish(o === t.answer, t.why); } }, h('i', { 'aria-hidden': 'true' }, 'ABCDEF'[t.options.indexOf(o)]), h('span', {}, o)));
-        body.replaceChildren(h('section', { class: 'card ask-card' }, h('div', { class: 'qz' }, no, h('p', { class: 'q qz-q' }, t.q), h('div', { class: 'lines' }, bs), out), bar));
+        const t = quick(id, seed), say = alike(t.options), bs = t.options.map((o) => h('button', { class: 'line', type: 'button', onclick: () => { bs.forEach((b, x) => { b.disabled = true; const right = t.options[x] === t.answer; if (!right && t.options[x] !== o) return void b.classList.add('off'); b.classList.add(right ? 'rightline' : 'wrongline'); b.firstChild.replaceChildren(icon(right ? 'check' : 'cross', 18, 3)); }); finish(o === t.answer, tx(t.why)); } }, h('i', { 'aria-hidden': 'true' }, 'ABCDEF'[t.options.indexOf(o)]), h('span', {}, say(o))));
+        body.replaceChildren(h('section', { class: 'card ask-card' }, h('div', { class: 'qz' }, no, h('p', { class: 'q qz-q' }, tx(t.q)), h('div', { class: 'lines' }, bs), out), bar));
       }
       window.scrollTo(0, 0);
     }

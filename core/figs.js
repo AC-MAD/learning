@@ -3,6 +3,7 @@
  * HTML kinds wrap on phones, SVG kinds scale; everything uses the theme colours.
  */
 import { h, sv } from './ui.js';
+import { bold, tx, head } from './math.js';
 import { SHEETS } from './sheets.js';
 
 let uid = 0;
@@ -11,8 +12,7 @@ const tone = (t) => TONE[t] || t || null;
 const r1 = (v) => Math.round(v * 10) / 10;
 export const de = (v, d = 2) => Number(v).toLocaleString('de-DE', { maximumFractionDigits: d });
 
-const bold = (s) => String(s).split(/(\*\*[^*]+\*\*)/).map((t) => (t.startsWith('**') && t.length > 4 ? h('b', {}, t.slice(2, -2)) : t));
-const box = (x, cls = '') => { const [a, b] = Array.isArray(x) ? x : [x]; return h('div', { class: 'f-box ' + cls }, h('b', {}, a), b ? h('span', {}, bold(b)) : null); };
+const box = (x, cls = '') => { const [a, b] = Array.isArray(x) ? x : [x]; return h('div', { class: 'f-box ' + cls }, h('b', {}, head(a)), b ? h('span', {}, bold(b)) : null); };
 
 /* ---------- SVG helpers ---------- */
 const T = (x, y, s, o = {}) => sv('text', { x: r1(x), y: r1(y), 'text-anchor': o.a || 'middle', class: o.c || null, style: o.t ? `fill:${tone(o.t)}` : null }, s);
@@ -117,12 +117,12 @@ const states = (f) => svg(f.four ? 436 : 420, f.four ? 244 : 186, 'Zustände ein
 const KINDS = {
   ...SHEETS,
   /** steps in a row */
-  flow: (f) => h('div', { class: 'f-flow' + (f.v ? ' v' : f.n.length > 4 ? ' many' : '') }, f.n.map((x, i) => [i ? h('i', { class: 'f-arr', 'aria-hidden': 'true' }) : null, box(x)]), f.back ? h('div', { class: 'f-back' }, '↩ ' + f.back) : null),
+  flow: (f) => h('div', { class: 'f-flow' + (f.v ? ' v' : f.n.length > 4 ? ' many' : '') }, f.n.map((x, i) => [i ? h('i', { class: 'f-arr', 'aria-hidden': 'true' }) : null, box(x)]), f.back ? h('div', { class: 'f-back' }, '↩ ', tx(f.back)) : null),
   /** layers, widest at the bottom with up:true */
   stack: (f) => h('div', { class: 'f-stack' }, f.n.map((x, i) => { const n = f.n.length, w = f.flat ? 100 : f.up ? 46 + (54 * (i + 1)) / n : 100 - (44 * i) / n, b = box(x); b.style.width = r1(w) + '%'; return b; }), f.side ? h('div', { class: 'hint' }, f.side) : null),
   /** four fields: top left, top right, bottom left, bottom right */
   quad: (f) => h('div', { class: 'f-quad' }, h('div', { class: 'f-y' }, h('span', {}, f.y)), h('div', { class: 'f-cells' }, f.c.map((c) => box(c))), h('div', { class: 'f-x' }, f.x)),
-  cmp: (f) => h('div', { class: 'tbl-scroll' }, h('table', { class: 'f-cmp' }, h('tr', {}, f.h.map((c) => h('th', {}, c))), f.r.map((r) => h('tr', {}, r.map((c, i) => h(i ? 'td' : 'th', {}, bold(c))))))),
+  cmp: (f) => h('div', { class: 'tbl-scroll' }, h('table', { class: 'f-cmp' }, h('tr', {}, f.h.map((c) => h('th', {}, tx(c)))), f.r.map((r) => h('tr', {}, r.map((c, i) => h(i ? 'td' : 'th', {}, i || String(c).includes('**') ? bold(c) : head(c))))))),
   tree: (f) => h('div', { class: 'f-tree' }, box(f.n, 'root'), h('div', { class: 'f-kids' }, f.c.map((c) => h('div', { class: 'f-kid' }, box(Array.isArray(c) ? c[0] : c), Array.isArray(c) && c[1] ? h('ul', {}, c[1].map((x) => h('li', {}, bold(x)))) : null)))),
   cycle: (f) => { const n = f.n.length, ry = n > 4 ? 152 : 112, my = ry + 27, HW = 65, HH = 24; return svg(380, 2 * my, 'Kreislauf: ' + f.n.join(', '), (ar) => { const P = f.n.map((_, i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / n; return [190 + 122 * Math.cos(a), my + ry * Math.sin(a)]; });
     const link = ([x, y], [u, v]) => { const dx = u - x, dy = v - y, L = Math.hypot(dx, dy), out = Math.min(HW / Math.abs(dx || 1e-9), HH / Math.abs(dy || 1e-9)) + 5 / L; return line(x + dx * out, y + dy * out, u - dx * out, v - dy * out, 'ln', ar); };

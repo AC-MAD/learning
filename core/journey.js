@@ -3,6 +3,7 @@
  * three steps per topic, and a help page. Pure helpers first, views below.
  */
 import { h, sv } from './ui.js';
+import { bold, tx } from './math.js';
 import { icon, subjectIcon, ring } from './icons.js';
 import { focusTop } from './focus.js';
 import { masteryProgress } from './schedule.js';
@@ -150,19 +151,18 @@ export const helpView = ({ places, sure, start, theme }) => [
 /** Text with | a | b | rows becomes text and small tables. */
 function example(s) {
   const out = []; let rows = [];
-  const flush = () => { if (rows.length) out.push(h('table', { class: 'tableau' }, rows.map((r, i) => h('tr', { class: i && i === rows.length - 1 ? 'zrow' : '' }, r.map((c) => h(i ? 'td' : 'th', { class: c.startsWith('**') ? 'pivot' : '' }, c.replace(/\*\*/g, ''))))))); rows = []; };
+  const flush = () => { if (rows.length) out.push(h('table', { class: 'tableau' }, rows.map((r, i) => h('tr', { class: i && i === rows.length - 1 ? 'zrow' : '' }, r.map((c) => h(i ? 'td' : 'th', { class: c.startsWith('**') ? 'pivot' : '' }, tx(c.replace(/\*\*/g, ''), true))))))); rows = []; };
   for (const l of s.split('\n')) if (/^\|.*\|$/.test(l)) rows.push(l.slice(1, -1).split('|').map((c) => c.trim())); else { flush(); if (l || out.length) out.push(h('div', {}, l ? bold(l) : ' ')); }
   flush(); return out;
 }
 
 /* ---------- a lesson in plain words ---------- */
-export const bold = (s) => String(s).split(/(\*\*[^*]+\*\*)/).map((t) => t.startsWith('**') && t.length > 4 ? h('b', {}, t.slice(2, -2)) : t);
 export const trick = (x) => h('p', { class: 'step-why trick' }, icon('bulb', 22), h('span', {}, h('b', {}, 'Merksatz: '), bold(x)));
 export function lessonView(l) {
   return h('section', { class: 'card lesson' },
     h('h2', {}, 'Worum geht es?'), h('p', {}, bold(l.about)),
     h('div', { class: 'inexam' }, h('div', {}, h('b', {}, 'Du bekommst'), h('span', {}, bold(l.get))), h('div', {}, h('b', {}, 'Du gibst ab'), h('span', {}, bold(l.give)))),
-    l.words ? [h('h2', {}, 'Diese Wörter musst du kennen'), h('dl', { class: 'words' }, l.words.map(([a, b]) => [h('dt', {}, a), h('dd', {}, bold(b))]))] : null,
+    l.words ? [h('h2', {}, 'Diese Wörter musst du kennen'), h('dl', { class: 'words' }, l.words.map(([a, b]) => [h('dt', {}, tx(a)), h('dd', {}, bold(b))]))] : null,
     h('h2', {}, 'So gehst du vor'), h('ol', { class: 'how' }, l.steps.map((x) => h('li', {}, bold(x)))),
     l.example ? [h('h2', {}, 'Mini-Beispiel'), h('div', { class: 'paper q' }, example(l.example))] : null,
     l.trick ? trick(l.trick) : null,

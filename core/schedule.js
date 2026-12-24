@@ -3,6 +3,8 @@
  * honest expected exam points estimator, and 25-minute block study planner.
  */
 
+import { FORM, inForm } from './topics.js';
+
 const MIN = 60 * 1000;
 const HOUR = 60 * MIN;
 const DAY = 24 * HOUR;
@@ -36,12 +38,12 @@ export function nextDueAfter(level, ok, examDate, now = Date.now()) {
  */
 export function masteryProgress(storeData, typeId, examDate, now = Date.now()) {
   const m = storeData?.mastery?.[typeId] || { soloWins: [], lastReview: 0, intervalIdx: 0, nextDue: 0 };
-  const wins = (m.soloWins || []).slice().sort((a, b) => a.t - b.t);
+  const wins = (m.soloWins || []).filter(w => inForm(typeId, w.seed)).sort((a, b) => a.t - b.t), need = FORM[typeId]?.n || 3;
   const distinctSeeds = new Set(wins.map(w => String(w.seed))).size;
   const daysLeft = (new Date(examDate).getTime() - now) / DAY;
   const requiredSpanHours = daysLeft < 3 ? 4 : 24;
   const spanHours = wins.length >= 2 ? (wins[wins.length - 1].t - wins[0].t) / HOUR : 0;
-  const mastered = distinctSeeds >= 3 && spanHours >= requiredSpanHours;
+  const mastered = distinctSeeds >= need && spanHours >= requiredSpanHours;
   const r = storeData?.runs?.[typeId] || { n: 0, ok: 0 };
   const misses = storeData?.miss?.[typeId] || 0;
   const due = m.nextDue ? m.nextDue <= now : r.n === 0 || misses > 0;
@@ -75,7 +77,7 @@ export function expectedPoints(blueprint, storeData, examDate, now = Date.now())
   for (const t of types) {
     const mp = masteryProgress(storeData, t.id, examDate, now);
     const recent = (storeData?.attempts || [])
-      .filter(a => a.type === t.id && a.max > 0)
+      .filter(a => a.type === t.id && a.max > 0 && inForm(t.id, a.seed))
       .slice(-5);
 
     let confidence = 0;

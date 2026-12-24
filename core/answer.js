@@ -1,6 +1,6 @@
 /** Pure answer checking for generator fields. No DOM, so Node can test it. */
 export function numbers(raw) {
-  let s = String(raw ?? '').replace(/[\s€%]/g, '').replace(/[−–]/g, '-');
+  let s = String(raw ?? '').replace(/[\s€$%]/g, '').replace(/[−–]/g, '-').replace(/^[^\d=]*=(?=[-.,\d])/, '').replace(/(\d)[.,]?[A-Za-zÄÖÜäöüß]+(?:[./][A-Za-zÄÖÜäöüß]+)*\.?$/, '$1'); // "x = 37 Stück" is 37
   if (!s) return [];
   const frac = s.match(/^(-?[\d.,]+)\/(-?[\d.,]+)$/);
   if (frac) { const [a] = numbers(frac[1]), [b] = numbers(frac[2]); return b ? [a / b] : []; }
@@ -37,6 +37,13 @@ export function checkField(f, raw) {
     case 'textExact': return String(raw ?? '').trim() === String(f.answer);
     default: return String(raw ?? '').trim().toLowerCase() === String(f.answer).trim().toLowerCase();
   }
+}
+
+/** The unit a field asks for if the answer came without one: still right here, but the exam wants it written down. */
+export function missingUnit(f, raw) {
+  if (f.kind !== 'num' && f.kind !== 'int') return null;
+  const u = /(?:\bin |\()(€|\$|%|Stück|Minuten|min|Stunden|h|ns|ms|Tagen?|kg|t|units)(?![\wäöü])/.exec(f.label)?.[1];
+  return u && !/[A-Za-zÄÖÜäöü€$%]/.test(String(raw).replace(/^[^=]*=/, '')) ? u : null;
 }
 
 /** Points per task: correct share of fields, rounded to half points; first wrong field is reported. */

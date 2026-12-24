@@ -4,12 +4,12 @@
  */
 import { SUBJECTS, daysLeft, percent } from './subjects.js';
 import { h } from './ui.js';
-import { plan, minutesDone, BLOCK } from './plan.js';
+import { plan, minutesDone, mockToday, BLOCK } from './plan.js';
 import { merge } from './merge.js';
 import { syncAll } from './sync.js';
 import { createStore } from './store.js';
 import { icon, subjectIcon, ring } from './icons.js';
-import { TOPICS } from './counts.js';
+import { coreDone, solved as isSolved } from './topics.js';
 
 const app = document.getElementById('app');
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
@@ -20,10 +20,10 @@ const day = (d, o) => new Date(d).toLocaleDateString('de-DE', o), DM = { day: 'n
 const mark = (id, size = 28, cls = '') => h('span', { class: 'mark ' + cls }, subjectIcon(id, size));
 let states, midnight, open = new Set();
 
-/** Topics solved alone at least once, and how many of them wait for a repeat. */
+/** Core topics solved alone at least once, and how many topics wait for a repeat. */
 function solved(s, st) {
-  const ids = new Set((st.attempts || []).filter((a) => a.ok && a.mode !== 'help' && a.mode !== 'diagnose' && !/^(card|drill):/.test(String(a.type))).map((a) => a.type)), all = TOPICS[s.id] || 0;
-  return { n: Math.min(ids.size, all), all, due: [...ids].filter((t) => (st.mastery?.[t]?.nextDue || Infinity) <= Date.now()).length };
+  const ids = Object.keys(st.mastery || {}).filter((t) => !/^(card|drill|kurz):/.test(t) && isSolved(st, t));
+  return { ...coreDone(s.id, st), due: ids.filter((t) => (st.mastery[t].nextDue || Infinity) <= Date.now()).length };
 }
 const started = (st) => Boolean(st.attempts?.length || Object.keys(st.settings?.steps || {}).length || Object.keys(st.q || {}).length);
 
@@ -45,12 +45,12 @@ function now(t, list, next) {
   if (t.exams.length) return h('section', { class: 'card hero now', 'aria-label': 'Heute Klausur' }, h('div', { class: 'hero-pic', 'aria-hidden': 'true' }, icon('exam', 250, 0.7)), h('p', { class: 'eyebrow' }, 'Heute'), h('h1', {}, t.exams.length > 1 ? `${t.exams.length} Klausuren` : `Klausur ${name(t.exams[0])}`), h('p', {}, 'Viel Erfolg! Vorher höchstens noch einmal das Merkblatt lesen. Dazwischen essen, trinken und kurz gehen.'),
     h('div', { class: 'row' }, t.exams.map((id) => h('a', { class: 'btn', href: `${id}/#sheet` }, subjectIcon(id, 22, 3), name(id)))));
   const cur = list.find((x) => !x.done);
-  if (cur) { const { s, b, today, st } = cur, k = solved(s, st), isNew = !started(st);
+  if (cur) { const { s, b, today, st } = cur, k = solved(s, st), isNew = !started(st), mock = mockToday(s.id) && !(st.mocks || []).some((m) => m.t >= midnight);
     return h('section', { class: 'card hero now', 'data-s': s.id, 'aria-label': 'Jetzt dran' }, h('div', { class: 'hero-pic', 'aria-hidden': 'true' }, subjectIcon(s.id, 250, 1.4)),
       h('p', { class: 'eyebrow' }, `${today ? 'Weiter mit' : list.some((x) => x.done) ? 'Als Nächstes' : 'Jetzt dran'} · ${hours(b.n)}`), h('h1', {}, s.name),
-      h('p', {}, isNew ? 'Du startest mit einem kurzen Überblick, danach kommt das wichtigste Thema.' : `${k.n} von ${k.all} Themen gelöst. Du machst genau da weiter, wo du aufgehört hast.`),
-      h('div', { class: 'row' }, h('a', { class: 'btn primary big', href: `${s.id}/#weiter` }, today || !isNew ? 'Weiterlernen' : 'Starten', icon('right', 23, 2.4))),
-      isNew ? null : h('div', { class: 'beat', role: 'group', 'aria-label': 'So teilst du 45 Minuten ein' }, PARTS.map(([m, l, r]) => h('a', { href: `${s.id}/#${r}` }, h('i', { 'aria-hidden': 'true' }), h('b', {}, m), h('span', {}, l))))); }
+      h('p', {}, mock ? `Heute steht eine Probeklausur im Plan: ${s.minutes} Minuten auf Papier, danach nur die Fehler.` : isNew ? 'Du startest mit einem kurzen Überblick, danach kommt das wichtigste Thema.' : `${k.n} von ${k.all} Kernthemen gelöst. Du machst genau da weiter, wo du aufgehört hast.`),
+      h('div', { class: 'row' }, h('a', { class: 'btn primary big', href: `${s.id}/#${mock ? 'mock/next' : 'weiter'}` }, mock ? 'Zur Probeklausur' : today || !isNew ? 'Weiterlernen' : 'Starten', icon('right', 23, 2.4))),
+      isNew || mock ? null : h('div', { class: 'beat', role: 'group', 'aria-label': 'So teilst du 45 Minuten ein' }, PARTS.map(([m, l, r]) => h('a', { href: `${s.id}/#${r}` }, h('i', { 'aria-hidden': 'true' }), h('b', {}, m), h('span', {}, l))))); }
   return h('section', { class: 'card hero now', 'aria-label': 'Heute fertig' }, h('p', { class: 'eyebrow' }, 'Heute'), h('h1', {}, list.length ? 'Alles für heute ist erledigt.' : 'Heute ist nichts geplant.'), h('p', {}, next ? `Morgen geht es mit ${name(next)} weiter. Schlaf gehört zum Lernen dazu.` : 'Ruh dich aus.'));
 }
 const tick = (x, cur) => h('span', { class: 'tick' + (x.done ? ' done' : x === cur ? ' cur' : '') }, x.done ? icon('check', 18, 3.2) : null);
@@ -73,7 +73,7 @@ function exams() {
 function tile({ s, st }) {
   const k = solved(s, st), week = (st.attempts || []).filter((x) => x.t > Date.now() - 7 * 864e5 && !String(x.type).startsWith('card:')).length, m = (st.mocks || []).at(-1), n = daysLeft(s.date);
   return h('a', { class: 'subj' + (n < 0 ? ' past' : ''), 'data-s': s.id, href: s.id + '/' }, h('span', { class: 'subj-t' }, mark(s.id, 34), h('span', { class: 'ring-w' }, ring(k.n / Math.max(1, k.all), 54, 10), h('span', {}, k.n))), h('b', {}, s.id === 'rechner' ? 'Rechner\u00adarchitektur' : s.id === 'winfo' ? 'Wirtschafts\u00adinformatik' : s.name),
-    h('span', { class: 'hint' }, `${k.n} von ${k.all} Themen`), week || k.due || m ? h('span', { class: 'hint more-i' }, [k.due ? `${k.due} zum Wiederholen` : '', week ? `${week} ${week === 1 ? 'Aufgabe' : 'Aufgaben'} diese Woche` : '', m ? `letzte Probeklausur ${Math.round((m.got / m.max) * 100)} %` : ''].filter(Boolean).map((x) => h('span', {}, x))) : null);
+    h('span', { class: 'hint' }, `${k.n} von ${k.all} Kernthemen`), week || k.due || m ? h('span', { class: 'hint more-i' }, [k.due ? `${k.due} zum Wiederholen` : '', week ? `${week} ${week === 1 ? 'Aufgabe' : 'Aufgaben'} diese Woche` : '', m ? `letzte Probeklausur ${Math.round((m.got / m.max) * 100)} %` : ''].filter(Boolean).map((x) => h('span', {}, x))) : null);
 }
 
 /* ---------- backup and sync ---------- */

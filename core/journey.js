@@ -6,6 +6,7 @@ import { h, sv } from './ui.js';
 import { icon, subjectIcon, ring } from './icons.js';
 import { focusTop } from './focus.js';
 import { masteryProgress } from './schedule.js';
+import { inForm, solved } from './topics.js';
 
 export const STEPS = ['Erklärung', 'Zusammen lösen', 'Allein lösen'];
 const de = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
@@ -15,7 +16,7 @@ export function flagged(t, count) {
   if (t.base) return { level: 0, text: 'Grundlage für fast jede Aufgabe', cls: 'p' };
   if (t.old) return { level: 3, text: `${t.years[0] || 'früher'}, nicht mehr im Skript`, cls: '' };
   const ev = evidence(t.years, count), n = t.years.length;
-  if (t.deck === false) return { level: 3, text: 'noch keine Folien von Dr. Khan', cls: '' };
+  if (t.deck === false) return n > 1 ? { level: 1, text: `im Kursplan, früher in ${n} von ${count} Klausuren`, cls: 'a' } : { level: 3, text: 'im Kursplan, noch keine Folien', cls: '' };
   if (t.deck) return n > 1 ? { level: 0, text: `Folien von Dr. Khan, früher in ${n} von ${count} Klausuren`, cls: 'p' } : { level: 1, text: 'Folien von Dr. Khan', cls: 'a' };
   return t.now && ev.level > 1 ? { level: 2, text: n ? `in 1 von ${count} Klausuren und ${t.now}` : t.now, cls: 'a' } : ev;
 }
@@ -35,9 +36,9 @@ export const GROUPS = [
   ['Zum Schluss', 'Gehört zum Stoff, kam in den alten Klausuren aber nicht vor.'],
 ];
 
-/** Steps of one topic: read, solved together, solved alone (how often). */
+/** Steps of one topic: read, solved together, solved alone (how often). Solved comes from the wins that are kept for good; the list of attempts is cut off after 600. */
 export function progress(store, id, examDate) {
-  const s = store.state.settings.steps?.[id] || {}, m = masteryProgress(store.state, id, examDate), solo = store.state.attempts.some((a) => a.type === id && a.mode !== 'diagnose' && a.mode !== 'help' && a.ok);
+  const s = store.state.settings.steps?.[id] || {}, m = masteryProgress(store.state, id, examDate), solo = solved(store.state, id) || store.state.attempts.some((a) => a.type === id && a.mode !== 'diagnose' && a.mode !== 'help' && a.ok && inForm(id, a.seed));
   const read = !!s.v || solo, guided = !!s.g || solo;
   return { read, guided, solo, safe: m.mastered, due: solo && !m.mastered && (store.state.mastery[id]?.nextDue || 0) <= Date.now(), done: read + guided + solo, next: !read ? 0 : !guided ? 1 : 2 };
 }
@@ -46,19 +47,21 @@ export function markStep(store, id, key) {
   store.setSetting('steps', { ...all, [id]: { ...all[id], [key]: all[id]?.[key] || Date.now() } });
 }
 
-/** Path order: how often asked, then points. */
-export const pathOrder = (types) => types.slice().sort((a, b) => a.ev.level - b.ev.level || Boolean(b.base) - Boolean(a.base) || (a.deck === undefined ? Boolean(b.years.length) - Boolean(a.years.length) || (a.priority === 3) - (b.priority === 3) : 0) || b.examPts * Math.max(1, b.years.length) - a.examPts * Math.max(1, a.years.length));
+const inCore = (t) => (t.core ?? -1) >= 0;
+/** Path order: the core list first, then how often asked, then points. One order for the list and the big button. */
+export const pathOrder = (types) => types.slice().sort((a, b) => inCore(b) - inCore(a) || (inCore(a) ? a.core - b.core : 0) || a.ev.level - b.ev.level || Boolean(b.base) - Boolean(a.base) || (a.deck === undefined ? Boolean(b.years.length) - Boolean(a.years.length) || (a.priority === 3) - (b.priority === 3) : 0) || b.examPts * Math.max(1, b.years.length) - a.examPts * Math.max(1, a.years.length));
 
 /** The one thing to do now. kind: learn | review | mock */
-export function nextStep(types, store, examDate) {
-  const path = pathOrder(types).map((t) => ({ t, p: progress(store, t.id, examDate) }));
-  const open = path.find((x) => x.p.done > 0 && !x.p.solo); if (open) return { kind: 'learn', ...open };
-  const core = path.filter((x) => x.t.ev.level <= 1), fresh = core.find((x) => !x.p.solo), due = path.find((x) => x.p.due);
+export function nextStep(types, store, examDate, mockDay) {
+  const path = pathOrder(types).map((t) => ({ t, p: progress(store, t.id, examDate) })), listed = types.some(inCore), ready = (x) => x.p.solo || (x.t.lite && x.p.read);
+  if (mockDay) return { kind: 'mock', today: true };
+  const open = path.find((x) => x.p.done > 0 && !ready(x)); if (open) return { kind: 'learn', ...open };
+  const core = path.filter((x) => (listed ? inCore(x.t) : x.t.ev.level <= 1)), fresh = core.find((x) => !x.p.solo), due = path.find((x) => x.p.due);
   if (due && path.filter((x) => x.p.solo).length % 3 === 0) return { kind: 'review', ...due };
   if (fresh) return { kind: 'learn', ...fresh };
   if (!store.state.mocks.length) return { kind: 'mock' };
   if (due) return { kind: 'review', ...due };
-  const rest = path.find((x) => !x.p.solo); return rest ? { kind: 'learn', ...rest } : { kind: 'mock' };
+  const rest = path.find((x) => !ready(x)); return rest ? { kind: 'learn', ...rest } : { kind: 'mock' };
 }
 
 const yr = (y) => Number((String(y).match(/\d{4}/) || [0])[0]);
@@ -69,13 +72,13 @@ export const dots = (p) => h('span', { class: 'dots', role: 'img', 'aria-label':
 export const evTag = (ev) => h('span', { class: 'tag ' + ev.cls }, ev.text);
 
 /** One word for where a topic stands, the same on the path and in the help. */
-export const stateOf = (p) => (p.safe ? ['safe', 'Sitzt'] : p.due ? ['due', 'Wiederholen'] : p.solo ? ['once', 'Einmal gelöst'] : p.done ? ['started', `Schritt ${p.next + 1} von 3`] : ['new', 'Neu']);
+export const stateOf = (p) => (p.got ? ['once', 'Gelesen'] : p.safe ? ['safe', 'Sitzt'] : p.due ? ['due', 'Wiederholen'] : p.solo ? ['once', 'Einmal gelöst'] : p.done ? ['started', `Schritt ${p.next + 1} von 3`] : ['new', 'Neu']);
 /** Station on the path: three arcs for the three steps, filled once the topic was solved alone. */
 export function station(p, no) {
   const [st] = stateOf(p), R = 21, C = 2 * Math.PI * R, seg = C / 3, gap = 7;
   return h('span', { class: 'stn is-' + st, 'aria-hidden': 'true' },
-    sv('svg', { viewBox: '0 0 48 48', class: 'arcs' }, p.solo ? sv('circle', { cx: 24, cy: 24, r: 22, class: 'full' }) : [0, 1, 2].map((i) => sv('circle', { cx: 24, cy: 24, r: R, class: i < p.done ? 'on' : '', 'stroke-dasharray': `${seg - gap} ${C - seg + gap}`, transform: `rotate(${-90 + i * 120 + (gap / 2 / C) * 360} 24 24)` }))),
-    st === 'due' ? icon('again', 22, 2.3) : p.solo ? icon('check', 24, 2.8) : h('b', {}, no));
+    sv('svg', { viewBox: '0 0 48 48', class: 'arcs' }, p.solo || p.got ? sv('circle', { cx: 24, cy: 24, r: 22, class: 'full' }) : [0, 1, 2].map((i) => sv('circle', { cx: 24, cy: 24, r: R, class: i < p.done ? 'on' : '', 'stroke-dasharray': `${seg - gap} ${C - seg + gap}`, transform: `rotate(${-90 + i * 120 + (gap / 2 / C) * 360} 24 24)` }))),
+    st === 'due' ? icon('again', 22, 2.3) : p.solo || p.got ? icon('check', 24, 2.8) : h('b', {}, no));
 }
 /** The three steps as a small row; now = index of the current one. */
 export const stepRow = (p, now, labels = STEPS) => h('ol', { class: 'steps-mini' }, labels.map((s, i) => { const ok = [p.read, p.guided, p.solo][i]; return h('li', { class: i === now ? 'now' : ok ? 'ok' : '' }, h('i', { 'aria-hidden': 'true' }, ok && i !== now ? icon('check', 14, 3.2) : i + 1), h('span', { class: 'l-full' }, s), h('span', { class: 'l-short' }, SHORT[s] || s)); }));
@@ -84,43 +87,44 @@ export const stepRow = (p, now, labels = STEPS) => h('ol', { class: 'steps-mini'
  * Home page body shared by all subjects: next step, progress and tools, then the path.
  * cfg: {types, store, examDate, totalPts, open(id, step), go(route), tools: nodes, extra, warm, ...}
  */
-export function homeView({ types, store, examDate, totalPts, open, go, note, extra, tools, estimate, pathNote, warm, groups = GROUPS, intro, chapters, order, setOrder, knownOf }) {
-  const n = nextStep(types, store, examDate), all = types.map((t) => progress(store, t.id, examDate)), done = all.filter((p) => p.solo).length, isNew = !done && n.kind === 'learn' && !n.p.done;
+export function homeView({ types, store, examDate, totalPts, open, go, note, extra, tools, estimate, pathNote, warm, groups = GROUPS, core, mockDay, intro, chapters, order, setOrder, knownOf }) {
+  const prog = (t) => { const p = progress(store, t.id, examDate); return t.lite && p.read && !p.solo ? { ...p, got: true } : p; }, main = core ? types.filter(inCore) : types, others = core ? types.filter((t) => !inCore(t)) : [], more = others.filter((t) => { const p = prog(t); return p.solo || p.got; }).length;
+  const n = nextStep(types, store, examDate, mockDay), done = main.map(prog).filter((p) => p.solo).length, isNew = !done && n.kind === 'learn' && !n.p.done;
   const big = (label, fn) => h('button', { class: 'btn primary big', type: 'button', onclick: fn }, label, icon('right', 22, 2.4));
   const fresh = intro && !store.state.settings.steps?._intro?.v && isNew;
   const [eyebrow, ...hero] = fresh
     ? ['Zum Einstieg, 4 Minuten', h('h2', {}, intro), h('p', {}, 'Worum es im Fach geht, wie die Klausur aussieht und wofür es Punkte gibt.'), h('div', { class: 'row' }, big('Einführung starten', () => go('intro')), h('button', { class: 'btn ghost', type: 'button', onclick: () => open(n.t.id, n.p.next) }, 'Direkt zum ersten Thema'))]
     : n.kind === 'mock'
-    ? ['Als Nächstes', h('h2', {}, 'Probeklausur unter Zeit'), h('p', {}, 'Du hast alle häufigen Themen einmal allein gelöst. Jetzt zeigt eine Probeklausur, wo noch Punkte fehlen.'), h('div', { class: 'row' }, big('Zur Probeklausur', () => go('mock')))]
+    ? [n.today ? 'Heute im Plan' : 'Als Nächstes', h('h2', {}, 'Probeklausur unter Zeit'), h('p', {}, n.today ? 'Papier und Stift bereitlegen, Handy weg. Danach nur die Aufgaben, bei denen Punkte fehlen.' : 'Du hast die Kernliste einmal allein gelöst. Jetzt zeigt eine Probeklausur, wo noch Punkte fehlen.'), h('div', { class: 'row' }, big('Zur Probeklausur', () => go(core ? 'mock/next' : 'mock')))]
     : n.kind === 'review'
       ? ['Als Nächstes: Wiederholen', h('h2', {}, n.t.title), h('p', {}, 'Du hast das schon einmal allein geschafft. Mit einer neuen Aufgabe bleibt es hängen.'), h('div', { class: 'row' }, big('Aufgabe lösen', () => open(n.t.id, 2)))]
-      : [`Als Nächstes: Schritt ${n.p.next + 1} von 3`, h('h2', {}, n.t.title), stepRow(n.p, n.p.next), h('p', {}, n.t.base ? 'Ohne sicheres Ableiten verlierst du bei fast jeder Aufgabe Punkte.' : n.t.deck ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und steht in den Folien von Dr. Khan.` : n.t.now && n.t.ev.level === 2 ? `Steht ${n.t.now} und kann deshalb drankommen.` : n.t.ev.level < 3 ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und kam ${n.t.ev.text}.` : 'Gehört zum Stoff, wurde in den alten Klausuren aber noch nie gefragt.'), h('div', { class: 'row' }, big(n.p.done ? 'Weitermachen' : 'Los geht’s', () => open(n.t.id, n.p.next)))];
+      : [n.t.lite ? 'Als Nächstes: nur lesen' : `Als Nächstes: Schritt ${n.p.next + 1} von 3`, h('h2', {}, n.t.title), n.t.lite ? null : stepRow(n.p, n.p.next), h('p', {}, n.t.deck === false ? 'Steht im Kursplan. Folien dazu gibt es noch nicht.' : n.t.base ? 'Ohne sicheres Ableiten verlierst du bei fast jeder Aufgabe Punkte.' : n.t.deck ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und steht in den Folien von Dr. Khan.` : n.t.now && n.t.ev.level === 2 ? `Steht ${n.t.now} und kann deshalb drankommen.` : n.t.ev.level < 3 ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und kam ${n.t.ev.text}.` : 'Gehört zum Stoff, wurde in den alten Klausuren aber noch nie gefragt.'), h('div', { class: 'row' }, big(n.p.done ? 'Weitermachen' : 'Los geht’s', () => open(n.t.id, n.p.next)))];
   let no = 0; const path = pathOrder(types), top = Math.min(...path.map((t) => t.ev.level)), byCh = chapters && order === 'kapitel';
-  const row = (t) => { const p = progress(store, t.id, examDate), now = !fresh && n.t?.id === t.id, [st, word] = stateOf(p); no++;
+  const row = (t) => { const p = prog(t), now = !fresh && n.t?.id === t.id, [st, word] = stateOf(p); no++;
     return h('li', {}, h('button', { class: `topic is-${st}${now ? ' now' : ''}`, type: 'button', 'aria-current': now ? 'step' : null, onclick: () => open(t.id, p.next) },
       station(p, no), h('span', { class: 'tt' }, h('b', {}, t.title), h('span', { class: 'hint' }, t.ev.text + (t.examPts ? ` · etwa ${de(t.examPts)} P.` : ''))),
-      h('span', { class: 'st' }, now ? 'Jetzt' : word), icon('next', 20, 2.2))); };
-  const part = (title, why, list, extra) => { if (!list.length) return null; const ok = list.filter((t) => progress(store, t.id, examDate).solo).length;
+      h('span', { class: 'st' }, now ? 'Jetzt' : t.lite && st === 'new' ? 'Lesen' : word), icon('next', 20, 2.2))); };
+  const part = (title, why, list, extra) => { if (!list.length) return null; const ok = list.filter((t) => { const p = prog(t); return p.solo || p.got; }).length;
     return h('section', { class: 'path' }, h('div', { class: 'path-h' }, h('div', {}, h('h3', {}, title), why ? h('p', { class: 'hint' }, why) : null), h('span', { class: 'path-n' }, `${ok} von ${list.length}`), extra), h('ol', {}, list.map(row))); };
   const chapterList = () => chapters.map(([name, ids], i) => { const k = knownOf(ids);
     return part(name, k.n ? `${k.ok} von ${k.n} Fragen sitzen` : null, ids.map((id) => types.find((t) => t.id === id)).filter(Boolean), k.n ? h('button', { class: 'btn sm', type: 'button', 'aria-label': 'Schnellrunde zu ' + name, onclick: () => go('quiz/k' + i) }, icon('bolt', 20), h('span', {}, 'Schnellrunde')) : null); });
   return h('div', { class: 'home' },
     h('section', { class: 'card hero next' }, h('div', { class: 'hero-pic', 'aria-hidden': 'true' }, subjectIcon(document.body.dataset.subject || 'algo', 210, 1.5)), h('div', { class: 'eyebrow' }, eyebrow), hero),
     h('aside', { class: 'side' },
-      h('section', { class: 'card sum' }, h('div', { class: 'ring-w' }, ring(done / types.length, 76, 9), h('span', {}, `${Math.round((done / types.length) * 100)} %`)), h('div', {}, h('b', {}, `${done} von ${types.length} Themen gelöst`), h('p', { class: 'hint' }, estimate || ''))),
+      h('section', { class: 'card sum' }, h('div', { class: 'ring-w' }, ring(done / main.length, 76, 9), h('span', {}, `${Math.round((done / main.length) * 100)} %`)), h('div', {}, h('b', {}, core ? `${done} von ${main.length} Kernthemen gelöst` : `${done} von ${types.length} Themen gelöst`), h('p', { class: 'hint' }, more ? `Dazu ${more} von ${others.length} weiteren. ` : '', estimate || ''))),
       warm, tools?.length ? h('nav', { class: 'tools', 'aria-label': 'Üben und nachsehen' }, tools) : null, note ? h('p', { class: 'note' }, note) : null, extra,
       h('details', { class: 'howto' }, h('summary', {}, icon('info', 22), 'So lernst du hier'), howSteps(), h('p', {}, intro ? [h('a', { href: '#intro' }, 'Einführung nochmal ansehen'), ' · '] : null, h('a', { href: '#help' }, 'Ausführliche Hilfe')))),
     h('section', { class: 'way' }, h('div', { class: 'way-h' }, h('h2', { id: 'themen' }, 'Dein Weg'),
       chapters ? h('div', { class: 'seg', role: 'group', 'aria-label': 'Sortierung' }, [['wichtig', 'Nach Klausur'], ['kapitel', 'Nach Kapitel']].map(([id, l]) => h('button', { type: 'button', class: (order === id ? 'on' : ''), 'aria-pressed': String(order === id), onclick: () => setOrder(id) }, l))) : null),
       h('p', { class: 'hint' }, byCh ? 'In der Reihenfolge der Vorlesung. So bleibt kein Kapitel liegen.' : pathNote || 'Von oben nach unten. Die Reihenfolge kommt aus den alten Klausuren.'),
-      byCh ? chapterList() : groups.map(([g, why], l) => part(l === top ? groups[0][0] : g, why, path.filter((t) => t.ev.level === l)))));
+      byCh ? chapterList() : core ? [part(core[0], core[1], path.filter(inCore)), part(core[2], core[3], path.filter((t) => !inCore(t)))] : groups.map(([g, why], l) => part(l === top ? groups[0][0] : g, why, path.filter((t) => t.ev.level === l)))));
 }
 /** Icon tile: name and one line what it is for. */
 export const tool = (pic, name, text, go) => h(typeof go === 'string' ? 'a' : 'button', { class: 'tool', ...(typeof go === 'string' ? { href: go, ...(go.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {}) } : { type: 'button', onclick: go }) }, h('span', { class: 'mark soft' }, icon(pic, 23)), h('span', {}, h('b', {}, name), h('small', {}, text)));
 const howSteps = () => h('ol', { class: 'how' },
   h('li', {}, h('b', {}, 'Erklärung. '), 'Was wird gefragt, was bedeuten die Wörter, wie geht es Schritt für Schritt.'),
-  h('li', {}, h('b', {}, 'Zusammen lösen. '), 'Eine Aufgabe in kleinen Schritten, mit Hilfe bei jedem Schritt.'),
-  h('li', {}, h('b', {}, 'Allein lösen. '), 'Eine neue Aufgabe wie in der Klausur, danach siehst du deine Punkte und die Lösung.'));
+  h('li', {}, h('b', {}, 'Zusammen lösen. '), 'Eine Aufgabe in kleinen Schritten. Du schreibst jeden Schritt erst selbst auf und deckst ihn dann auf.'),
+  h('li', {}, h('b', {}, 'Allein lösen. '), 'Eine Aufgabe in der Form der Klausur, am besten auf Papier. Danach siehst du deine Punkte und die Lösung.'));
 
 const SHORT = { 'Zusammen lösen': 'Zusammen', 'Allein lösen': 'Allein', 'Echte Klausur': 'Klausur' };
 /** Top bar of a topic: close, name, one quiet line of facts and the steps. tabs: [[id,label]]; extra: nodes on the right */
@@ -137,7 +141,7 @@ export const helpView = ({ places, sure, start, theme }) => [
   h('section', { class: 'card' }, h('h2', {}, 'In drei Schritten pro Thema'), howSteps(), h('p', {}, 'Du musst nichts auswählen: Auf der Startseite steht immer dein nächster Schritt. ', h('a', { href: '#home' }, 'Zur Startseite'))),
   h('section', { class: 'card' }, h('h2', {}, 'Wo finde ich was?'), places.map(([r, n, x]) => h('a', { class: 'place', href: r }, h('span', { class: 'mark soft' }, icon(n === 'Thema antippen' ? 'pair' : PLACE[r.replace('#', '')] || (n === 'Blatt-Prüfer' ? 'photo' : 'grid'), 22)), h('span', {}, h('b', {}, n), h('span', { class: 'hint' }, x)), icon('next', 20, 2.2)))),
   h('section', { class: 'card' }, h('h2', {}, 'Was kommt in der Klausur?'), h('p', {}, sure), h('dl', { class: 'legend' },
-    [[evTag({ text: 'in 5 von 5 alten Klausuren', cls: 'p' }), 'Zuerst lernen. Kam fast immer.'], [evTag({ text: 'in 2 von 5 alten Klausuren', cls: 'a' }), 'Danach lernen.'], [evTag({ text: 'im Stoff, noch nie gefragt', cls: '' }), 'Zum Schluss. Kann trotzdem kommen.'],
+    [[evTag({ text: 'in fast allen alten Klausuren', cls: 'p' }), 'Kam fast immer.'], [evTag({ text: 'in mehreren alten Klausuren', cls: 'a' }), 'Kam öfter.'], [evTag({ text: 'im Stoff, noch nie gefragt', cls: '' }), 'Kann trotzdem kommen.'],
       [station({ done: 2 }, 4), 'Zwei von drei Schritten geschafft.'], [station({ done: 3, solo: 1 }), 'Einmal allein gelöst.'], [station({ done: 3, solo: 1, due: 1 }), 'Heute wiederholen.'], [station({ done: 3, solo: 1, safe: 1 }), 'Sitzt: drei verschiedene Aufgaben richtig, mit Pause dazwischen.']].map(([a, b]) => [h('dt', {}, a), h('dd', {}, b)]))),
   start ? h('section', { class: 'card' }, h('h2', {}, 'Wenn wenig Zeit ist'), h('p', {}, start)) : null,
   theme ? h('p', {}, h('button', { class: 'btn', type: 'button', onclick: theme }, icon('auto', 20), 'Hell oder dunkel umschalten')) : null];

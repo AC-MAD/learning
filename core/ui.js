@@ -390,11 +390,12 @@ export function codeView(code, opts = {}) {
 export function rubricSelfMark(criteria, onChange) {
   const checked = criteria.map(() => false);
   const totalMax = criteria.reduce((s, c) => s + c.pts, 0);
-  const sumEl = h('span', { class: 'rubric-sum' }, `0 / ${totalMax} P.`);
+  const de = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
+  const sumEl = h('span', { class: 'rubric-sum' }, `0 / ${de(totalMax)} P.`);
 
   const update = () => {
     const got = Math.round(criteria.reduce((s, c, i) => s + (checked[i] ? c.pts : 0), 0) * 10) / 10;
-    sumEl.textContent = `${got} / ${totalMax} P.`;
+    sumEl.textContent = `${de(got)} / ${de(totalMax)} P.`;
     if (onChange) onChange({ got, max: totalMax, checked: checked.slice() });
   };
 
@@ -403,7 +404,7 @@ export function rubricSelfMark(criteria, onChange) {
     return h('label', { class: 'rubric-item' },
       cb,
       h('span', { class: 'rubric-tx' }, c.label, c.hint ? h('small', { class: 'hint' }, ' — ' + c.hint) : null),
-      h('span', { class: 'rubric-pts' }, `${c.pts} P.`)
+      h('span', { class: 'rubric-pts' }, `${de(c.pts)} P.`)
     );
   });
 

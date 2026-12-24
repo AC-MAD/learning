@@ -7,15 +7,18 @@ import { newSeed } from './rng.js';
 import { expectedPoints, computePriorities, masteryProgress, nextDueAfter } from './schedule.js';
 import { SUBJECTS, daysLeft, percent } from './subjects.js';
 import { GENS } from './gens.js';
-import { gradeTask, checkField, showAnswer, rubricOf } from './answer.js';
+import { gradeTask, checkField, showAnswer, rubricOf, missingUnit } from './answer.js';
 import { loadData } from './vault.js';
 import { attachSync } from './sync.js';
 import { SKILLS, skillState, errorsPage, warmCard, whyChips } from './errors.js';
 import { PAPER, paperLink, examLink } from './paper-url.js';
 import { figure as picture } from './figs.js';
 import { player, toScreens, fromLesson, recall, roundView, introScreens, known, EN } from './walk.js';
-import { flagged, GROUPS, homeView, helpView, topicHead, lessonView, peek, progress, markStep, nextStep, tool, trick } from './journey.js';
+import { flagged, homeView, helpView, topicHead, lessonView, peek, progress, markStep, nextStep, tool, trick } from './journey.js';
 import { icon, subjectIcon, ring } from './icons.js';
+import { FORM, DRAW, formTasks, isMockTask, inForm, coreIndex, readOnly } from './topics.js';
+import { SHEET } from './sheets.js';
+import { mockToday } from './plan.js';
 import { focusTop, openSheet, foot, ibtn, glide } from './focus.js';
 
 const S = SUBJECTS.find((s) => s.id === document.body.dataset.subject);
@@ -60,9 +63,11 @@ const ptsOf = (it) => Number(it.points) > 0 ? Number(it.points) : Math.max(2, Ma
 const cardsOf = (t) => D.knowledge.filter((k) => (k.types || []).includes(t.id));
 const notesOf = (t) => cardsOf(t).filter((k) => k.explain); // with a text to read, not only questions
 const minutesFor = (p) => Math.max(1, Math.round((p * S.minutes) / S.points));
-const attempt = (type, mode, seed, got, max, firstError) => {
-  store.recordAttempt({ type, mode, seed, got, max, ok: got >= max * 0.8, firstError });
-  store.setNextDue(type, nextDueAfter(store.state.mastery[type].intervalIdx, got >= max * 0.8, S.date));
+/** The quick calculation of a drawing or writing topic is kept apart: it never makes the topic solved. */
+const attempt = (type, mode, seed, got, max, firstError, min) => {
+  const quick = !inForm(type, seed);
+  store.recordAttempt({ type: quick ? 'kurz:' + type : type, mode, seed, got, max, ok: got >= max * 0.8, firstError, min });
+  if (!quick) store.setNextDue(type, nextDueAfter(store.state.mastery[type].intervalIdx, got >= max * 0.8, S.date));
 };
 
 /* ---------- widgets ---------- */
@@ -78,10 +83,10 @@ function genWidget(task, pts = task.points) {
       marks[f.id] = h('div', { class: 'small-line', 'aria-live': 'polite' });
       return h('div', { class: 'field' }, h('label', { for: id }, f.label), inputs[f.id], marks[f.id]);
     }))));
-  return { ...parts, auto: true, pts, filled: () => Object.values(inputs).some((i) => i.value.trim()),
+  return { ...parts, auto: true, pts, filled: () => Object.values(inputs).some((i) => i.value.trim()), get: () => Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value])), set: (v) => Object.entries(v || {}).forEach(([k, x]) => { if (inputs[k]) inputs[k].value = x; }),
     grade() {
       const raws = Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value])), g = gradeTask(task, raws, pts);
-      task.fields.forEach((f, i) => { inputs[f.id].classList.add(g.ok[i] ? 'ok' : 'no'); inputs[f.id].disabled = true; marks[f.id].replaceChildren(g.ok[i] ? h('span', { class: 'ok-t mark-l' }, icon('check', 16, 3), 'richtig') : h('span', { class: 'no-t mark-l' }, icon('cross', 16, 3), h('span', {}, 'richtig wäre: ', h('b', {}, showAnswer(f))))); });
+      task.fields.forEach((f, i) => { inputs[f.id].classList.add(g.ok[i] ? 'ok' : 'no'); inputs[f.id].disabled = true; const u = missingUnit(f, raws[f.id]); marks[f.id].replaceChildren(g.ok[i] ? h('span', { class: 'ok-t mark-l' }, icon('check', 16, 3), u ? `richtig, in der Klausur mit Einheit: ${u}` : 'richtig') : h('span', { class: 'no-t mark-l' }, icon('cross', 16, 3), h('span', {}, 'richtig wäre: ', h('b', {}, showAnswer(f))))); });
       return { ...g, firstError: g.first?.label || null };
     },
     solution: () => h('div', { class: 'sol' }, h('h3', {}, 'Lösungsweg'), stepList(task.steps), task.trap ? warn('Typischer Fehler: ' + task.trap) : null) };
@@ -100,37 +105,46 @@ const plotView = (p) => {
 };
 const tabView = (t) => h('div', { class: 'tbl-scroll' }, h('table', { class: 'tableau' }, h('tr', {}, t.head.map((c) => h('th', {}, c))), t.rows.map((r, i) => h('tr', { class: i === t.rows.length - 1 ? 'zrow' : '' }, r.map((c, j) => h('td', { class: t.mark && t.mark[0] === i && t.mark[1] === j ? 'pivot' : '' }, c))))));
 
-function openWidget(it, pts = ptsOf(it)) {
+/** Printed sheet of the exam, for example the ASCII table. */
+const sheetOf = (type) => { const s = SHEET[type]; return s ? h('details', { class: 'peek' }, h('summary', {}, icon('sheet', 21), 'Beiblatt: ' + s[1]), picture({ k: s[0] })) : null; };
+/** Text and result of the part before, when a task builds on it. */
+const basisOf = (it) => { const b = it.needs && D.protocol.find((p) => p.id === it.needs); return b ? h('div', { class: 'basis' }, h('p', { class: 'eyebrow' }, 'Aus dem Aufgabenteil davor'), text(b.prompt), h('details', { class: 'peek' }, h('summary', {}, icon('eye', 21), 'Ergebnis davon ansehen'), b.draw ? picture(b.draw) : text(b.solution))) : null; };
+/** The picture belongs to the solution, it never stands next to an open task. */
+const solPic = (it) => (it.draw ? picture(it.draw) : it.given || SHEET[it.type] ? null : figure(it.figure));
+function openWidget(it, pts = ptsOf(it), { exam, whole } = {}) {
   const ta = h('textarea', { placeholder: S.lang === 'en' ? 'Write your answer in English, as in the exam …' : 'Antwort wie in der Klausur ausformulieren …', 'aria-label': 'Deine Antwort' });
-  const pad = createPad({ collapsed: true, height: 300 });
+  const pad = createPad({ collapsed: exam || !DRAW.includes(it.type), height: DRAW.includes(it.type) ? 420 : 300 });
   let rub = null;
-  return { ...split(h('div', { class: 'task-q' }, text(it.prompt), it.figure && it.kind !== 'derived' && !/diagram|→|--/.test(String(typeof it.figure === 'string' ? it.figure : '')) ? figure(it.figure) : null), h('div', { class: 'task-a' }, ta, pad.el)), auto: false, pts,
+  return { ...split(h('div', { class: 'task-q' }, whole ? null : basisOf(it), text(it.prompt), it.given ? picture(it.given) : null, sheetOf(it.type)), h('div', { class: 'task-a' }, ta, pad.el)), auto: false, pts,
+    get: () => ({ t: ta.value, p: pad.data() }), set: (v) => { ta.value = v?.t || ''; pad.load(v?.p); },
     filled: () => ta.value.trim().length > 0 || pad.hasInk(), typed: () => ta.value.trim(),
-    solution: () => ((ta.readOnly = true), h('div', { class: 'sol' }, h('h3', {}, 'Musterlösung'), text(it.solution), it.draw ? picture(it.draw) : it.figure ? figure(it.figure) : null, it.steps?.length ? h('details', {}, h('summary', {}, 'Lösungsweg'), stepList(it.steps)) : null, keyNote(it))),
+    solution: () => ((ta.readOnly = true), h('div', { class: 'sol' }, h('h3', {}, 'Musterlösung'), text(it.solution), solPic(it), it.steps?.length ? h('details', {}, h('summary', {}, 'Lösungsweg'), stepList(it.steps)) : null, keyNote(it))),
     rubric(onChange) { rub = rubricSelfMark(rubricOf(it, pts), onChange); return rub.el; },
     score: () => rub ? Math.min(pts, r1(rub.getScore().got)) : 0 };
 }
 
 /* ---------- one task with check, feedback and next ---------- */
 function newTask(typeId, mode, avoid) {
-  const g = gens[typeId], old = realItems(typeId), its = mode === 'original' && old.length ? old : itemsOf(typeId);
-  if (g && (mode !== 'original')) { const seed = newSeed(); const t = pick(g)(seed); return { w: genWidget(t), seed: `${t.type}:${seed}`, badge: originBadge('derived', t.seenIn?.length ? `Neue Zahlen, Aufgabentyp aus ${t.seenIn.join(', ')}` : 'Neue Zahlen, Thema der Übungsblätter dieses Jahres'), t }; }
+  const g = gens[typeId], F = FORM[typeId], all = itemsOf(typeId), fair = all.filter((i) => !isMockTask(i)), own = fair.filter((i) => i.origin === 'derived'), old = realItems(typeId), turn = (store.state.runs[typeId]?.n || 0) % 3 === 2;
+  const form = F && mode !== 'kurz' && mode !== 'original' ? formTasks(typeId, all) : null, text3 = g && !F && own.length && turn; // every third task of a calculation topic is a whole text task
+  const its = mode === 'original' && old.length ? old : form || (text3 ? own : fair.length ? fair : all);
+  if (g && mode !== 'original' && !form && !text3) { const seed = newSeed(); const t = pick(g)(seed); const w = genWidget(t), sh = sheetOf(typeId); if (sh) w.q.append(sh); return { w, seed: `${t.type}:${seed}`, badge: originBadge('derived', t.seenIn?.length ? `Neue Zahlen, Aufgabentyp aus ${t.seenIn.join(', ')}` : 'Neue Zahlen, Thema der Übungsblätter dieses Jahres'), t }; }
   if (!its.length) return null;
   const seen = (it) => store.state.attempts.filter((a) => a.seed === it.id).length;
   const pool = its.filter((i) => i.id !== avoid), min = Math.min(...(pool.length ? pool : its).map(seen));
-  const it = pick((pool.length ? pool : its).filter((i) => seen(i) === min));
+  const next = (pool.length ? pool : its).filter((i) => seen(i) === min), it = form ? next[0] : pick(next);
   return { w: openWidget(it), seed: it.id, badge: originBadge(it.origin, srcText(it)), it };
 }
 function taskCard(typeId, mode, avoid, onNext, hide) {
   const t = newTask(typeId, mode, avoid);
   if (!t) return h('div', { class: 'card' }, 'Zu diesem Typ gibt es noch keine Aufgabe.');
-  const out = h('div', { class: 'after' }), started = Date.now(); let helped = false;
+  const out = h('div', { class: 'after' }), started = Date.now(), F = t.it && FORM[typeId]; let helped = false;
   const done = (got, first) => {
-    attempt(typeId, helped ? 'help' : 'solo', t.seed, got, t.w.pts, first);
-    const min = (Date.now() - started) / 6e4, target = minutesFor(t.w.pts), late = min > target * 1.15;
+    const min = (Date.now() - started) / 6e4; attempt(typeId, helped ? 'help' : 'solo', t.seed, got, t.w.pts, first, min);
+    const target = minutesFor(t.w.pts), late = min > target * 1.15;
     return h('p', { class: 'took ' + (late ? 'or-t' : 'hint') }, icon('clock', 19), h('span', {}, helped ? 'Mit Hilfe gelöst. Jetzt eine ohne. ' : '', `${min < 1 ? 'Unter einer Minute' : de(min) + ' min'} gebraucht, in der Klausur hast du dafür etwa ${target} min.`));
   };
-  const after = (weak) => bar.replaceChildren(weak ? ibtn('book', 'Erklärung ansehen', () => toTopic(typeId), 'ghost') : '', ibtn('>right', 'Nächste Aufgabe', onNext, 'primary'));
+  const after = (weak) => bar.replaceChildren(weak ? ibtn('book', 'Erklärung ansehen', () => toTopic(typeId), 'ghost') : F && gens[typeId] && !hide ? ibtn('bolt', F.quick, () => app.navigate(`train/${encodeURIComponent(typeId)}/kurz`), 'ghost') : '', ibtn('>right', 'Nächste Aufgabe', onNext, 'primary'));
   const check = btn('Prüfen', () => {
     alt.remove();
     if (t.w.auto) {
@@ -144,6 +158,8 @@ function taskCard(typeId, mode, avoid, onNext, hide) {
   }, 'primary'), bar = foot(check);
   const alt = h('div', { class: 'alt' }, PAPER && t.t && !['termsTrueFalse', 'integralChoice'].includes(t.t.type) ? h('a', { class: 'btn ghost', href: paperLink(S.id, t.t), target: '_blank', rel: 'noopener' }, icon('photo', 21), 'Auf Papier lösen, Foto prüfen') : null, PAPER && t.it ? examButton(t.w, t.it) : null);
   t.w.q.prepend(h('div', { class: 'mock-card-head' }, t.badge, h('span', { class: 'hint' }, `${de(t.w.pts)} P. · Zielzeit ${minutesFor(t.w.pts)} min`)));
+  if (F && !hide) t.w.q.append(h('p', { class: 'note onpaper' }, icon('pen', 21), h('span', {}, h('b', {}, S.lang === 'en' ? 'On paper, as in the exam. ' : 'Auf Papier, wie in der Klausur. '), F.say)));
+  if (mode === 'kurz') t.w.q.prepend(h('p', { class: 'note onpaper' }, icon('bolt', 21), h('span', {}, 'Zum Festigen. Als gelöst zählt das Thema erst mit der ganzen Klausuraufgabe.')));
   if (!hide) t.w.q.append(peek(D.learn?.walk?.[typeId]?.r || D.lessons?.[typeId]?.steps, () => { helped = true; }) || '');
   t.w.a.append(out);
   return h('section', { class: 'card task-card' }, t.w.el, bar, alt.firstChild ? alt : null);
@@ -156,11 +172,15 @@ function examButton(w, it) {
 
 /* ---------- pages ---------- */
 const head = (title, lead) => [h('div', { class: 'page-head' }, h('h1', {}, title)), lead ? h('p', { class: 'lead' }, lead) : null];
-const dueCards = () => { const now = Date.now(); return D.knowledge.flatMap((k) => (k.questions || []).map((q, i) => ({ k, q, id: `card:${k.id}:${i}` }))).filter((c) => (store.state.mastery[c.id]?.nextDue || 0) <= now); };
+const begun = (id) => Boolean(store.state.settings.steps?.[id] || store.state.mastery[id]);
+/** Cards wait for you only after you opened their topic; a new card is no backlog. */
+const dueCards = () => { const now = Date.now(); return D.knowledge.flatMap((k) => (k.questions || []).map((q, i) => ({ k, q, id: `card:${k.id}:${i}` }))).filter((c) => { const m = store.state.mastery[c.id]; return m ? (m.nextDue || 0) <= now : (c.k.types || []).some(begun); }); };
 
 /** Title without the parts in brackets, also nested ones. */
 const shortTitle = (s) => { let t = s, o; do { o = t; t = t.replace(/\s*\([^()]*\)/g, ''); } while (t !== o); return t.replace(/[\s,;:]+$/, '').trim() || s; };
-const topics = () => BP.types.map((t) => ({ ...t, title: shortTitle(t.title), ev: flagged(t, BP.examCount) }));
+const topics = () => BP.types.map((t) => ({ ...t, title: shortTitle(t.title), ev: flagged(t, BP.examCount), core: coreIndex(S.id, t.id), lite: readOnly(S.id, t.id) }));
+/** The plan has a mock exam today and it is not written yet. */
+const mockDue = () => mockToday(S.id) && !store.state.mocks.some((m) => new Date(m.t).toDateString() === new Date().toDateString());
 const MODES = [['verstehen', 'Erklärung'], ['gefuehrt', 'Zusammen lösen'], ['solo', 'Allein lösen'], ['original', 'Echte Klausur']];
 const toTopic = (id, step = 0) => app.navigate(`train/${encodeURIComponent(id)}/${MODES[step][0]}`);
 const realItems = (id) => itemsOf(id).filter((i) => i.origin !== 'derived');
@@ -170,22 +190,23 @@ const subHead = (n) => h('header', { class: 'sub-head' }, h('div', { class: 'bar
   h('span', { class: 'mark' }, subjectIcon(S.id, 38)), h('div', {}, h('h1', {}, S.name), h('p', { class: 'lead' }, h('b', {}, n > 1 ? `Noch ${n} Tage` : n === 1 ? 'Morgen' : n === 0 ? 'Heute' : 'Geschrieben'), h('span', {}, new Date(S.date).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })), h('span', {}, `${S.minutes} Minuten, ${S.points} Punkte`), h('span', { title: S.weight }, `${percent(S.share)} % der Endnote`))));
 /** Straight to the next step, used by the big button of the hub. */
 function jump() {
-  const n = nextStep(topics(), store, S.date), fresh = D.learn?.intro && !store.state.settings.steps?._intro?.v && n.kind === 'learn' && !n.p.done && !topics().some((t) => progress(store, t.id, S.date).solo);
-  location.replace('#' + (fresh ? 'intro' : n.kind === 'mock' ? 'mock' : `train/${encodeURIComponent(n.t.id)}/${MODES[n.kind === 'review' ? 2 : n.p.next][0]}`));
+  const n = nextStep(topics(), store, S.date, mockDue()), fresh = D.learn?.intro && !store.state.settings.steps?._intro?.v && n.kind === 'learn' && !n.p.done && !topics().some((t) => progress(store, t.id, S.date).solo);
+  location.replace('#' + (fresh ? 'intro' : n.kind === 'mock' ? 'mock/next' : `train/${encodeURIComponent(n.t.id)}/${MODES[n.kind === 'review' ? 2 : n.p.next][0]}`));
 }
 function home() {
+  if (pending()) return;
   const n = daysLeft(S.date), ep = expectedPoints(BP, store.state, S.date), est = Math.min(S.points, ep.byType.reduce((s, t) => s + t.examPts * Math.min(1, t.freq / BP.examCount) * t.confidence / 100, 0) * S.points / BP.rawSum), due = dueCards().length, go = (r) => () => app.navigate(r), last = store.state.mocks.at(-1);
   app.setPage(subHead(n),
-    homeView({ types: topics(), store, examDate: S.date, totalPts: S.points, open: toTopic, go: (r) => app.navigate(r), note: D.learn?.intro ? null : S.note, intro: D.learn?.intro?.title, chapters: D.learn?.chapters, order: store.state.settings.order || (S.id === 'logistik' ? 'kapitel' : 'wichtig'), setOrder: (o) => { const y = scrollY; store.setSetting('order', o); home(); scrollTo(0, y); }, knownOf: (ids) => known(D.learn, store, ids), warm: MA ? warmCard(store, (id) => app.navigate(id ? 'errors/' + id : 'errors')) : null, groups: MA ? [[GROUPS[0][0], 'Kam fast in jeder alten Klausur oder ist die Grundlage dafür.'], GROUPS[1], ['Auch lernen', 'Steht auf den Übungsblättern dieses Jahres. Bei AlgoDat kamen genau solche Themen dran.'], ['Zum Schluss', 'Kam früher vor, steht aber nicht mehr im Skript.']] : S.id === 'marketing' ? [[GROUPS[0][0], 'Eigene Folien von Dr. Khan, und auch früher oft gefragt.'], ['Genauso wichtig', 'Eigene Folien von Dr. Khan. Der frühere Dozent hat es kaum gefragt, das sagt über seine Klausur nichts.'], GROUPS[2], ['Zum Schluss', 'Dazu gibt es bisher keine Folien von Dr. Khan.']] : GROUPS,
-      pathNote: S.id === 'marketing' ? 'Von oben nach unten lernen. Grundlage sind die Folien von Dr. Khan. Alte Klausuren sind nur ein Hinweis, sie stammen vom früheren Dozenten.' : null,
+    homeView({ types: topics(), store, examDate: S.date, totalPts: S.points, mockDay: mockDue(), open: toTopic, go: (r) => app.navigate(r), note: D.learn?.intro ? null : S.note, intro: D.learn?.intro?.title, chapters: D.learn?.chapters, order: store.state.settings.order || 'wichtig', setOrder: (o) => { const y = scrollY; store.setSetting('order', o); home(); scrollTo(0, y); }, knownOf: (ids) => known(D.learn, store, ids), warm: MA ? warmCard(store, (id) => app.navigate(id ? 'errors/' + id : 'errors')) : null, core: ['Kernliste', S.id === 'marketing' ? 'Diese Themen ganz: alle drei Schritte, die Antworten auf Englisch mit der Hand.' : 'Diese Themen ganz: alle drei Schritte. Sie bringen die meisten Punkte.', ...(MA ? ['Danach', 'Übungsblätter dieses Jahres und ältere Aufgaben. Je Thema eine Aufgabe reicht.'] : ['Nur Erklärung lesen', S.id === 'marketing' ? 'Gehört auch zum Stoff. Dr. Khans Klausur kennt noch niemand, deshalb einmal lesen.' : 'Gehört auch zum Stoff. Einmal lesen reicht, mehr nur, wenn Zeit bleibt.'])],
+      pathNote: S.id === 'marketing' ? 'Zuerst die Kernliste. Alte Klausuren sind nur ein Hinweis, sie stammen vom früheren Dozenten.' : 'Zuerst die Kernliste. Sie folgt den alten Klausuren und den Punkten.',
       estimate: (ep.hasData ? `Geschätzt schaffst du gerade etwa ${Math.round(est)} von ${S.points} Punkten.` : 'Nach den ersten Aufgaben steht hier eine Schätzung deiner Punkte.') + (last ? ` Letzte Probeklausur: ${de(last.got)} von ${de(last.max)}.` : ''),
-      tools: [D.learn ? tool('bolt', 'Schnellrunde', '10 Fragen, 3 Minuten', go('quiz')) : null, tool('cards', 'Karteikarten', due ? `${due} warten auf dich` : 'Heute alles erledigt', go('cards')), tool('exam', 'Probeklausur', `${S.minutes} Minuten mit Uhr`, go('mock')), tool('mix', 'Gemischt', 'Thema selbst erkennen', go('mixed')), tool('sheet', S.sheet ? 'Spickzettel' : 'Merkblatt', S.sheet ? 'Dein A5-Blatt planen' : 'Das Wichtigste, zum Drucken', go('sheet')), PAPER ? tool('photo', 'Blatt-Prüfer', 'Foto vom Lösungsweg', PAPER) : null].filter(Boolean) }));
+      tools: [D.learn ? tool('bolt', 'Schnellrunde', '10 Fragen, 3 Minuten', go('quiz')) : null, tool('cards', 'Karteikarten', due ? `${due} aus deinen Themen` : Object.keys(store.state.settings.steps || {}).some((k) => k !== '_intro') ? 'Heute alles erledigt' : 'Kommen nach dem ersten Thema', go('cards')), tool('exam', 'Probeklausur', `${S.minutes} Minuten mit Uhr`, go('mock')), tool('mix', 'Gemischt', 'Thema selbst erkennen', go('mixed')), tool('sheet', S.sheet ? 'Spickzettel' : 'Merkblatt', S.sheet ? 'Dein A5-Blatt planen' : 'Das Wichtigste, zum Drucken', go('sheet')), PAPER ? tool('photo', 'Blatt-Prüfer', 'Foto vom Lösungsweg', PAPER) : null].filter(Boolean) }));
 }
 function help() {
   app.setPage(helpView({ theme: () => app.cycleTheme(),
     sure: S.id === 'marketing' ? 'Das weiß vorher niemand. Dr. Khan ist neu, seine Klausur kennt noch keiner. Die alten Klausuren sind vom früheren Dozenten und zeigen nur, welche Themen wichtig sind. Lerne deshalb auch die Themen weiter unten.' : `Das weiß vorher niemand. Grundlage sind ${BP.examCount} alte Klausuren und Gedächtnisprotokolle. Bei jedem Thema steht, in wie vielen davon es vorkam.`,
     places: [['#home', 'Start', 'Dein nächster Schritt und alle Themen.'], ['#home', 'Thema antippen', 'Erklärung, gemeinsames Lösen, eigene Aufgaben und echte Klausuraufgaben dazu.'], ...(D.learn ? [['#intro', 'Einführung', 'Worum es im Fach geht, wie die Klausur aussieht und wofür es Punkte gibt.'], ['#quiz', 'Schnellrunde', 'Zehn Fragen quer durch alle Kapitel, etwa drei Minuten. Falsche Fragen kommen zuerst wieder.']] : []), ['#cards', 'Karteikarten', 'Kurze Fragen zum Auswendiglernen. Was du nicht wusstest, kommt wieder.'], ['#mock', 'Probeklausur', `${S.minutes} Minuten mit Uhr: eine alte Klausur oder eine neu gemischte.`], ...(MA ? [['#errors', 'Fehlertraining', 'Zehn kurze Übungen zu den Fehlern aus deinen eigenen Rechnungen.']] : []), ...(PAPER ? [[PAPER, 'Blatt-Prüfer', 'Auf Papier lösen, Foto hochladen, Claude zeigt die erste falsche Zeile.']] : []), ['#sheet', S.sheet ? 'Spickzettel' : 'Merkblatt', S.sheet ? 'Hilft dir, dein erlaubtes A5-Blatt zu planen.' : 'Das Wichtigste auf einer Seite, zum Drucken.'], ['#mixed', 'Gemischte Aufgaben', 'Das Thema steht nicht dabei, wie in der Klausur.'], ['../', 'Alle Fächer', 'Tagesplan für alle Klausuren und Sicherung deines Lernstands.']],
-    start: 'Nimm nur die Themen unter „Zuerst lernen“ (Sortierung „Nach Klausur“), jeweils alle drei Schritte. Danach eine Probeklausur und die Themen, bei denen Punkte fehlten.' }));
+    start: 'Nimm nur die Kernliste, jeweils alle drei Schritte. Danach eine Probeklausur und die Themen, bei denen Punkte fehlten. Von allen anderen Themen reicht die Erklärung.' }));
 }
 /** Long paragraphs become one point per line, so nobody has to read a wall of text. */
 const points = (s) => s.replace(/\s+\((\d)\)\s+/g, '\u0000').split(/\u0000|(?<=[a-zäöüß)“"*%]{2}[.!?])(?<!\b(?:bzw|usw|etc|vgl|sog|evtl|inkl|ggf|Abb|Nr|Mio|Mrd|Std|Min|ca|Art|Dr)\.)\s+(?=[A-ZÄÖÜ„*])/).map((x) => x.trim()).filter(Boolean);
@@ -197,16 +218,16 @@ function train(param) {
   if (!param) return void app.navigate('home');
   const [rawId, m] = param.split('/'), t = topics().find((x) => x.id === decodeURIComponent(rawId)), mode = m || 'verstehen';
   if (!t) return app.navigate('home');
-  const body = h('div', {}), real = realItems(t.id), go = (x) => app.navigate(`train/${rawId}/${x}`);
+  const body = h('div', {}), real = realItems(t.id), go = (x) => app.navigate(`train/${rawId}/${x}`), lite = t.lite && !store.state.mastery[t.id];
   const next = (avoid) => { const c = taskCard(t.id, mode, avoid, () => next()); body.replaceChildren(c); window.scrollTo(0, 0); };
   const W = D.learn?.walk?.[t.id];
-  let extra = null; const hd = () => topicHead({ t, p: progress(store, t.id, S.date), totalPts: S.points, mode, tabs: MODES.filter(([id]) => id !== 'original' || real.length), go, extra });
+  let extra = null; const hd = () => topicHead({ t, p: progress(store, t.id, S.date), totalPts: S.points, mode: mode === 'kurz' ? 'solo' : mode, tabs: MODES.filter(([id]) => id !== 'original' || real.length), go, extra });
   if (mode === 'verstehen' && (W || D.lessons?.[t.id])) {
-    const L = D.lessons?.[t.id], ks = notesOf(t), year = (p) => parseInt(String(p.year).match(/\d{4}/)?.[0]) || 0, ask = real.slice().sort((a, b) => year(b) - year(a))[0], done = () => { markStep(store, t.id, 'v'); go('gefuehrt'); };
+    const L = D.lessons?.[t.id], ks = notesOf(t), year = (p) => parseInt(String(p.year).match(/\d{4}/)?.[0]) || 0, ask = real.slice().sort((a, b) => year(b) - year(a))[0], done = () => { markStep(store, t.id, 'v'); if (lite) jump(); else go('gefuehrt'); };
     const screens = [...(W ? toScreens(W) : fromLesson(L)), ask ? { h: 'So wurde das gefragt', el: () => h('div', {}, h('p', { class: 'hint' }, srcText(ask) + (ask.points ? ` · ${de(ask.points)} Punkte` : '')), h('div', { class: 'paper' }, text(ask.prompt)), h('p', {}, 'Lies nur die Aufgabe. Weißt du, womit du anfängst?')) } : null, recall(t.title, W, L)].filter(Boolean);
     const read = () => openSheet('Zum Nachlesen', h('h3', {}, t.title), h('p', { class: 'hint' }, [t.topic && t.topic !== t.id ? 'Stoff: ' + t.topic : '', t.years.length ? 'Kam in: ' + t.years.join(', ') : ''].filter(Boolean).join(' · ')), L ? lessonView(L) : W ? h('section', { class: 'lesson' }, h('ol', { class: 'how' }, W.r.map((x) => h('li', {}, inline(x)))), trick(W.m)) : null, ...ks.map((k) => h('details', { class: 'more' }, h('summary', {}, 'Mehr dazu: ' + k.title), knowledgeCard(k))));
     extra = h('button', { class: 'btn sm ghost read-b', type: 'button', 'aria-label': 'Zum Nachlesen: alles auf einer Seite', onclick: read }, icon('book', 22), h('span', {}, 'Nachlesen'));
-    const top = hd(); body.append(player({ screens, key: `${S.id}/${t.id}`, store, last: 'Verstanden, zusammen lösen', onFinish: done, top, skip: { label: 'Kann ich schon', go: () => go('solo') }, L: S.lang === 'en' ? EN : undefined }));
+    const top = hd(); body.append(player({ screens, key: `${S.id}/${t.id}`, store, last: lite ? 'Gelesen, nächstes Thema' : 'Verstanden, zusammen lösen', onFinish: done, top, skip: { label: 'Kann ich schon', go: () => go('solo') }, L: S.lang === 'en' ? EN : undefined }));
     return app.setPage(top, body);
   } else if (mode === 'verstehen') {
     const ks = notesOf(t), ask = real.slice().sort((a, b) => (parseInt(String(b.year).match(/\d{4}/)?.[0]) || 0) - (parseInt(String(a.year).match(/\d{4}/)?.[0]) || 0))[0];
@@ -221,13 +242,14 @@ const knowledgeCard = (k) => h('section', { class: 'card lesson' }, h('h3', {}, 
 
 /** Worked example: predict each step before it is shown. */
 function guided(t, rawId, half = false) {
-  const g = gens[t.id]; let steps, top, badge;
+  const F = FORM[t.id], g = F ? null : gens[t.id]; let steps, top, badge;
   if (g) { const x = pick(g)(newSeed()); steps = x.steps; const w = genWidget(x); if (half) return halfDone(t, rawId, x, w); top = w.q; badge = originBadge('derived', 'Beispiel mit neuen Zahlen'); }
   else {
-    const its = itemsOf(t.id), it = pick(its.filter((i) => i.steps?.length > 1).length ? its.filter((i) => i.steps?.length > 1) : its);
+    const fair = F ? formTasks(t.id, itemsOf(t.id)) : itemsOf(t.id).filter((i) => !isMockTask(i)), old = F ? fair.filter((i) => i.origin !== 'derived') : [], its = old.length ? old : fair.length ? fair : itemsOf(t.id), it = pick(its.filter((i) => i.steps?.length > 1).length ? its.filter((i) => i.steps?.length > 1) : its);
     if (!it) return h('div', { class: 'card' }, 'Noch kein Beispiel vorhanden.');
     steps = it.steps?.length > 1 ? it.steps : rubricOf(it, ptsOf(it)).map((r) => ({ do: r.label, why: `${de(r.pts)} P. im Erwartungshorizont` })).concat([{ do: '', sol: it }]);
-    top = h('div', { class: 'task-q' }, text(it.prompt)); badge = originBadge(it.origin, srcText(it));
+    if (it.steps?.length > 1 && it.draw) steps = steps.concat([{ do: '', sol: it }]);
+    top = h('div', { class: 'task-q' }, basisOf(it), text(it.prompt), it.given ? picture(it.given) : null, sheetOf(it.type), F ? h('p', { class: 'note onpaper' }, icon('pen', 21), h('span', {}, h('b', {}, 'Mach mit. '), 'Schreib oder zeichne jeden Schritt erst selbst auf Papier, dann deck ihn auf.')) : null); badge = originBadge(it.origin, srcText(it));
   }
   const list = h('ol', { class: 'steps big' }), ask = h('div', { class: 'think' }, icon('bulb', 24), h('div', {}, h('b', {}, 'Was kommt zuerst?'), h('p', { class: 'hint' }, 'Überlege selbst und schreib es kurz auf. Dann aufdecken und vergleichen.'))); let i = 0;
   top.prepend(h('div', { class: 'mock-card-head' }, badge));
@@ -235,9 +257,9 @@ function guided(t, rawId, half = false) {
   const again = (last) => { box.replaceWith(guided(t, rawId, last)); scrollTo(0, 0); };
   const more = ibtn('eye', `Schritt 1 von ${steps.length} aufdecken`, () => {
     const s = steps[i++];
-    list.append(h('li', {}, typeof s === 'string' ? h('div', { class: 'q' }, inline(s)) : s.sol ? h('div', {}, h('b', {}, 'Vollständige Lösung'), text(s.sol.solution), s.sol.draw ? picture(s.sol.draw) : figure(s.sol.figure), keyNote(s.sol)) : [h('div', { class: 'q mono' }, s.do), s.tab ? tabView(s.tab) : null, s.plot ? plotView(s.plot) : null, s.why ? h('div', { class: 'step-why' }, s.why) : null]));
+    list.append(h('li', {}, typeof s === 'string' ? h('div', { class: 'q' }, inline(s)) : s.sol ? h('div', {}, h('b', {}, 'Vollständige Lösung'), text(s.sol.solution), solPic(s.sol), keyNote(s.sol)) : [h('div', { class: 'q mono' }, s.do), s.tab ? tabView(s.tab) : null, s.plot ? plotView(s.plot) : null, s.why ? h('div', { class: 'step-why' }, s.why) : null]));
     if (i < steps.length) { more.lastChild.textContent = `Schritt ${i + 1} von ${steps.length} aufdecken`; ask.querySelector('b').textContent = 'Was kommt als Nächstes?'; ask.querySelector('p').textContent = 'Erst selbst überlegen, dann aufdecken.'; }
-    else { markStep(store, t.id, 'g'); ask.remove(); const solo = () => app.navigate(`train/${rawId}/solo`); bar.replaceChildren(btn('Noch ein Beispiel', () => again(), 'ghost'), gens[t.id] ? btn('Jetzt allein lösen', solo) : '', gens[t.id] ? ibtn('>right', 'Nächste: den Schluss machst du', () => again(true), 'primary') : ibtn('>right', 'Jetzt allein lösen', solo, 'primary')); }
+    else { markStep(store, t.id, 'g'); ask.remove(); const solo = () => app.navigate(`train/${rawId}/solo`); bar.replaceChildren(btn('Noch ein Beispiel', () => again(), 'ghost'), g ? btn('Jetzt allein lösen', solo) : '', g ? ibtn('>right', 'Nächste: den Schluss machst du', () => again(true), 'primary') : ibtn('>right', 'Jetzt allein lösen', solo, 'primary')); }
     list.lastChild.scrollIntoView({ block: 'nearest', behavior: glide() });
   }, 'primary'), bar = foot(more);
   box.append(bar); return box;
@@ -280,7 +302,7 @@ function cards() {
   const q = dueCards().sort((a, b) => (store.state.miss[b.id] || 0) - (store.state.miss[a.id] || 0) || Math.random() - 0.5), rest = q.splice(8).length, tries = new Map(), body = h('div', { class: 'round' }), all = q.length, top = focusTop({ title: 'Karteikarten', sub: 'Erst aus dem Kopf antworten, dann vergleichen.' }); let n = 0;
   const next = () => {
     const c = q.shift(); scrollTo(0, 0); top.set(Math.min(n + 1, all || 1), all || 1);
-    if (!c) return body.replaceChildren(h('section', { class: 'card result' }, h('div', { class: 'res-top' }, h('div', { class: 'ring-w big' }, ring(1, 132, 10), h('span', {}, icon('check', 52, 2.6))), h('div', {}, h('h2', {}, n ? `${n} Karten geschafft.` : 'Gerade ist keine Karte fällig.'), h('p', {}, n ? 'Morgen kurz auffrischen, dann bleiben sie.' : 'Morgen kommen die nächsten.'))), foot(btn('Zur Übersicht', () => app.navigate('home'), rest ? 'ghost' : 'primary'), rest ? btn(`Nächster Stapel (${rest} warten)`, cards, 'primary') : '')));
+    if (!c) return body.replaceChildren(h('section', { class: 'card result' }, h('div', { class: 'res-top' }, h('div', { class: 'ring-w big' }, ring(1, 132, 10), h('span', {}, icon('check', 52, 2.6))), h('div', {}, h('h2', {}, n ? `${n} Karten geschafft.` : 'Gerade ist keine Karte fällig.'), h('p', {}, n ? 'Morgen kurz auffrischen, dann bleiben sie.' : 'Neue Karten kommen, sobald du zu einem Thema die Erklärung gelesen hast.'))), foot(btn('Zur Übersicht', () => app.navigate('home'), rest ? 'ghost' : 'primary'), rest ? btn(`Nächster Stapel (${rest} warten)`, cards, 'primary') : '')));
     const ta = h('textarea', { placeholder: 'Aus dem Kopf in Stichworten …', 'aria-label': 'Antwort' }), out = h('div', {});
     const rate = (v) => { attempt(c.id, 'solo', String(Date.now()), v, 1, null); const k = (tries.get(c.id) || 0) + 1; tries.set(c.id, k); if (v < 1 && k < 3) q.splice(4, 0, c); else n++; next(); };
     const show = ibtn('eye', 'Antwort zeigen', () => {
@@ -294,7 +316,7 @@ function cards() {
 }
 
 /* ---------- exam simulation with honest marking afterwards ---------- */
-const groups = () => { const m = new Map(); for (const p of D.protocol) { const k = p.origin === 'derived' ? p.id : `${p.year}|${p.task}`; m.set(k, [...(m.get(k) || []), p]); } return [...m.values()]; };
+const groups = () => { const m = new Map(); for (const p of D.protocol.filter((x) => !isMockTask(x))) { const k = p.origin === 'derived' ? p.id : `${p.year}|${p.task}`; m.set(k, [...(m.get(k) || []), p]); } return [...m.values()]; };
 /** Best of many draws, so length and points match the real exam. */
 function randomExam() {
   let best = null, gap = Infinity;
@@ -321,7 +343,8 @@ function cover(e) {
     h('p', { class: 'note' }, 'Lies zuerst alles einmal durch und fang mit der Aufgabe an, die dir am leichtesten fällt. Rechne und schreibe auf Papier, trag dann ein.'), foot(h('span', { class: 'hint' }, 'Handy weg, Papier und Stift bereit?'), ibtn('clock', 'Uhr starten', () => runExam(e.title, items, false), 'primary big'))));
 }
 function mock(param) {
-  const pick1 = D.learn?.exams?.[Number(param) - 1]; if (pick1) return void cover(pick1);
+  if (pending()) return;
+  const all = D.learn?.exams || [], next = all.findIndex((e) => !store.state.mocks.some((m) => m.label === e.title)), pick1 = param === 'next' ? all[next < 0 ? all.length - 1 : next] : all[Number(param) - 1]; if (pick1) return void cover(pick1);
   const years = [...new Set(D.protocol.map((p) => p.year))].sort().reverse(), hist = store.state.mocks.slice(-6).reverse();
   const E = D.learn?.exams || [], best = (t) => { const m = store.state.mocks.filter((x) => x.label === t).at(-1); return m ? `Zuletzt ${de(m.got)} von ${de(m.max)} Punkten` : 'Noch nicht geschrieben'; }, old = years.filter((y) => !E.some((e) => e.title === y));
   const start = (name, hint, run, cls) => h('section', { class: 'card start' }, h('span', { class: 'mark soft' }, icon('mix', 24)), h('div', {}, h('b', {}, name), h('p', { class: 'hint' }, hint)), btn('Starten', run, cls));
@@ -333,32 +356,46 @@ function mock(param) {
     hist.length ? [h('h2', {}, 'Bisher geschrieben'), h('div', { class: 'card hist' }, hist.map((m) => h('div', { class: 'plan-row' }, h('span', { class: 'plan-info' }, h('b', {}, m.label), h('div', { class: 'hint' }, new Date(m.t).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }))), h('div', { class: 'bar' }, h('i', { style: `width:${(m.got / m.max) * 100}%` })), h('b', {}, `${de(m.got)} / ${de(m.max)} P.`))))] : null);
 }
 const REAL = [['oek_begriffe_mc', 5, 'termsTrueFalse'], ['oek_begriffe_mc', 5, 'termsTrueFalse'], ['kurvendiskussion_lücken', 12, 'gaps'], ['elastizitaet', 10, 'elasticityRange'], ['integral_unbestimmt', 4, 'integralChoice'], ['integral_unbestimmt', 4, 'integralChoice'], ['produktions_gewinnmax', 20, 'profitProduction'], ['gewinnmax_multivar', 20, 'profitPriceAds'], ['input_output', 20, 'leontief']].map(([type, points, by]) => ({ type, points, by }));
-function runExam(label, items, fresh) {
+const RUN = S.key + '_exam', dropRun = () => { try { localStorage.removeItem(RUN); } catch { /* private mode */ } };
+function readRun() { try { const r = JSON.parse(localStorage.getItem(RUN)); return r?.items?.length && r.items.every((i) => typeof i !== 'string' || D.protocol.some((p) => p.id === i)) ? r : null; } catch { return null; } }
+/** A started mock exam waits here until it is marked or given up. */
+function pending() {
+  const r = readRun(); if (!r) return false; const min = Math.ceil((r.end - Date.now()) / 6e4), over = r.used != null || min <= 0;
+  app.setPage(head(over ? 'Deine Probeklausur wartet auf die Korrektur' : 'Deine Probeklausur läuft noch'), h('section', { class: 'card hero next' }, h('p', { class: 'eyebrow' }, r.label), h('h2', {}, over ? 'Alle Antworten sind gespeichert.' : `Noch ${min} Minuten`), h('p', {}, over ? 'Vergleiche jetzt mit der Lösung und trag deine Punkte ein.' : 'Alles, was du eingetragen hast, ist noch da. Die Uhr läuft weiter, wie in der Klausur.'),
+    h('div', { class: 'row' }, ibtn('>right', over ? 'Zur Korrektur' : 'Weiterschreiben', () => runExam(r.label, r.items.map((i) => (typeof i === 'string' ? D.protocol.find((p) => p.id === i) : i)), r.fresh, r), 'primary big'), btn('Verwerfen', () => { dropRun(); app.navigate('mock'); app.renderRoute(); }, 'ghost'))));
+  return true;
+}
+function runExam(label, items, fresh, saved) {
   const cnt = {}, total = items.reduce((s, i) => s + ptsOf(i), 0), minutes = Math.max(10, Math.round((total * S.minutes) / S.points));
-  const tasks = items.map((it) => {
-    const g = gens[it.type], k = (cnt[it.type] = (cnt[it.type] ?? -1) + 1), pts = ptsOf(it);
-    if (g && (it.gen || fresh)) { const seed = newSeed(), t = (g.find((x) => x.name === it.by) || g[k % g.length])(seed); return { it, pts, w: genWidget(t, pts), seed: `${t.type}:${seed}` }; }
-    return { it, pts, w: openWidget(it, pts), seed: it.id };
+  const here = new Set(items.map((i) => i.id)), tasks = items.map((it, i) => {
+    const old = saved?.tasks[i], g = gens[it.type], k = (cnt[it.type] = (cnt[it.type] ?? -1) + 1), pts = ptsOf(it);
+    if (saved ? old : g && (it.gen || (fresh && !FORM[it.type]))) { const at = old ? old[0] : Math.max(g.findIndex((x) => x.name === it.by), -1), no = at < 0 ? k % g.length : at, seed = old ? old[1] : newSeed(), t = g[no](seed), w = genWidget(t, pts), sh = sheetOf(it.type); if (sh) w.q.append(sh); return { it, pts, w, gen: [no, seed], seed: `${t.type}:${seed}` }; }
+    return { it, pts, w: openWidget(it, pts, { exam: true, whole: here.has(it.needs) }), seed: it.id };
   });
-  const end = Date.now() + minutes * 6e4, timer = h('span', { class: 'timer' }); let iv, sure = 0;
-  const tick = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); timer.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; timer.classList.toggle('is-urgent', s < 600); if (!s) finish(); };
+  if (saved) tasks.forEach((t, i) => t.w.set(saved.vals[i]));
+  let end = saved?.end ?? Date.now() + minutes * 6e4, usedMin = saved?.used ?? null, late = 0;
+  const keep = () => { clearTimeout(late); late = 0; const r = { label, fresh, end, used: usedMin, items: items.map((i) => i.id || { type: i.type, points: i.points, by: i.by, task: i.task, sub: i.sub, gen: true }), tasks: tasks.map((t) => t.gen || null), vals: tasks.map((t) => t.w.get()) }; try { localStorage.setItem(RUN, JSON.stringify(r)); } catch { r.vals = r.vals.map((v) => (v && v.p ? { t: v.t } : v)); try { localStorage.setItem(RUN, JSON.stringify(r)); } catch { /* storage full */ } } };
+  const soon = () => { if (!late) late = setTimeout(keep, 1500); }, leave = () => { if (document.visibilityState === 'hidden' && late) keep(); };
+  const timer = h('span', { class: 'timer' }); let iv, sure = 0;
+  const tick = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); timer.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; timer.classList.toggle('is-urgent', s < 600); if (!s || usedMin != null) finish(); };
   const title = (i) => { const it = tasks[i].it; return !fresh && /^\d+$/.test(String(it.task ?? '')) ? `Aufgabe ${it.task}${it.sub ? ` ${it.sub})` : ''}` : `Aufgabe ${i + 1}`; };
   const hand = btn('Abgeben', () => { if (Date.now() - sure < 5000) return finish(); sure = Date.now(); hand.textContent = 'Wirklich abgeben?'; setTimeout(() => { hand.textContent = 'Abgeben'; }, 5000); }, 'primary big');
   const jumpTo = (id) => document.getElementById(id).scrollIntoView({ behavior: glide(), block: 'start' });
   const chips = tasks.map((_, i) => h('button', { class: 'mock-nav-btn', type: 'button', 'aria-label': title(i), onclick: () => jumpTo('t' + i) }, title(i).replace('Aufgabe ', '').replace(')', ''))), filled = h('p', { class: 'hint' }), nav = h('nav', { class: 'mock-nav', 'aria-label': 'Aufgaben' }, chips, h('button', { class: 'mock-nav-btn end', type: 'button', 'aria-label': 'Zum Abgeben', onclick: () => jumpTo('hand') }, icon('flag', 20)));
   const mark = () => { const f = tasks.map((t) => t.w.filled()); f.forEach((x, i) => chips[i].classList.toggle('has', x)); filled.textContent = `${f.filter(Boolean).length} von ${f.length} Aufgaben haben schon eine Antwort. Was auf deinem Papier steht, zählt hier nicht mit.`; };
   const where = () => { const y = innerHeight * 0.35; let on = 0; tasks.forEach((_, i) => { if ((document.getElementById('t' + i)?.getBoundingClientRect().top ?? 1e9) < y) on = i; }); chips.forEach((c, i) => { if (c.classList.toggle('on', i === on) && c.dataset.on !== '1') nav.scrollTo({ left: c.offsetLeft - nav.clientWidth / 2, behavior: glide() }); c.dataset.on = i === on ? '1' : ''; }); };
-  app.setPage(focusTop({ close: () => { clearInterval(iv); app.navigate('mock'); }, closeLabel: 'Klausur abbrechen', sure: 'Nochmal tippen: Klausur abbrechen', title: label, sub: `${de(total)} Punkte in ${minutes} Minuten`, extra: h('span', { class: 'clock' }, icon('clock', 20), timer), row: nav, cls: 'mock-bar' }),
-    h('div', { class: 'exam-l', oninput: mark, onpointerup: () => setTimeout(mark) }, tasks.map((t, i) => h('section', { class: 'card', id: 't' + i }, h('div', { class: 'mock-card-head' }, h('h2', {}, title(i)), h('span', { class: 'hint' }, `${de(t.pts)} P.`)), t.w.el)), h('div', { class: 'hand', id: 'hand' }, h('div', {}, h('h2', {}, 'Fertig?'), filled), hand)));
-  mark(); where(); addEventListener('scroll', where, { passive: true });
-  iv = setInterval(tick, 1000); tick(); app.registerCleanup(() => { clearInterval(iv); removeEventListener('scroll', where); });
+  app.setPage(focusTop({ close: () => { clearInterval(iv); clearTimeout(late); late = 1; dropRun(); app.navigate('mock'); app.renderRoute(); }, closeLabel: 'Klausur abbrechen', sure: 'Nochmal tippen: Klausur abbrechen', title: label, sub: `${de(total)} Punkte in ${minutes} Minuten`, extra: h('span', { class: 'clock' }, icon('clock', 20), timer), row: nav, cls: 'mock-bar' }),
+    h('div', { class: 'exam-l', oninput: () => { mark(); soon(); }, onpointerup: () => { setTimeout(mark); soon(); } }, tasks.map((t, i) => h('section', { class: 'card', id: 't' + i }, h('div', { class: 'mock-card-head' }, h('h2', {}, title(i)), h('span', { class: 'hint' }, `${de(t.pts)} P.`)), t.w.el)), h('div', { class: 'hand', id: 'hand' }, h('div', {}, h('h2', {}, 'Fertig?'), filled), hand)));
+  mark(); where(); addEventListener('scroll', where, { passive: true }); document.addEventListener('visibilitychange', leave); keep();
+  iv = setInterval(tick, 1000); app.registerCleanup(() => { clearInterval(iv); if (late && late !== 1) keep(); removeEventListener('scroll', where); document.removeEventListener('visibilitychange', leave); }); tick();
   function finish() {
-    clearInterval(iv); removeEventListener('scroll', where);
-    const used = minutes - Math.max(0, (end - Date.now()) / 6e4), sum = h('div', { class: 'score' });
+    clearInterval(iv); removeEventListener('scroll', where); usedMin ??= minutes - Math.max(0, (end - Date.now()) / 6e4); keep();
+    const used = usedMin, sum = h('div', { class: 'score' });
     const res = tasks.map((t) => t.w.auto ? t.w.grade() : null);
     const score = (i) => tasks[i].w.auto ? res[i].got : tasks[i].w.score();
     const refresh = () => { const got = tasks.reduce((s, _, i) => s + score(i), 0); sum.replaceChildren(`${de(got)} / ${de(total)} `, h('small', {}, `Punkte (${Math.round((got / total) * 100)} %)`)); };
     const save = btn('Ergebnis speichern', () => {
+      dropRun();
       const got = tasks.reduce((s, _, i) => s + score(i), 0), by = {};
       tasks.forEach((t, i) => { const b = (by[t.it.type] ||= { got: 0, max: 0 }); b.got += score(i); b.max += t.pts; attempt(t.it.type, 'mock', t.seed, score(i), t.pts, res[i]?.firstError); });
       store.recordMock({ label, got: r1(got), max: r1(total), byType: by, durationSec: Math.round(used * 60) });
@@ -369,7 +406,7 @@ function runExam(label, items, fresh) {
           weak.length ? h('section', { class: 'card' }, h('h2', {}, 'Deine verlorenen Punkte'), h('div', { class: 'lost' }, weak.map((x) => h('button', { class: 'li', type: 'button', onclick: () => go(x.id) }, h('span', {}, h('b', {}, name(x.id)), h('span', { class: 'lost-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${(x.got / x.max) * 100}%` }))), h('span', { class: 'lost-n' }, `−${de(x.lost)}`, h('small', {}, `von ${de(x.max)} P.`)), icon('next', 20, 2.2))))) : null,
           D.learn?.chapters ? h('section', { class: 'card' }, h('h2', {}, 'Nach Kapiteln'), picture({ k: 'bars', max: 100, n: D.learn.chapters.map(([n, ids]) => { const g = ids.reduce((s, id) => s + (by[id]?.got || 0), 0), m = ids.reduce((s, id) => s + (by[id]?.max || 0), 0); return m ? [n, (g / m) * 100, `${de(g)} / ${de(m)} P.`, g / m >= 0.8 ? 'g' : g / m >= 0.5 ? 'o' : 'r'] : null; }).filter(Boolean) })) : null), h('div', { class: 'row' }, btn('Zur Übersicht', () => app.navigate('home'), 'ghost')));
     }, 'primary');
-    app.setPage(focusTop({ close: () => app.navigate('mock'), closeLabel: 'Ohne Speichern schließen', sure: 'Nochmal tippen: ohne Speichern schließen', title: 'Korrektur', extra: sum, cls: 'mock-bar', bar: false }),
+    app.setPage(focusTop({ close: () => { dropRun(); app.navigate('mock'); app.renderRoute(); }, closeLabel: 'Ohne Speichern schließen', sure: 'Nochmal tippen: ohne Speichern schließen', title: 'Korrektur', extra: sum, cls: 'mock-bar', bar: false }),
       h('p', { class: 'note' }, 'Rechenaufgaben sind schon bewertet. Textaufgaben vergleichst du mit dem Erwartungshorizont: hake nur ab, was wirklich dasteht.'),
       h('div', { class: 'exam-l' }, tasks.map((t, i) => { const g = res[i]; t.w.a.append(...[t.w.auto ? h('div', { class: 'fb-box ' + (g.got === g.max ? 'ok' : 'bad') }, h('b', {}, `${de(g.got)} / ${de(t.pts)} P.`), g.first ? h('p', {}, 'Erster Fehler bei: ' + g.first.label) : null) : null, t.w.solution(), t.w.auto ? null : t.w.rubric(refresh)].filter(Boolean));
         return h('section', { class: 'card' }, h('div', { class: 'mock-card-head' }, h('h2', {}, title(i)), h('span', { class: 'hint' }, shortTitle(typeOf(t.it.type)?.title || ''))), t.w.el); }), foot(h('span', { class: 'hint' }, 'Alles verglichen?'), save)));

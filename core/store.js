@@ -72,7 +72,7 @@ export function createStore(key) {
   // Another tab saved: follow it, otherwise the next save here would undo it.
   globalThis.addEventListener?.('storage', e => { if (e.key === key) load(); });
 
-  function recordAttempt({ type, mode = 'solo', seed = null, got = 0, max = 1, ok = null, firstError = null, now = Date.now() }) {
+  function recordAttempt({ type, mode = 'solo', seed = null, got = 0, max = 1, ok = null, firstError = null, min = null, now = Date.now() }) {
     const passed = ok !== null ? Boolean(ok) : (max > 0 ? got >= max * 0.8 : false);
     const r = state.runs[type] || { n: 0, ok: 0 };
     r.n += 1;
@@ -83,7 +83,7 @@ export function createStore(key) {
       ? Math.max(0, (state.miss[type] || 0) - 1)
       : (state.miss[type] || 0) + 1;
 
-    state.attempts.push({ t: now, type, mode, seed, got, max, ok: passed, firstError: passed ? null : firstError });
+    state.attempts.push({ t: now, type, mode, seed, got, max, ok: passed, firstError: passed ? null : firstError, ...(min ? { min: Math.round(Math.min(45, Math.max(0.5, min)) * 10) / 10 } : {}) });
     if (state.attempts.length > 600) state.attempts = state.attempts.slice(-600);
 
     const m = state.mastery[type] || { soloWins: [], lastReview: 0, intervalIdx: 0, nextDue: 0 };

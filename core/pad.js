@@ -150,6 +150,9 @@ export function createPad(opts = {}) {
     clear() { strokes.length = 0; redraw(); },
     undo() { strokes.pop(); redraw(); },
     hasInk() { return strokes.length > 0; },
+    /** Drawing as plain data, so a running mock exam survives a reload. */
+    data() { return strokes.map(s => ({ ...s, pts: s.pts.map(p => ({ x: Math.round(p.x), y: Math.round(p.y), p: Math.round(p.p * 10) / 10 })) })); },
+    load(list) { strokes.length = 0; strokes.push(...(list || [])); redraw(); },
     toDataUrl() { return canvas.toDataURL('image/png'); },
     destroy() { if (ro) ro.disconnect(); },
   };

@@ -3,6 +3,7 @@
  * HTML kinds wrap on phones, SVG kinds scale; everything uses the theme colours.
  */
 import { h, sv } from './ui.js';
+import { SHEETS } from './sheets.js';
 
 let uid = 0;
 const TONE = { g: 'var(--ac)', b: 'var(--bl)', o: 'var(--or)', r: 'var(--rd)', p: 'var(--pu)', m: 'var(--mut)' };
@@ -114,6 +115,7 @@ const states = (f) => svg(f.four ? 436 : 420, f.four ? 244 : 186, 'Zustände ein
 });
 
 const KINDS = {
+  ...SHEETS,
   /** steps in a row */
   flow: (f) => h('div', { class: 'f-flow' + (f.v ? ' v' : f.n.length > 4 ? ' many' : '') }, f.n.map((x, i) => [i ? h('i', { class: 'f-arr', 'aria-hidden': 'true' }) : null, box(x)]), f.back ? h('div', { class: 'f-back' }, '↩ ' + f.back) : null),
   /** layers, widest at the bottom with up:true */
@@ -168,5 +170,5 @@ export function figure(f) {
 }
 /** Too wide for half a screen: diagrams with many parts, tables with many columns. */
 const forks = (s, d = 0) => Math.max(d, ...s.map((n) => (n.b ? Math.max(n.b.length - 1, ...n.b.map((x) => forks(x, d + 1))) : d)));
-export const isWide = (f) => (f?.k === 'er' && f.e.length > 2) || (f?.k === 'epk' && forks(f.s) > 1) || (f?.k === 'db' && f.t.length > 2) || (f?.k === 'cmp' && f.h.length > 3) || (f?.k === 'bits' && f.g.length > 3);
+export const isWide = (f) => f?.k === 'betrieb' || (f?.k === 'er' && f.e.length > 2) || (f?.k === 'epk' && forks(f.s) > 1) || (f?.k === 'db' && f.t.length > 2) || (f?.k === 'cmp' && f.h.length > 3) || (f?.k === 'bits' && f.g.length > 3);
 export const FIG_KINDS = Object.keys(KINDS), SIM_IDS = Object.keys(SIMS);

@@ -20,7 +20,8 @@ import { icon, subjectIcon, ring } from './icons.js';
 import { FORM, DRAW, formTasks, isMockTask, inForm, coreIndex, readOnly, PASS, hardTasks, hardGens, sampleTask, sprintCover } from './topics.js';
 import { sprintView, waySwitch, nextSprint } from './sprint.js';
 import { SHEET } from './sheets.js';
-import { mockToday } from './plan.js';
+import { routeOf } from './plan.js';
+import { planNow } from './today.js';
 import { focusTop, openSheet, foot, ibtn, glide } from './focus.js';
 import { createTutor } from './tutor.js';
 
@@ -192,8 +193,16 @@ const dueCards = () => { const now = Date.now(); return D.knowledge.flatMap((k) 
 /** Title without the parts in brackets, also nested ones. */
 const shortTitle = (s) => { let t = s, o; do { o = t; t = t.replace(/\s*\([^()]*\)/g, ''); } while (t !== o); return t.replace(/[\s,;:]+$/, '').trim() || s; };
 const topics = () => BP.types.map((t) => ({ ...t, title: shortTitle(t.title), ev: flagged(t, BP.examCount), core: coreIndex(S.id, t.id), lite: readOnly(S.id, t.id) }));
-/** The plan has a mock exam today and it is not written yet. */
-const mockDue = () => mockToday(S.id) && !store.state.mocks.some((m) => new Date(m.t).toDateString() === new Date().toDateString());
+/** What the study plan has for this subject today. Worked out again after every change and every hour. */
+let planned = null; store.onSave(() => { planned = null; });
+function todays() { const hour = Math.floor(Date.now() / 36e5); if (planned?.hour !== hour) planned = { hour, list: (planNow().days[0]?.items || []).filter((x) => x.s === S.id && !x.extra) }; return planned.list; }
+/** Its next open item in the form of nextStep(), null if nothing is left for today: then the old order counts. */
+function planStep() {
+  const x = todays().find((y) => !y.done); if (!x) return null; const route = routeOf(x, store.state), id = x.id || (x.kind === 'repeat' && decodeURIComponent(route.split('/')[1])), t = id && topics().find((y) => y.id === id);
+  return { kind: { topic: 'learn', repeat: 'review' }[x.kind] || x.kind, today: true, route, short: x.short, ...(t ? { t, p: progress(store, t.id, S.date) } : {}) };
+}
+/** Short form: one page, then an exam task. For the whole subject (Endspurt) or because the plan is tight for this topic. */
+const brief = (id) => inSprint() || todays().some((x) => x.id === id && x.short);
 const MODES = [['verstehen', 'Erklärung'], ['gefuehrt', 'Zusammen lösen'], ['solo', 'Allein lösen'], ['original', 'Echte Klausur']];
 const toTopic = (id, step = 0) => app.navigate(`train/${encodeURIComponent(id)}/${MODES[step][0]}`);
 const realItems = (id) => itemsOf(id).filter((i) => i.origin !== 'derived');
@@ -207,20 +216,20 @@ const setWay = (v) => { store.setSetting('way', v ? 'endspurt' : 'ganz'); app.na
 const toTest = (id) => app.navigate(`train/${encodeURIComponent(id)}/test`);
 /** Straight to the next step, used by the big button of the hub. */
 function jump() {
-  if (inSprint()) { const { n } = nextSprint(topics(), store, S.date, S.id); return void location.replace('#' + (n ? `train/${encodeURIComponent(n.t.id)}/${n.p.solo ? 'test' : 'kern'}` : 'mock/next')); }
-  const n = nextStep(topics(), store, S.date, mockDue()), fresh = D.learn?.intro && !store.state.settings.steps?._intro?.v && n.kind === 'learn' && !n.p.done && !topics().some((t) => progress(store, t.id, S.date).solo);
-  location.replace('#' + (fresh ? 'intro' : n.kind === 'mock' ? 'mock/next' : `train/${encodeURIComponent(n.t.id)}/${MODES[n.kind === 'review' ? 2 : n.p.next][0]}`));
+  const w = planStep(); if (inSprint() && (!w || w.kind === 'review')) { const { n } = nextSprint(topics(), store, S.date, S.id); return void location.replace('#' + (n ? `train/${encodeURIComponent(n.t.id)}/${n.p.solo ? 'test' : 'kern'}` : 'mock/next')); }
+  const n = w || nextStep(topics(), store, S.date), fresh = !inSprint() && D.learn?.intro && !store.state.settings.steps?._intro?.v && n.kind === 'learn' && !n.p.done && !topics().some((t) => progress(store, t.id, S.date).solo);
+  location.replace('#' + (fresh ? 'intro' : n.route ? n.route : n.kind === 'mock' ? 'mock/next' : `train/${encodeURIComponent(n.t.id)}/${MODES[n.kind === 'review' ? 2 : n.p.next][0]}`));
 }
 function home() {
   if (pending()) return;
   const n = daysLeft(S.date), ep = expectedPoints(BP, store.state, S.date), est = Math.min(S.points, ep.byType.reduce((s, t) => s + t.examPts * Math.min(1, t.freq / BP.examCount) * t.confidence / 100, 0) * S.points / BP.rawSum), due = dueCards().length, go = (r) => () => app.navigate(r), last = store.state.mocks.at(-1);
-  if (inSprint()) return void app.setPage(subHead(n), waySwitch(true, setWay), sprintView({ types: topics(), store, examDate: S.date, subject: S.id, totalPts: S.points, cover: S.id === 'marketing' ? [] : sprintCover(S.id, D.protocol, S.points), go: (r) => app.navigate(r), open: (id, test) => (test ? toTest(id) : app.navigate(`train/${encodeURIComponent(id)}/kern`)),
+  if (inSprint()) return void app.setPage(subHead(n), waySwitch(true, setWay), sprintView({ first: planStep()?.t?.id, types: topics(), store, examDate: S.date, subject: S.id, totalPts: S.points, cover: S.id === 'marketing' ? [] : sprintCover(S.id, D.protocol, S.points), go: (r) => app.navigate(r), open: (id, test) => (test ? toTest(id) : app.navigate(`train/${encodeURIComponent(id)}/kern`)),
     tools: [tool('sheet', S.sheet ? 'Spickzettel' : 'Merkblatt', S.sheet ? 'Dein A5-Blatt für den Rest' : 'Das Wichtigste, zum Drucken', go('sheet')), tool('exam', 'Probeklausur', `${S.minutes} Minuten mit Uhr`, go('mock')), tool('way', 'Unterwegs', '10 kurze Karten fürs Handy', '../unterwegs/#' + S.id), ...(G ? [tool('basics', 'Grundlagen', G.basicsLine(store), go('basics')), tool('target', 'Fehlertraining', 'Deine zehn Denkfehler', go('errors'))] : [])] }));
   app.setPage(subHead(n), waySwitch(false, setWay),
-    homeView({ skip: toTest, types: topics(), store, examDate: S.date, totalPts: S.points, mockDay: mockDue(), open: toTopic, go: (r) => app.navigate(r), note: D.learn?.intro ? null : S.note, intro: D.learn?.intro?.title, chapters: D.learn?.chapters, order: store.state.settings.order || 'wichtig', setOrder: (o) => { const y = scrollY; store.setSetting('order', o); home(); scrollTo(0, y); }, knownOf: (ids) => known(D.learn, store, ids), warm: G && !G.allDone(store) ? G.basicsCard(store, (r) => app.navigate(r)) : MA ? warmCard(store, (id) => app.navigate(id ? 'errors/' + id : 'errors')) : null, core: ['Kernliste', S.id === 'marketing' ? 'Diese Themen ganz: alle drei Schritte, die Antworten auf Englisch mit der Hand.' : 'Diese Themen ganz: alle drei Schritte. Sie bringen die meisten Punkte.', ...(MA ? ['Danach', 'Übungsblätter dieses Jahres und ältere Aufgaben. Je Thema eine Aufgabe reicht.'] : ['Nur Erklärung lesen', S.id === 'marketing' ? 'Gehört auch zum Stoff. Dr. Khans Klausur kennt noch niemand, deshalb einmal lesen.' : 'Gehört auch zum Stoff. Einmal lesen reicht, mehr nur, wenn Zeit bleibt.'])],
+    homeView({ skip: toTest, types: topics(), store, examDate: S.date, totalPts: S.points, planned: planStep(), open: toTopic, go: (r) => app.navigate(r), note: D.learn?.intro ? null : S.note, intro: D.learn?.intro?.title, chapters: D.learn?.chapters, order: store.state.settings.order || 'wichtig', setOrder: (o) => { const y = scrollY; store.setSetting('order', o); home(); scrollTo(0, y); }, knownOf: (ids) => known(D.learn, store, ids), warm: G && !G.allDone(store) ? G.basicsCard(store, (r) => app.navigate(r)) : MA ? warmCard(store, (id) => app.navigate(id ? 'errors/' + id : 'errors')) : null, core: ['Kernliste', S.id === 'marketing' ? 'Diese Themen ganz: alle drei Schritte, die Antworten auf Englisch mit der Hand.' : 'Diese Themen ganz: alle drei Schritte. Sie bringen die meisten Punkte.', ...(MA ? ['Danach', 'Übungsblätter dieses Jahres und ältere Aufgaben. Je Thema eine Aufgabe reicht.'] : ['Nur Erklärung lesen', S.id === 'marketing' ? 'Gehört auch zum Stoff. Dr. Khans Klausur kennt noch niemand, deshalb einmal lesen.' : 'Gehört auch zum Stoff. Einmal lesen reicht, mehr nur, wenn Zeit bleibt.'])],
       pathNote: S.id === 'marketing' ? 'Zuerst die Kernliste. Alte Klausuren sind nur ein Hinweis, sie stammen vom früheren Dozenten.' : 'Zuerst die Kernliste. Sie folgt den alten Klausuren und den Punkten.',
       estimate: (ep.hasData ? `Geschätzt schaffst du gerade etwa ${Math.round(est)} von ${S.points} Punkten.` : 'Nach den ersten Aufgaben steht hier eine Schätzung deiner Punkte.') + (last ? ` Letzte Probeklausur: ${de(last.got)} von ${de(last.max)}.` : ''),
-      tools: [D.learn ? tool('bolt', 'Schnellrunde', '10 Fragen, 3 Minuten', go('quiz')) : null, tool('way', 'Unterwegs', '10 kurze Karten fürs Handy', '../unterwegs/#' + S.id), tool('cards', 'Karteikarten', due ? `${due} aus deinen Themen` : Object.keys(store.state.settings.steps || {}).some((k) => k !== '_intro') ? 'Heute alles erledigt' : 'Kommen nach dem ersten Thema', go('cards')), tool('exam', 'Probeklausur', `${S.minutes} Minuten mit Uhr`, go('mock')), tool('mix', 'Gemischt', 'Thema selbst erkennen', go('mixed')), tool('sheet', S.sheet ? 'Spickzettel' : 'Merkblatt', S.sheet ? 'Dein A5-Blatt planen' : 'Das Wichtigste, zum Drucken', go('sheet')), PAPER ? tool('photo', 'Blatt-Prüfer', 'Foto vom Lösungsweg', PAPER) : null].filter(Boolean) }));
+      tools: [D.learn ? tool('bolt', 'Schnellrunde', '10 Fragen, 3 Minuten', go('quiz')) : null, tool('way', 'Unterwegs', '10 kurze Karten fürs Handy', '../unterwegs/#' + S.id), tool('cards', 'Karteikarten', due ? `${due} aus deinen Themen` : Object.keys(store.state.settings.steps || {}).some((k) => k[0] !== '_') ? 'Heute alles erledigt' : 'Kommen nach dem ersten Thema', go('cards')), tool('exam', 'Probeklausur', `${S.minutes} Minuten mit Uhr`, go('mock')), tool('mix', 'Gemischt', 'Thema selbst erkennen', go('mixed')), tool('sheet', S.sheet ? 'Spickzettel' : 'Merkblatt', S.sheet ? 'Dein A5-Blatt planen' : 'Das Wichtigste, zum Drucken', go('sheet')), PAPER ? tool('photo', 'Blatt-Prüfer', 'Foto vom Lösungsweg', PAPER) : null].filter(Boolean) }));
 }
 function help() {
   app.setPage(helpView({ theme: () => app.cycleTheme(),
@@ -245,12 +254,12 @@ function train(param) {
   const W = D.learn?.walk?.[t.id];
   let extra = null; const hd = () => topicHead({ t, p: progress(store, t.id, S.date), totalPts: S.points, mode: mode === 'kurz' ? 'solo' : mode, tabs: MODES.filter(([id]) => id !== 'original' || real.length), go, extra });
   if (mode === 'verstehen' && (W || D.lessons?.[t.id])) {
-    const L = D.lessons?.[t.id], ks = notesOf(t), year = (p) => parseInt(String(p.year).match(/\d{4}/)?.[0]) || 0, ask = real.slice().sort((a, b) => year(b) - year(a))[0], done = () => { markStep(store, t.id, 'v'); if (inSprint()) go('kern'); else if (lite) jump(); else go('gefuehrt'); };
+    const L = D.lessons?.[t.id], ks = notesOf(t), year = (p) => parseInt(String(p.year).match(/\d{4}/)?.[0]) || 0, ask = real.slice().sort((a, b) => year(b) - year(a))[0], done = () => { markStep(store, t.id, 'v'); if (brief(t.id)) go('kern'); else if (lite) jump(); else go('gefuehrt'); };
     if (ask) tutor.task({ it: ask });
     const screens = [...(W ? toScreens(W) : fromLesson(L)), ask ? { h: 'So wurde das gefragt', el: () => h('div', {}, h('p', { class: 'hint' }, srcText(ask) + (ask.points ? ` · ${de(ask.points)} Punkte` : '')), h('div', { class: 'paper' }, text(ask.prompt)), h('p', {}, 'Lies nur die Aufgabe. Weißt du, womit du anfängst?')) } : null, recall(t.title, W, L)].filter(Boolean);
     const read = () => openSheet('Zum Nachlesen', h('h3', {}, t.title), h('p', { class: 'hint' }, [t.topic && t.topic !== t.id ? 'Stoff: ' + t.topic : '', t.years.length ? 'Kam in: ' + t.years.join(', ') : ''].filter(Boolean).join(' · ')), L ? lessonView(L) : W ? h('section', { class: 'lesson' }, h('ol', { class: 'how' }, W.r.map((x) => h('li', {}, inline(x)))), trick(W.m)) : null, ...ks.map((k) => h('details', { class: 'more' }, h('summary', {}, tx('Mehr dazu: ' + k.title)), knowledgeCard(k))));
     extra = h('button', { class: 'btn sm ghost read-b', type: 'button', 'aria-label': 'Zum Nachlesen: alles auf einer Seite', onclick: read }, icon('book', 22), h('span', {}, 'Nachlesen'));
-    const top = hd(); body.append(player({ screens, key: `${S.id}/${t.id}`, store, last: inSprint() ? 'Verstanden, zurück zum Endspurt' : lite ? 'Gelesen, nächstes Thema' : 'Verstanden, zusammen lösen', onFinish: done, top, skip: { label: 'Überspringen', go: () => go('test') }, L: S.lang === 'en' ? EN : undefined }));
+    const top = hd(); body.append(player({ screens, key: `${S.id}/${t.id}`, store, last: inSprint() ? 'Verstanden, zurück zum Endspurt' : brief(t.id) ? 'Verstanden, weiter' : lite ? 'Gelesen, nächstes Thema' : 'Verstanden, zusammen lösen', onFinish: done, top, skip: { label: 'Überspringen', go: () => go('test') }, L: S.lang === 'en' ? EN : undefined }));
     return app.setPage(top, body);
   } else if (mode === 'verstehen') {
     const ks = notesOf(t), ask = real.slice().sort((a, b) => (parseInt(String(b.year).match(/\d{4}/)?.[0]) || 0) - (parseInt(String(a.year).match(/\d{4}/)?.[0]) || 0))[0];
@@ -274,7 +283,7 @@ function testTasks(id) {
   lastTest[id] = it.id; return [{ w: openWidget(it), seed: it.id, badge: originBadge(it.origin, srcText(it)), it }];
 }
 function testPage(t) {
-  const list = testTasks(t.id), sprint = inSprint(), id = encodeURIComponent(t.id), started = Date.now(), res = []; if (!list.length) return void app.navigate(`train/${id}/solo`);
+  const list = testTasks(t.id), sprint = brief(t.id), id = encodeURIComponent(t.id), started = Date.now(), res = []; if (!list.length) return void app.navigate(`train/${id}/solo`);
   tutor.task(list.map((x) => x.w));
   const max = list.reduce((s, x) => s + x.w.pts, 0), out = h('div', {}), learn = () => app.navigate(`train/${id}/${sprint ? 'kern' : 'verstehen'}`), F = FORM[t.id];
   const finish = () => {
@@ -298,7 +307,7 @@ function kern(t) {
   else if (it) { q = h('div', {}, basisOf(it), text(it.prompt), it.given ? picture(it.given) : null, sheetOf(it.type)); sol = [text(it.solution), solPic(it), keyNote(it)]; hint = it.origin === 'derived' ? 'Selbst erstellte Aufgabe' : srcText(it); }
   if (it) tutor.task({ it });
   const know = W?.r || L?.steps || [], tip = W?.m || L?.trick, isNew = !progress(store, t.id, S.date).read, learn = () => app.navigate(`train/${id}/verstehen`);
-  app.setPage(focusTop({ closeLabel: 'Schließen, zurück zum Endspurt', title: t.title, sub: `Endspurt · etwa ${de(t.examPts)} von ${S.points} Punkten · ${t.ev.text}`, bar: false }),
+  app.setPage(focusTop({ closeLabel: inSprint() ? 'Schließen, zurück zum Endspurt' : 'Schließen, zurück zu allen Themen', title: t.title, sub: `${inSprint() ? 'Endspurt' : 'Kurze Form'} · etwa ${de(t.examPts)} von ${S.points} Punkten · ${t.ev.text}`, bar: false }),
     h('section', { class: 'card lesson kern' }, isNew ? h('p', { class: 'note' }, 'Das Thema ist neu für dich? Lass es dir zuerst Schritt für Schritt erklären. Danach kommst du hierher zurück.') : null, h('div', { class: 'kern-g' }, h('div', {}, h('h2', {}, 'Das musst du können'), h('ol', { class: 'how' }, know.map((x) => h('li', {}, inline(x)))), tip ? trick(tip) : null, smallSteps(t.id)),
       q ? h('div', {}, h('h2', {}, 'So wird gefragt'), h('p', { class: 'hint' }, hint), h('div', { class: 'paper' }, q), h('details', { class: 'more' }, h('summary', {}, icon('eye', 21), 'Lösung dazu ansehen'), h('div', { class: 'sol' }, sol))) : null),
       foot(...(isNew ? [btn('Klausuraufgabe lösen', () => toTest(t.id), 'ghost'), ibtn('>right', 'Erst erklären lassen', learn, 'primary')] : [btn('Ganze Erklärung', learn, 'ghost'), ibtn('>right', 'Klausuraufgabe lösen', () => toTest(t.id), 'primary')]))));
@@ -494,7 +503,7 @@ function sheet() {
       const ta = h('textarea', { class: 'low', 'aria-label': k.title, oninput: () => { s.tx = ta.value; upd(); } }, s.tx), cb = h('input', { type: 'checkbox', checked: s.on, onchange: () => { s.on = cb.checked; upd(); } });
       return h('section', { class: 'card' }, h('label', { class: 'rubric-item' }, cb, h('span', { class: 'rubric-tx' }, h('b', {}, k.title), h('div', { class: 'hint' }, 'pre' in k ? (k.pre ? 'Teil des Vorschlags' : 'Nur wenn noch Platz ist') : `${t.title} · ${de(t.examPts)} P.`))), ta);
     })));
-  if (S.sheet) upd();
+  if (S.sheet) { upd(); const end = h('div', { class: 'row' }), show = () => end.replaceChildren(store.state.settings.steps?._sheet?.v ? h('p', { class: 'ok-t', role: 'status' }, 'Dein Blatt ist fertig. Pack es zu deinen Klausursachen.') : btn('Mein Blatt ist fertig geschrieben', () => { markStep(store, '_sheet', 'v'); show(); })); show(); document.getElementById('app').append(end); }
 }
 
 /** Result handed back by the paper checker: #papier/<generator>-<seed> or k-<exam task id>/<got2>-<max2>/<skill|x>/<time> */
@@ -527,7 +536,7 @@ async function start() {
     parents: { train: 'home', intro: 'home', cards: D.learn ? 'home' : 'cards', mixed: 'home', papier: 'home', eingetragen: 'home', ...(G ? { errors: 'basics' } : {}) },
     routes: { home, endspurt: () => { store.setSetting('way', 'endspurt'); location.replace('#home'); }, weiter: jump, help, intro, quiz, train, mixed, cards, mock, sheet, errors, basics, papier: paperBack, eingetragen: () => app.navigate('home') } });
   tutor = createTutor({ subject: S, store, data: D }); await tutor.ready;
-  await attachSync(store, () => { tutor.refresh(); if (!location.hash || location.hash === '#home') app.renderRoute(); });
+  await attachSync(store, () => { planned = null; tutor.refresh(); if (!location.hash || location.hash === '#home') app.renderRoute(); });
   app.renderRoute();
 }
 start().catch((e) => { document.getElementById('app').replaceChildren(h('section', { class: 'card lock' }, h('span', { class: 'mark soft' }, icon('cloud', 30)), h('h1', {}, 'Die Daten konnten nicht geladen werden.'), h('p', { class: 'hint' }, e.message), h('p', {}, 'Meistens fehlt nur kurz das Internet. Dein Fortschritt ist gespeichert.'), h('div', { class: 'row' }, ibtn('again', 'Neu laden', () => location.reload(), 'primary big')))); });

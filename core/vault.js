@@ -17,6 +17,10 @@ async function open(box, raw) {
   const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un64(box.iv) }, k, un64(box.ct))));
 }
+/** Reads a file without ever asking: null if it is missing, if this device has no key yet or the key does not fit. */
+export async function readQuiet(url) {
+  try { const res = await fetch(url), box = res.ok ? await res.json() : null; if (!box?.ct) return box; const s = memory || JSON.parse(localStorage.getItem(KEY)); return s?.salt === box.salt ? await open(box, un64(s.key)) : null; } catch { return null; }
+}
 export async function loadData(url, mount) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Datei ${url} fehlt (${res.status}).`);

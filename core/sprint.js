@@ -22,15 +22,15 @@ const RISK = {
 /** Switch between the full path and the short one, on top of the start page. */
 export const waySwitch = (sprint, set) => h('div', { class: 'seg way-sw', role: 'group', 'aria-label': 'Lernweg' }, [[false, 'book', 'Ganzer Weg'], [true, 'flag', 'Endspurt']].map(([v, pic, l]) => h('button', { type: 'button', class: v === sprint ? 'on' : '', 'aria-pressed': String(v === sprint), onclick: () => v !== sprint && set(v) }, icon(pic, 20), l)));
 
-/** Next topic of the short way: first what is open, then what is due again. */
-export function nextSprint(types, store, examDate, subject) {
+/** Next topic of the short way: first the one from the study plan, then what is open, then what is due again. */
+export function nextSprint(types, store, examDate, subject, first) {
   const list = SPRINT[subject].map((id) => types.find((t) => t.id === id)).map((t) => ({ t, p: progress(store, t.id, examDate) }));
-  return { list, n: list.find((x) => !x.p.solo) || list.find((x) => x.p.due) || null };
+  return { list, n: list.find((x) => x.t.id === first && !x.p.solo) || list.find((x) => !x.p.solo) || list.find((x) => x.p.due) || null };
 }
 
 /** Start page of the short way. cover: result of sprintCover, empty when no old exam fits. */
-export function sprintView({ types, store, examDate, subject, totalPts, cover, open, go, tools }) {
-  const { list, n } = nextSprint(types, store, examDate, subject), done = list.filter((x) => x.p.solo).length, left = types.length - list.length, again = n?.p.solo;
+export function sprintView({ first, types, store, examDate, subject, totalPts, cover, open, go, tools }) {
+  const { list, n } = nextSprint(types, store, examDate, subject, first), done = list.filter((x) => x.p.solo).length, left = types.length - list.length, again = n?.p.solo;
   const big = (label, fn) => h('button', { class: 'btn primary big', type: 'button', onclick: fn }, label, icon('right', 22, 2.4));
   return h('div', { class: 'home sprint' },
     h('section', { class: 'card hero next' }, h('div', { class: 'hero-pic', 'aria-hidden': 'true' }, subjectIcon(subject, 210, 1.5)), n

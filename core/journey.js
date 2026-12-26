@@ -52,10 +52,9 @@ const inCore = (t) => (t.core ?? -1) >= 0;
 /** Path order: the core list first, then how often asked, then points. One order for the list and the big button. */
 export const pathOrder = (types) => types.slice().sort((a, b) => inCore(b) - inCore(a) || (inCore(a) ? a.core - b.core : 0) || a.ev.level - b.ev.level || Boolean(b.base) - Boolean(a.base) || (a.deck === undefined ? Boolean(b.years.length) - Boolean(a.years.length) || (a.priority === 3) - (b.priority === 3) : 0) || b.examPts * Math.max(1, b.years.length) - a.examPts * Math.max(1, a.years.length));
 
-/** The one thing to do now. kind: learn | review | mock */
-export function nextStep(types, store, examDate, mockDay) {
+/** The one thing to do now, if the study plan has nothing left for today. kind: learn | review | mock */
+export function nextStep(types, store, examDate) {
   const path = pathOrder(types).map((t) => ({ t, p: progress(store, t.id, examDate) })), listed = types.some(inCore), ready = (x) => x.p.solo || (x.t.lite && x.p.read);
-  if (mockDay) return { kind: 'mock', today: true };
   const open = path.find((x) => x.p.done > 0 && !ready(x)); if (open) return { kind: 'learn', ...open };
   const core = path.filter((x) => (listed ? inCore(x.t) : x.t.ev.level <= 1)), fresh = core.find((x) => !x.p.solo), due = path.find((x) => x.p.due);
   if (due && path.filter((x) => x.p.solo).length % 3 === 0) return { kind: 'review', ...due };
@@ -86,20 +85,22 @@ export const stepRow = (p, now, labels = STEPS) => h('ol', { class: 'steps-mini'
 
 /**
  * Home page body shared by all subjects: next step, progress and tools, then the path.
- * cfg: {types, store, examDate, totalPts, open(id, step), go(route), tools: nodes, extra, warm, ...}
+ * cfg: {types, store, examDate, totalPts, open(id, step), go(route), tools: nodes, extra, warm, planned: next item of the study plan in the form of nextStep(), ...}
  */
-export function homeView({ types, store, examDate, totalPts, open, go, note, extra, tools, estimate, pathNote, warm, groups = GROUPS, core, mockDay, intro, chapters, order, setOrder, knownOf, skip }) {
+export function homeView({ types, store, examDate, totalPts, open, go, note, extra, tools, estimate, pathNote, warm, groups = GROUPS, core, planned, intro, chapters, order, setOrder, knownOf, skip }) {
   const prog = (t) => { const p = progress(store, t.id, examDate); return t.lite && p.read && !p.solo ? { ...p, got: true } : p; }, main = core ? types.filter(inCore) : types, others = core ? types.filter((t) => !inCore(t)) : [], more = others.filter((t) => { const p = prog(t); return p.solo || p.got; }).length;
-  const n = nextStep(types, store, examDate, mockDay), done = main.map(prog).filter((p) => p.solo).length, isNew = !done && n.kind === 'learn' && !n.p.done;
-  const big = (label, fn) => h('button', { class: 'btn primary big', type: 'button', onclick: fn }, label, icon('right', 22, 2.4));
+  const n = planned || nextStep(types, store, examDate), done = main.map(prog).filter((p) => p.solo).length, isNew = !done && n.kind === 'learn' && !n.p.done;
+  const big = (label, fn) => h('button', { class: 'btn primary big', type: 'button', onclick: fn }, label, icon('right', 22, 2.4)), begin = (step) => (n.route ? go(n.route) : open(n.t.id, step));
   const fresh = intro && !store.state.settings.steps?._intro?.v && isNew;
   const [eyebrow, ...hero] = fresh
-    ? ['Zum Einstieg, 4 Minuten', h('h2', {}, intro), h('p', {}, 'Worum es im Fach geht, wie die Klausur aussieht und wofür es Punkte gibt.'), h('div', { class: 'row' }, big('Einführung starten', () => go('intro')), h('button', { class: 'btn ghost', type: 'button', onclick: () => open(n.t.id, n.p.next) }, 'Direkt zum ersten Thema'))]
+    ? ['Zum Einstieg, 4 Minuten', h('h2', {}, intro), h('p', {}, 'Worum es im Fach geht, wie die Klausur aussieht und wofür es Punkte gibt.'), h('div', { class: 'row' }, big('Einführung starten', () => go('intro')), h('button', { class: 'btn ghost', type: 'button', onclick: () => begin(n.p.next) }, 'Direkt zum ersten Thema'))]
     : n.kind === 'mock'
     ? [n.today ? 'Heute im Plan' : 'Als Nächstes', h('h2', {}, 'Probeklausur unter Zeit'), h('p', {}, n.today ? 'Papier und Stift bereitlegen, Handy weg. Danach nur die Aufgaben, bei denen Punkte fehlen.' : 'Du hast die Kernliste einmal allein gelöst. Jetzt zeigt eine Probeklausur, wo noch Punkte fehlen.'), h('div', { class: 'row' }, big('Zur Probeklausur', () => go(core ? 'mock/next' : 'mock')))]
+    : n.kind === 'sheet' ? ['Heute im Plan', h('h2', {}, 'A5-Blatt schreiben'), h('p', {}, 'Schreib dein erlaubtes Blatt von Hand. Ein Vorschlag steht bereit.'), h('div', { class: 'row' }, big('Zum Spickzettel', () => go(n.route)))]
+    : n.kind === 'errors' ? ['Heute im Plan', h('h2', {}, 'Eigene Fehler'), h('p', {}, 'Nur die Aufgaben, bei denen dir Punkte gefehlt haben. Nichts Neues mehr.'), h('div', { class: 'row' }, big('Los geht’s', () => go(n.route)))]
     : n.kind === 'review'
-      ? ['Als Nächstes: Wiederholen', h('h2', {}, n.t.title), h('p', {}, 'Du hast das schon einmal allein geschafft. Mit einer neuen Aufgabe bleibt es hängen.'), h('div', { class: 'row' }, big('Aufgabe lösen', () => open(n.t.id, 2)))]
-      : [n.t.lite ? 'Als Nächstes: nur lesen' : `Als Nächstes: Schritt ${n.p.next + 1} von 3`, h('h2', {}, n.t.title), n.t.lite ? null : stepRow(n.p, n.p.next), h('p', {}, n.t.deck === false ? 'Steht im Kursplan. Folien dazu gibt es noch nicht.' : n.t.base ? 'Ohne sicheres Ableiten verlierst du bei fast jeder Aufgabe Punkte.' : n.t.deck ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und steht in den Folien von Dr. Khan.` : n.t.now && n.t.ev.level === 2 ? `Steht ${n.t.now} und kann deshalb drankommen.` : n.t.ev.level < 3 ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und kam ${n.t.ev.text}.` : 'Gehört zum Stoff, wurde in den alten Klausuren aber noch nie gefragt.'), h('div', { class: 'row' }, big(n.p.done ? 'Weitermachen' : 'Los geht’s', () => open(n.t.id, n.p.next)), skip ? h('button', { class: 'btn ghost', type: 'button', onclick: () => skip(n.t.id) }, icon('skip', 20), 'Überspringen') : null)];
+      ? ['Als Nächstes: Wiederholen', h('h2', {}, n.t.title), h('p', {}, 'Du hast das schon einmal allein geschafft. Mit einer neuen Aufgabe bleibt es hängen.'), h('div', { class: 'row' }, big('Aufgabe lösen', () => begin(2)))]
+      : [n.t.lite ? 'Als Nächstes: nur lesen' : n.short ? 'Als Nächstes: kurze Form' : `Als Nächstes: Schritt ${n.p.next + 1} von 3`, h('h2', {}, n.t.title), n.t.lite || n.short ? null : stepRow(n.p, n.p.next), h('p', {}, n.t.deck === false ? 'Steht im Kursplan. Folien dazu gibt es noch nicht.' : n.t.base ? 'Ohne sicheres Ableiten verlierst du bei fast jeder Aufgabe Punkte.' : n.t.deck ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und steht in den Folien von Dr. Khan.` : n.t.now && n.t.ev.level === 2 ? `Steht ${n.t.now} und kann deshalb drankommen.` : n.t.ev.level < 3 ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und kam ${n.t.ev.text}.` : 'Gehört zum Stoff, wurde in den alten Klausuren aber noch nie gefragt.'), h('div', { class: 'row' }, big(n.p.done ? 'Weitermachen' : 'Los geht’s', () => begin(n.p.next)), skip ? h('button', { class: 'btn ghost', type: 'button', onclick: () => skip(n.t.id) }, icon('skip', 20), 'Überspringen') : null)];
   let no = 0; const path = pathOrder(types), top = Math.min(...path.map((t) => t.ev.level)), byCh = chapters && order === 'kapitel';
   const row = (t) => { const p = prog(t), now = !fresh && n.t?.id === t.id, [st, word] = stateOf(p); no++;
     return h('li', { class: skip ? 'has-skip' : null }, h('button', { class: `topic is-${st}${now ? ' now' : ''}`, type: 'button', 'aria-current': now ? 'step' : null, onclick: () => open(t.id, p.next) },

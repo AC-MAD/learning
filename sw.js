@@ -1,9 +1,9 @@
 // Network first, cache as offline fallback. Raise V with every release.
-const V = 'lern-v21';
+const V = 'lern-v22';
 // „Unterwegs“ and the start page work with bad or no network from the first visit on: these files are stored at once.
 const K = 'core/katex/', FONT = K + 'fonts/KaTeX_';
-const SET = ['./', 'unterwegs/', 'unterwegs/data.json', 'unterwegs/manifest.webmanifest', 'algo/icons/icon-192.png',
-  ...['core.css', 'journey.css', 'hub.css', 'weg.css', 'hub.js', 'weg.js', 'ui.js', 'icons.js', 'subjects.js', 'topics.js', 'plan.js', 'store.js', 'merge.js', 'sync.js', 'sync-url.js', 'vault.js', 'walk.js', 'math.js', 'tex.js', 'figs.js', 'sheets.js', 'focus.js'].map((f) => 'core/' + f),
+const SET = ['./', 'unterwegs/', 'plan.json', 'unterwegs/data.json', 'unterwegs/manifest.webmanifest', 'algo/icons/icon-192.png',
+  ...['core.css', 'journey.css', 'hub.css', 'weg.css', 'hub.js', 'weg.js', 'ui.js', 'icons.js', 'subjects.js', 'topics.js', 'counts.js', 'schedule.js', 'plan.js', 'today.js', 'store.js', 'merge.js', 'sync.js', 'sync-url.js', 'vault.js', 'walk.js', 'math.js', 'tex.js', 'figs.js', 'sheets.js', 'focus.js'].map((f) => 'core/' + f),
   K + 'katex.min.js', K + 'katex.min.css', ...['Main-Regular', 'Main-Bold', 'Math-Italic', 'Math-BoldItalic', 'AMS-Regular', 'Size1-Regular', 'Size2-Regular', 'Size3-Regular', 'Size4-Regular'].map((f) => FONT + f + '.woff2')];
 const at = (f) => new URL(f, self.location).href;
 const find = (c, f) => c.match(f, { ignoreSearch: true });

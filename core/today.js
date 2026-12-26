@@ -14,6 +14,9 @@ export const blocks = () => Math.min(MAX, Math.max(1, Math.round(Number(get(KEY)
 function before() { const [day, n] = String(get(KEY + '_was') || '').split('|'); return day === dayOf() ? Number(n) || blocks() : blocks(); }
 export function setBlocks(n) { try { if (String(get(KEY + '_was') || '').split('|')[0] !== dayOf()) localStorage.setItem(KEY + '_was', `${dayOf()}|${blocks()}`); localStorage.setItem(KEY, String(n)); } catch { /* private mode */ } }
 
+/** Worked out again only when progress, time per day or the clock (five minutes) have moved on. */
+let last = null;
 export function planNow(now = Date.now()) {
-  const states = Object.fromEntries(SUBJECTS.map((s) => [s.id, readState(s.key)])); return { states, ...plan(SUBJECTS, states, blocks(), now, before()) };
+  const raw = [Math.floor(now / 3e5), blocks(), before(), ...SUBJECTS.map((s) => get(s.key))]; if (last && raw.every((x, i) => x === last.raw[i])) return last.plan;
+  const states = Object.fromEntries(SUBJECTS.map((s) => [s.id, readState(s.key)])); last = { raw, plan: { states, ...plan(SUBJECTS, states, blocks(), now, before()) } }; return last.plan;
 }

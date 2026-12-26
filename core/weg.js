@@ -6,7 +6,7 @@
 import { h } from './ui.js';
 import { icon, subjectIcon } from './icons.js';
 import { SUBJECTS, daysLeft } from './subjects.js';
-import { SPRINT, CORE, solved } from './topics.js';
+import { SPRINT, CORE, solved, kindOf } from './topics.js';
 import { createStore } from './store.js';
 import { qid } from './walk.js';
 import { bold, head, alike, loadMath } from './math.js';
@@ -17,14 +17,15 @@ import { syncAll } from './sync.js';
 /* ---------- when a fact comes again ---------- */
 export const SIZE = 10, NEW = 3;
 const WAIT = [1, 3, 7], addDays = (t, n) => { const d = new Date(t); return +new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
-/** 1, 3, 7 days after the first, second, third day with a right answer. The day before the exam is the last regular one, the day of the exam the very last. */
-export function dueAfter(days, exam, now) {
-  const end = +new Date(exam + 'T00:00'), want = addDays(now, WAIT[Math.min(3, Math.max(1, days)) - 1]);
+/** 1, 3, 7 days after the first, second, third day with a right answer. The day before the exam is the last regular one, the day of the exam the very last. Facts to learn by heart: the next day, then the day before the exam, and that is the end. */
+export function dueAfter(days, exam, now, kind) {
+  const end = +new Date(exam + 'T00:00'); if (kind === 'fact') { const eve = addDays(end, -1), next = addDays(now, 1); return days < 2 && next < eve ? next : now < eve ? eve : addDays(end, 1) - 1; }
+  const want = addDays(now, WAIT[Math.min(3, Math.max(1, days)) - 1]);
   return want < end ? want : Math.min(Math.max(addDays(now, 1), addDays(end, -1)), addDays(end, 1) - 1);
 }
-export function answered(rec, ok, exam, now) {
+export function answered(rec, ok, exam, now, kind) {
   const o = rec || {}, d = new Date(now), day = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, days = !ok ? 0 : (o.days || 0) + (o.day === day ? 0 : 1);
-  return { t: now, ok, sure: true, days, day: ok ? day : o.day || '', n: (o.n || 0) + 1, row: ok ? (o.row || 0) + 1 : 0, due: ok ? dueAfter(days, exam, now) : now };
+  return { t: now, ok, sure: true, days, day: ok ? day : o.day || '', n: (o.n || 0) + 1, row: ok ? (o.row || 0) + 1 : 0, due: ok ? dueAfter(days, exam, now, kind) : now };
 }
 export const seen = (now) => ({ t: now, ok: true, sure: true, days: 0, day: '', n: 0, row: 0, due: now });
 /** wrong, due, first (never asked, topic already learned: the question may come first), new (the fact comes first), rest (known for now) */
@@ -36,12 +37,14 @@ export function stateOf(rec, learned, now) {
 /* ---------- which cards ---------- */
 /** Subjects with an exam ahead. Mixed waves leave a subject alone from noon on its exam day; nobody wants it on the way home. */
 export const live = (now, mixed = false) => SUBJECTS.filter((s) => { const d = daysLeft(s.date, new Date(now)); return !s.ext && (d > 0 || (d === 0 && !(mixed && new Date(now).getHours() >= 12))); });
+/** Topics to learn by heart come mainly in the last days before the exam; earlier at a quarter of the weight, because a few cards early cost nothing. In the last days it is the other way round: recipes no longer stick. */
+const LATE = 4, EARLY = 0.25, OTHERS = 0.4;
 /** All facts that may come now, each with its subject's weight, its place in the order of importance and its record. */
 export function factsOf(data, states, now, only = null) {
   return live(now, !only).filter((s) => !only || s.id === only).flatMap((s) => {
     const st = states[s.id] || {}, left = daysLeft(s.date, new Date(now)), place = (id, i) => { const a = (SPRINT[s.id] || []).indexOf(id), b = (CORE[s.id] || []).indexOf(id); return a >= 0 ? a : b >= 0 ? 100 + b : 1000 + i; };
     return (data?.subjects?.[s.id] || []).flatMap((t, i) => { const p = st.settings?.steps?.[t.id], learned = Boolean(p?.v || p?.g || solved(st, t.id));
-      return t.facts.map((f, k) => { const key = `weg:${t.id}/${f.id}`; return { ...f, s: s.id, key, topic: t.id, exam: s.date, today: !left, learned, order: place(t.id, i) * 1000 + k, weight: (s.share || 1) / (left + 3), rec: st.q?.[key], ask: (f.ask || []).map((q) => ({ q, id: qid(q), t: st.q?.[qid(q)]?.t || 0 })) }; }); });
+      return t.facts.map((f, k) => { const key = `weg:${t.id}/${f.id}`; return { ...f, s: s.id, key, topic: t.id, exam: s.date, today: !left, learned, order: place(t.id, i) * 1000 + k, kind: kindOf(s.id, t.id), early: left > LATE && kindOf(s.id, t.id) === 'fact', weight: (s.share || 1) / (left + 3), rec: st.q?.[key], ask: (f.ask || []).map((q) => ({ q, id: qid(q), t: st.q?.[qid(q)]?.t || 0 })) }; }); });
   });
 }
 /** Next question of a fact: one not used in this wave, never asked first, then the oldest. */
@@ -62,7 +65,7 @@ export function wave(facts, { now, rnd = Math.random, size = SIZE }) {
   const P = [], N = [], room = () => size - P.length - 2 * N.length, many = all.size > 1;
   const take = (into, list, n, cap, spread) => { while (n-- > 0) {
     const left = list.filter((f) => !taken.has(f.key) && (cnt[f.s] || 0) < cap); if (!left.length) return;
-    const s = draw([...new Set(left.map((f) => f.s))].map((x) => [x, left.find((f) => f.s === x).weight / ((cnt[x] || 0) + 0.5)]), rnd()), own = left.filter((f) => f.s === s), f = (spread && own.find((x) => !topics.has(x.topic))) || own[0];
+    const fresh = list === by.new || list === by.first, s = draw([...new Set(left.map((f) => f.s))].map((x) => [x, Math.max(...left.filter((f) => f.s === x).map((f) => f.weight * (fresh && f.early ? EARLY : 1))) / ((cnt[x] || 0) + 0.5)]), rnd()), of = left.filter((f) => f.s === s), heart = (f) => f.kind === 'fact', some = fresh && of.some(heart) && !of.every(heart) ? draw(of.some((f) => f.early) ? [[true, EARLY], [false, 1]] : [[true, 1], [false, OTHERS]], rnd()) : null, own = some == null ? of : of.filter((f) => heart(f) === some), f = (spread && own.find((x) => !topics.has(x.topic))) || own[0];
     taken.add(f.key); topics.add(f.topic); cnt[s] = (cnt[s] || 0) + (into === N ? 2 : 1); into.push(f);
   } };
   for (const cap of many ? [Math.ceil(size * 0.6), Infinity] : [Infinity]) { // first round: no subject fills the wave alone
@@ -146,7 +149,7 @@ async function start() {
   const save = (f, rec, q, ok) => { const st = stores[f.s]; st.load(); st.state.q[f.key] = f.rec = rec(st.state.q[f.key]); dirty = true; if (q) st.setQuick(q, ok, true); else st.save(); }; // load first: the sync may have written meanwhile
   /** Saves an answer; returns whether the fact comes back in this wave. */
   function mark(c, ok) {
-    save(c.f, (r) => answered(r, ok, c.f.exam, Date.now()), c.kind === 'ask' ? c.id : null, ok);
+    save(c.f, (r) => answered(r, ok, c.f.exam, Date.now(), c.f.kind), c.kind === 'ask' ? c.id : null, ok);
     if (!c.again) { asked++; if (ok) right++; } if (ok) return false; miss.set(c.f.key, c.f); return comeBack(list, i);
   }
 

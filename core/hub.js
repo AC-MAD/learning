@@ -42,21 +42,25 @@ function themeButton() {
 
 /* ---------- today ---------- */
 /** Name of a work item. Topic names are encrypted; without the key it is the number on the path. */
-const title = (x) => (x.kind === 'topic' ? names?.[x.s]?.[x.id] || `${name(x.s)}, Thema ${numberOf(x.s, x.id)}` : { mock: 'Probeklausur', sheet: 'A5-Blatt schreiben', errors: 'Eigene Fehler', repeat: `${x.ids?.length} Themen wiederholen` }[x.kind]);
-const under = (x) => [x.kind === 'topic' && !names?.[x.s]?.[x.id] ? '' : name(x.s), x.kind === 'topic' && readOnly(x.s, x.id) ? 'nur lesen' : '', time(x.min)].filter(Boolean).join(' · ');
+const title = (x) => (x.kind === 'topic' || x.kind === 'again' ? names?.[x.s]?.[x.id] || `${name(x.s)}, Thema ${numberOf(x.s, x.id)}` : { mock: 'Probeklausur', sheet: 'A5-Blatt schreiben', errors: 'Eigene Fehler', repeat: `${x.ids?.length} Themen wiederholen` }[x.kind]);
+/** What the topic needs in the head, in one word. */
+const WORD = { build: 'aufbauen', skill: 'üben', idea: 'verstehen', fact: 'merken' };
+const under = (x) => [x.id && !names?.[x.s]?.[x.id] ? '' : name(x.s), x.kind === 'again' ? 'neue Aufgabe' : '', time(x.min), x.kind === 'topic' ? (readOnly(x.s, x.id) ? 'nur lesen' : WORD[x.memory]) : ''].filter(Boolean).join(' · ');
 const link = (x) => `${x.s}/#${routeOf(x, states[x.s])}`;
 const WHAT = {
   mock: (x) => `${sub(x.s).minutes} Minuten mit Uhr auf Papier, danach nur die Fehler.`, sheet: () => 'Schreib dein erlaubtes Blatt von Hand. Ein Vorschlag steht bereit.',
-  errors: () => 'Nur die Aufgaben, bei denen dir Punkte gefehlt haben. Nichts Neues mehr.', repeat: () => 'Je Thema eine neue Aufgabe, damit es hängen bleibt.',
+  errors: () => 'Nur die Aufgaben, bei denen dir Punkte gefehlt haben. Nichts Neues mehr.', again: () => 'Das hast du schon gelöst. Eine neue Aufgabe mit etwas Abstand macht es sicher.', repeat: () => 'Je Thema eine neue Aufgabe, damit es hängen bleibt.',
   topic: (x) => (x.started ? 'Du hast schon angefangen. Es geht da weiter, wo du aufgehört hast.' : readOnly(x.s, x.id) ? 'Hier reicht es, die Erklärung einmal zu lesen.' : x.short ? 'Kurz erklären lassen, dann eine Klausuraufgabe. Ab 80 % ist das Thema geschafft.' : 'Erst die Erklärung, dann zusammen lösen, dann allein.'),
 };
+/** Long German words get a smaller size on the phone instead of being cut. */
+const big = (s) => { const n = Math.max(...s.split(/[\s-]/).map((w) => w.length)); return n > 18 ? 'w2' : n > 13 ? 'w1' : null; };
 function now(p) {
   const t = p.days[0], list = t.items, cur = list.find((x) => !x.done), go = (href, label, cls = 'primary big') => h('a', { class: 'btn ' + cls, href }, label, icon('right', 23, 2.4));
   if (t.exams.length) return h('section', { class: 'card hero now', 'aria-label': 'Heute Klausur' }, h('div', { class: 'hero-pic', 'aria-hidden': 'true' }, icon('exam', 250, 0.7)), h('p', { class: 'eyebrow' }, 'Heute'), h('h1', {}, t.exams.length > 1 ? `${t.exams.length} Klausuren` : `Klausur ${name(t.exams[0])}`), h('p', {}, 'Viel Erfolg! Vorher höchstens noch einmal das Merkblatt lesen. Dazwischen essen, trinken und kurz gehen.'),
     h('div', { class: 'row' }, t.exams.map((id) => h('a', { class: 'btn', href: `${id}/#sheet` }, subjectIcon(id, 22, 3), name(id)))));
   if (cur) { const isNew = cur.kind === 'topic' && !started(states[cur.s]);
     return h('section', { class: 'card hero now', 'data-s': cur.s, 'aria-label': 'Jetzt dran' }, h('div', { class: 'hero-pic', 'aria-hidden': 'true' }, subjectIcon(cur.s, 250, 1.4)),
-      h('p', { class: 'eyebrow' }, `${list.some((x) => x.done) ? 'Als Nächstes' : 'Jetzt dran'} · ${under(cur)}`), h('h1', {}, title(cur)), h('p', {}, isNew ? 'Du startest mit einem kurzen Überblick über das Fach. Danach kommt dieses Thema.' : WHAT[cur.kind](cur)),
+      h('p', { class: 'eyebrow' }, `${list.some((x) => x.done) ? 'Als Nächstes' : 'Jetzt dran'} · ${under(cur)}`), h('h1', { class: big(title(cur)) }, title(cur)), h('p', {}, isNew ? 'Du startest mit einem kurzen Überblick über das Fach. Danach kommt dieses Thema.' : WHAT[cur.kind](cur)),
       h('div', { class: 'row' }, go(isNew ? `${cur.s}/#weiter` : link(cur), cur.kind === 'mock' ? 'Zur Probeklausur' : cur.started ? 'Weitermachen' : 'Los geht’s'))); }
   const next = p.days.slice(1).flatMap((d) => d.items).find((x) => x.kind === 'topic' || x.kind === 'mock');
   return h('section', { class: 'card hero now', 'aria-label': 'Heute fertig' }, h('p', { class: 'eyebrow' }, 'Heute'), h('h1', {}, list.length ? 'Alles für heute ist erledigt.' : next || t.limit === 0 ? 'Für heute ist Schluss.' : 'Alles geschafft.'), h('p', {}, next ? `Weiter geht es mit ${name(next.s)}: ${title(next)}. Schlaf gehört zum Lernen dazu.` : 'Mehr steht nicht im Plan. Ruh dich aus.'),
@@ -79,15 +83,20 @@ function leftOut(p) {
 function change(n) { setBlocks(n); draw(); document.querySelector('.day-h select')?.focus(); }
 function today(p) {
   const list = p.days[0].items, cur = list.find((x) => !x.done), rest = list.filter((x) => !x.done).reduce((a, x) => a + x.min, 0), per = blocks();
-  return h('section', { class: 'card day', 'aria-label': 'Plan für heute' }, h('div', { class: 'day-h' }, h('div', {}, h('h2', {}, 'Heute'), h('p', { class: 'hint' }, !list.length ? 'frei' : rest ? [`${list.filter((x) => x.done).length} von ${list.length} geschafft, `, h('span', { class: 'nb' }, `noch ${time(rest)}`)] : 'alles geschafft')),
+  return h('section', { class: 'card day', 'aria-label': 'Plan für heute' }, h('div', { class: 'day-h' }, h('div', {}, h('h2', {}, 'Heute'), h('p', { class: 'hint' }, !list.length ? 'frei' : rest ? [h('span', { class: 'nb' }, `${list.filter((x) => x.done).length} von ${list.length} geschafft,`), ' ', h('span', { class: 'nb' }, `noch ${time(rest)}`)] : 'alles geschafft')),
       h('label', {}, h('span', { class: 'vh' }, 'Lernzeit am Tag'), h('select', { onchange: (e) => change(Number(e.target.value)) }, Array.from({ length: MAX }, (_, i) => i + 1).map((n) => h('option', { value: n, selected: n === per }, time(n * BLOCK)))))),
     moved(p), h('ul', { class: 'todos' }, list.map((x) => h('li', {}, h('a', { class: 'todo' + (x.done ? ' done' : x === cur ? ' cur' : ''), 'data-s': x.s, 'data-k': x.kind, href: link(x), 'aria-current': x === cur ? 'step' : null }, tick(x, cur), mark(x.s, 24, 'soft'), h('span', { class: 'tt' }, h('b', {}, title(x)), h('small', {}, under(x)), x.done ? h('span', { class: 'vh' }, ', geschafft') : null))))),
     p.days[0].note ? h('p', { class: 'day-n' }, icon('info', 20), h('span', {}, p.days[0].note)) : null, leftOut(p));
 }
+/** Why the days look like this, with the date of this very plan; nothing if it is not true for it. */
+function why(days) {
+  const at = (k) => days.flatMap((d, i) => d.items.filter((x) => x.kind === 'topic' && x.memory === k).map(() => i)), grow = at('build'), facts = at('fact'), from = facts[Math.floor(facts.length * 0.3)]; if (!grow.length || facts.length < 3 || from < 2 || grow[Math.floor(grow.length / 2)] >= from) return null;
+  return h('p', { class: 'hint' }, `Zuerst kommt, was Zeit zum Wachsen braucht. Der meiste Merkstoff kommt ab ${day(days[from].date, { day: 'numeric', month: 'long' })}, kurz vor den Klausuren.`);
+}
 /** All days until the last exam: subject, names, time. */
 const table = (days) => h('ol', { class: 'plan-t' }, days.map((d) => { const by = [...new Set(d.items.map((x) => x.s))].map((s) => [s, d.items.filter((x) => x.s === s)]);
   return h('li', {}, h('h3', {}, day(d.date, { weekday: 'short', ...DM })), h('div', { class: 'plan-d' }, d.exams.length ? h('div', { class: 'plan-b' }, d.exams.map((id) => h('span', { 'data-s': id }, subjectIcon(id, 19, 3.4), `Klausur ${name(id)}`))) : null,
-    by.map(([s, l]) => h('div', { class: 'plan-s', 'data-s': s }, subjectIcon(s, 21, 3.2), h('p', {}, h('b', {}, name(s)), ' ', l.map((x, i) => [i ? ', ' : '', x.kind === 'mock' ? h('strong', {}, 'Probeklausur') : names || x.kind !== 'topic' ? title(x) : `Thema ${numberOf(x.s, x.id)}`])), h('span', { class: 'm' }, time(l.reduce((a, x) => a + x.min, 0))))),
+    by.map(([s, l]) => h('div', { class: 'plan-s', 'data-s': s }, subjectIcon(s, 21, 3.2), h('p', {}, h('b', {}, name(s)), ' ', l.map((x, i) => [i ? ', ' : '', x.kind === 'mock' ? h('strong', {}, 'Probeklausur') : [names || !x.id ? title(x) : `Thema ${numberOf(x.s, x.id)}`, x.kind === 'again' ? ' (noch einmal)' : '']])), h('span', { class: 'm' }, time(l.reduce((a, x) => a + x.min, 0))))),
     d.exams.length || by.length ? null : h('p', { class: 'hint' }, 'frei'), d.note ? h('p', { class: 'hint' }, d.note) : null)); }));
 
 /* ---------- exams in order of their day ---------- */
@@ -139,7 +148,7 @@ function draw() {
       h('p', { class: 'old' }, 'Schon geschrieben: ', h('a', { href: 'algo/', 'data-s': 'algo' }, subjectIcon('algo', 22, 3), 'AlgoDat'), h('a', { href: 'english/', 'data-s': 'english' }, subjectIcon('english', 22, 3), 'Englisch, Teil 1'))),
     h('section', { class: 'folds', 'aria-label': 'Mehr' },
       fold('hilfe', 'help', 'So funktioniert’s', h('ol', { class: 'how' }, h('li', {}, 'Oben steht, was jetzt dran ist. Der große Knopf bringt dich direkt zum nächsten Schritt.'), h('li', {}, 'Jedes Thema hat drei Schritte: Erklärung, zusammen lösen, allein lösen. Kannst du es schon, überspringst du es mit einer schweren Aufgabe.'), h('li', {}, 'Im Endspurt stehen nur die Themen, die für eine 2,5 nötig sind.'), h('li', {}, 'Der Plan rechnet mit deinem Fortschritt. Was du an einem Tag nicht schaffst, kommt in den nächsten Tagen. Wird die Zeit knapp, bleibt der Kern.'), h('li', {}, 'Lern 45 Minuten, dann 10 Minuten Pause.'), h('li', {}, 'Leg das Handy vorher in ein anderes Zimmer. An einem schweren Tag reicht eine Schnellrunde.'))),
-      left ? fold('plan', 'calendar', 'Plan bis zur letzten Klausur', table(p.days.slice(1))) : null,
+      left ? fold('plan', 'calendar', 'Plan bis zur letzten Klausur', why(p.days.slice(1)), table(p.days.slice(1))) : null,
       fold('lernstand', 'save', 'Lernstand sichern oder laden', h('p', { class: 'hint' }, 'Zusätzlich zum Abgleich kannst du deinen Stand als Datei sichern. Beim Laden kommt er zum Stand auf diesem Gerät dazu, es geht nichts verloren.'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: backup }, icon('save', 20), 'Sichern'), h('button', { class: 'btn', type: 'button', onclick: () => file.click() }, icon('load', 20), 'Laden')), msg)),
     h('p', { class: 'cloud' }, icon('cloud', 21), cloud), file].filter(Boolean));
 }

@@ -59,7 +59,7 @@ export function player({ screens, key, store, last, onFinish, skip, top, L }) {
     const go = () => { if (i === screens.length - 1) { place.delete(key); onFinish(); } else { i++; show(true); } };
     next = i === screens.length - 1 ? btn(last, go, 'primary') : ibtn('>right', 'Weiter', go, 'primary');
     let ready = !s.q; const gate = () => { next.classList.toggle('soft', !ready); }, figs = [].concat(s.fig || []);
-    const parts = [h('div', { class: 'pl-text' }, s.h ? h('h2', {}, head(s.h)) : null, s.x ? rich(s.x) : null, s.el ? s.el() : null), figs.length ? h('div', { class: 'pl-fig' }, figs.map(figure)) : null, s.q ? choice(s.q, store, () => { ready = true; gate(); }, L) : null].filter(Boolean);
+    const parts = [h('div', { class: 'pl-text' }, s.top || null, s.h ? h('h2', {}, head(s.h)) : null, s.x ? rich(s.x) : null, s.el ? s.el() : null), figs.length ? h('div', { class: 'pl-fig' }, figs.map(figure)) : null, s.q ? choice(s.q, store, () => { ready = true; gate(); }, L) : null].filter(Boolean);
     body.className = 'pl-body' + (figs.length ? (figs.some(isWide) ? ' wide' : ' fig') : '') + (s.q ? ' ask' : ''); body.replaceChildren(...parts);
     gate(); foot.replaceChildren(...[i ? ibtn('left', h('span', { class: 'l-full' }, 'Zurück'), () => { i--; show(true); }, 'ghost back-b') : skip ? btn(skip.label, skip.go, 'ghost') : null, next].filter(Boolean)); foot.firstChild.classList.contains('back-b') && foot.firstChild.setAttribute('aria-label', 'Zurück');
     if (jump) { scrollTo(0, 0); root.focus({ preventScroll: true }); if (body.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) body.animate([{ opacity: 0.2, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 160, easing: 'ease-out' }); }

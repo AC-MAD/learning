@@ -93,3 +93,19 @@ export function hardGens(gs) {
   const list = gs.map((g) => ({ g, n: g(1).fields.length })).sort((a, b) => b.n - a.n), out = []; let n = 0;
   while (n < 4 && out.length < Math.min(4, list.length * 2)) { const x = list[out.length % list.length]; out.push(x.g); n += x.n; } return out;
 }
+
+/* ---------- what has to happen in the head until a topic can be done in the exam ---------- */
+/**
+ * build: many steps have to run by themselves, grows over days, start early. skill: a fixed recipe on paper, one or two rounds.
+ * idea: a connection to understand once and say in own words. fact: to be learned by heart, gone in days, comes late.
+ * Assigned by what the real exam tasks ask. Not listed: fact, in maths skill.
+ */
+const KIND = {
+  build: ['ableitungen', 'gewinnmax_multivar', 'produktions_gewinnmax', 'input_output', 'elastizitaet', 'kurvendiskussion_lücken', 'integral_unbestimmt', 'extrema_1var', 'flaechenberechnung', 'lgs_inverse', 'umkehrfunktion_eigenschaften', 'lineare_optimierung', 'simplex', 'lagrange', 'kurvendiskussion', 'er-model', 'epk'],
+  skill: ['rel-schema', 'caesar', 'olap', 'er-parts', 'epk-regeln', 'netz-ip', 'num-conv', 'twos-comp', 'ieee754', 'ascii-decode', 'iso8859-encode', 'addr-len', 'paging', 'num-more', 'signed', 'ieee-back', 'utf8', 'sched-times', 'page-repl', 'deadlock',
+    'LOG-T01', 'LOG-T02', 'LOG-T05', 'LOG-T06', 'LOG-T09', 'LOG-T10', 'LOG-T11', 'LOG-T12', 'LOG-T13', 'LOG-T14', 'LOG-T19', 'breakeven', 'elasticity', 'evaluate', 'customers', 'BWL-T06', 'BWL-T14', 'BWL-T16', 'BWL-T25', 'BWL-T29', 'BWL-T32', 'BWL-T35', 'BWL-T37'],
+  idea: ['oek_begriffe_mc', 'grenzfunktion', 'security-risks', 'krypto', 'scheduling', 'proc-thread', 'LOG-T03', 'LOG-T04', 'LOG-T08', 'LOG-T15', 'LOG-T18', 'LOG-T22', 'swot', 'growth', 'distribution', 'targeting', 'valuefirm', 'portfolio', 'plc', 'positioning', 'demand', 'segattract', 'BWL-T01', 'BWL-T02', 'BWL-T08', 'BWL-T12', 'BWL-T15', 'BWL-T17', 'BWL-T24'],
+  fact: ['beweise_ableitungsregeln'],
+};
+const KIND_OF = new Map(Object.entries(KIND).flatMap(([k, ids]) => ids.map((id) => [id, k])));
+export const kindOf = (subject, id) => KIND_OF.get(id) || (subject === 'mathe' ? 'skill' : 'fact');

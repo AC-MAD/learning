@@ -1,4 +1,4 @@
-/* Tutor of a topic: button in the top bar, panel at the right from 1000px, sheet from below on narrower screens. Loaded by tutor.js. */
+/* Tutor of a topic: button in the top bar, panel at the right from 1000px, sheet from below on narrower screens. Loaded by tutor.js; the talk, the photos and the input are also used by the page „Fragen“ (fragen.css). */
 
 .tut-open { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none; min-width: 44px; min-height: 44px; padding: 0 15px 0 11px; font: 640 15.5px/1 var(--sans); color: var(--st); background: var(--sf); border: 0; border-radius: 22px; cursor: pointer; touch-action: manipulation; transition: background var(--fast), color var(--fast); }
 .tut-open[aria-expanded="true"] { background: var(--s); color: var(--si); }
@@ -10,8 +10,9 @@
 .tut-h h2 { flex: 1; min-width: 0; margin: 9px 0 0; font: 680 18px/1.3 var(--display); letter-spacing: -.005em; overflow-wrap: break-word; hyphens: auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .tut-b { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 2px var(--pad) 14px; font-size: 16.5px; line-height: 1.55; }
 .tut-note { margin: 0 0 16px; font-size: 14px; line-height: 1.45; color: var(--mut); }
-.tut-q { margin: 0 0 6px; font-weight: 640; color: var(--st); white-space: pre-wrap; overflow-wrap: anywhere; }
-.tut-a { overflow-wrap: break-word; } .tut-a + .tut-q { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.tut-t + .tut-t { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.tut-q { margin: 0 0 6px; font-weight: 640; color: var(--st); overflow-wrap: anywhere; } .tut-qt { display: block; white-space: pre-wrap; } .tut-q.one { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; margin-bottom: 10px; } .tut-q.one .phs { margin: 0; }
+.tut-a { overflow-wrap: break-word; }
 .tut-a p, .tut-log > .hint { margin: 6px 0; } .tut-a > :first-child { margin-top: 0; } .tut-a > :last-child { margin-bottom: 0; } .tut-a .how { margin: 8px 0; } .tut-a .how > li { margin: 6px 0; padding-left: 32px; } .tut-a ul.how > li { padding-left: 20px; } .tut-a ul.how > li::before { left: 3px; width: 7px; height: 7px; } .tut-a ol.how > li::before { width: 23px; height: 23px; font-size: 13px; }
 .tut-taps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .tut-taps:empty { display: none; } .tut-log:empty + .tut-taps { margin-top: 0; }
 .tut-taps button { min-height: 44px; min-width: 44px; padding: 8px 15px; font: 600 15.5px/1.3 var(--sans); text-align: left; color: var(--tx); background: var(--panel2); border: 0; border-radius: 14px; box-shadow: inset 0 0 0 1.5px var(--line); cursor: pointer; touch-action: manipulation; }
@@ -21,9 +22,32 @@
 /* ---------- input ---------- */
 .tut-low { flex: none; padding: 10px var(--pad) calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .tut-err, .tut-rule { margin: 0 0 9px; font-size: 14.5px; line-height: 1.4; color: var(--mut); } .tut-err { color: var(--rd); font-weight: 600; } .tut-err:empty, .tut-rule:empty { display: none; }
-.tut-f { display: grid; grid-template-columns: minmax(0, 1fr) 50px; gap: 8px; align-items: end; }
-.tut-f textarea { min-height: 50px; height: 50px; max-height: 150px; padding: 12px 14px; resize: none; overflow-y: auto; line-height: 1.45; border-radius: 16px; background: var(--panel2); }
-.tut-go { display: grid; place-items: center; width: 50px; height: 50px; color: var(--si); background: var(--s); border: 0; border-radius: 16px; cursor: pointer; touch-action: manipulation; } .tut-go:disabled { opacity: .45; cursor: default; }
+.tut-f { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 44px); align-items: end; padding: 4px; background: var(--panel2); border-radius: 20px; box-shadow: inset 0 0 0 1.5px var(--line2); transition: box-shadow var(--fast); }
+.tut-f:focus-within { box-shadow: inset 0 0 0 2.5px var(--st); }
+.tut-f textarea, .tut-f textarea:focus { min-height: 44px; height: 44px; max-height: 150px; padding: 10px 6px 10px 12px; resize: none; overflow-y: auto; line-height: 24px; background: none; box-shadow: none; }
+.tut-f.tall { grid-template-columns: 44px 44px minmax(0, 1fr) 44px; } .tut-f.tall textarea { grid-column: 1 / -1; padding-right: 12px; } .tut-f.tall .tut-go { grid-column: 4; }
+.tut-i { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--mut); background: none; border: 0; border-radius: 16px; cursor: pointer; touch-action: manipulation; } .tut-i:disabled, .tut-i.off { opacity: .45; cursor: default; } .tut-i:focus-within:has(:focus-visible) { outline: 3px solid var(--st); }
+@media (hover: hover) { .tut-i:hover:enabled, label.tut-i:not(.off):hover { color: var(--tx); background: var(--panel3); } }
+.tut-go { display: grid; place-items: center; width: 44px; height: 44px; color: var(--si); background: var(--s); border: 0; border-radius: 16px; cursor: pointer; touch-action: manipulation; } .tut-go:disabled { opacity: .45; cursor: default; }
+/* while it listens the row says so; one tap ends it */
+.tut-f.rec { grid-template-columns: minmax(0, 1fr) 44px; } .tut-f.rec label.tut-i { display: none; } .tut-rec { display: flex; align-items: center; gap: 10px; min-width: 0; height: 44px; font: 620 16px/1 var(--sans); } .tut-rec:not(.on) { padding-left: 12px; color: var(--mut); }
+.tut-rec > i { width: 10px; height: 10px; border-radius: 50%; background: var(--st); animation: tut-p 1.3s ease-in-out infinite; } .tut-rec:not(.on) > i { background: var(--mut); } .tut-rec b { margin-left: auto; padding-right: 12px; font-variant-numeric: tabular-nums; } @keyframes tut-p { 50% { opacity: .25; } }
+.tut-i.on, .tut-i.on:hover:enabled { color: var(--si); background: var(--s); }
+
+/* ---------- photos ---------- */
+.ph-strip { display: flex; gap: 10px; margin: 2px 0 12px; } .ph-c { position: relative; width: 66px; height: 84px; border-radius: 12px; background: var(--panel3); } .ph-c img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; box-shadow: var(--edge); } .ph-c:has(img[hidden]) { animation: tut-p 1.3s ease-in-out infinite; }
+.ph-c button { position: absolute; top: -12px; right: -14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: none; border: 0; cursor: pointer; touch-action: manipulation; } .ph-c button i { display: grid; place-items: center; width: 26px; height: 26px; color: var(--bg); background: var(--tx); border-radius: 50%; box-shadow: 0 0 0 2.5px var(--panel); }
+.phs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; } .ph { display: block; width: 72px; height: 92px; padding: 0; overflow: hidden; background: var(--panel3); border: 0; border-radius: 13px; box-shadow: var(--edge); cursor: zoom-in; touch-action: manipulation; } .ph img { display: block; width: 100%; height: 100%; object-fit: cover; } .ph:disabled { cursor: default; } .ph:disabled img { visibility: hidden; } .ph.none { display: grid; place-items: center; color: var(--mut); cursor: default; }
+.ph-big { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #101114; } .ph-big > div { width: 100%; height: 100%; overflow: auto; display: grid; -webkit-overflow-scrolling: touch; } .ph-big img { margin: auto; max-width: 100%; max-height: 100vh; max-height: 100dvh; cursor: zoom-in; } .ph-big.near img { max-width: none; max-height: none; width: max(200%, 1100px); cursor: zoom-out; } .ph-big .icon-btn { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: calc(10px + env(safe-area-inset-right)); color: #fff; background: rgba(16, 17, 20, .72); border-radius: 50%; }
+
+/* ---------- under an answer: what is happening, the copy of the sheet, the saved mistake ---------- */
+.tut-steps { list-style: none; margin: 8px 0 2px; padding: 0; display: grid; gap: 9px; font-size: 15.5px; line-height: 1.35; } .tut-steps li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 11px; align-items: center; color: var(--mut); } .tut-steps i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line2); } .tut-steps .now { color: var(--tx); font-weight: 600; } .tut-steps .now i { box-shadow: inset 0 0 0 6px var(--s); animation: tut-p 1.3s ease-in-out infinite; } .tut-steps .ok i { color: var(--si); background: var(--s); box-shadow: none; }
+.tut-read { margin: 6px 0 0; } .tut-read summary { min-height: 44px; font: 600 14.5px/1.35 var(--sans); color: var(--mut); } .tut-read summary::after { margin-left: 2px; } .tut-read > div { padding: 12px 14px; font-size: 15px; line-height: 1.5; background: var(--panel2); border-radius: 14px; overflow-wrap: anywhere; } .tut-read p { margin: 0; } .tut-read p + p { margin-top: 5px; }
+.tut-mk { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin-top: 10px; padding: 10px 14px 4px; font-size: 15px; line-height: 1.4; background: var(--panel2); border-radius: 14px; } .tut-mk p { flex: 1 1 100%; margin: 0; } .tut-mk p span { color: var(--mut); } .tut-mk a, .tut-mk button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px 0 0; font: 640 15px/1 var(--sans); color: var(--st); text-decoration: none; background: none; border: 0; cursor: pointer; } .tut-mk button { padding: 0 10px; font-weight: 600; color: var(--mut); } .tut-mk p + button { padding-left: 0; }
+
+/* ---------- an answer to something that is not open here ---------- */
+.sheet .tut-log + .btn { margin-top: 20px; }
+.tut-line { position: fixed; z-index: 25; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; width: max-content; max-width: calc(100vw - 24px); padding: 8px 6px 8px 18px; color: var(--tx); background: var(--panel); border-radius: 20px; box-shadow: var(--edge), var(--lift); } .tut-line p { min-width: 0; margin: 0 8px 0 0; font-size: 15.5px; line-height: 1.3; } .tut-line .btn { flex: none; white-space: nowrap; }
 
 /* ---------- narrow: a sheet that leaves the page in sight ---------- */
 @media (max-width: 999px) {
@@ -32,7 +56,7 @@
   body.focus.tut-on main { padding-bottom: 54vh; padding-bottom: 54dvh; }
 }
 @media (min-width: 600px) and (max-width: 999px) { .tut { --pad: 32px; } .tut-h { padding-right: 20px; } .tut-b > * { max-width: 700px; } .tut { height: min(47vh, calc(var(--tut-vh, 100vh) - 52px)); height: min(47dvh, calc(var(--tut-vh, 100dvh) - 52px)); } body.focus.tut-on main { padding-bottom: 47vh; padding-bottom: 47dvh; } body.tut-on .pl-foot { bottom: 47vh; bottom: 47dvh; } }
-@media (max-width: 599px) { .tut-open { padding: 0 12px 0 9px; gap: 5px; font-size: 15px; } .fx-topic .fx-n { display: none; } }
+@media (max-width: 599px) { .tut-line { left: 12px; right: 12px; width: auto; transform: none; } .tut-line p { flex: 1; } .tut-open { padding: 0 12px 0 9px; gap: 5px; font-size: 15px; } .fx-topic .fx-n { display: none; } }
 
 /* ---------- wide: beside the page, which moves together like on the iPad upright ---------- */
 @media (min-width: 1000px) {
@@ -47,4 +71,4 @@
   .tut-on .pl-body.fig, .tut-on .pl-body.ask:not(.fig):not(.wide) { grid-template-columns: minmax(0, 1fr); max-width: 740px; } .tut-on .pl-body.fig .pl-fig { grid-column: 1; grid-row: auto; } .tut-on .pl-body.fig .pl-fig > .fig-w:only-child { position: static; } .tut-on .pl-body.ask.fig { grid-template-rows: none; }
   .tut-on .pl-body.ask:not(.fig):not(.wide) .qz { border-top: 2px solid var(--line); padding-top: 22px; }
 }
-@media print { .tut, .tut-open, .tut-one { display: none !important; } body.tut-on .shell { padding: 0 !important; } }
+@media print { .tut, .tut-open, .tut-one, .tut-line { display: none !important; } body.tut-on .shell { padding: 0 !important; } }

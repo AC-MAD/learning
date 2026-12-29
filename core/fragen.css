@@ -1,0 +1,33 @@
+/* „Fragen“: one screen for the thumb. What it is about, photo or voice, the field, below it the talk with the newest answer on top. Talk, photos and field: tutor.css. */
+main { max-width: 640px; padding: 0 18px calc(28px + env(safe-area-inset-bottom)); }
+main > .loading { padding-top: 24px; }
+.fr-top { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; min-height: 56px; margin: 0 -10px 4px; } .fr-top a { color: var(--mut); } .fr-top h1 { font: 680 18px/1.2 var(--display); letter-spacing: -.005em; text-align: center; }
+
+/* what the question is about */
+.fr-w { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; min-height: 76px; padding: 12px 16px 12px 12px; font: inherit; text-align: left; color: var(--tx); background: var(--panel); border: 0; border-radius: var(--r3); box-shadow: var(--shadow); cursor: pointer; touch-action: manipulation; transition: transform var(--fast); } .fr-w:active { transform: scale(.985); } .fr-w > .ic { color: var(--mut); }
+.fr-w b { display: block; font: 680 19px/1.24 var(--display); letter-spacing: -.005em; overflow-wrap: break-word; hyphens: auto; } .fr-w small { display: block; margin-bottom: 1px; font: 600 14.5px/1.3 var(--sans); color: var(--st); }
+.fr-d { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 48px; margin-top: 8px; padding: 8px 14px 8px 18px; font: 540 15px/1.35 var(--sans); text-align: left; color: var(--tx); background: var(--panel3); border: 0; border-radius: var(--r2); cursor: pointer; touch-action: manipulation; }
+.fr-h { margin: 10px 4px 0; }
+
+/* the two ways to ask */
+.fr-b { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 14px; } .fr-b.one { grid-template-columns: 1fr; }
+.fr .ask-b { position: relative; flex-direction: column; gap: 9px; min-height: 104px; padding: 14px; font: 680 18px/1.2 var(--sans); border-radius: 24px; } .fr .ask-b:not(.primary) { background: var(--panel); box-shadow: var(--shadow); } .ask-b.off { opacity: .45; } .ask-b:focus-within:has(:focus-visible), .ask-lib:focus-within:has(:focus-visible) { outline: 3px solid var(--st); outline-offset: 2px; }
+.fr.pic .fr-b, .fr-b.one { margin-top: 12px; } .fr.pic .ask-b, .fr-b.one .ask-b { flex-direction: row; min-height: 68px; }
+.fr .ph-strip { margin: 20px 0 0; gap: 12px; } .fr .ph-c, .ph-more { width: 92px; height: 118px; border-radius: 16px; } .fr .ph-c img { border-radius: 16px; } .fr .ph-c button i { box-shadow: 0 0 0 2.5px var(--bg); }
+.ph-more { position: relative; display: grid; align-content: center; justify-items: center; gap: 6px; font: 600 14px/1.2 var(--sans); text-align: center; color: var(--mut); box-shadow: inset 0 0 0 1.5px var(--line2); cursor: pointer; touch-action: manipulation; } @media (max-width: 420px) { .fr .ph-strip:has(.ph-c:nth-child(3)) > * { width: calc((100% - 36px) / 4); height: 104px; } }
+
+.fr .tut-f { background: var(--panel); } .tut-f.big { grid-template-columns: minmax(0, 1fr) 44px; } .fr.pic .tut-go { display: none; } .fr.pic .tut-f.big, .tut-f.big.rec { grid-template-columns: minmax(0, 1fr); }
+.fr .tut-err:not(:empty) { margin: 0 4px 12px; }
+.ask-lib { position: relative; display: flex; justify-content: center; margin: 4px 0 0; padding: 0; }
+
+/* the talk */
+.fr-log { margin-top: 18px; font-size: 16.5px; line-height: 1.55; } .fr-log:empty { display: none; } .fr-log > .tut-t { margin: 0 0 14px; padding: 18px; background: var(--panel); border: 0; border-radius: var(--r3); box-shadow: var(--shadow); } .fr-log > .hint { margin: 0 4px 14px; }
+.fr > .tut-note { margin: 22px 4px 0; font-size: 14px; }
+
+/* choosing the topic */
+.fr-s { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; } .fr-s button { display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 72px; padding: 8px 4px; font: 620 14.5px/1.2 var(--sans); color: var(--tx); background: var(--panel2); border: 0; border-radius: 16px; cursor: pointer; touch-action: manipulation; } .fr-s .ic { color: var(--st); } .fr-s [aria-pressed="true"] { color: var(--si); background: var(--s); } .fr-s [aria-pressed="true"] .ic { color: inherit; }
+.fr-l { margin: 0 -10px; } .fr-r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 50px; padding: 9px 12px; font: 560 16.5px/1.3 var(--sans); text-align: left; color: var(--tx); background: none; border: 0; border-radius: 14px; cursor: pointer; touch-action: manipulation; } .fr-r:first-child { font-weight: 660; } .fr-r .ic { color: var(--st); } .fr-r[aria-pressed="true"] { background: var(--sf); } @media (hover: hover) { .fr-r:hover { background: var(--panel2); } }
+
+/* formulas (maths), as in trainer.css */
+.mx { white-space: normal; overflow-wrap: normal; hyphens: none; } .mx .katex { font-size: 1.13em; } .mx.one { white-space: nowrap; } .mx.tall .katex-base { margin: .16em 0; } .mx-p { font: inherit; font-family: var(--sans); font-size: calc(1em / 1.13); } .mx-p.fat { font-weight: 700; } .mx .katex .text { font-family: var(--sans); font-size: .9em; }
+@media (min-width: 700px) { main { padding-top: 14px; } .fr-top { margin-bottom: 10px; } .fr .ask-b { min-height: 124px; font-size: 20px; } .fr-w b { font-size: 21px; } .fr-log > .tut-t { padding: 22px 24px; } }

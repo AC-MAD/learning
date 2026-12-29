@@ -7,7 +7,7 @@ import { createStore } from './store.js';
 import { merge, stable } from './merge.js';
 import { API } from './sync-url.js';
 
-const enc = new TextEncoder(), un64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const enc = new TextEncoder(), un64 = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
 const to64 = (b) => { const u = new Uint8Array(b); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 const EMPTY = { version: 2, known: {}, miss: {}, runs: {}, mocks: [], attempts: [], mastery: {}, settings: {} };
@@ -32,6 +32,13 @@ async function seal(k, id, data) {
 async function unseal(k, id, body) {
   const [iv, ct] = body.split('.');
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un64(iv), additionalData: enc.encode(id) }, k.aes, un64(ct))));
+}
+/** Same key for the shared desk and the photos (live.js): login, and text or bytes sealed for one id. Null as long as the password was not entered. */
+export async function sealer() {
+  const k = await keyring().catch(() => null); if (!k) return null;
+  return { token: k.token, seal: (id, data) => seal(k, id, data), open: (id, body) => unseal(k, id, body),
+    async sealBytes(id, bytes) { const iv = crypto.getRandomValues(new Uint8Array(12)); return to64(iv) + '.' + to64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(id) }, k.aes, bytes)); },
+    async openBytes(id, body) { const [iv, ct] = body.split('.'); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: un64(iv), additionalData: enc.encode(id) }, k.aes, un64(ct)); } };
 }
 async function call(k, path, put) {
   const body = put && JSON.stringify(put);

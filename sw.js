@@ -1,9 +1,9 @@
 // Network first, cache as offline fallback. Raise V with every release.
-const V = 'lern-v23';
-// „Unterwegs“ and the start page work with bad or no network from the first visit on: these files are stored at once.
+const V = 'lern-v24';
+// „Unterwegs“, „Fragen“ and the start page work with bad or no network from the first visit on: these files are stored at once.
 const K = 'core/katex/', FONT = K + 'fonts/KaTeX_';
-const SET = ['./', 'unterwegs/', 'plan.json', 'unterwegs/data.json', 'unterwegs/manifest.webmanifest', 'algo/icons/icon-192.png',
-  ...['core.css', 'journey.css', 'hub.css', 'weg.css', 'hub.js', 'weg.js', 'ui.js', 'icons.js', 'subjects.js', 'topics.js', 'counts.js', 'schedule.js', 'plan.js', 'today.js', 'store.js', 'merge.js', 'sync.js', 'sync-url.js', 'vault.js', 'walk.js', 'math.js', 'tex.js', 'figs.js', 'sheets.js', 'focus.js'].map((f) => 'core/' + f),
+const SET = ['./', 'unterwegs/', 'plan.json', 'unterwegs/data.json', 'unterwegs/manifest.webmanifest', 'fragen/', 'fragen/manifest.webmanifest', 'algo/icons/icon-192.png',
+  ...['core.css', 'journey.css', 'hub.css', 'weg.css', 'hub.js', 'weg.js', 'ui.js', 'icons.js', 'subjects.js', 'topics.js', 'counts.js', 'schedule.js', 'plan.js', 'today.js', 'store.js', 'merge.js', 'sync.js', 'sync-url.js', 'vault.js', 'walk.js', 'math.js', 'tex.js', 'figs.js', 'sheets.js', 'focus.js', 'fragen.css', 'tutor.css', 'fragen.js', 'ask.js', 'live.js', 'media.js', 'errbook.js', 'answer.js', 'grade.js', 'tutor-url.js'].map((f) => 'core/' + f),
   K + 'katex.min.js', K + 'katex.min.css', ...['Main-Regular', 'Main-Bold', 'Math-Italic', 'Math-BoldItalic', 'AMS-Regular', 'Size1-Regular', 'Size2-Regular', 'Size3-Regular', 'Size4-Regular'].map((f) => FONT + f + '.woff2')];
 const at = (f) => new URL(f, self.location).href;
 const find = (c, f) => c.match(f, { ignoreSearch: true });
@@ -23,8 +23,8 @@ const load = (req) => fetch(req, { cache: 'no-cache' }).then((r) => { if (r.ok) 
 const copy = (req) => caches.open(V).then((c) => find(c, req));
 const orCopy = (req, net) => net.catch(() => copy(req).then((m) => m || Response.error()));
 
-/** Start page and „Unterwegs“ wait at most 2.5 s, then the copy is used. One late answer is enough: for the next 20 s copies come at once, otherwise every import would wait again. */
-const WAIT = 2500, pages = new Set(), swift = (u) => { const p = new URL(u).pathname, b = new URL('./', self.location).pathname; return p === b || p === b + 'index.html' || p.startsWith(b + 'unterwegs/'); };
+/** Start page, „Unterwegs“ and „Fragen“ wait at most 2.5 s, then the copy is used. One late answer is enough: for the next 20 s copies come at once, otherwise every import would wait again. */
+const WAIT = 2500, pages = new Set(), swift = (u) => { const p = new URL(u).pathname, b = new URL('./', self.location).pathname; return p === b || p === b + 'index.html' || p.startsWith(b + 'unterwegs/') || p.startsWith(b + 'fragen/'); };
 let late = 0;
 async function first(e, net) {
   if (e.request.mode === 'navigate' ? !swift(e.request.url) : !pages.has(e.clientId)) { // after a restart the worker has forgotten its pages

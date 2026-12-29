@@ -2,7 +2,7 @@
  * Per-subject localStorage store with safe legacy migration,
  * mastery tracking, attempt logs, mock history, and JSON file export/import.
  */
-import { talks } from './merge.js';
+import { talks, joinErr, errBook, errState } from './merge.js';
 
 const DEFAULT_DATA = () => ({
   version: 2,
@@ -13,10 +13,18 @@ const DEFAULT_DATA = () => ({
   attempts: [],    // [{ t, type, mode, seed, got, max, ok, firstError }]
   q: {},           // quick question -> { t, ok, sure, days: different days answered right, day }
   mastery: {},     // typeId -> { soloWins: [{ t, seed }], lastReview, intervalIdx, nextDue }
-  chat: {},        // typeId -> last messages with the tutor [{ t, role, text }]
+  chat: {},        // typeId -> last messages with the tutor [{ t, role, text, pics?, read? }]
   chatAt: {},      // typeId -> when that talk was last cleared
+  errs: {},        // own mistakes, see joinErr() in merge.js; ids from errId()
   settings: { theme: 'auto' },
 });
+
+const plain = (s) => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const alike = (a, b) => a === b || (Math.min(a.length, b.length) > 4 && (a.startsWith(b) || b.startsWith(a)));
+/** Nearly the same title: three of four words are the same. */
+function sameTitle(a, b) { const x = plain(a).split(' '), y = plain(b).split(' '), rest = [...y]; let n = 0; for (const w of x) { const i = rest.findIndex((v) => alike(v, w)); if (i >= 0) { n++; rest.splice(i, 1); } } return (2 * n) / (x.length + y.length) >= 0.75; }
+/** Made from what the mistake is, not from when it was found: two devices that store it apart get the same id. */
+export function errId(m) { let x = 5381; for (const c of m.skill ? 's|' + m.skill : `t|${m.topic}|${plain(m.title)}`) x = ((x * 33) ^ c.codePointAt(0)) >>> 0; return 'e' + x.toString(36); }
 
 /**
  * Open a namespaced store. Preserves any existing legacy keys (e.g. `algodat_v1`).
@@ -44,6 +52,7 @@ export function createStore(key) {
             mastery: { ...(parsed.mastery || {}) },
             chat: { ...(parsed.chat || {}) },
             chatAt: { ...(parsed.chatAt || {}) },
+            errs: { ...(parsed.errs || {}) },
             settings: { theme: 'auto', ...(parsed.settings || {}) },
           };
         }
@@ -89,11 +98,12 @@ export function createStore(key) {
       : (state.miss[type] || 0) + 1;
 
     state.attempts.push({ t: now, type, mode, seed, got, max, ok: passed, firstError: passed ? null : firstError, ...(min ? { min: Math.round(Math.min(45, Math.max(0.5, min)) * 10) / 10 } : {}) });
+    if (state.attempts.at(-2)?.t > now) state.attempts.sort((a, b) => a.t - b.t); // written down later than it happened
     if (state.attempts.length > 600) state.attempts = state.attempts.slice(-600);
 
     const m = state.mastery[type] || { soloWins: [], lastReview: 0, intervalIdx: 0, nextDue: 0 };
     const sameDay = m.lastReview && new Date(m.lastReview).toDateString() === new Date(now).toDateString();
-    m.lastReview = now;
+    m.lastReview = Math.max(m.lastReview || 0, now);
     if (passed) {
       m.intervalIdx = sameDay && m.intervalIdx > 0 ? m.intervalIdx : Math.min(4, (m.intervalIdx || 0) + 1);
       if (mode === 'solo' || mode === 'mixed' || mode === 'mock') {
@@ -141,6 +151,34 @@ export function createStore(key) {
     const list = [...(state.chat[id] || []), { t, role: 'user', text: question }, { t: Math.max(Date.now(), t + 1), role: 'assistant', text: answer }];
     Object.assign(state, talks({ chat: { ...state.chat, [id]: list }, chatAt: state.chatAt }));
     save();
+  }
+
+  /** A finished pair with its exact times, so two devices that store it get one pair. */
+  function addTurn(id, { tq, ta, q, a, pics, read }) {
+    if ((state.chat[id] || []).some((m) => m.t === ta && m.role === 'assistant')) return;
+    const pair = [{ t: tq, role: 'user', text: q, ...(pics?.length ? { pics } : {}) }, { t: ta, role: 'assistant', text: a, ...(read ? { read } : {}) }];
+    Object.assign(state, talks({ chat: { ...state.chat, [id]: [...(state.chat[id] || []), ...pair] }, chatAt: state.chatAt }));
+    save();
+  }
+
+  /** The same mistake again (same skill, or same topic and nearly the same title) starts its entry over. now = when it was found; twice the same time changes nothing. */
+  function addErr({ topic, skill = null, title, wrong = '', right = '', rule = '', src = 'frage', pic = null }, now = Date.now()) {
+    const m = { u: now, topic, skill, title, wrong, right, rule, src, pic }, own = Object.entries(state.errs), id = state.errs[errId(m)] ? errId(m) : (own.find(([, e]) => skill && e.skill === skill) || own.find(([, e]) => e.topic === topic && sameTitle(e.title, title)))?.[0] || errId(m);
+    const old = state.errs[id], one = { ...m, skill: skill || old?.skill || null, t: now, seen: [now], good: [], off: false };
+    if (old?.seen.includes(now)) return { id, ...old };
+    state.errs = errBook({ ...state.errs, [id]: joinErr(old || one, one) });
+    if (one.skill) recordAttempt({ type: 'drill:' + one.skill, mode: 'paper', seed: `err:${id}:${now}`, got: 0, max: 1, ok: false, now }); else save();
+    return { id, ...state.errs[id] };
+  }
+  /** Solved a new task to this mistake. Once a day is enough. */
+  function goodErr(id, now = Date.now()) {
+    const e = state.errs[id]; if (!e || errState(e, now) === 'wait') return; const t = Math.max(now, e.seen.at(-1) + 1);
+    state.errs[id] = joinErr(e, { ...e, good: [t] }); save();
+  }
+  /** Stays as a marker, so an older copy on another device does not bring it back. */
+  function dropErr(id, now = Date.now()) {
+    const e = state.errs[id]; if (!e || e.off) return; const t = Math.max(now, e.seen.at(-1) + 1, e.u);
+    state.errs[id] = { ...e, u: t, off: t }; save();
   }
 
   function clearChat(id) {
@@ -193,6 +231,7 @@ export function createStore(key) {
       mastery: { ...(payload.mastery || {}) },
       chat: { ...(payload.chat || {}) },
       chatAt: { ...(payload.chatAt || {}) },
+      errs: errBook(payload.errs, state.errs), // a file from before this list existed must not empty it
       settings: { theme: 'auto', ...(state.settings || {}), ...(payload.settings || {}) },
     };
     save();
@@ -219,6 +258,10 @@ export function createStore(key) {
     toggleKnown,
     setQuick,
     addChat,
+    addTurn,
+    addErr,
+    goodErr,
+    dropErr,
     clearChat,
     setSetting,
     getTheme,

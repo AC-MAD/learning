@@ -29,7 +29,7 @@ export function nextSprint(types, store, examDate, subject, first) {
 }
 
 /** Start page of the short way. cover: result of sprintCover, empty when no old exam fits. */
-export function sprintView({ first, types, store, examDate, subject, totalPts, cover, open, go, tools }) {
+export function sprintView({ first, types, store, examDate, subject, totalPts, cover, open, go, tools, warm }) {
   const { list, n } = nextSprint(types, store, examDate, subject, first), done = list.filter((x) => x.p.solo).length, left = types.length - list.length, again = n?.p.solo;
   const big = (label, fn) => h('button', { class: 'btn primary big', type: 'button', onclick: fn }, label, icon('right', 22, 2.4));
   return h('div', { class: 'home sprint' },
@@ -38,6 +38,7 @@ export function sprintView({ first, types, store, examDate, subject, totalPts, c
       : [h('div', { class: 'eyebrow' }, 'Endspurt geschafft'), h('h2', {}, 'Jetzt eine Probeklausur'), h('p', {}, 'Sie zeigt dir, ob es wirklich reicht. Danach nur noch die Themen, bei denen Punkte fehlen.'), h('div', { class: 'row' }, big('Zur Probeklausur', () => go('mock/next')))]),
     h('aside', { class: 'side' },
       h('section', { class: 'card sum' }, h('div', { class: 'ring-w' }, ring(done / list.length, 76, 9), h('span', {}, `${done}/${list.length}`)), h('div', {}, h('b', {}, `${done} von ${list.length} Themen geschafft`), h('p', { class: 'hint' }, 'Zählt auch im ganzen Weg.'))),
+      warm,
       tools?.length ? h('nav', { class: 'tools', 'aria-label': 'Üben und nachsehen' }, tools) : null,
       h('section', { class: 'card cover-s' }, h('h2', {}, 'Reicht das für eine 2,5?'), cover.length ? [h('p', {}, 'So viele Punkte hätten nur diese Themen gebracht:'), figure({ k: 'bars', max: 100, n: cover.map(([y, a, b]) => [y, (a / b) * 100, `${de(a)} von ${de(b)}`, a / b >= 0.75 ? 'g' : a / b >= 0.5 ? 'o' : 'r']) }), h('p', { class: 'hint' }, 'Eine 2,5 braucht meist etwa 75 % der Punkte. Der Notenschlüssel deiner Hochschule kann abweichen.')] : null, h('p', { class: 'note' }, RISK[subject]))),
     h('section', { class: 'way' }, h('div', { class: 'way-h' }, h('h2', { id: 'themen' }, 'Nur das hier')),

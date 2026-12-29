@@ -10,6 +10,7 @@ import { readQuiet } from './vault.js';
 import { merge } from './merge.js';
 import { syncAll } from './sync.js';
 import { createStore } from './store.js';
+import { dueCount } from './errbook.js';
 import { icon, subjectIcon, ring } from './icons.js';
 import { coreDone, sprintDone, readOnly, solved as isSolved } from './topics.js';
 
@@ -86,7 +87,12 @@ function today(p) {
   return h('section', { class: 'card day', 'aria-label': 'Plan für heute' }, h('div', { class: 'day-h' }, h('div', {}, h('h2', {}, 'Heute'), h('p', { class: 'hint' }, !list.length ? 'frei' : rest ? [h('span', { class: 'nb' }, `${list.filter((x) => x.done).length} von ${list.length} geschafft,`), ' ', h('span', { class: 'nb' }, `noch ${time(rest)}`)] : 'alles geschafft')),
       h('label', {}, h('span', { class: 'vh' }, 'Lernzeit am Tag'), h('select', { onchange: (e) => change(Number(e.target.value)) }, Array.from({ length: MAX }, (_, i) => i + 1).map((n) => h('option', { value: n, selected: n === per }, time(n * BLOCK)))))),
     moved(p), h('ul', { class: 'todos' }, list.map((x) => h('li', {}, h('a', { class: 'todo' + (x.done ? ' done' : x === cur ? ' cur' : ''), 'data-s': x.s, 'data-k': x.kind, href: link(x), 'aria-current': x === cur ? 'step' : null }, tick(x, cur), mark(x.s, 24, 'soft'), h('span', { class: 'tt' }, h('b', {}, title(x)), h('small', {}, under(x)), x.done ? h('span', { class: 'vh' }, ', geschafft') : null))))),
-    p.days[0].note ? h('p', { class: 'day-n' }, icon('info', 20), h('span', {}, p.days[0].note)) : null, leftOut(p));
+    p.days[0].note ? h('p', { class: 'day-n' }, icon('info', 20), h('span', {}, p.days[0].note)) : null, ownErrors(), leftOut(p));
+}
+/** Own mistakes that are due: one quiet line, to the subject with the most. */
+function ownErrors() {
+  const l = SUBJECTS.map((s) => ({ s, n: dueCount(states[s.id], s.date) })).filter((x) => x.n).sort((a, b) => b.n - a.n), top = l[0], rest = l.slice(1).reduce((a, x) => a + x.n, 0);
+  return top ? h('a', { class: 'day-n own', 'data-s': top.s.id, href: top.s.id + '/#fehler' }, icon('again', 20), h('span', {}, h('b', {}, `${many(top.n, 'eigener', 'eigene')} Fehler üben`), ` · ${top.s.short}${rest ? `, dazu ${rest} in anderen Fächern` : ''}`), icon('next', 19, 2.2)) : null;
 }
 /** Why the days look like this, with the date of this very plan; nothing if it is not true for it. */
 function why(days) {
@@ -115,6 +121,8 @@ function tile({ s, st }) {
 
 /** Quick learning on the phone: one tap, first card. */
 const way = () => h('a', { class: 'way', href: 'unterwegs/' }, h('span', { class: 'mark all' }, icon('way', 25)), h('span', {}, h('b', {}, 'Unterwegs'), h('small', {}, '10 kurze Karten, etwa 2 Minuten')), icon('next', 22, 2.2));
+/** Photo or voice to the assistant, two taps to the camera. */
+const asking = () => h('a', { class: 'way', href: 'fragen/' }, h('span', { class: 'mark all' }, icon('photo', 25)), h('span', {}, h('b', {}, 'Fragen'), h('small', {}, 'Foto vom Blatt oder sprechen')), icon('next', 22, 2.2));
 
 /** The short way: one tap into the cut-down list of a subject. */
 const sprint = (live) => h('section', { class: 'sprint-h', 'aria-label': 'Endspurt' }, h('h2', {}, icon('flag', 24), 'Endspurt'), h('p', {}, 'Wenig Zeit? Hier steht nur, was für eine 2,5 nötig ist.'),
@@ -143,7 +151,7 @@ function draw() {
   const p = planNow(), t = p.days[0], live = SUBJECTS.filter((s) => !s.ext), left = Boolean(t); states = p.states;
   const top = h('header', { class: 'hub-h' }, h('p', {}, day(Date.now(), { weekday: 'long', day: 'numeric', month: 'long' })), themeButton());
   app.replaceChildren(...[top,
-    left ? h('div', { class: 'hub-now' }, h('div', { class: 'hub-l' }, now(p), way()), t.limit ? today(p) : null) : h('section', { class: 'card hero now' }, h('p', { class: 'eyebrow' }, 'Semester 1'), h('h1', {}, 'Alle Klausuren sind geschrieben.')),
+    left ? h('div', { class: 'hub-now' }, h('div', { class: 'hub-l' }, now(p), h('div', { class: 'ways' }, way(), asking())), t.limit ? today(p) : null) : h('section', { class: 'card hero now' }, h('p', { class: 'eyebrow' }, 'Semester 1'), h('h1', {}, 'Alle Klausuren sind geschrieben.')),
     exams(), left ? sprint(live) : null, h('section', { 'aria-label': 'Fächer' }, h('h2', {}, 'Fächer'), h('div', { class: 'subjs' }, live.map((s) => ({ s, st: states[s.id] })).sort((a, b) => (daysLeft(a.s.date) < 0) - (daysLeft(b.s.date) < 0) || a.s.date.localeCompare(b.s.date)).map(tile)),
       h('p', { class: 'old' }, 'Schon geschrieben: ', h('a', { href: 'algo/', 'data-s': 'algo' }, subjectIcon('algo', 22, 3), 'AlgoDat'), h('a', { href: 'english/', 'data-s': 'english' }, subjectIcon('english', 22, 3), 'Englisch, Teil 1'))),
     h('section', { class: 'folds', 'aria-label': 'Mehr' },

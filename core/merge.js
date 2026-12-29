@@ -35,31 +35,65 @@ function mastery(l, r) {
 }
 
 const TALK = 12, ROOM = 200000;
+const size = (x) => String(x.text).length + String(x.read ?? '').length + (x.pics ? stable(x.pics).length : 0) + 60;
+/** The same message from two sides: every field on its own takes the larger value, so pictures and the copy of the sheet stay and the order does not matter. */
+function message(a, b) {
+  if (!a || a === b) return b; const out = { ...a, ...b };
+  for (const k of keys(a, b)) if (a[k] !== undefined && (b[k] === undefined || (k === 'text' ? String(a[k]) > String(b[k]) : stable(a[k]) > stable(b[k])))) out[k] = a[k];
+  return out;
+}
 /** Talks with the tutor: both sides together, the last 12 messages of a topic, nothing from before it was cleared. The newest talks win if all of them get too large to store. */
 export function talks(l, r) {
   const chatAt = {}, all = [], chat = {}; let room = ROOM;
   for (const id of keys(l?.chatAt, r?.chatAt)) chatAt[id] = Math.max(num(obj(l?.chatAt)[id]), num(obj(r?.chatAt)[id]));
   for (const id of keys(l?.chat, r?.chat)) {
     const m = new Map();
-    for (const x of [...arr(obj(l?.chat)[id]), ...arr(obj(r?.chat)[id])]) { if (!x || num(x.t) <= num(chatAt[id])) continue; const k = `${x.t}|${x.role}`, o = m.get(k); if (!o || String(x.text) > String(o.text)) m.set(k, x); }
+    for (const x of [...arr(obj(l?.chat)[id]), ...arr(obj(r?.chat)[id])]) { if (!x || num(x.t) <= num(chatAt[id])) continue; const k = `${x.t}|${x.role}`; m.set(k, message(m.get(k), x)); }
     all.push(...[...m.values()].sort((a, b) => a.t - b.t || (a.role < b.role ? 1 : -1)).slice(-TALK).map((x) => ({ id, x })));
   }
   all.sort((a, b) => b.x.t - a.x.t || (a.id < b.id ? -1 : a.id > b.id ? 1 : a.x.role < b.x.role ? -1 : 1));
-  for (const { id, x } of all) if ((room -= String(x.text).length + 60) > 0) (chat[id] ||= []).unshift(x);
+  for (const { id, x } of all) if ((room -= size(x)) > 0) (chat[id] ||= []).unshift(x);
   return { chat, chatAt };
+}
+
+/* ---------- own mistakes: store.errs = { id: { t, u, topic, skill, title, wrong, right, rule, src, pic, seen, good, off } } ---------- */
+const ERRS = 150, TIMES = 12;
+const times = (...x) => [...new Set(x.flatMap(arr).map(num).filter(Boolean))].sort((a, b) => a - b).slice(-TIMES), top = (x) => x.at(-1) || 0;
+const gone = (e) => (e.off === true ? num(e.u) : num(e.off));
+/**
+ * One mistake from two sides, the same in any order. u = when its text was last written (or it was removed), the newer text wins.
+ * seen and good only grow. off = when it was removed: it stays removed until the mistake happens again.
+ */
+export function joinErr(l, r) {
+  const text = ({ t, seen, good, off, ...x }) => x, a = text(l), b = text(r), seen = times(l.seen, r.seen), off = Math.max(gone(l), gone(r));
+  return { ...(num(a.u) > num(b.u) || (num(a.u) === num(b.u) && stable(a) >= stable(b)) ? a : b), t: Math.min(num(l.t) || Infinity, num(r.t) || Infinity, seen[0] || Infinity), seen, good: times(l.good, r.good), off: off > top(seen) ? off : false };
+}
+const day = (t) => new Date(t).setHours(0, 0, 0, 0);
+/** 'off' removed, 'safe' right on two different days since it last happened, 'wait' right today, else 'due'. */
+export function errState(e, now = Date.now()) {
+  if (e.off) return 'off'; const days = [...new Set(arr(e.good).filter((t) => t > top(arr(e.seen))).map(day))];
+  return days.length > 1 ? 'safe' : days.length && day(now) <= days[0] ? 'wait' : 'due';
+}
+/** Both books together. Over 150 the removed ones go first, then the safe ones, then the oldest. */
+export function errBook(l, r) {
+  const all = []; for (const id of keys(l, r)) { const a = obj(obj(l)[id]), b = obj(obj(r)[id]), x = a.u ? a : b, y = b.u ? b : a; if (x.u) all.push([id, joinErr(x, y)]); }
+  const rank = ([, e]) => ({ off: 0, safe: 1 })[errState(e)] ?? 2, last = ([, e]) => Math.max(top(e.seen), top(e.good), num(e.off));
+  if (all.length > ERRS) all.sort((a, b) => rank(b) - rank(a) || last(b) - last(a) || (a[0] < b[0] ? -1 : 1)).length = ERRS;
+  return Object.fromEntries(all);
 }
 
 export function merge(base, l, r) {
   const b = base ? obj(base) : null, attempts = union(l.attempts, r.attempts, (a) => `${a.t}|${a.type}|${a.seed}|${a.mode}`);
-  const runs = {}, miss = {}, known = {}, mast = {};
+  const runs = {}, miss = {}, known = {}, mast = {}, twice = {}; // the same answer with a mistake, written down by both devices, is one attempt
+  if (b) { const own = (s) => new Set(arr(s.attempts).filter((a) => String(a?.seed).startsWith('err:')).map((a) => `${a.type}|${a.seed}`)), L = own(l), R = own(r), B = own(b); for (const k of L) if (R.has(k) && !B.has(k)) { const t = k.split('|')[0]; twice[t] = (twice[t] || 0) + 1; } }
   for (const t of keys(l.runs, r.runs)) {
     const L = obj(obj(l.runs)[t]), R = obj(obj(r.runs)[t]), B = obj(obj(b?.runs)[t]), done = attempts.filter((a) => a.type === t);
-    const add = (k, seen) => (b ? num(R[k]) + Math.max(0, num(L[k]) - num(B[k])) : Math.max(num(L[k]), num(R[k]), seen));
+    const add = (k, seen) => (b ? num(R[k]) + Math.max(0, num(L[k]) - num(B[k]) - (k === 'n' ? num(twice[t]) : 0)) : Math.max(num(L[k]), num(R[k]), seen));
     const n = add('n', done.length); runs[t] = { n, ok: Math.min(n, add('ok', done.filter((a) => a.ok).length)) };
   }
   for (const t of keys(l.miss, r.miss)) {
     const L = num(obj(l.miss)[t]), R = num(obj(r.miss)[t]);
-    miss[t] = b ? Math.max(0, R + L - num(obj(b.miss)[t])) : Math.max(L, R);
+    miss[t] = b ? Math.max(0, R + L - num(obj(b.miss)[t]) - num(twice[t])) : Math.max(L, R);
   }
   for (const k of keys(l.known, r.known)) {
     const L = Boolean(obj(l.known)[k]), R = Boolean(obj(r.known)[k]);
@@ -74,5 +108,5 @@ export function merge(base, l, r) {
     for (const k of keys(rs.sheet)) if (!bs[k] && obj(ls.sheet)[k] && !ls.sheet[k].on) settings.sheet[k] = rs.sheet[k]; // untouched default never replaces a choice
   }
   if (ls.theme) settings.theme = ls.theme; else delete settings.theme; // light/dark stays a choice per device
-  return { ...r, ...l, known, miss, runs, q, mastery: mast, settings, ...talks(l, r), attempts: attempts.slice(-600), mocks: union(l.mocks, r.mocks, (m) => `${m.t}|${m.label}|${m.got}`) };
+  return { ...r, ...l, known, miss, runs, q, mastery: mast, settings, ...talks(l, r), errs: errBook(l.errs, r.errs), attempts: attempts.slice(-600), mocks: union(l.mocks, r.mocks, (m) => `${m.t}|${m.label}|${m.got}`) };
 }

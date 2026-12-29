@@ -25,6 +25,7 @@ import { routeOf } from './plan.js';
 import { planNow } from './today.js';
 import { focusTop, openSheet, foot, ibtn, glide } from './focus.js';
 import { createTutor } from './tutor.js';
+import { calcOf, rough, CALC_TEXT, CALC_COVER } from './calc.js';
 
 const S = SUBJECTS.find((s) => s.id === document.body.dataset.subject);
 const store = createStore(S.key);
@@ -83,9 +84,11 @@ function pickOne(f, id) {
     disabled: { get: () => rs[0].disabled, set: (d) => rs.forEach((r, i) => { r.disabled = d; const b = r.nextSibling, right = checkField(f, r.value); if (d && (right || r.checked)) { b.replaceChildren(icon(right ? 'check' : 'cross', 18, 3)); r.parentNode.classList.add(right ? 'ok' : 'no'); } else if (d) r.parentNode.classList.add('off'); }) } });
   return el;
 }
-function genWidget(task, pts = task.points) {
-  const inputs = {}, marks = {};
-  const parts = split(h('div', { class: 'task-q' }, h('div', { class: 'q' }, inline(hold(task.prompt))),
+/** Calculator or not, on top of every task with something to calculate. */
+const calcLine = (x) => { const c = calcOf(S.id, x); return c ? h('p', { class: 'calc ' + c }, icon(c === 'no' ? 'nocalc' : 'calc', 21), h('span', {}, h('b', {}, CALC_TEXT[c]), x.task?.rough ? '. Eine Nachkommastelle reicht.' : null)) : null; };
+function genWidget(raw, pts = raw.points) {
+  const inputs = {}, marks = {}, task = rough(S.id, raw);
+  const parts = split(h('div', { class: 'task-q' }, calcLine({ task }), h('div', { class: 'q' }, inline(hold(task.prompt))),
     task.table ? h('div', { class: 'tbl-scroll' }, h('table', {}, h('tr', {}, task.table.head.map((c) => h('th', {}, tx(c)))), task.table.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, tx(c))))))) : null),
     h('div', { class: 'task-a' }, h('div', { class: 'fields' }, task.fields.map((f) => {
       const id = `f-${f.id}-${task.seed}`;
@@ -129,7 +132,7 @@ function openWidget(it, pts = ptsOf(it), { exam, whole } = {}) {
   const ta = h('textarea', { placeholder: S.lang === 'en' ? 'Write your answer in English, as in the exam …' : 'Antwort wie in der Klausur ausformulieren …', 'aria-label': 'Deine Antwort' });
   const pad = createPad({ collapsed: exam || !DRAW.includes(it.type), height: DRAW.includes(it.type) ? 420 : 300 });
   let rub = null;
-  return { ...split(h('div', { class: 'task-q' }, whole ? null : basisOf(it), text(it.prompt), it.given ? picture(it.given) : null, sheetOf(it.type)), h('div', { class: 'task-a' }, ta, pad.el)), it, auto: false, pts,
+  return { ...split(h('div', { class: 'task-q' }, calcLine({ it }), whole ? null : basisOf(it), text(it.prompt), it.given ? picture(it.given) : null, sheetOf(it.type)), h('div', { class: 'task-a' }, ta, pad.el)), it, auto: false, pts,
     get: () => ({ t: ta.value, p: pad.data() }), set: (v) => { ta.value = v?.t || ''; pad.load(v?.p); },
     filled: () => ta.value.trim().length > 0 || pad.hasInk(), typed: () => ta.value.trim(),
     solution: () => ((ta.readOnly = true), h('div', { class: 'sol' }, h('h3', {}, 'Musterlösung'), text(it.solution), solPic(it), it.steps?.length ? h('details', {}, h('summary', {}, 'Lösungsweg'), stepList(it.steps)) : null, keyNote(it))),
@@ -314,7 +317,7 @@ function testPage(t) {
 function kern(t) {
   const W = D.learn?.walk?.[t.id], L = D.lessons?.[t.id], id = encodeURIComponent(t.id), num = byNumbers(t.id), it = num ? null : sampleTask(t.id, itemsOf(t.id)); let q = null, sol = null, hint = '';
   if (num) { const x = hardGens(gens[t.id])[0](newSeed()); tutor.task({ task: x }); q = genWidget(x).q; const sh = sheetOf(t.id); if (sh) q.append(sh); sol = [stepList(x.steps), x.trap ? warn(tx('Typischer Fehler: ' + x.trap)) : null]; hint = 'Aufgabentyp der alten Klausuren, neue Zahlen'; }
-  else if (it) { q = h('div', {}, basisOf(it), text(it.prompt), it.given ? picture(it.given) : null, sheetOf(it.type)); sol = [text(it.solution), solPic(it), keyNote(it)]; hint = it.origin === 'derived' ? 'Selbst erstellte Aufgabe' : srcText(it); }
+  else if (it) { q = h('div', {}, calcLine({ it }), basisOf(it), text(it.prompt), it.given ? picture(it.given) : null, sheetOf(it.type)); sol = [text(it.solution), solPic(it), keyNote(it)]; hint = it.origin === 'derived' ? 'Selbst erstellte Aufgabe' : srcText(it); }
   if (it) tutor.task({ it });
   const know = W?.r || L?.steps || [], tip = W?.m || L?.trick, isNew = !progress(store, t.id, S.date).read, learn = () => app.navigate(`train/${id}/verstehen`);
   app.setPage(focusTop({ closeLabel: inSprint() ? 'Schließen, zurück zum Endspurt' : 'Schließen, zurück zu allen Themen', title: t.title, sub: `${inSprint() ? 'Endspurt' : 'Kurze Form'} · etwa ${de(t.examPts)} von ${S.points} Punkten · ${t.ev.text}`, bar: false }),
@@ -333,7 +336,7 @@ function guided(t, rawId, half = false) {
     tutor.task({ it });
     steps = it.steps?.length > 1 ? it.steps : rubricOf(it, ptsOf(it)).map((r) => ({ do: r.label, why: `${de(r.pts)} P. im Erwartungshorizont` })).concat([{ do: '', sol: it }]);
     if (it.steps?.length > 1 && it.draw) steps = steps.concat([{ do: '', sol: it }]);
-    top = h('div', { class: 'task-q' }, basisOf(it), text(it.prompt), it.given ? picture(it.given) : null, sheetOf(it.type), F ? h('p', { class: 'note onpaper' }, icon('pen', 21), h('span', {}, h('b', {}, 'Mach mit. '), 'Schreib oder zeichne jeden Schritt erst selbst auf Papier, dann deck ihn auf.')) : null); badge = originBadge(it.origin, srcText(it));
+    top = h('div', { class: 'task-q' }, calcLine({ it }), basisOf(it), text(it.prompt), it.given ? picture(it.given) : null, sheetOf(it.type), F ? h('p', { class: 'note onpaper' }, icon('pen', 21), h('span', {}, h('b', {}, 'Mach mit. '), 'Schreib oder zeichne jeden Schritt erst selbst auf Papier, dann deck ihn auf.')) : null); badge = originBadge(it.origin, srcText(it));
   }
   const list = h('ol', { class: 'steps big' }), ask = h('div', { class: 'think' }, icon('bulb', 24), h('div', {}, h('b', {}, 'Was kommt zuerst?'), h('p', { class: 'hint' }, 'Überlege selbst und schreib es kurz auf. Dann aufdecken und vergleichen.'))); let i = 0;
   top.prepend(h('div', { class: 'mock-card-head' }, badge)); top.append(smallSteps(t.id) || '');
@@ -422,7 +425,7 @@ function cover(e) {
   const items = e.items.map((x) => (x.id ? D.protocol.find((p) => p.id === x.id) : x)).filter(Boolean), sum = items.reduce((s, i) => s + ptsOf(i), 0), per = {}; items.forEach((i) => { per[i.task] = (per[i.task] || 0) + ptsOf(i); });
   app.setPage(h('a', { class: 'quiet', href: '#mock' }, icon('left', 20, 2.2), 'Alle Probeklausuren'), h('section', { class: 'card cover' }, h('div', { class: 'cover-h' }, h('div', {}, h('p', { class: 'eyebrow' }, S.name), h('h1', {}, e.title)), h('dl', { class: 'facts3' }, [[S.minutes, 'Minuten'], [de(sum), 'Punkte'], [Object.keys(per).length, 'Aufgaben']].map(([a, b]) => h('div', {}, h('dt', {}, b), h('dd', {}, a))))),
     h('p', { class: 'hint' }, `Im Stil von ${S.who} · ${S.minutes} Minuten · ${de(sum)} Punkte. Selbst erstellt, keine echte Klausur.`),
-    h('div', { class: 'cover-b' }, h('div', {}, h('h2', {}, 'Hinweise'), h('ul', { class: 'how' }, (D.learn.cover || []).map((c) => h('li', {}, c)))),
+    h('div', { class: 'cover-b' }, h('div', {}, h('h2', {}, 'Hinweise'), h('ul', { class: 'how' }, [...(D.learn.cover || []), CALC_COVER[S.id]].filter(Boolean).map((c) => h('li', {}, c)))),
       h('div', {}, h('h2', {}, 'Dein Zeitplan'), Object.entries(per).map(([n, p]) => h('div', { class: 'plan-row' }, h('b', {}, `Aufgabe ${n}`), h('span', { class: 'plan-info' }, `${de(p)} Punkte`), h('span', { class: 'mins' }, `etwa ${minutesFor(p)} min`), h('div', { class: 'bar' }, h('i', { style: `width:${(p / sum) * 100}%` })))))),
     h('p', { class: 'note' }, 'Lies zuerst alles einmal durch und fang mit der Aufgabe an, die dir am leichtesten fällt. Rechne und schreibe auf Papier, trag dann ein.'), foot(h('span', { class: 'hint' }, 'Handy weg, Papier und Stift bereit?'), ibtn('clock', 'Uhr starten', () => runExam(e.title, items, false), 'primary big'))));
 }

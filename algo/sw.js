@@ -1,4 +1,4 @@
-const V = 'algo-v26';
+const V = 'algo-v27';
 const ASSETS = [
   './',
   'index.html',

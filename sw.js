@@ -1,5 +1,5 @@
 // Network first, cache as offline fallback. Raise V with every release.
-const V = 'lern-v24';
+const V = 'lern-v25';
 // „Unterwegs“, „Fragen“ and the start page work with bad or no network from the first visit on: these files are stored at once.
 const K = 'core/katex/', FONT = K + 'fonts/KaTeX_';
 const SET = ['./', 'unterwegs/', 'plan.json', 'unterwegs/data.json', 'unterwegs/manifest.webmanifest', 'fragen/', 'fragen/manifest.webmanifest', 'algo/icons/icon-192.png',

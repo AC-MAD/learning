@@ -176,7 +176,7 @@ export function stepsLine(store, topic, label = 'Kleine Schritte dafür') {
 export function basicsPage({ store, app, head, param, topics, sprint }) {
   const of = get(store), go = (x) => app.navigate(x ? 'basics/' + x : 'basics');
   if (!param) return overview();
-  if (param === 'mix') return round({ kind: 'mix', title: 'Kleine Aufgaben', sub: 'Gemischt', ids: mixIds(BASICS, of) });
+  if (param === 'mix') return round({ kind: 'mix', title: 'Kleine Aufgaben', sub: 'Gemischt, ohne Taschenrechner', ids: mixIds(BASICS, of) });
   if (param === 'test') { const all = GROUPS.flatMap((g) => BASICS.filter((s) => s.group === g.id)), open = all.filter((s) => stateOf(of(s.id)) === 'new'), list = open.length ? open : all; return round({ kind: 'test', title: 'Schnelltest', sub: list[0].title, ids: list.map((s) => s.id) }); }
   if (skill(param)) return round({ kind: 'one', title: skill(param).title, sub: 'Stufe 1', ids: Array(8).fill(param) });
   const t = param.startsWith('t-') && topics.find((x) => x.id === decodeURIComponent(param.slice(2))), ids = t ? topicIds(BASICS, of, t.id) : [];

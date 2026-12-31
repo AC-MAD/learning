@@ -4,7 +4,7 @@
  */
 import { h } from './ui.js';
 import { icon, subjectIcon, ring } from './icons.js';
-import { station, stateOf, progress } from './journey.js';
+import { station, stateOf, progress, knowButton, knowNote } from './journey.js';
 import { figure } from './figs.js';
 import { SPRINT } from './topics.js';
 
@@ -29,7 +29,7 @@ export function nextSprint(types, store, examDate, subject, first) {
 }
 
 /** Start page of the short way. cover: result of sprintCover, empty when no old exam fits. */
-export function sprintView({ first, types, store, examDate, subject, totalPts, cover, open, go, tools, warm }) {
+export function sprintView({ first, types, store, examDate, subject, totalPts, cover, open, go, tools, warm, know }) {
   const { list, n } = nextSprint(types, store, examDate, subject, first), done = list.filter((x) => x.p.solo).length, left = types.length - list.length, again = n?.p.solo;
   const big = (label, fn) => h('button', { class: 'btn primary big', type: 'button', onclick: fn }, label, icon('right', 22, 2.4));
   return h('div', { class: 'home sprint' },
@@ -42,7 +42,7 @@ export function sprintView({ first, types, store, examDate, subject, totalPts, c
       tools?.length ? h('nav', { class: 'tools', 'aria-label': 'Üben und nachsehen' }, tools) : null,
       h('section', { class: 'card cover-s' }, h('h2', {}, 'Reicht das für eine 2,5?'), cover.length ? [h('p', {}, 'So viele Punkte hätten nur diese Themen gebracht:'), figure({ k: 'bars', max: 100, n: cover.map(([y, a, b]) => [y, (a / b) * 100, `${de(a)} von ${de(b)}`, a / b >= 0.75 ? 'g' : a / b >= 0.5 ? 'o' : 'r']) }), h('p', { class: 'hint' }, 'Eine 2,5 braucht meist etwa 75 % der Punkte. Der Notenschlüssel deiner Hochschule kann abweichen.')] : null, h('p', { class: 'note' }, RISK[subject]))),
     h('section', { class: 'way' }, h('div', { class: 'way-h' }, h('h2', { id: 'themen' }, 'Nur das hier')),
-      h('p', { class: 'hint' }, `${list.length} Themen, das Wichtigste zuerst. ${left} weitere fehlen mit Absicht: Kommt eins davon dran, verlierst du dort Punkte.`),
+      h('p', { class: 'hint' }, `${list.length} Themen, das Wichtigste zuerst. ${left} weitere fehlen mit Absicht: Kommt eins davon dran, verlierst du dort Punkte.`), know ? knowNote(list.map((x) => x.p)) : null,
       h('section', { class: 'path' }, h('ol', {}, list.map(({ t, p }, i) => { const [st, word] = stateOf(p), now = n?.t.id === t.id;
-        return h('li', {}, h('button', { class: `topic is-${st}${now ? ' now' : ''}`, type: 'button', 'aria-current': now ? 'step' : null, onclick: () => open(t.id) }, station(p, i + 1), h('span', { class: 'tt' }, h('b', {}, t.title), h('span', { class: 'hint' }, `${t.ev.text} · etwa ${de(t.examPts)} von ${totalPts} P.`)), h('span', { class: 'st' }, now ? 'Jetzt' : p.solo ? word : ''), icon('next', 20, 2.2))); })))));
+        return h('li', { class: know ? 'has-skip' : null }, h('button', { class: `topic is-${st}${now ? ' now' : ''}`, type: 'button', 'aria-current': now ? 'step' : null, onclick: () => open(t.id) }, station(p, i + 1), h('span', { class: 'tt' }, h('b', {}, t.title), h('span', { class: 'hint' }, `${t.ev.text} · etwa ${de(t.examPts)} von ${totalPts} P.`)), h('span', { class: 'st' }, now ? 'Jetzt' : p.solo ? word : ''), icon('next', 20, 2.2)), knowButton(t, p, know)); })))));
 }

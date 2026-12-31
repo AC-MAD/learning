@@ -5,7 +5,7 @@
  * What goes in follows the value for the exam; on which day follows what the topic needs in the head (kindOf in topics.js).
  * Contract: tasks/plan-dynamisch.md
  */
-import { CORE, SPRINT, inForm, readOnly, kindOf } from './topics.js';
+import { CORE, SPRINT, inForm, readOnly, kindOf, KNOW, knew } from './topics.js';
 import { REST } from './counts.js';
 
 export const BLOCK = 45;
@@ -38,7 +38,7 @@ const RANK = { A: 0, M: 1, B: 2, C: 3 }, FOLLOW = 15;
 export function minutesDone(st, before = Infinity) {
   const a = (st?.attempts || []).filter((x) => (x.t || 0) < before), cards = a.filter((x) => /^(card|drill):/.test(String(x.type))).length;
   const tasks = a.filter((x) => x.mode !== 'mock' && !/^(card|drill):/.test(String(x.type))).reduce((s, x) => s + (x.min || 6), 0); // the time of a mock exam is counted below
-  const read = Object.values(st?.settings?.steps || {}).reduce((s, x) => s + (x.v < before ? 5 : 0) + (x.g < before ? 5 : 0), 0), quick = Object.entries(st?.q || {}).filter(([k, x]) => !k.startsWith('weg:') && (x.t || 0) < before).length / 3; // weg: is the fact behind questions that count already
+  const read = Object.values(st?.settings?.steps || {}).reduce((s, x) => s + (x.v < before ? 5 : 0) + (x.g < before ? 5 : 0), 0), quick = Object.entries(st?.q || {}).filter(([k, x]) => !k.startsWith('weg:') && !k.startsWith(KNOW) && (x.t || 0) < before).length / 3; // weg: is the fact behind questions that count already
   return Math.round(tasks + cards + read + quick) + (st?.mocks || []).filter((m) => (m.t || 0) < before).reduce((s, m) => s + Math.round((m.durationSec || 0) / 60), 0);
 }
 
@@ -54,7 +54,8 @@ function digest(s, st = {}) {
   for (const a of st.attempts || []) { if (!a) continue; if (inForm(a.type, a.seed)) touch(a.type, num(a.t)); if (a.ok && a.mode !== 'diagnose' && a.mode !== 'help' && inForm(a.type, a.seed)) set(a.type, num(a.t)); }
   const topics = [...SPRINT[s.id].map((id) => [id, 'A']), ...CORE[s.id].filter((id) => !SPRINT[s.id].includes(id)).map((id) => [id, 'B']), ...REST[s.id].map((id) => [id, 'C'])].map(([id, level]) => {
     if (readOnly(s.id, id) && steps[id]?.v) set(id, num(steps[id].v));
-    return { id, level, kind: kindOf(s.id, id), at: at[id] ?? Infinity, v: steps[id]?.v || Infinity, g: steps[id]?.g || Infinity, met: [...(met[id]?.values() || [])].sort((a, b) => a - b) }; // met: last time per day
+    const known = knew(st, id); if (known) set(id, num(st.q[KNOW + id].t)); // marked as understood: done, and never planned again
+    return { id, level, known, kind: kindOf(s.id, id), at: at[id] ?? Infinity, v: steps[id]?.v || Infinity, g: steps[id]?.g || Infinity, met: [...(met[id]?.values() || [])].sort((a, b) => a - b) }; // met: last time per day
   });
   for (const l of ['A', 'B', 'C']) { const own = topics.filter((x) => x.level === l); own.forEach((x, i) => { x.place = (own.length - i) / own.length; x.i = i; }); }
   return { s, st, topics, mocks: (st.mocks || []).filter((m) => m && num(m.max) >= s.points * 0.6).map((m) => num(m.t)).sort((a, b) => a - b), sheet: steps._sheet?.v || Infinity, brief: st.settings?.way === 'endspurt' };
@@ -62,7 +63,7 @@ function digest(s, st = {}) {
 const base = (s, level, short) => (s === 'mathe' ? (short ? 40 : { A: 60, B: 30, C: 25 }[level]) : short ? 25 : { A: 40, B: 30, C: 10 }[level]);
 /** Own pace: real time against expected time of topics that were learned in one go. Known after four of them. */
 function paceOf(cx, t) {
-  const l = cx.flatMap((c) => c.topics.filter((x) => x.level !== 'C' && x.at < t && x.v < x.at && x.at - x.v < 90 * 6e4).map((x) => [10 + (x.at - x.v) / 6e4, base(c.s.id, x.level, x.g > x.at)]));
+  const l = cx.flatMap((c) => c.topics.filter((x) => x.level !== 'C' && !x.known && x.at < t && x.v < x.at && x.at - x.v < 90 * 6e4).map((x) => [10 + (x.at - x.v) / 6e4, base(c.s.id, x.level, x.g > x.at)]));
   return l.length < 4 ? 1 : Math.min(1.5, Math.max(0.75, sum(l, (x) => x[0]) / sum(l, (x) => x[1])));
 }
 const isDone = (cx, x, t = Infinity) => { const c = cx.find((y) => y.s.id === x.s), of = (id) => c.topics.find((y) => y.id === id);
@@ -142,14 +143,14 @@ function make(mocksFirst, cx, per, t, start, { cap0, skip = new Set(), wish = tr
   if (mocksFirst) { others(); tail(); } else { tail(); others(); }
   // 3. a new task for what has to grow, after 1, 3 and 7 days: core topics one by one
   const next = [], hold = cap.map(() => 0), turns = cap.map((_, i) => i).filter((i) => i && !own(i).length && !light(i) && cap[i]); let turn = 0;
-  const follow = (round) => { for (const y of live.flatMap((c) => c.all.filter((z) => z.kind === 'build' && !c.brief).map((z) => ({ c, z, x: [...rest, ...fixed.flat()].find((v) => v.y === z) }))).sort((a, b) => a.z.i - b.z.i)) {
+  const follow = (round) => { for (const y of live.flatMap((c) => c.all.filter((z) => z.kind === 'build' && !z.known && !c.brief).map((z) => ({ c, z, x: [...rest, ...fixed.flat()].find((v) => v.y === z) }))).sort((a, b) => a.z.i - b.z.i)) {
     const met = contacts(y.z, t), known = y.z.at < t, k = Math.max(1, known ? met.length : 0), n = k + round - 1, today = skip.has(`${y.c.s.id}|again|${y.z.id}`); if ((!y.x && !known) || n > 3 || (today && round < 2)) continue;
     const from = !known ? null : round < 2 ? Math.max(0, gap(start, day0(met.at(-1) || y.z.at)) + AGAIN.build[n - 1]) : today ? AGAIN.build[n - 1] : null, g = { s: y.c.s.id, kind: 'again', id: y.z.id, n, level: 'M', min: FOLLOW, c: y.c, y: y.z, h: 'build', end: y.c.end, from }; if (from > g.end) continue;
     const days = turns.filter((i) => i <= g.end && i >= (g.from ?? 1) && room(i) >= FOLLOW); if (!days.length) continue; const i = days[turn++ % days.length]; fixed[i].push(g); if (holds()) { fixed[i].pop(); hold[i] += FOLLOW; fixed[i].push({ kind: 'hold', min: FOLLOW }); next.push(g); } else fixed[i].pop();
   } };
   if (floor < 0) follow(1);
   // the other kinds in bundles: skills once more after 2 to 4 days, ideas shortly before the exam, facts the next day; the page is the repeat of BWL facts
-  const dues = live.flatMap((c) => c.topics.filter((y) => y.at < t && y.level !== 'C' && !(y.kind === 'build' && y.level === 'A') && !(c.s.sheet && y.kind === 'fact')).map((y) => { const m = contacts(y, t), k = Math.max(1, m.length), last = gap(start, day0(m.at(-1) || y.at)), days = AGAIN[y.kind][k - 1]; return { c, y, i: y.kind === 'idea' ? (last >= c.x - 3 ? Infinity : c.x - 3) : days ? Math.max(0, last + days) : Infinity }; })).filter((d) => d.i <= d.c.end || (d.i <= d.c.last && light(d.c.last - 1))).sort((a, b) => RANK[a.y.level] - RANK[b.y.level] || a.y.i - b.y.i), again = new Set();
+  const dues = live.flatMap((c) => c.topics.filter((y) => y.at < t && !y.known && y.level !== 'C' && !(y.kind === 'build' && y.level === 'A') && !(c.s.sheet && y.kind === 'fact')).map((y) => { const m = contacts(y, t), k = Math.max(1, m.length), last = gap(start, day0(m.at(-1) || y.at)), days = AGAIN[y.kind][k - 1]; return { c, y, i: y.kind === 'idea' ? (last >= c.x - 3 ? Infinity : c.x - 3) : days ? Math.max(0, last + days) : Infinity }; })).filter((d) => d.i <= d.c.end || (d.i <= d.c.last && light(d.c.last - 1))).sort((a, b) => RANK[a.y.level] - RANK[b.y.level] || a.y.i - b.y.i), again = new Set();
   for (let i = 0; i < N; i++) {
     if (own(i).length || !cap[i]) continue; let n = 0; const wait = live.filter((c) => i <= c.last - 1 && (!light(i) || c.s.id !== 'mathe')).map((c) => [c, dues.filter((d) => d.c === c && d.i <= i && !again.has(d))]).filter(([c, l]) => (l.length > 2 || (l.length > 1 && (c.end === i || light(i)))) && !(!i && skip.has(`${c.s.id}|repeat|`))).sort((a, b) => b[1].length - a[1].length).slice(0, 2); // in proper bundles, two subjects a day
     for (const [c, l] of wait) { const now = l.slice(0, 5 - n), x = { s: c.s.id, kind: 'repeat', level: now[0]?.y.level, min: five(now.length * 6), ids: now.map((d) => d.y.id), c }; if (now.length < 2 || used(i) + x.min > cap[i]) continue; fixed[i].push(x); if (holds()) { n += now.length; now.forEach((d) => again.add(d)); } else fixed[i].pop(); }

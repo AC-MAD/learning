@@ -41,7 +41,9 @@ export function formTasks(id, items) {
 export const inForm = (id, seed) => !FORM[id] || !(/^\w+:\d+$/.test(String(seed)) || (String(seed).startsWith('papier:') && !String(seed).startsWith('papier:k-')));
 /** Wins that count, from the part of the store that is never cut off. */
 export const wins = (state, id) => (state?.mastery?.[id]?.soloWins || []).filter((w) => inForm(id, w.seed));
-export const solved = (state, id) => wins(state, id).length > 0;
+/** Marked by hand as understood: he knows where to start and what to do. Kept in state.q, where the newest mark wins on every device and in every version. */
+export const KNOW = 'know:', knew = (state, id) => Boolean(state?.q?.[KNOW + id]?.ok);
+export const solved = (state, id) => wins(state, id).length > 0 || knew(state, id);
 
 export const coreIndex = (subject, id) => (CORE[subject] || []).indexOf(id);
 export const readOnly = (subject, id) => Boolean(CORE[subject]) && !SOLVE_REST.includes(subject) && coreIndex(subject, id) < 0;

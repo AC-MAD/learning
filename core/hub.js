@@ -12,7 +12,7 @@ import { syncAll } from './sync.js';
 import { createStore } from './store.js';
 import { dueCount } from './errbook.js';
 import { icon, subjectIcon, ring } from './icons.js';
-import { coreDone, sprintDone, readOnly, solved as isSolved } from './topics.js';
+import { coreDone, sprintDone, readOnly, solved as isSolved, knew } from './topics.js';
 
 const app = document.getElementById('app');
 const mine = (k) => k !== 'learning_vault' && !k.startsWith('sync_'); // key and sync notes belong to this device
@@ -25,7 +25,7 @@ let states, names = null, open = new Set();
 /** Core topics solved alone at least once, and how many topics wait for a repeat. */
 function solved(s, st) {
   const ids = Object.keys(st.mastery || {}).filter((t) => !/^(card|drill|kurz):/.test(t) && isSolved(st, t));
-  return { ...coreDone(s.id, st), due: ids.filter((t) => (st.mastery[t].nextDue || Infinity) <= Date.now()).length };
+  return { ...coreDone(s.id, st), due: ids.filter((t) => !knew(st, t) && (st.mastery[t].nextDue || Infinity) <= Date.now()).length };
 }
 const started = (st) => Boolean(st.attempts?.length || Object.keys(st.settings?.steps || {}).length || Object.keys(st.q || {}).length);
 

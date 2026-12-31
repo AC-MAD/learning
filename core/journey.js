@@ -7,7 +7,7 @@ import { bold, tx } from './math.js';
 import { icon, subjectIcon, ring } from './icons.js';
 import { focusTop } from './focus.js';
 import { masteryProgress } from './schedule.js';
-import { inForm, solved } from './topics.js';
+import { inForm, solved, knew } from './topics.js';
 
 export const STEPS = ['Erklärung', 'Zusammen lösen', 'Allein lösen'];
 const de = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
@@ -40,8 +40,8 @@ export const GROUPS = [
 /** Steps of one topic: read, solved together, solved alone (how often). Solved comes from the wins that are kept for good; the list of attempts is cut off after 600. */
 export function progress(store, id, examDate) {
   const s = store.state.settings.steps?.[id] || {}, m = masteryProgress(store.state, id, examDate), solo = solved(store.state, id) || store.state.attempts.some((a) => a.type === id && a.mode !== 'diagnose' && a.mode !== 'help' && a.ok && inForm(id, a.seed));
-  const read = !!s.v || solo, guided = !!s.g || solo;
-  return { read, guided, solo, safe: m.mastered, due: solo && !m.mastered && (store.state.mastery[id]?.nextDue || 0) <= Date.now(), done: read + guided + solo, next: !read ? 0 : !guided ? 1 : 2 };
+  const read = !!s.v || solo, guided = !!s.g || solo, known = knew(store.state, id); // known: never asked again by itself
+  return { read, guided, solo, safe: m.mastered, known, tried: read || guided || Boolean(store.state.mastery[id]), due: solo && !known && !m.mastered && (store.state.mastery[id]?.nextDue || 0) <= Date.now(), done: read + guided + solo, next: !read ? 0 : !guided ? 1 : 2 };
 }
 export function markStep(store, id, key) {
   const all = store.state.settings.steps || {};
@@ -72,7 +72,7 @@ export const dots = (p) => h('span', { class: 'dots', role: 'img', 'aria-label':
 export const evTag = (ev) => h('span', { class: 'tag ' + ev.cls }, ev.text);
 
 /** One word for where a topic stands, the same on the path and in the help. */
-export const stateOf = (p) => (p.got ? ['once', 'Gelesen'] : p.safe ? ['safe', 'Sitzt'] : p.due ? ['due', 'Wiederholen'] : p.solo ? ['once', 'Einmal gelöst'] : p.done ? ['started', `Schritt ${p.next + 1} von 3`] : ['new', 'Neu']);
+export const stateOf = (p) => (p.got ? ['once', 'Gelesen'] : p.safe ? ['safe', 'Sitzt'] : p.known ? ['once', 'Verstanden'] : p.due ? ['due', 'Wiederholen'] : p.solo ? ['once', 'Einmal gelöst'] : p.done ? ['started', `Schritt ${p.next + 1} von 3`] : ['new', 'Neu']);
 /** Station on the path: three arcs for the three steps, filled once the topic was solved alone. */
 export function station(p, no) {
   const [st] = stateOf(p), R = 21, C = 2 * Math.PI * R, seg = C / 3, gap = 7;
@@ -83,13 +83,17 @@ export function station(p, no) {
 /** The three steps as a small row; now = index of the current one. */
 export const stepRow = (p, now, labels = STEPS) => h('ol', { class: 'steps-mini' }, labels.map((s, i) => { const ok = [p.read, p.guided, p.solo][i]; return h('li', { class: i === now ? 'now' : ok ? 'ok' : '' }, h('i', { 'aria-hidden': 'true' }, ok && i !== now ? icon('check', 14, 3.2) : i + 1), h('span', { class: 'l-full' }, s), h('span', { class: 'l-short' }, SHORT[s] || s)); }));
 
+/** Button beside a topic he has started: „verstanden“ on or off. set(id, on) */
+export const knowButton = (t, p, set) => (set && (p.known || (p.tried && !p.solo)) ? h('button', { class: 'icon-btn know-b' + (p.known ? ' on' : ''), type: 'button', 'aria-pressed': String(p.known), title: p.known ? 'Verstanden. Tippen zum Zurücknehmen' : 'Als verstanden abhaken', 'aria-label': `${p.known ? 'Nicht mehr als verstanden zählen' : 'Als verstanden abhaken'}: ${t.title}`, onclick: () => set(t.id, !p.known) }, icon('check', 21, 2.8)) : null);
+export const knowNote = (list) => (list.some((p) => p.tried && (p.known || !p.solo)) ? h('p', { class: 'hint skip-n' }, icon('check', 19, 2.8), h('span', {}, 'Du weißt, wo du anfängst und was zu tun ist? Dann hak das Thema ab. Es zählt als geschafft, auch wenn das Ergebnis noch nicht stimmte.')) : null);
+
 /**
  * Home page body shared by all subjects: next step, progress and tools, then the path.
  * cfg: {types, store, examDate, totalPts, open(id, step), go(route), tools: nodes, extra, warm, planned: next item of the study plan in the form of nextStep(), ...}
  */
-export function homeView({ types, store, examDate, totalPts, open, go, note, extra, tools, estimate, pathNote, warm, groups = GROUPS, core, planned, intro, chapters, order, setOrder, knownOf, skip }) {
+export function homeView({ types, store, examDate, totalPts, open, go, note, extra, tools, estimate, pathNote, warm, groups = GROUPS, core, planned, intro, chapters, order, setOrder, knownOf, skip, know }) {
   const prog = (t) => { const p = progress(store, t.id, examDate); return t.lite && p.read && !p.solo ? { ...p, got: true } : p; }, main = core ? types.filter(inCore) : types, others = core ? types.filter((t) => !inCore(t)) : [], more = others.filter((t) => { const p = prog(t); return p.solo || p.got; }).length;
-  const n = planned || nextStep(types, store, examDate), done = main.map(prog).filter((p) => p.solo).length, isNew = !done && n.kind === 'learn' && !n.p.done;
+  const n = planned || nextStep(types, store, examDate), done = main.map(prog).filter((p) => p.solo).length, byHand = main.map(prog).filter((p) => p.known).length, isNew = !done && n.kind === 'learn' && !n.p.done;
   const big = (label, fn) => h('button', { class: 'btn primary big', type: 'button', onclick: fn }, label, icon('right', 22, 2.4)), begin = (step) => (n.route ? go(n.route) : open(n.t.id, step));
   const fresh = intro && !store.state.settings.steps?._intro?.v && isNew;
   const [eyebrow, ...hero] = fresh
@@ -103,9 +107,9 @@ export function homeView({ types, store, examDate, totalPts, open, go, note, ext
       : [n.t.lite ? 'Als Nächstes: nur lesen' : n.short ? 'Als Nächstes: kurze Form' : `Als Nächstes: Schritt ${n.p.next + 1} von 3`, h('h2', {}, n.t.title), n.t.lite || n.short ? null : stepRow(n.p, n.p.next), h('p', {}, n.t.deck === false ? 'Steht im Kursplan. Folien dazu gibt es noch nicht.' : n.t.base ? 'Ohne sicheres Ableiten verlierst du bei fast jeder Aufgabe Punkte.' : n.t.deck ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und steht in den Folien von Dr. Khan.` : n.t.now && n.t.ev.level === 2 ? `Steht ${n.t.now} und kann deshalb drankommen.` : n.t.ev.level < 3 ? `Bringt etwa ${de(n.t.examPts)} von ${totalPts} Punkten und kam ${n.t.ev.text}.` : 'Gehört zum Stoff, wurde in den alten Klausuren aber noch nie gefragt.'), h('div', { class: 'row' }, big(n.p.done ? 'Weitermachen' : 'Los geht’s', () => begin(n.p.next)), skip ? h('button', { class: 'btn ghost', type: 'button', onclick: () => skip(n.t.id) }, icon('skip', 20), 'Überspringen') : null)];
   let no = 0; const path = pathOrder(types), top = Math.min(...path.map((t) => t.ev.level)), byCh = chapters && order === 'kapitel';
   const row = (t) => { const p = prog(t), now = !fresh && n.t?.id === t.id, [st, word] = stateOf(p); no++;
-    return h('li', { class: skip ? 'has-skip' : null }, h('button', { class: `topic is-${st}${now ? ' now' : ''}`, type: 'button', 'aria-current': now ? 'step' : null, onclick: () => open(t.id, p.next) },
+    const mine = knowButton(t, p, know); return h('li', { class: skip || know ? 'has-skip' : null }, h('button', { class: `topic is-${st}${now ? ' now' : ''}`, type: 'button', 'aria-current': now ? 'step' : null, onclick: () => open(t.id, p.next) },
       station(p, no), h('span', { class: 'tt' }, h('b', {}, t.title), h('span', { class: 'hint' }, t.ev.text + (t.examPts ? ` · etwa ${de(t.examPts)} P.` : ''))),
-      h('span', { class: 'st' }, now ? 'Jetzt' : t.lite && st === 'new' ? 'Lesen' : word), icon('next', 20, 2.2)), skip && !p.solo ? h('button', { class: 'icon-btn skip-b', type: 'button', title: 'Überspringen', 'aria-label': `Überspringen: ${t.title}`, onclick: () => skip(t.id) }, icon('skip', 21)) : null); };
+      h('span', { class: 'st' }, now ? 'Jetzt' : t.lite && st === 'new' ? 'Lesen' : word), icon('next', 20, 2.2)), mine || (skip && !p.solo ? h('button', { class: 'icon-btn skip-b', type: 'button', title: 'Überspringen', 'aria-label': `Überspringen: ${t.title}`, onclick: () => skip(t.id) }, icon('skip', 21)) : null)); };
   const part = (title, why, list, extra) => { if (!list.length) return null; const ok = list.filter((t) => { const p = prog(t); return p.solo || p.got; }).length;
     return h('section', { class: 'path' }, h('div', { class: 'path-h' }, h('div', {}, h('h3', {}, title), why ? h('p', { class: 'hint' }, why) : null), h('span', { class: 'path-n' }, `${ok} von ${list.length}`), extra), h('ol', {}, list.map(row))); };
   const chapterList = () => chapters.map(([name, ids], i) => { const k = knownOf(ids);
@@ -113,13 +117,13 @@ export function homeView({ types, store, examDate, totalPts, open, go, note, ext
   return h('div', { class: 'home' },
     h('section', { class: 'card hero next' }, h('div', { class: 'hero-pic', 'aria-hidden': 'true' }, subjectIcon(document.body.dataset.subject || 'algo', 210, 1.5)), h('div', { class: 'eyebrow' }, eyebrow), hero),
     h('aside', { class: 'side' },
-      h('section', { class: 'card sum' }, h('div', { class: 'ring-w' }, ring(done / main.length, 76, 9), h('span', {}, `${Math.round((done / main.length) * 100)} %`)), h('div', {}, h('b', {}, core ? `${done} von ${main.length} Kernthemen gelöst` : `${done} von ${types.length} Themen gelöst`), h('p', { class: 'hint' }, more ? `Dazu ${more} von ${others.length} weiteren. ` : '', estimate || ''))),
+      h('section', { class: 'card sum' }, h('div', { class: 'ring-w' }, ring(done / main.length, 76, 9), h('span', {}, `${Math.round((done / main.length) * 100)} %`)), h('div', {}, h('b', {}, core ? `${done} von ${main.length} Kernthemen ${byHand ? 'geschafft' : 'gelöst'}` : `${done} von ${types.length} Themen gelöst`), h('p', { class: 'hint' }, byHand ? `${byHand} davon als verstanden abgehakt. ` : '', more ? `Dazu ${more} von ${others.length} weiteren. ` : '', estimate || ''))),
       warm, tools?.length ? h('nav', { class: 'tools', 'aria-label': 'Üben und nachsehen' }, tools) : null, note ? h('p', { class: 'note' }, note) : null, extra,
       h('details', { class: 'howto' }, h('summary', {}, icon('info', 22), 'So lernst du hier'), howSteps(), h('p', {}, intro ? [h('a', { href: '#intro' }, 'Einführung nochmal ansehen'), ' · '] : null, h('a', { href: '#help' }, 'Ausführliche Hilfe')))),
     h('section', { class: 'way' }, h('div', { class: 'way-h' }, h('h2', { id: 'themen' }, 'Dein Weg'),
       chapters ? h('div', { class: 'seg', role: 'group', 'aria-label': 'Sortierung' }, [['wichtig', 'Nach Klausur'], ['kapitel', 'Nach Kapitel']].map(([id, l]) => h('button', { type: 'button', class: (order === id ? 'on' : ''), 'aria-pressed': String(order === id), onclick: () => setOrder(id) }, l))) : null),
       h('p', { class: 'hint' }, byCh ? 'In der Reihenfolge der Vorlesung. So bleibt kein Kapitel liegen.' : pathNote || 'Von oben nach unten. Die Reihenfolge kommt aus den alten Klausuren.'),
-      skip ? h('p', { class: 'hint skip-n' }, icon('skip', 19), h('span', {}, 'Kannst du ein Thema schon? Löse eine schwere Aufgabe ohne Hilfe. Ab 80 % ist es übersprungen.')) : null,
+      skip ? h('p', { class: 'hint skip-n' }, icon('skip', 19), h('span', {}, 'Kannst du ein Thema schon? Löse eine schwere Aufgabe ohne Hilfe. Ab 80 % ist es übersprungen.')) : null, know ? knowNote(types.map(prog)) : null,
       byCh ? chapterList() : core ? [part(core[0], core[1], path.filter(inCore)), part(core[2], core[3], path.filter((t) => !inCore(t)))] : groups.map(([g, why], l) => part(l === top ? groups[0][0] : g, why, path.filter((t) => t.ev.level === l)))));
 }
 /** Icon tile: name and one line what it is for. */

@@ -145,6 +145,11 @@ export function createStore(key) {
     save();
   }
 
+  /** „Verstanden“ for a topic, or taken back. Attempts and mistakes stay as they are. */
+  function setKnown(id, on, now = Date.now()) {
+    const k = 'know:' + id; state.q[k] = { t: Math.max(now, (state.q[k]?.t || 0) + 1), ok: Boolean(on), sure: true, days: 0, day: '' }; save();
+  }
+
   /** Question and answer of the tutor belong together and are saved at once. */
   function addChat(id, question, answer, asked = Date.now()) {
     const t = Math.max(asked, (state.chatAt[id] || 0) + 1, (state.chat[id]?.at(-1)?.t || 0) + 1);
@@ -257,6 +262,7 @@ export function createStore(key) {
     recordMock,
     toggleKnown,
     setQuick,
+    setKnown,
     addChat,
     addTurn,
     addErr,
